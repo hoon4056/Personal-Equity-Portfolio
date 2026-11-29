@@ -5,6 +5,7 @@
 OpenTimestamps로 시점이 기록됩니다. 계산 전 과정은 `verify.py` 한 번으로 재현됩니다.
 
 - 기산일 **2026-11-29** · NAV **1,000.00**
+- 라이브 **https://hoon4056.github.io/Personal-Equity-Portfolio/** · 저장소 **hoon4056/Personal-Equity-Portfolio** (`main` = 원장·검증, `gh-pages` = 사이트)
 - 가격 기준 **2026-11-27 종가** (11-29은 일요일 휴장)
 - 통화 **KRW** · 기준 **순보수(Net of Fees)**
 - 기산 시점 총 운용자산 **20,415,393원** (주식 19,076,394 · 현금·CMA 1,338,999)
@@ -119,6 +120,12 @@ A4 1장. 국내외 운용사 팩트시트(iShares·BlackRock·미래에셋)의 �
 
 1. 종목별 투자 논리 3축 작성 — 기산 전 보유분이라 소급 작성하지 않음(개시 이후 매수부터 사전 박제).
 2. 첫 거래일(2026-11-30) 종가부터 벤치마크 시계열 수집(`ledger/prices/`, 벤치마크 종가 소스).
-3. 공개 저장소·GitHub Pages 연결(모의펀드 저장소와 분리).
-4. 월말 잔고증명서 sha256 공개(월말+1일).
-5. OTS 비트코인 블록 승격 확인(`python3 build/seal.py --upgrade`).
+3. 월말 잔고증명서 sha256 공개(월말+1일).
+4. OTS 비트코인 블록 승격 확인(`python3 build/seal.py --upgrade`).
+
+## 배포
+
+- 공개 저장소·GitHub Pages 연결 완료(2026-11-29). 모의펀드 저장소(`equity-research-portfolio`)와
+  코드·데이터·커밋 이력을 공유하지 않는다.
+- `main`에는 원장·규칙·검증 코드만 올린다. `site/`는 `gh-pages` 브랜치 루트로만 배포하고(`.nojekyll` 포함),
+  `audit/reviews/`·내부 초안·로컬 개인정보 목록은 올리지 않는다(`.gitignore`).
