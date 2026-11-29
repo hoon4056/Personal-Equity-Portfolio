@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ko" data-theme="light" data-colors="kr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>투자 원칙 · 방법론 · 2026-11-29</title>
+<meta name="description" content="IPS 초안, 규칙 준수 판정, OpenTimestamps 검증 절차, 산출 방법론과 데이터 한계.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../assets/site.css">
+
+<script>(function(){var r=document.documentElement;try{var t=localStorage.getItem('dl.theme'),c=localStorage.getItem('dl.colors');if(t)r.dataset.theme=t;if(c)r.dataset.colors=c;}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html">
+      <span class="brand-name">이동훈</span><span class="brand-sub">개인 계좌 운용 기록</span>
+    </a>
+    <div class="topbar-meta">
+      <span>기준일 <b>2026-11-29</b></span>
+      <span>통화 <b>KRW</b></span>
+      <span>기준 <b>순보수·세전</b></span>
+      <span>투자 권유 아님</span>
+      <span class="badge warn"><i class="dot"></i>OTS 접수</span>
+    </div>
+    <div class="topbar-tools">
+      <button class="seg" type="button" data-act="theme" aria-pressed="false">어둡게</button>
+      <button class="seg" type="button" data-act="colors" aria-pressed="false">색: 한국식</button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidenav" aria-label="주요 문서">
+    <ol><li><a href="../index.html"><span class="idx">01</span>요약</a></li>
+<li><a href="../holdings/index.html"><span class="idx">02</span>종목</a></li>
+<li><a href="../journal/index.html"><span class="idx">03</span>일지</a></li>
+<li><a href="../ips/index.html" aria-current="page"><span class="idx">04</span>원칙</a></li>
+<li><a href="../about/index.html"><span class="idx">05</span>소개</a></li>
+      <li><a href="../factsheet.html"><span class="idx">A4</span>팩트시트</a></li>
+      <li><a href="../holdings/index.html#accounts"><span class="idx">↳</span>계좌</a></li>
+    </ol>
+    <div class="sidenav-foot">
+      기산 2026-11-29 · NAV 1,000.00<br>
+      가격 2026-11-27 종가 · KRW<br>
+      오류 없이 재현: <span class="mono">verify.py</span>
+    </div>
+  </nav>
+  <main id="main">
+
+<div class="doc-head">
+  <div>
+    <h1>투자 원칙 · 방법론</h1>
+    <div class="sub">v1.0 확정 — 비중·섹터 상한 없이 확신 있는 소수 종목에 집중하고, 무레버리지·사전 thesis·24시간 원장 기록을 지킨다.</div>
+    <div class="doc-meta"><span>발효일 <b>2026-11-29</b></span>
+      <span>버전 <b>v1.0</b></span><span>검토 <b>연 1회(연초) 검토, 변경은 Changelog + 해시로만</b></span></div>
+  </div>
+  <span class="badge ok">v1.0 확정</span>
+</div>
+
+<div class="callout" style="margin-top:16px">
+  <b>비중·섹터 상한 없음.</b> v1.0은 확신 있는 소수 종목 집중 투자를 원칙으로 한다.
+  단일 종목·Top3·섹터 비중에 인위적 한도를 두지 않는다. 집중도는 아래 '집중도 모니터링'에 매일 숫자로 공시한다.
+  v0.1 초안의 정량 한도는 폐지했고, 그 사실과 초안 해시는 '규칙'과 개정 이력에 남겼다.
+</div>
+
+<section class="section" id="rules">
+  <div class="section-head"><h2>규칙</h2><div class="aside">확정 / 사실 구분</div></div>
+  <ul class="rule-list"><li>
+  <span class="rid">IPS-1</span>
+  <div><span class="sec">목적</span><p>한국·미국 상장 주식에 장기 집중 투자해 KOSPI200 50% + Nasdaq100(원화 환산) 50% 복합 벤치마크를 3년 초과하는 것을 목표로 한다. 단기 절대수익 목표는 두지 않는다.</p></div>
+  <div class="basis"><span class="badge ok">확정</span></div></li><li>
+  <span class="rid">IPS-2</span>
+  <div><span class="sec">유니버스</span><p>국내 KOSPI·KOSDAQ 상장 보통주, 미국 NYSE·Nasdaq 상장 보통주. 제외: 레버리지·인버스 ETF, 파생상품, 가상자산, 비상장 주식.</p></div>
+  <div class="basis"><span class="badge ok">확정</span></div></li><li>
+  <span class="rid">IPS-3</span>
+  <div><span class="sec">집중 투자</span><p>확신 있는 소수 종목에 집중 투자한다. 단일 종목·Top3·섹터 비중에 인위적인 상한을 두지 않는다. 계좌가 달라도 같은 종목은 합산해 센다. Top1·Top3·반도체 밸류체인·현금 비중은 제한이 아니라 리스크 모니터링 지표로 매일 공시한다.</p></div>
+  <div class="basis"><span class="badge ok">확정</span></div></li><li>
+  <span class="rid">IPS-4</span>
+  <div><span class="sec">무레버리지</span><p>현물 100%로 운용한다. 신용융자·미수·파생상품·레버리지 ETF를 쓰지 않는다.</p></div>
+  <div class="basis"><span class="badge ok">확정</span></div></li><li>
+  <span class="rid">IPS-5</span>
+  <div><span class="sec">매수</span><p>신규 매수 전에 thesis 3축(사업·밸류·촉매), 내재가치 추정 밴드, Kill Switch를 문서로 남긴다. 사전 기록이 없는 종목은 사지 않는다.</p></div>
+  <div class="basis"><span class="badge ok">확정</span></div></li><li>
+  <span class="rid">IPS-6</span>
+  <div><span class="sec">매도·손절</span><p>가격 손절은 두지 않는다. 매도는 목표 밴드 도달, Kill Switch 확인, 더 나은 대안과의 기회비용 비교 중 하나로 한다. 개별 종목이 매입가 대비 −25%에 닿으면 강제 매도가 아니라 &#x27;가설 재검토&#x27; 메모를 쓴다 — 무엇이 틀렸고 thesis를 유지할 근거가 있는지. 메모 없이 손실을 이어 가지 않는다.</p></div>
+  <div class="basis"><span class="badge ok">확정</span></div></li><li>
+  <span class="rid">IPS-7</span>
+  <div><span class="sec">운용 제약</span><p>평일 11:30~21:30(KST)에만 접속할 수 있고, 매매는 모바일 앱으로만 한다. 장중 대응이 불가능해 회전율이 낮아지고 판단이 느려진다. 이 제약의 단점(장중 대응 불가)과 장점(강제된 장기 시야)을 함께 기록한다.</p></div>
+  <div class="basis"><span class="badge ">사실</span></div></li><li>
+  <span class="rid">IPS-8</span>
+  <div><span class="sec">기록·공개</span><p>모든 신규 체결·현금흐름은 24시간 안에 원장에 남기고 OpenTimestamps로 봉인한다. 수익률은 일별 TWR, 순보수 기준으로 계산한다. 손실·규칙 위반도 지우지 않는다. 계좌번호는 끝자리만, 휴대폰 번호는 어떤 형태로도 공개하지 않는다.</p></div>
+  <div class="basis"><span class="badge ok">확정</span></div></li><li>
+  <span class="rid">IPS-9</span>
+  <div><span class="sec">기산일</span><p>2026-11-29 종가를 NAV 1,000.00으로 두고 공식 트랙레코드를 시작한다. 기산 전 보유분은 평단·수량만 공개하고 수익률 곡선에는 넣지 않는다.</p></div>
+  <div class="basis"><span class="badge ok">확정</span></div></li></ul>
+<div class="subhead"><b>v0.1에서 폐지된 조항</b><span>삭제하지 않고 남깁니다</span></div>
+<div class="tbl-wrap"><table class="tbl">
+  <caption>초안 시점의 정량 한도입니다. 운용자가 확정한 v1.0에서 폐지했습니다.</caption>
+  <thead><tr><th>조항</th><th>내용</th><th class="h-sm">폐지 이유</th><th>상태</th></tr></thead>
+  <tbody><tr><td class="mono" style="white-space:nowrap">v0.1-IPS-3</td>
+      <td class="small">단일 종목 최대 35% · Top3 합계 최대 70% · 반도체·AI 하드웨어 최대 80% · 종목 수 3~10개</td>
+      <td class="muted small h-sm">운용자 결정 — 인위적인 비중·섹터 상한을 두지 않는다. 집중도는 모니터링 지표로만 공시한다.</td>
+      <td><span class="badge">폐지</span></td></tr><tr><td class="mono" style="white-space:nowrap">v0.1-IPS-6</td>
+      <td class="small">현금 비중 0~10% 범위, 한도 초과는 다음 거래일에 정리</td>
+      <td class="muted small h-sm">위 상한과 함께 폐지. 현금 비중도 목표·범위 없이 상태로만 기록한다.</td>
+      <td><span class="badge">폐지</span></td></tr></tbody>
+</table></div>
+</section>
+
+<section class="section" id="compliance">
+  <div class="section-head"><h2>규칙 점검</h2><div class="aside">원장에서 매일 자동 점검</div></div>
+  
+<div class="tbl-wrap"><table class="tbl stick">
+  <caption>판정 대상은 비중이 아니라 지킬 수 있는 것들입니다. 비중은 상한이 없으므로 판정하지 않고 모니터링합니다.</caption>
+  <thead><tr><th>규칙</th><th class="h-sm">점검 기준</th><th class="num">원장 사실</th><th class="num">기준</th><th>상태</th><th class="h-sm">근거</th></tr></thead>
+  <tbody><tr>
+  <td>IPS-2 <span class="muted small">유니버스 밖 자산</span>
+    <span class="tk" style="display:block;font:10.5px var(--mono);color:var(--text-3);font-weight:400;margin-top:2px">ETF·파생·가상자산·비상장 없음</span></td>
+  <td class="muted small h-sm">보유 lot</td>
+  <td class="num">0건</td>
+  <td class="num">0건</td>
+  <td><span class="badge ok">지킴</span></td>
+  <td class="h-sm"><span class="badge ok">확정</span></td></tr><tr>
+  <td>IPS-4 <span class="muted small">신용·미수·파생·레버리지</span>
+    <span class="tk" style="display:block;font:10.5px var(--mono);color:var(--text-3);font-weight:400;margin-top:2px">현물 100% — 신용·미수·레버리지 체결 0건</span></td>
+  <td class="muted small h-sm">원장 기록</td>
+  <td class="num">0건</td>
+  <td class="num">0건</td>
+  <td><span class="badge ok">지킴</span></td>
+  <td class="h-sm"><span class="badge ok">확정</span></td></tr><tr>
+  <td>IPS-5 <span class="muted small">사전 thesis 없는 매수</span>
+    <span class="tk" style="display:block;font:10.5px var(--mono);color:var(--text-3);font-weight:400;margin-top:2px">개시 이후 매수 0건 — 점검할 체결이 없음</span></td>
+  <td class="muted small h-sm">체결</td>
+  <td class="num">0건</td>
+  <td class="num">0건</td>
+  <td><span class="badge">점검 대상 없음</span></td>
+  <td class="h-sm"><span class="badge ok">확정</span></td></tr><tr>
+  <td>IPS-6 <span class="muted small">−25% 도달 종목의 가설 재검토</span>
+    <span class="tk" style="display:block;font:10.5px var(--mono);color:var(--text-3);font-weight:400;margin-top:2px">ISA(중개형) SK하이닉스 -25.93% → 회고 pm_000660_isa</span></td>
+  <td class="muted small h-sm">도달 lot</td>
+  <td class="num">1건</td>
+  <td class="num">전부 메모</td>
+  <td><span class="badge ok">지킴</span></td>
+  <td class="h-sm"><span class="badge ok">확정</span></td></tr><tr>
+  <td>IPS-8 <span class="muted small">체결 24시간 내 원장 기록</span>
+    <span class="tk" style="display:block;font:10.5px var(--mono);color:var(--text-3);font-weight:400;margin-top:2px">개시 이후 체결 0건 — 점검할 기록이 없음</span></td>
+  <td class="muted small h-sm">미기록 체결</td>
+  <td class="num">0건</td>
+  <td class="num">0건</td>
+  <td><span class="badge">점검 대상 없음</span></td>
+  <td class="h-sm"><span class="badge ok">확정</span></td></tr><tr>
+  <td>IPS-9 <span class="muted small">기산점 고정</span>
+    <span class="tk" style="display:block;font:10.5px var(--mono);color:var(--text-3);font-weight:400;margin-top:2px">2026-11-29 종가 = 1,000.00</span></td>
+  <td class="muted small h-sm">NAV 지수</td>
+  <td class="num">1,000.00</td>
+  <td class="num">1,000.00</td>
+  <td><span class="badge ok">지킴</span></td>
+  <td class="h-sm"><span class="badge ok">확정</span></td></tr><tr>
+  <td>IPS-1 <span class="muted small">벤치마크 초과 (개시 이후)</span>
+    <span class="tk" style="display:block;font:10.5px var(--mono);color:var(--text-3);font-weight:400;margin-top:2px">표본 1일 — 첫 거래일(11-30) 종가부터 산출</span></td>
+  <td class="muted small h-sm">초과수익</td>
+  <td class="num">—</td>
+  <td class="num">기준선 0%p</td>
+  <td><span class="badge">산출 전</span></td>
+  <td class="h-sm"><span class="badge ok">확정</span></td></tr></tbody>
+</table></div>
+<div class="subhead"><b>집중도 모니터링</b><span>제한이 아닌 리스크 지표 · 상한 없음</span></div>
+<div class="stat-grid"><div class="stat"><div class="k">Top1</div>
+      <div class="v">27.21%</div><div class="n">SK하이닉스 · 상한 없음</div></div><div class="stat"><div class="k">Top3 합계</div>
+      <div class="v">70.34%</div><div class="n">상한 없음</div></div><div class="stat"><div class="k">반도체·AI 하드웨어</div>
+      <div class="v">84.40%</div><div class="n">메모리 + 장비·부품 · 상한 없음</div></div><div class="stat"><div class="k">현금·CMA</div>
+      <div class="v">6.56%</div><div class="n">목표·범위 없음</div></div></div>
+<div class="tiny" style="margin-top:8px">비중은 NAV(현금 포함) 대비입니다. 상한이 없으므로 '초과'라는 상태도 만들지 않습니다.
+값이 커지면 그 사실이 여기에 그대로 보이고, 줄일지는 thesis와 기회비용으로 판단합니다.</div>
+
+</section>
+
+<section class="section" id="ots">
+  <div class="section-head"><h2>봉인 · 검증</h2><div class="aside">OpenTimestamps · 원장과 스냅샷만</div></div>
+  
+<div class="grid2">
+  <div class="card">
+    <div class="card-head"><h3>이번 봉인</h3><span class="badge warn"><i class="dot"></i>OTS 접수</span></div>
+    <table class="tbl">
+      <tbody>
+        <tr><td class="muted small nowrap">대상</td><td class="mono wrap">snapshots/2026-11-29.json</td></tr>
+        <tr><td class="muted small nowrap">sha256</td><td class="mono wrap">c31eb2368a33252e8a4554805b8c2d72719e0202d5d4246e7618a2ba7a2660dc</td></tr>
+        <tr><td class="muted small nowrap">제출</td><td class="mono">2026-11-29T19:21:26+09:00</td></tr>
+        <tr><td class="muted small nowrap">상태</td><td>캘린더 3곳 · 비트코인 블록 대기</td></tr>
+        <tr><td class="muted small nowrap">이전 봉인</td><td class="mono wrap">없음 (첫 봉인)</td></tr>
+        <tr><td class="muted small nowrap">교체된 제출</td><td class="small">2026-11-29 18:59 제출본은 메타데이터 표기(증권사 앱명) 때문에 숫자를 바꾸지 않고 다시 제출했습니다. 이전 증명은 <span class="mono">a8b4a58106f4…73b2</span> 로 보관합니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>캘린더</h3><div class="aside">3곳 동시 제출</div></div>
+    <table class="tbl"><tbody><tr><td class="mono wrap">https://btc.calendar.catallaxy.com</td><td class="small nowrap">캘린더 접수</td></tr><tr><td class="mono wrap">https://alice.btc.calendar.opentimestamps.org</td><td class="small nowrap">캘린더 접수</td></tr><tr><td class="mono wrap">https://bob.btc.calendar.opentimestamps.org</td><td class="small nowrap">캘린더 접수</td></tr></tbody></table>
+    <p class="tiny" style="margin:10px 0 0">제출 직후에는 '캘린더 접수' 상태입니다. 캘린더가 비트코인 블록에 커밋하면
+    블록 높이로 승격되고, 그때부터 사후 수정이 불가능한 시점 증명이 됩니다.</p>
+  </div>
+</div>
+<div class="subhead"><b>IPS 봉인</b><span>버전별 해시 · 버전은 지우지 않습니다</span></div>
+<div class="tbl-wrap"><table class="tbl">
+  <caption>IPS를 고칠 때마다 새 파일로 봉인하고, 이전 버전 파일과 증명을 그대로 남깁니다. 바뀐 사실은 해시 차이로 확인됩니다.</caption>
+  <thead><tr><th>대상 파일</th><th class="h-sm">sha256</th><th>제출 (KST)</th><th>상태</th></tr></thead>
+  <tbody><tr><td class="mono">meta/ips/ips-v0.1.json
+          <span class="badge">보관</span>
+          <span style="display:block;font-size:10.5px;color:var(--text-3);margin-top:2px">audit/ots/ips-v0.1.json.ots</span></td>
+          <td class="mono h-sm">e8aafdce2ae4…bfd9</td>
+          <td class="small nowrap">2026-11-29 19:21</td>
+          <td><span class="badge warn">캘린더 접수</span></td></tr><tr><td class="mono">meta/ips.json
+          <span class="badge ok">현재</span>
+          <span style="display:block;font-size:10.5px;color:var(--text-3);margin-top:2px">audit/ots/ips-v1.0.json.ots</span></td>
+          <td class="mono h-sm">5eb3e1bd2df4…828d</td>
+          <td class="small nowrap">2026-11-29 19:31</td>
+          <td><span class="badge warn">캘린더 접수</span></td></tr></tbody>
+</table></div>
+<div class="tiny" style="margin-top:8px">현재 버전 파일 <span class="mono">meta/ips.json</span>의 해시는 위 표의 '현재' 항목과 같습니다.</div>
+<div class="subhead"><b>지연 공시</b><span>캡처 → 봉인</span></div>
+<div class="tbl-wrap"><table class="tbl">
+  <caption>체결·평가에서 봉인까지 걸린 시간을 숨기지 않고 적습니다.</caption>
+  <thead><tr><th>단계</th><th>시각 (KST)</th><th class="num">소요</th><th>비고</th></tr></thead>
+  <tbody>
+    <tr><td>평가 캡처 (KRX 시세)</td><td class="mono">2026-11-29 18:29</td>
+      <td class="num">—</td><td class="muted small">증권사 앱 MY자산 화면</td></tr>
+    <tr><td>스냅샷 계산·해시·제출</td><td class="mono">2026-11-29 19:21</td>
+      <td class="num">52분</td>
+      <td class="muted small">compute.py --seal → OTS 3 캘린더</td></tr>
+    <tr><td>체결 기록</td><td>—</td><td class="num">—</td>
+      <td class="muted small">개시 이후 0건</td></tr>
+  </tbody>
+</table></div>
+<div class="subhead"><b>검증 방법</b><span>누구나, 로컬에서</span></div>
+<div class="card">
+  <pre class="mono" style="margin:0;white-space:pre-wrap;font-size:11.5px;line-height:1.7">python3 tools/timestamp.py verify snapshots/2026-11-29.json --ots audit/ots/2026-11-29.json.ots
+python3 tools/timestamp.py verify meta/ips.json --ots audit/ots/ips-v1.0.json.ots
+python3 build/compute.py --seal    # 원장 → 스냅샷 재계산 (해시가 같아야 통과)
+python3 verify.py                  # 원장 → 화면 전 구간 대조
+python3 tools/verify_baseline.py   # 브로커 화면 캡처와 1원 대조</pre>
+</div>
+<ul class="notes">
+  <li><span class="n">1</span><span>HTML은 해시하지 않습니다. 화면은 언제든 다시 그릴 수 있고, 증거는 원장과 스냅샷뿐입니다.</span></li>
+  <li><span class="n">2</span><span>증빙 스크린샷은 계좌 헤더에 개인정보가 있어 원본을 공개하지 않고 sha256만 공개합니다(meta/evidence.json).</span></li>
+  <li><span class="n">3</span><span>봉인 지연: 체결 → 원장 기록 → 제출까지의 시간을 표로 남깁니다. 기산 시점에는 체결 0건입니다.</span></li>
+</ul>
+
+</section>
+
+<section class="section" id="method">
+  <div class="section-head"><h2>산출 방법론</h2><div class="aside">숫자의 조건과 산식</div></div>
+  
+<div class="prose">
+  <p><b>수익률.</b> 수익률은 일별 연결 시간가중수익률(Daily-Linked TWR)입니다. 현금흐름이 없는 날은 `r = NAV_t / NAV_{t-1} - 1`, 입출금이 있는 날은 `r = (NAV_t - CF_t) / NAV_{t-1} - 1`로 계산하고, 누적은 `R = Π(1 + r) - 1`입니다. NAV는 평가액 + 예수금(+미수금)이며 예수금은 필수 입력입니다. 배당은 재투자 가정 없이 수령일 현금흐름으로 처리합니다. 12개월 미만 구간은 연율화하지 않고 누적값만 표기합니다.</p>
+  <p><b>기여도.</b> 종목 기여도는 `(평가액_i - 매입금액_i) / 총매입금액`이며, 모든 종목의 합이 총수익률과 같아야 합니다. 화면의 비중은 총 운용자산(현금 포함) 대비이고, 기여도는 투입원금 대비입니다. 두 값의 분모가 다르므로 비중 × 수익률로 기여도를 다시 계산하면 맞지 않습니다.</p>
+  <p><b>통화.</b> 해외 종목은 `(1 + r_KRW) = (1 + r_local) × (1 + r_fx)`로 분해합니다. 알파벳 A 5주 실측: 주가효과 -82,818원(USD -4.29%), 환율효과 +5,861원, 합계 -76,957원(원화 -4.00%). 브로커가 표시하는 -4.29%는 주가수익률이고, 투자자가 실제로 겪은 원화 수익률은 -4.00%입니다.</p>
+  <p><b>수수료·세금.</b> 기본 수익률은 순보수(Net of Fees) 기준입니다. 기산 시점에는 개별 체결의 수수료·세금이 원장에 없어 브로커 표시값을 그대로 씁니다. 개시 이후 체결은 `fee_krw`·`tax_krw`를 분리 기록하고 총보수를 각주로 병기합니다.</p>
+  <p><b>벤치마크.</b> 주 벤치마크는 KOSPI200 50% + Nasdaq100 50%이며 성과 판정에 씁니다.
+  KRX 반도체 50% + SOX 50%는 해석용 보조선으로, '종목선정 추정 = 포트폴리오 수익률 − 섹터 기준선'을 한 줄 계산하는 데만 씁니다.
+  KOSPI200 100%는 리포트에 병기합니다.</p>
+  <p><b>가격·환율.</b> 국내는 KRX 정규장 종가, 해외는 미국 정규장 종가(프리·애프터 제외), 환율은 기준환율입니다.
+  두 소스가 일치할 때만 '확인'으로 올리고, 어긋나면 화면에 '교차검증 대기'를 붙입니다.</p>
+</div>
+
+</section>
+
+<section class="section" id="limits">
+  <div class="section-head"><h2>데이터 한계</h2><div class="aside">숨기지 않고 먼저 씁니다</div></div>
+  <ul class="notes"><li><span class="n">1</span><span>1. 트랙레코드가 기산일부터 시작합니다. 기산 전 보유분의 평단과 미실현손익은 참고값이며, 공식 수익률 곡선에는 들어가지 않습니다.</span></li><li><span class="n">2</span><span>2. 해외 종목의 원화매입금액은 브로커가 기준환율로 재환산한 값입니다. 실제 지출액과의 차이는 환차손익으로 분해해 보여줍니다.</span></li><li><span class="n">3</span><span>3. 가격 비교: 2026-11-27 종가에서 공개 소스 간 값이 갈렸습니다(서진시스템 33,600 vs 33,450원, 동운아나텍 20,700/20,750/20,850원). 원장은 브로커 화면값을 기준으로 두고, 2개 소스가 일치할 때만 &#x27;확인&#x27;으로 승격합니다.</span></li><li><span class="n">4</span><span>4. 증권사 앱의 자산 요약 탭(종합 17,087,475원)과 계좌 상세 팝업(KRX 시세 기준, 17,096,025원)은 8,550원 다릅니다. 시세 기준 시각 차이로 보이지만 확인되지 않았습니다. 원장은 상세 팝업 값을 씁니다.</span></li><li><span class="n">5</span><span>5. 매수 평균단가는 원 단위로 반올림되어 표시됩니다. 원장의 권위 값은 매입금액이며, 평단은 파생 표시값입니다.</span></li><li><span class="n">6</span><span>6. 매매비용 포함 여부: 기산 스크린샷은 매매비용 토글이 켜진 상태로 보이나 확인되지 않았습니다. 개시 이후 체결부터 수수료·세금을 원장에 분리 기록합니다.</span></li></ul>
+</section>
+
+<section class="section" id="changelog">
+  <div class="section-head"><h2>개정 이력</h2><div class="aside">Changelog + 해시</div></div>
+  
+<div class="tbl-wrap"><table class="tbl">
+  <thead><tr><th>버전</th><th>날짜</th><th>변경</th><th>해시</th></tr></thead><tbody><tr><td class="mono">v0.1</td><td>2026-11-29</td>
+        <td>초안 작성. 기산일·공개 범위·기록 원칙은 확정, 정량 한도는 제안.</td><td class="mono h-sm">e8aafdce2ae4…bfd9</td></tr><tr><td class="mono">v1.0</td><td>2026-11-29</td>
+        <td>운용자 확정. 단일 35%·Top3 70%·반도체 80%·현금 0~10% 상한과 &#x27;초과&#x27; 판정을 폐지하고, 집중 투자(상한 없음)·무레버리지·사전 thesis·−25% 가설 재검토를 규칙으로 확정. 집중도는 모니터링 지표로 공시.</td><td class="mono h-sm">5eb3e1bd2df4…828d</td></tr></tbody></table></div>
+</section>
+
+<section class="section" id="disclosure">
+  <div class="section-head"><h2>공시</h2><div class="aside">GIPS · 면책</div></div>
+  
+<div class="prose">
+  <p>이 기록은 GIPS(Global Investment Performance Standards)를 준수한다고 주장하지 않습니다. 개인 단일 계좌로는 복합(composite) 구성과 제3자 검증이 불가능하고, 운용 기간이 5년에 미치지 않기 때문입니다. 다만 GIPS의 정신에 따라 시간가중수익률, 기준일·통화·순보수 표기, 벤치마크 설명, 기간 전체 제시를 따릅니다.</p>
+  <p>이 사이트는 한 개인의 실제 계좌 기록입니다. 종목·수량·금액은 공개하지만, 계좌번호는 끝자리만 표시하고 휴대폰 번호와 증권사 명세서 원본은 공개하지 않습니다. 어떤 종목도 매수·매도 권유가 아니며, 내재가치 추정 밴드는 운용자 개인의 가정입니다. 과거 성과는 미래 수익을 보장하지 않습니다. 운용 기간이 짧아 대부분의 연율 지표는 아직 계산하지 않습니다.</p>
+</div>
+
+</section>
+
+  </main>
+</div>
+<footer class="foot">
+  <p>본 페이지는 개인 계좌의 운용 기록이며 투자 권유가 아닙니다. 수익률은 일별 종가 기준 시간가중수익률(TWR), 순보수 기준입니다. 모든 원장과 일별 스냅샷은 OpenTimestamps로 시점이 기록되어 사후 수정이 불가능하며, 계산 전 과정은 `verify.py`로 재현할 수 있습니다.</p>
+  <div class="row">
+    <a href="../factsheet.html">A4 팩트시트</a>
+    <a href="../factsheet.pdf">PDF</a>
+    <a href="../ips/index.html#ots">OTS 검증</a>
+    <a href="../ips/index.html#method">산출 방법론</a>
+    <a href="../about/index.html">운용자·제약</a>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="하단 메뉴"><a href="../index.html"><b>요약</b></a>
+<a href="../holdings/index.html"><b>종목</b></a>
+<a href="../journal/index.html"><b>일지</b></a>
+<a href="../ips/index.html" aria-current="page"><b>원칙</b></a>
+<a href="../about/index.html"><b>소개</b></a></nav>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko" data-theme="light" data-colors="kr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>운용자 · 운용 제약 · 2026-11-29</title>
+<meta name="description" content="운용자 소개, 운용 제약(접속 시간·모바일·저회전), 공개 범위와 재현 방법.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../assets/site.css">
+
+<script>(function(){var r=document.documentElement;try{var t=localStorage.getItem('dl.theme'),c=localStorage.getItem('dl.colors');if(t)r.dataset.theme=t;if(c)r.dataset.colors=c;}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html">
+      <span class="brand-name">이동훈</span><span class="brand-sub">개인 계좌 운용 기록</span>
+    </a>
+    <div class="topbar-meta">
+      <span>기준일 <b>2026-11-29</b></span>
+      <span>통화 <b>KRW</b></span>
+      <span>기준 <b>순보수·세전</b></span>
+      <span>투자 권유 아님</span>
+      <span class="badge warn"><i class="dot"></i>OTS 접수</span>
+    </div>
+    <div class="topbar-tools">
+      <button class="seg" type="button" data-act="theme" aria-pressed="false">어둡게</button>
+      <button class="seg" type="button" data-act="colors" aria-pressed="false">색: 한국식</button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidenav" aria-label="주요 문서">
+    <ol><li><a href="../index.html"><span class="idx">01</span>요약</a></li>
+<li><a href="../holdings/index.html"><span class="idx">02</span>종목</a></li>
+<li><a href="../journal/index.html"><span class="idx">03</span>일지</a></li>
+<li><a href="../ips/index.html"><span class="idx">04</span>원칙</a></li>
+<li><a href="../about/index.html" aria-current="page"><span class="idx">05</span>소개</a></li>
+      <li><a href="../factsheet.html"><span class="idx">A4</span>팩트시트</a></li>
+      <li><a href="../holdings/index.html#accounts"><span class="idx">↳</span>계좌</a></li>
+    </ol>
+    <div class="sidenav-foot">
+      기산 2026-11-29 · NAV 1,000.00<br>
+      가격 2026-11-27 종가 · KRW<br>
+      오류 없이 재현: <span class="mono">verify.py</span>
+    </div>
+  </nav>
+  <main id="main">
+
+<div class="doc-head">
+  <div>
+    <h1>운용자 · 운용 제약</h1>
+    <div class="sub">기록의 조건 — 운용자 · 제약 · 공개 범위</div>
+  </div>
+</div>
+
+<div class="grid2" style="margin-top:18px">
+  <div class="card">
+    <div class="card-head"><h3>운용자</h3><div class="aside">이동훈</div></div>
+    <div class="prose">
+      <p>성균관대학교 글로벌경영학과 재학(휴학 중). 공군 현역 복무 2026.05–2028.02.</p>
+      <p>기록의 목적: 무엇을 들고 있는지보다, 어떤 규칙으로 판단했고 그 판단을 나중에 반박할 수 있는지.
+      매매가 없어도 판단의 근거와 원장의 시점이 남는다.</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>운용 제약</h3><div class="aside">IPS-7 · 사실</div></div>
+    <div class="prose">
+      <ul>
+        <li>평일 <b>11:30–21:30</b>(KST)에만 접속할 수 있습니다.</li>
+        <li>매매는 <b>모바일 앱</b>으로만 합니다.</li>
+        <li>장중 대응이 불가능해 회전율이 낮고 판단이 느립니다.</li>
+      </ul>
+      <p>단점: 급락 대응 불가, 호가 확인 불가. 장점: 강제된 장기 시야, 기록이 판단보다 앞서지 않음.
+      이 기록은 그 조건 위에서 읽어야 한다.</p>
+    </div>
+  </div>
+</div>
+
+<section class="section" id="scope">
+  <div class="section-head"><h2>공개 범위</h2><div class="aside">L1 전체 공개 · 개인정보만 제외</div></div>
+  
+<div class="tbl-wrap"><table class="tbl">
+  <thead><tr><th>항목</th><th>공개</th><th>비고</th></tr></thead>
+  <tbody>
+    <tr><td>이름</td><td><span class="badge ok">공개</span></td><td>이동훈</td></tr>
+    <tr><td>종목·수량·평단·평가액·수익률·비중·기여도</td><td><span class="badge ok">공개</span></td><td>전부</td></tr>
+    <tr><td>투자 논리·회고·규칙</td><td><span class="badge ok">공개</span></td><td>작성분에 한함</td></tr>
+    <tr><td>계좌번호</td><td><span class="badge warn">끝자리만</span></td><td>종합 *-0 · CMA *-1 · ISA *-2 · 금현물 *-3</td></tr>
+    <tr><td>휴대폰 번호</td><td><span class="badge warn">비공개</span></td><td>어떤 형태로도 표시하지 않음</td></tr>
+    <tr><td>증권사 명세서 원본</td><td><span class="badge warn">비공개</span></td><td>sha256만 공개, 요청 시 대조</td></tr>
+    <tr><td>부대·주둔지·보직·일과표</td><td><span class="badge warn">비공개</span></td><td>복무 기간만 공개</td></tr>
+  </tbody>
+</table></div>
+
+</section>
+
+<section class="section" id="repro">
+  <div class="section-head"><h2>재현</h2><div class="aside">누구나 같은 숫자를 얻을 수 있게</div></div>
+  
+<div class="prose">
+  <p>화면의 모든 숫자는 <span class="mono">ledger/</span>의 원장에서 스크립트로 다시 계산됩니다. 화면은 계산하지 않고,
+  계산 결과를 문자열로 옮기기만 합니다. 손으로 입력한 숫자는 0개입니다.</p>
+</div>
+<div class="card"><pre class="mono" style="margin:0;white-space:pre-wrap;font-size:11.5px;line-height:1.7">python3 build/compute.py --seal   # 원장 → 일별 스냅샷(해시 체인) + 파생 데이터
+python3 build/render.py           # 파생 데이터 → 정적 사이트
+python3 verify.py                 # 원장 → 스냅샷 → 화면 전 구간 재계산 대조</pre></div>
+<div class="notes" style="margin-top:12px">
+  <li><span class="n">1</span><span>저장소는 모의펀드 기록과 코드·데이터·커밋 이력을 공유하지 않습니다.</span></li>
+  <li><span class="n">2</span><span>공개 저장소와 Pages 주소는 배포 단계에서 연결합니다. 현재 빌드는 로컬에서 완결됩니다.</span></li>
+</div>
+
+</section>
+
+  </main>
+</div>
+<footer class="foot">
+  <p>본 페이지는 개인 계좌의 운용 기록이며 투자 권유가 아닙니다. 수익률은 일별 종가 기준 시간가중수익률(TWR), 순보수 기준입니다. 모든 원장과 일별 스냅샷은 OpenTimestamps로 시점이 기록되어 사후 수정이 불가능하며, 계산 전 과정은 `verify.py`로 재현할 수 있습니다.</p>
+  <div class="row">
+    <a href="../factsheet.html">A4 팩트시트</a>
+    <a href="../factsheet.pdf">PDF</a>
+    <a href="../ips/index.html#ots">OTS 검증</a>
+    <a href="../ips/index.html#method">산출 방법론</a>
+    <a href="../about/index.html">운용자·제약</a>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="하단 메뉴"><a href="../index.html"><b>요약</b></a>
+<a href="../holdings/index.html"><b>종목</b></a>
+<a href="../journal/index.html"><b>일지</b></a>
+<a href="../ips/index.html"><b>원칙</b></a>
+<a href="../about/index.html" aria-current="page"><b>소개</b></a></nav>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

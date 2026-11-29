@@ -1,0 +1,209 @@
+/* ============================================================================
+   A4 1장 팩트시트 — 인쇄·PDF 전용(화면 테마 미사용).
+   문법: 국내외 운용사 팩트시트(iShares·BlackRock·미래에셋)의 공시체 레이아웃.
+   · 상단: 표제 · 기준일 · 통화 · 기준 · 봉인 / 1.6pt 괘선
+   · 좌: 투자 목적 → 운용 방침 → 수익률 → 월별 → 보유 종목 → 운용 기록
+   · 우: 핵심 지표 → 섹터 배분 → 계좌 → 리스크 → 원칙 → 검증
+   · 하단: 산출 기준(2단 각주) → 유의사항
+   숫자는 전부 tabular-nums, 우측 정렬. 이모지·그림자·둥근 모서리 없음.
+   ========================================================================== */
+@page { size: A4; margin: 0; }
+
+html, body.fs { background: #ffffff; color: #16181b; }
+body.fs {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 8.1pt;
+  line-height: 1.44;
+  letter-spacing: -0.012em;
+  font-variant-numeric: tabular-nums;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.sheet {
+  width: 210mm; height: 297mm; box-sizing: border-box;
+  padding: 9.5mm 11mm 7mm;
+  display: flex; flex-direction: column; overflow: hidden;
+}
+
+/* ── 표제 ──────────────────────────────────────────────────────────────── */
+.fs-head { display: flex; align-items: flex-start; gap: 4mm; }
+.fs-mark {
+  flex: 0 0 auto; width: 10.5mm; height: 10.5mm; background: #1c2b35; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10pt; font-weight: 700; letter-spacing: 0.06em;
+}
+.fs-title { flex: 1 1 auto; min-width: 0; padding-top: 0.2mm; }
+.fs-title h1 { font-size: 14pt; font-weight: 700; letter-spacing: -0.03em; margin: 0; line-height: 1.2; }
+.fs-title .en {
+  font-size: 6.8pt; color: #5c6169; letter-spacing: 0.01em; margin-top: 0.9mm;
+}
+.fs-date { flex: 0 0 auto; text-align: right; }
+.fs-date .tag {
+  display: inline-block; border: 0.7pt solid #16181b; padding: 0.9mm 2.2mm;
+  font-size: 8.2pt; font-weight: 600; letter-spacing: 0;
+}
+.fs-date .asof { font-size: 6.2pt; color: #5c6169; margin-top: 1.1mm; }
+
+.fs-metaline {
+  display: flex; flex-wrap: wrap; gap: 0;
+  border-top: 1.6pt solid #16181b; margin-top: 2.6mm; padding: 1.7mm 0 1.5mm;
+  font-size: 6.5pt; color: #4a4f57;
+}
+.fs-metaline span { padding: 0 2.6mm; border-left: 0.5pt solid #cfccc2; }
+.fs-metaline span:first-child { padding-left: 0; border-left: none; }
+.fs-metaline b { font-weight: 600; color: #16181b; }
+
+/* ── 2단 본문 ──────────────────────────────────────────────────────────── */
+.fs-body { flex: 1 1 auto; display: grid; grid-template-columns: 62fr 38fr; gap: 0; min-height: 0; }
+.fs-col:first-child { padding-right: 6mm; }
+.fs-col + .fs-col { border-left: 0.5pt solid #e2e0d8; padding-left: 6mm; }
+.fs-col { min-width: 0; }
+
+.fs-sec { margin-top: 2.95mm; }
+.fs-sec:first-child { margin-top: 2.6mm; }
+.fs-sec > h2 {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 7pt; font-weight: 700; letter-spacing: 0.04em; color: #16181b;
+  border-bottom: 0.9pt solid #16181b; padding-bottom: 0.7mm; margin: 0 0 1.5mm;
+}
+.fs-sec > h2 .as { font-size: 6pt; font-weight: 400; letter-spacing: 0; color: #6b7078; }
+
+.fs-lead { margin: 0; font-size: 8pt; line-height: 1.52; color: #26292d; }
+.fs-note-ref { font-size: 6pt; color: #6b7078; margin-top: 1.1mm; line-height: 1.4; }
+.fs-quiet {
+  margin: 0; font-size: 6.9pt; line-height: 1.55; color: #4a4f57;
+  border-top: 0.5pt solid #e2e0d8; border-bottom: 0.5pt solid #e2e0d8; padding: 1.5mm 0;
+}
+.fs-kv .mono, .fs-footrow .mono {
+  font-family: var(--mono); font-size: 6.1pt; font-weight: 400; letter-spacing: -0.01em;
+}
+.fs-lead b { font-weight: 600; }
+
+/* 표 */
+.fs-tbl { width: 100%; border-collapse: collapse; font-size: 7.5pt; }
+.fs-tbl th {
+  font-size: 6.1pt; font-weight: 600; color: #5c6169; letter-spacing: 0;
+  text-align: left; padding: 0 0.8mm 0.9mm; border-bottom: 0.5pt solid #9a978d; white-space: nowrap;
+}
+.fs-tbl td { padding: 0.74mm 0.8mm; font-variant-numeric: tabular-nums; border-bottom: 0.4pt solid #e2e0d8; vertical-align: baseline; }
+.fs-tbl th:first-child, .fs-tbl td:first-child { padding-left: 0; }
+.fs-tbl .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fs-tbl tr.sum td { border-top: 0.8pt solid #16181b; border-bottom: none; font-weight: 600; }
+.fs-tbl .tk { color: #7a7f87; font-size: 6pt; margin-left: 1.2mm; letter-spacing: 0; }
+.fs-tbl .muted { color: #8b8f97; }
+.fs-tbl .cur { font-size: 5.4pt; color: #7a7f87; margin-left: 0.7mm; letter-spacing: 0; }
+.fs-tbl.dense td { padding: 0.7mm 0.7mm; }
+.fs-tbl.compact td { padding: 0.62mm 0.8mm; }
+.fs-tbl.acct { font-size: 7pt; }
+.fs-tbl.acct .tk { display: block; margin-left: 0; font-size: 5.8pt; color: #7a7f87; }
+.fs-tbl.acct th { font-size: 5.9pt; }
+.fs-tbl .pos { color: #b03532; }
+.fs-tbl .neg { color: #1f4fa8; }
+
+/* 운용 방침 — 라벨/값 2열 */
+.fs-policy { width: 100%; border-collapse: collapse; font-size: 7.2pt; }
+.fs-policy td { padding: 0.58mm 0; border-bottom: 0.4pt solid #e2e0d8; vertical-align: top; }
+.fs-policy tr:last-child td { border-bottom: none; }
+.fs-policy td.k { width: 21mm; color: #5c6169; font-size: 6.6pt; padding-right: 2mm; }
+.fs-policy td.v { color: #26292d; }
+
+/* 핵심 지표 */
+.fs-nav { padding-bottom: 1.6mm; border-bottom: 0.4pt solid #e2e0d8; }
+.fs-nav .lab { font-size: 6.4pt; color: #5c6169; letter-spacing: 0.02em; }
+.fs-nav .val { font-size: 15pt; font-weight: 700; letter-spacing: -0.035em; line-height: 1.16; }
+.fs-nav .val .u { font-size: 9pt; font-weight: 500; letter-spacing: 0; margin-left: 0.8mm; color: #4a4f57; }
+.fs-nav .sub { font-size: 6.5pt; color: #4a4f57; }
+.fs-split { display: flex; height: 1.7mm; margin: 1.5mm 0 1mm; }
+.fs-split i { display: block; height: 100%; }
+.fs-kv { width: 100%; border-collapse: collapse; font-size: 7.4pt; }
+.fs-kv td { padding: 0.58mm 0; border-bottom: 0.4pt solid #e2e0d8; }
+.fs-kv tr:last-child td { border-bottom: none; }
+.fs-kv td.k { color: #4a4f57; font-size: 6.9pt; }
+.fs-kv td.n { text-align: right; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fs-kv td.n .u { font-weight: 400; color: #6b7078; margin-left: 0.6mm; }
+
+/* 섹터 배분 — 라벨 · 막대 · % */
+.fs-alloc { width: 100%; border-collapse: collapse; font-size: 7.3pt; }
+.fs-alloc td { padding: 0.62mm 0; vertical-align: middle; }
+.fs-alloc td.lab { width: 31mm; color: #26292d; }
+.fs-alloc td.bar { padding: 0 1.6mm; }
+.fs-alloc td.val { width: 13mm; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fs-alloc tr.sum td { border-top: 0.8pt solid #16181b; font-weight: 600; padding-top: 0.9mm; }
+.fs-bar { display: block; width: 100%; height: 1.5mm; }
+.fs-bar i { display: block; height: 100%; }
+
+/* 월별 수익률 */
+.fs-heat { width: 100%; border-collapse: separate; border-spacing: 0.6mm 0; table-layout: fixed; }
+.fs-heat th { font-size: 5.8pt; font-weight: 500; color: #7a7f87; letter-spacing: 0; padding-bottom: 0.4mm; text-align: center; }
+.fs-heat th.y { text-align: left; width: 9mm; }
+.fs-heat td {
+  text-align: center; font-size: 6.3pt; padding: 1.1mm 0; background: #f4f2ec; color: #9a9ea6;
+}
+.fs-heat td.y { background: transparent; color: #4a4f57; text-align: left; font-size: 6.4pt; }
+.fs-heat td.on { background: #e6eae4; color: #16181b; font-weight: 600; }
+
+/* 각주·유의사항 */
+.fs-foot { flex: 0 0 auto; margin-top: 3.2mm; border-top: 1pt solid #16181b; padding-top: 1.8mm; }
+.fs-notes {
+  column-count: 2; column-gap: 7mm; font-size: 6.15pt; line-height: 1.45; color: #4a4f57;
+}
+.fs-notes p { margin: 0 0 0.9mm; break-inside: avoid; }
+.fs-notes b { color: #16181b; font-weight: 600; }
+.fs-notes .h { display: block; font-weight: 700; color: #16181b; letter-spacing: 0.03em; margin-bottom: 0.5mm; }
+.fs-footrow {
+  display: flex; justify-content: space-between; gap: 5mm;
+  margin-top: 1.6mm; padding-top: 1.3mm; border-top: 0.5pt solid #cfccc2;
+  font-size: 5.9pt; color: #6b7078; letter-spacing: 0;
+}
+.fs-footrow .mono { font-family: var(--mono); letter-spacing: 0; }
+
+/* ── 화면(모바일) 열람용: A4 고정 폭을 한 단으로 풀어 읽는다. PDF(인쇄)에는 적용되지 않는다. */
+.fs-mobilebar { display: none; }
+@media screen and (max-width: 860px) {
+  body.fs { font-size: 13px; line-height: 1.5; }
+  .fs-mobilebar {
+    display: flex; justify-content: space-between; align-items: center;
+    position: sticky; top: 0; z-index: 5; padding: 10px 16px;
+    background: #ffffff; border-bottom: 0.5pt solid #cfccc2; font-size: 12px;
+  }
+  .fs-mobilebar a { color: #16181b; text-decoration: none; font-weight: 600; }
+  .sheet { width: auto; height: auto; min-height: 0; padding: 16px 16px 28px; overflow: visible; }
+  .fs-head { gap: 10px; flex-wrap: wrap; }
+  .fs-date { width: 100%; text-align: left; display: flex; align-items: center; gap: 10px; }
+  .fs-date .asof { margin-top: 0; }
+  .fs-mark { width: 34px; height: 34px; font-size: 12.5px; }
+  .fs-title h1 { font-size: 19px; }
+  .fs-title .en { font-size: 10.5px; margin-top: 3px; }
+  .fs-date .tag { font-size: 12px; padding: 4px 8px; }
+  .fs-date .asof { font-size: 10px; margin-top: 4px; }
+  .fs-metaline { font-size: 10.5px; padding: 8px 0; }
+  .fs-metaline span { padding: 1px 8px; }
+  .fs-body { display: block; }
+  .fs-col:first-child { padding-right: 0; }
+  .fs-col + .fs-col { border-left: 0; padding-left: 0; }
+  .fs-sec { margin-top: 20px; }
+  .fs-sec > h2 { font-size: 12.5px; padding-bottom: 3px; margin-bottom: 6px; }
+  .fs-sec > h2 .as { font-size: 10px; }
+  .fs-lead { font-size: 13px; }
+  .fs-tbl { font-size: 12px; }
+  .fs-tbl th { font-size: 10px; }
+  .fs-tbl td { padding: 5px 3px; }
+  .fs-kv { font-size: 12.5px; }
+  .fs-kv td { padding: 4px 0; }
+  .fs-kv td.k { font-size: 11.5px; }
+  .fs-policy { font-size: 12px; }
+  .fs-policy td { padding: 5px 0; }
+  .fs-policy td.k { width: 78px; font-size: 11px; }
+  .fs-nav .val { font-size: 30px; }
+  .fs-nav .val .u { font-size: 15px; }
+  .fs-nav .sub { font-size: 11px; }
+  .fs-alloc { font-size: 12px; }
+  .fs-alloc td.lab { width: 112px; }
+  .fs-heat th { font-size: 9px; }
+  .fs-heat td { font-size: 10px; padding: 6px 0; }
+  .fs-quiet { font-size: 11.5px; }
+  .fs-note-ref { font-size: 10px; }
+  .fs-notes { column-count: 1; font-size: 10.5px; line-height: 1.55; }
+  .fs-footrow { flex-direction: column; gap: 5px; font-size: 10px; }
+}

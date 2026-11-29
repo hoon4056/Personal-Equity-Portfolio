@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ko" data-theme="light" data-colors="kr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이동훈 · 개인 계좌 운용 기록 · 2026-11-29</title>
+<meta name="description" content="개인 계좌의 실제 운용 기록. 원장과 스냅샷을 OpenTimestamps로 봉인하고 verify.py로 전 구간을 재현합니다.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+
+<script>(function(){var r=document.documentElement;try{var t=localStorage.getItem('dl.theme'),c=localStorage.getItem('dl.colors');if(t)r.dataset.theme=t;if(c)r.dataset.colors=c;}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">
+      <span class="brand-name">이동훈</span><span class="brand-sub">개인 계좌 운용 기록</span>
+    </a>
+    <div class="topbar-meta">
+      <span>기준일 <b>2026-11-29</b></span>
+      <span>통화 <b>KRW</b></span>
+      <span>기준 <b>순보수·세전</b></span>
+      <span>투자 권유 아님</span>
+      <span class="badge warn"><i class="dot"></i>OTS 접수</span>
+    </div>
+    <div class="topbar-tools">
+      <button class="seg" type="button" data-act="theme" aria-pressed="false">어둡게</button>
+      <button class="seg" type="button" data-act="colors" aria-pressed="false">색: 한국식</button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidenav" aria-label="주요 문서">
+    <ol><li><a href="index.html" aria-current="page"><span class="idx">01</span>요약</a></li>
+<li><a href="holdings/index.html"><span class="idx">02</span>종목</a></li>
+<li><a href="journal/index.html"><span class="idx">03</span>일지</a></li>
+<li><a href="ips/index.html"><span class="idx">04</span>원칙</a></li>
+<li><a href="about/index.html"><span class="idx">05</span>소개</a></li>
+      <li><a href="factsheet.html"><span class="idx">A4</span>팩트시트</a></li>
+      <li><a href="holdings/index.html#accounts"><span class="idx">↳</span>계좌</a></li>
+    </ol>
+    <div class="sidenav-foot">
+      기산 2026-11-29 · NAV 1,000.00<br>
+      가격 2026-11-27 종가 · KRW<br>
+      오류 없이 재현: <span class="mono">verify.py</span>
+    </div>
+  </nav>
+  <main id="main">
+
+<div class="doc-head">
+  <div>
+    <h1>이동훈 · 개인 계좌 운용 기록</h1>
+    <div class="sub">Donghoon Lee — Personal Equity Record</div>
+    <div class="doc-meta">
+      <span>기준일 <b>2026-11-29</b></span>
+      <span>가격 <b>2026-11-27 종가</b></span>
+      <span>통화 <b>KRW</b></span>
+      <span>기준 <b>순보수·세전</b></span>
+      <span>기산 <b>2026-11-29 · NAV 1,000.00</b></span>
+    </div>
+  </div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+    <span class="badge warn"><i class="dot"></i>OTS 접수</span>
+    <a class="badge" href="factsheet.pdf">A4 팩트시트 PDF</a>
+  </div>
+</div>
+
+<div class="kpi-hero">
+  <div class="kpi-main">
+    <div class="kpi-label">총 운용자산 <span class="mono">NAV</span></div>
+    <div class="kpi-value">20,415,393<span class="unit">원</span></div>
+    <div class="kpi-sub">주식 평가 19,076,394 (93.44%) ·
+      현금·CMA 1,338,999 (6.56%)</div>
+    <div class="stackbar" style="margin-top:14px">
+      <span style="width:93.44%;background:var(--accent)"></span>
+      <span style="width:6.56%;background:var(--surface-3)"></span>
+    </div>
+    <div class="tiny" style="display:flex;justify-content:space-between;margin-top:5px">
+      <span>주식 93.44%</span>
+      <span>현금 6.56%</span>
+    </div>
+    <div class="kpi-sub" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
+      투입원금 18,465,412 · 기산 전 보유 6개 포지션 · 통합 5종목</div>
+  </div>
+  <div class="kpi-side">
+    <div class="kpi-cell">
+      <span class="kpi-label">보유분 평가손익</span>
+      <span class="kpi-num"><span class="up">+610,982</span>원</span>
+      <span class="kpi-note">평단 대비 +3.31% · 참고값</span>
+    </div>
+    <div class="kpi-cell">
+      <span class="kpi-label">누적 TWR</span>
+      <span class="kpi-num">0.00%</span>
+      <span class="kpi-note">기산일 · 기록 1일</span>
+    </div>
+    <div class="kpi-cell">
+      <span class="kpi-label">벤치마크 대비</span>
+      <span class="kpi-num">—</span>
+      <span class="kpi-note">11-30 첫 종가부터</span>
+    </div>
+  </div>
+</div>
+
+<div class="recon">
+  <span class="r">투입원금 <b>18,465,412</b> <span class="tiny">주식 매입</span></span>
+  <span class="op">+</span>
+  <span class="r">평가손익 <b>+610,982</b></span>
+  <span class="op">+</span>
+  <span class="r">현금·CMA <b>1,338,999</b></span>
+  <span class="op">=</span>
+  <span class="r strong">총 운용자산 <b>20,415,393</b> <span class="tiny">NAV</span></span>
+</div>
+
+<div class="callout" style="margin-top:12px">
+  <b>개시 시점 요약</b>
+  최대 기여 서진시스템 <span class="up">+6.77%p</span> · 최대 차감 동운아나텍 <span class="down">-3.08%p</span>
+  (총 <span class="up">+3.31%p</span>). 반도체·AI 하드웨어 84.40%.
+  개별 포지션 최대 손실 ISA(중개형) SK하이닉스 2주 <span class="down">-25.93%</span>.
+  <div class="tiny" style="margin-top:6px">기여도 = 투입원금 대비 · 비중 = NAV 대비 (분모 상이)</div>
+</div>
+
+<div class="stat-grid" style="margin-top:12px">
+  <div class="stat"><div class="k">통합 종목</div><div class="v">5</div><div class="n">포지션 6개 · 계좌 3</div></div>
+  <div class="stat"><div class="k">Top3 집중도</div><div class="v">70.34%</div><div class="n">SK하이닉스 · 서진시스템 · 동운아나텍</div></div>
+  <div class="stat"><div class="k">반도체 밸류체인</div><div class="v">84.40%</div><div class="n">메모리 41.27 + 장비·부품 43.13</div></div>
+  <div class="stat"><div class="k">회전율 (개시 이후)</div><div class="v">0.0%</div><div class="n">체결 0건</div></div>
+</div>
+<div style="margin-top:26px">
+<div class="card">
+  <div class="card-head">
+    <h3>누적 수익률 <span class="tiny">기산 2026-11-29 = 1,000.00</span></h3>
+    <div class="aside">일별 종가 · 순보수</div>
+  </div>
+  <div class="chart-empty">
+  <b>기산점 1,000.00</b>
+  <span>2026-11-29 종가 = NAV 1,000.00. 2026-11-30 첫 종가부터 포트폴리오·벤치마크 곡선 산출.</span>
+  <span class="tiny">산출: 일별 연결 TWR · 벤치마크 KOSPI200 50% + Nasdaq100 50%(원화 환산) · 일별 종가</span>
+</div>
+  <div class="legend">
+    <span><i style="background:var(--accent)"></i>포트폴리오 (일별 TWR)</span>
+    <span><i style="background:var(--text-3)"></i>KOSPI200 50 + Nasdaq100 50</span>
+    <span><i style="background:var(--text-3);opacity:.55"></i>KRX 반도체 50 + SOX 50 (해석용)</span>
+  </div>
+</div></div>
+
+<div class="card" style="margin-top:12px">
+  <div class="card-head">
+    <h3>최근 봉인</h3>
+    <div class="aside">2026-11-29 · OpenTimestamps</div>
+  </div>
+  <div class="grid3">
+    <div>
+      <div class="tiny">스냅샷 해시 (sha256)</div>
+      <div class="mono">c31eb2368a33…60dc</div>
+    </div>
+    <div>
+      <div class="tiny">상태</div>
+      <div><span class="badge warn"><i class="dot"></i>OTS 접수</span></div>
+      <div class="tiny" style="margin-top:4px">캘린더 3곳 · 비트코인 블록 대기</div>
+    </div>
+    <div>
+      <div class="tiny">원장 변경</div>
+      <div>원장 변경 0건 — 기산 스냅샷이 첫 봉인이다.</div>
+    </div>
+  </div>
+</div>
+<section class="section" id="performance">
+  <div class="section-head"><h2>성과 · 리스크</h2><div class="aside">일별 TWR · 순보수 · 12개월 미만 연율화 금지</div></div>
+  
+<div class="callout warn" style="margin-bottom:14px">
+  <b>표본 1일 — 아직 계산하지 않는 것.</b>
+  비어 있는 칸은 0이 아니라 '계산 전'입니다. 언제 채워지는지만 적습니다.
+</div>
+<div class="grid2">
+  <div class="card"><div class="tiny">누적 수익률 곡선 · 벤치마크</div>
+    <div style="margin-top:4px">11-30(월) 첫 종가부터</div>
+    <div class="muted small">일별 TWR · 포트 / 주 벤치마크 / 섹터 보조선</div></div>
+  <div class="card"><div class="tiny">월별 수익률 · 월별 상세</div>
+    <div style="margin-top:4px">11월 마감 이후</div>
+    <div class="muted small">기초NAV · 현금흐름 · 기말NAV가 갖춰질 때</div></div>
+  <div class="card"><div class="tiny">리스크 (MDD · 변동성 · 베타)</div>
+    <div style="margin-top:4px">20거래일 뒤</div>
+    <div class="muted small">연율 지표는 12개월 전까지 쓰지 않음</div></div>
+  <div class="card"><div class="tiny">낙폭 곡선</div>
+    <div style="margin-top:4px">20거래일 뒤</div>
+    <div class="muted small">고점 대비 일별 NAV</div></div>
+</div><div class='subhead'><b>기간별 수익률</b><span>도달하지 않은 기간은 비웁니다</span></div>
+<div class="tbl-wrap">
+<table class="tbl">
+  <caption>As of 2026-11-29 · KRW · 순보수(Net of Fees) · 세전(Pre-Tax) · 일별 연결 TWR · 12개월 미만은 연율화하지 않음</caption>
+  <thead><tr><th>기간</th><th class="num">포트폴리오</th><th class="num">벤치마크</th><th class="num">차이</th><th>비고</th></tr></thead>
+  <tbody><tr><td>1개월</td>
+        <td class="num">—</td>
+        <td class="num">—</td><td class="num">—</td>
+        <td class="muted small">기록 없음</td></tr>
+<tr><td>3개월</td>
+        <td class="num">—</td>
+        <td class="num">—</td><td class="num">—</td>
+        <td class="muted small">기록 없음</td></tr>
+<tr><td>YTD</td>
+        <td class="num">—</td>
+        <td class="num">—</td><td class="num">—</td>
+        <td class="muted small">기록 없음</td></tr>
+<tr><td>1년</td>
+        <td class="num">—</td>
+        <td class="num">—</td><td class="num">—</td>
+        <td class="muted small">기록 없음</td></tr>
+<tr><td>개시 이후</td>
+        <td class="num">0.00%</td>
+        <td class="num">—</td><td class="num">—</td>
+        <td class="muted small">기록 1일</td></tr></tbody>
+</table>
+</div>
+<ul class="notes">
+  <li><span class="n">1</span><span>기산일 당일 — 누적 0.00%. 1개월·3개월·YTD·1년은 기간 미도달(기록 없음).</span></li>
+  <li><span class="n">2</span><span>벤치마크: 2026-11-30 첫 종가부터 산출. 그전 비교값 없음.</span></li>
+</ul>
+</section>
+<section class="section" id="attribution">
+  <div class="section-head"><h2>기여도</h2><div class="aside">종목 → 버킷 → 통화 → 계좌</div></div>
+  <div class='subhead'><b>종목별</b><span>합계 = 총수익률</span></div>
+<div class="tbl-wrap">
+<table class="tbl">
+  <caption>종목별 기여도 — (평가액 − 매입금액) ÷ 총매입금액. 모든 행의 합이 총수익률과 같아야 합니다.</caption>
+  <thead><tr><th>종목</th><th class="num">비중</th><th class="num">수익률</th><th>기여도</th></tr></thead>
+  <tbody><tr data-kind="hold"><td class="name">서진시스템<span class="tk">178320 · 반도체 장비·부품</span></td>
+        <td class="num">22.45%</td>
+        <td class="num">+37.49%</td>
+        <td style="min-width:150px"><div class="meter"><div class="meter-track dv"><i class="pos" style="left:50%;width:49.8%"></i></div><span class="meter-val up">+6.77%p</span></div></td></tr>
+<tr data-kind="hold"><td class="name">삼성전자<span class="tk">005930 · 메모리</span></td>
+        <td class="num">14.06%</td>
+        <td class="num">+9.10%</td>
+        <td style="min-width:150px"><div class="meter"><div class="meter-track dv"><i class="pos" style="left:50%;width:9.5%"></i></div><span class="meter-val up">+1.30%p</span></div></td></tr>
+<tr data-kind="hold"><td class="name">알파벳 A<span class="tk">GOOGL · 미국 플랫폼</span></td>
+        <td class="num">9.04%</td>
+        <td class="num">-4.29%</td>
+        <td style="min-width:150px"><div class="meter"><div class="meter-track dv"><i class="neg" style="right:50%;width:3.3%"></i></div><span class="meter-val down">-0.45%p</span></div></td></tr>
+<tr data-kind="hold"><td class="name">SK하이닉스<span class="tk">000660 · 메모리</span></td>
+        <td class="num">27.21%</td>
+        <td class="num">-3.93%</td>
+        <td style="min-width:150px"><div class="meter"><div class="meter-track dv"><i class="neg" style="right:50%;width:9.0%"></i></div><span class="meter-val down">-1.23%p</span></div></td></tr>
+<tr data-kind="hold"><td class="name">동운아나텍<span class="tk">094170 · 반도체 장비·부품</span></td>
+        <td class="num">20.68%</td>
+        <td class="num">-11.86%</td>
+        <td style="min-width:150px"><div class="meter"><div class="meter-track dv"><i class="neg" style="right:50%;width:22.6%"></i></div><span class="meter-val down">-3.08%p</span></div></td></tr></tbody>
+  <tfoot><tr><td>합계</td><td class="num">—</td><td class="num">+3.31%</td>
+  <td class="num">+3.31%p</td></tr></tfoot>
+</table>
+</div>
+<ul class="notes">
+  <li><span class="n">1</span><span>SK하이닉스 통합 <span class="down">-1.23%p</span>는 종합 +2.98%p와 ISA −4.21%p의 합입니다. 같은 종목이라도 계좌가 만든 결과입니다.</span></li>
+  <li><span class="n">2</span><span>비중은 NAV 대비, 기여도는 투입원금 대비입니다. 비중 × 수익률로 기여도를 다시 계산하면 맞지 않습니다.</span></li>
+</ul><div class='subhead'><b>버킷</b><span>업황 vs 종목선정</span></div>
+<div class="tbl-wrap">
+<table class="tbl">
+  <caption>버킷 — 반도체 업황이 만든 몫과 종목 선택이 만든 몫을 나눠 보기 위한 분류</caption>
+  <thead><tr><th>버킷</th><th class="num">비중</th><th class="num">수익률</th><th class="num">기여도</th><th>구성</th></tr></thead>
+  <tbody><tr><td class="name">메모리</td>
+        <td class="num">41.27%</td>
+        <td class="num">+0.15%</td>
+        <td class="num">+0.07%p</td>
+        <td class="muted small">DRAM·HBM·낸드 등 메모리 반도체</td></tr>
+<tr><td class="name">반도체 장비·부품</td>
+        <td class="num">43.13%</td>
+        <td class="num">+8.39%</td>
+        <td class="num">+3.69%p</td>
+        <td class="muted small">장비·케이스·부품, 팹리스 IC</td></tr>
+<tr><td class="name">미국 플랫폼</td>
+        <td class="num">9.04%</td>
+        <td class="num">-4.29%</td>
+        <td class="num">-0.45%p</td>
+        <td class="muted small">미국 상장 플랫폼·광고</td></tr><tr><td class="name">현금·CMA</td>
+        <td class="num">6.56%</td><td class="num">—</td>
+        <td class="num">0.00%p</td><td class="muted small">예수금·CMA — 수익률 없음</td></tr></tbody>
+</table>
+</div><div class='subhead'><b>통화</b><span>해외 종목</span></div>
+<div class="tbl-wrap">
+<table class="tbl">
+  <caption>통화 분해 — 알파벳 A. 단위 원. 브로커가 보여주는 -4.29%는 주가(USD) 수익률이고, 실제 원화 수익은 환율효과를 포함합니다.</caption>
+  <thead><tr><th>종목</th><th class="num">주가수익률(USD)</th><th class="num">주가효과</th>
+  <th class="num">환율효과</th><th class="num">합계</th><th class="num">원화수익률</th></tr></thead>
+  <tbody><tr><td class="name">알파벳 A<span class="tk">GOOGL · 5주</span></td>
+        <td class="num">-4.29%</td>
+        <td class="num"><span class="down">-82,818</span></td>
+        <td class="num"><span class="up">+5,861</span></td>
+        <td class="num"><span class="down">-76,957</span></td>
+        <td class="num">-4.00%</td></tr></tbody>
+</table>
+</div>
+<ul class="notes">
+  <li><span class="n">1</span><span>평균단가 $287.2960 → 현재가 $274.9600, 매입환율 1,338.62 → 기준환율 1,342.70.</span></li>
+  <li><span class="n">2</span><span>브로커의 원화매입금액 1,928,762원은 기준환율로 재환산한 값입니다. 실제 지출 1,922,901원과의 차이 5,861원이 환율효과입니다.</span></li>
+  <li><span class="n">3</span><span>기준환율 1,342.70원은 11-29 18:29 화면의 값이고, 주가는 11-27 종가입니다. 두 기준일이 다릅니다.</span></li>
+</ul><div class='subhead'><b>계좌</b><span>태그로서의 계좌</span></div>
+<div class="tbl-wrap">
+<table class="tbl">
+  <caption>계좌 — 성과는 통합 기준입니다. 계좌는 태그일 뿐이고, 같은 종목이 두 계좌에 있어도 한 종목입니다.</caption>
+  <thead><tr><th>계좌</th><th class="num">주식 평가</th><th class="num">현금</th><th class="num">순자산</th><th class="num">주식 수익률</th></tr></thead>
+  <tbody><tr><td class="name">종합<span class="tk">종합 *-0</span></td>
+        <td class="num">16,854,394</td><td class="num">241,631</td>
+        <td class="num">17,096,025</td>
+        <td class="num">+8.98%</td></tr>
+<tr><td class="name">CMA<span class="tk">CMA *-1</span></td>
+        <td class="num">0</td><td class="num">1,000,955</td>
+        <td class="num">1,000,955</td>
+        <td class="num">—%</td></tr>
+<tr><td class="name">ISA(중개형)<span class="tk">ISA *-2</span></td>
+        <td class="num">2,222,000</td><td class="num">96,413</td>
+        <td class="num">2,318,413</td>
+        <td class="num">-25.93%</td></tr>
+<tr><td class="name">금현물<span class="tk">금현물 *-3</span></td>
+        <td class="num">0</td><td class="num">0</td>
+        <td class="num">0</td>
+        <td class="num">—%</td></tr></tbody>
+</table>
+</div>
+</section>
+
+  </main>
+</div>
+<footer class="foot">
+  <p>본 페이지는 개인 계좌의 운용 기록이며 투자 권유가 아닙니다. 수익률은 일별 종가 기준 시간가중수익률(TWR), 순보수 기준입니다. 모든 원장과 일별 스냅샷은 OpenTimestamps로 시점이 기록되어 사후 수정이 불가능하며, 계산 전 과정은 `verify.py`로 재현할 수 있습니다.</p>
+  <div class="row">
+    <a href="factsheet.html">A4 팩트시트</a>
+    <a href="factsheet.pdf">PDF</a>
+    <a href="ips/index.html#ots">OTS 검증</a>
+    <a href="ips/index.html#method">산출 방법론</a>
+    <a href="about/index.html">운용자·제약</a>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="하단 메뉴"><a href="index.html" aria-current="page"><b>요약</b></a>
+<a href="holdings/index.html"><b>종목</b></a>
+<a href="journal/index.html"><b>일지</b></a>
+<a href="ips/index.html"><b>원칙</b></a>
+<a href="about/index.html"><b>소개</b></a></nav>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
