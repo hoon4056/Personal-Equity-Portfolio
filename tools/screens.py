@@ -65,6 +65,11 @@ def main() -> int:
             page.screenshot(path=str(out), full_page=True)
             made.append(out)
             if name == "index":
+                # 2026-11-29 폰트 통일(Pretendard) 검수본 — 요약 페이지 전체를 같은 이름으로도 남긴다.
+                out = SHOTS / "pe-v3-desktop.png"
+                page.screenshot(path=str(out), full_page=True)
+                made.append(out)
+            if name == "index":
                 page.click('[data-act="theme"]')
                 page.wait_for_timeout(120)
                 out = SHOTS / "desktop-index-dark.png"
@@ -85,6 +90,10 @@ def main() -> int:
             out = SHOTS / f"mobile-{name}.png"
             page.screenshot(path=str(out), full_page=True)
             made.append(out)
+            if name == "index":
+                out = SHOTS / "pe-v3-mobile.png"
+                page.screenshot(path=str(out), full_page=True)
+                made.append(out)
             if name == "index":
                 out = SHOTS / "mobile-index-viewport.png"
                 page.screenshot(path=str(out), full_page=False)

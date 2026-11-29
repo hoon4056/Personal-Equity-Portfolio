@@ -20,7 +20,7 @@ OpenTimestamps로 시점이 기록됩니다. 계산 전 과정은 `verify.py` �
 python3 tools/timestamp.py verify snapshots/2026-11-29.json --ots audit/ots/2026-11-29.json.ots
 python3 tools/timestamp.py verify meta/ips.json --ots audit/ots/ips-v1.0.json.ots   # IPS v1.0
 python3 build/compute.py --seal      # 원장 → 스냅샷 재계산 (해시가 같아야 통과)
-python3 verify.py                    # 원장 → 스냅샷 → 화면 전 구간 대조 (604건)
+python3 verify.py                    # 원장 → 스냅샷 → 화면 전 구간 대조 (594건)
 python3 tools/verify_baseline.py     # 증권사 화면 캡처와 1원 대조 (102건)
 ```
 
@@ -77,6 +77,26 @@ python3 tools/screens.py          # 데스크톱 1280·모바일 390 스크린�
 서체는 Pretendard(OFL) 한 벌이다. 원본 `build/assets/fonts/PretendardVariable.woff2`(2.0MB)를 두고,
 `build/fonts.py`가 화면에 실제로 쓰인 글자만 남긴 서브셋(약 105KB)을 `site/assets/fonts/`에 만든다.
 새 문구로 글자가 늘어나도 서브셋은 빌드마다 다시 만들어진다.
+
+## 화면 설계 (2026-11-29 전면 리디자인)
+
+운용자 피드백("진짜 PE나 증권사 사이트 포트폴리오처럼")에 따라 **내용·숫자·IA는 그대로 두고 디자인만**
+글로벌 PE/자산운용사 문법으로 다시 지었다. 레퍼런스는 Pershing Square(잉크 히어로·KPI 밴드),
+Blackstone(대형 제목·헤어라인), KKR(오픈 지표 그리드), Oakmark(티커 배지·메타 스트립)의 실측 화면이다.
+
+- **팔레트**: warm alabaster 지면 `#F7F6F1` · 딥 포레스트 잉크 `#0E211B` · 브라스 `#8A6A30`
+  (다크: `#070A09` / `#111815` / `#C3A263`). 채도 높은 색은 손익과 브라스에만 쓴다.
+- **서체**: Pretendard 한 서체로 통일(가변 45~920). 제목 SemiBold·Bold 에 조인 자간(-0.025~-0.035em),
+  수치(43px NAV·KPI·표)는 `tabular-nums`. 영문 소제목·티커만 모노로 둔다. `build/fonts.py`가 화면 글자만 서브셋한다
+  (원본 `PretendardVariable.woff2` 2.0MB, OFL).
+- **구조**: 좌측 사이드바를 없애고 2단 상단 헤더(유틸리티 스트립 34px + 기관 내비 66px)로 바꿨다.
+  히어로는 잉크 풀블리드 + Pretendard Bold 제목 + 헤어라인 메타 스트립 + 4열 KPI 밴드, 그 아래 웜 스톤 밴드에
+  원금 대사(투입원금 + 평가손익 + 현금 = NAV)를 한 줄로 둔다.
+- **본문 리듬**: 섹션은 `288px(제목·설명) : 1fr(데이터) + 56px gap` 비대칭 편집 그리드, 상단 1px 실선.
+  카드 대신 상단 헤어라인 + SemiBold 소제목을 쓰고, 표는 세로 테두리 없이 헤더 하단 실선 하나만 둔다.
+- **모바일 390px**: 54px 헤더 + 히어로 + KPI 2×2 + 하단 5탭 바(활성 탭 브라스 2px 상단선).
+  표는 가로 스크롤 + 첫 열 고정, 종목 목록은 카드형 리스트로 대체한다.
+- 토글(라이트/다크, 한국식/글로벌 손익 색)은 그대로 두고 새 팔레트에 맞춰 다시 칠했다.
 
 ## 팩트시트 (`/factsheet.pdf`)
 
