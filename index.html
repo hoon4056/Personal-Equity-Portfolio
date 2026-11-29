@@ -13,112 +13,108 @@
 <body>
 <a class="skip" href="#main">본문으로</a>
 <header class="topbar">
-  <div class="topbar-in">
-    <a class="brand" href="index.html">
-      <span class="brand-name">이동훈</span><span class="brand-sub">개인 계좌 운용 기록</span>
-    </a>
-    <div class="topbar-meta">
-      <span>기준일 <b>2026-11-29</b></span>
-      <span>통화 <b>KRW</b></span>
-      <span>기준 <b>순보수·세전</b></span>
-      <span>투자 권유 아님</span>
-      <span class="badge warn"><i class="dot"></i>OTS 접수</span>
+  <div class="utilbar">
+    <div class="utilbar-in">
+      <span class="seal-state">Independent Audit<i class="dot"></i><b>OTS 접수</b></span>
+      <div class="utilbar-right">
+        <span><span class="k">기준일</span><span class="v">2026-11-29</span></span>
+        <span><span class="k">통화</span><span class="v">KRW</span></span>
+        <span><span class="k">기준</span><span class="v">순보수·세전</span></span>
+      </div>
     </div>
+  </div>
+  <div class="navbar-in">
+    <a class="brand" href="index.html" aria-label="이동훈 · 개인 계좌 운용 기록">
+      <span class="brand-mark"><span class="brand-name">이동훈</span><span class="brand-sub">Personal Equity Record</span></span>
+    </a>
+    <nav class="navtabs" aria-label="주요 문서">
+      <a href="index.html" aria-current="page"><span class="idx">01</span>요약</a>
+<a href="holdings/index.html"><span class="idx">02</span>종목</a>
+<a href="journal/index.html"><span class="idx">03</span>일지</a>
+<a href="ips/index.html"><span class="idx">04</span>원칙</a>
+<a href="about/index.html"><span class="idx">05</span>소개</a>
+    </nav>
     <div class="topbar-tools">
-      <button class="seg" type="button" data-act="theme" aria-pressed="false">어둡게</button>
-      <button class="seg" type="button" data-act="colors" aria-pressed="false">색: 한국식</button>
+      <button class="seg" type="button" data-act="colors" aria-pressed="false">색 · 한국식</button>
+      <button class="seg" type="button" data-act="theme" aria-pressed="false">다크</button>
     </div>
   </div>
 </header>
-<div class="layout">
-  <nav class="sidenav" aria-label="주요 문서">
-    <ol><li><a href="index.html" aria-current="page"><span class="idx">01</span>요약</a></li>
-<li><a href="holdings/index.html"><span class="idx">02</span>종목</a></li>
-<li><a href="journal/index.html"><span class="idx">03</span>일지</a></li>
-<li><a href="ips/index.html"><span class="idx">04</span>원칙</a></li>
-<li><a href="about/index.html"><span class="idx">05</span>소개</a></li>
-      <li><a href="factsheet.html"><span class="idx">A4</span>팩트시트</a></li>
-      <li><a href="holdings/index.html#accounts"><span class="idx">↳</span>계좌</a></li>
-    </ol>
-    <div class="sidenav-foot">
-      기산 2026-11-29 · NAV 1,000.00<br>
-      가격 2026-11-27 종가 · KRW<br>
-      오류 없이 재현: <span class="mono">verify.py</span>
+
+<section class="hero">
+  <div class="hero-in">
+    <div class="hero-top">
+      <div>
+        <p class="eyebrow">Public Record · 2026-11-29 기준</p>
+        <h1>이동훈 · 개인 계좌 운용 기록</h1>
+        <div class="sub">Donghoon Lee — Personal Equity Record</div>
+        <div class="doc-meta">
+          <span>기준일 <b>2026-11-29</b></span>
+          <span>가격 <b>2026-11-27 종가</b></span>
+          <span>통화 <b>KRW</b></span>
+          <span>기준 <b>순보수·세전</b></span>
+          <span>기산 <b>2026-11-29 · NAV 1,000.00</b></span>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <div class="seal-box">
+          <span class="lbl">Independent Audit</span>
+          <span class="badge warn"><i class="dot"></i>OTS 접수</span>
+          <span class="note">캘린더 3곳 · 비트코인 블록 대기</span>
+        </div>
+        <a class="btn" href="factsheet.pdf">A4 팩트시트 PDF</a>
+      </div>
     </div>
-  </nav>
+    <div class="kpi-band">
+      <div class="kpi-col">
+        <div class="kpi-label">Net Asset Value <span class="kr">총 운용자산</span></div>
+        <div class="kpi-value">20,415,393<span class="unit">원</span></div>
+        <div class="kpi-sub">주식 평가 19,076,394 (93.44%) ·
+          현금·CMA 1,338,999 (6.56%)</div>
+        <div class="kpi-bar">
+          <i class="eq" style="width:93.44%"></i>
+          <i class="cash" style="width:6.56%"></i>
+        </div>
+        <div class="kpi-split"><span>주식 93.44%</span>
+          <span>현금 6.56%</span></div>
+      </div>
+      <div class="kpi-col">
+        <div class="kpi-label">Unrealised P&amp;L <span class="kr">보유분 평가손익</span></div>
+        <div class="kpi-num"><span class="up">+610,982</span><span class="unit">원</span></div>
+        <div class="kpi-sub">평단 대비 +3.31%</div>
+        <div class="kpi-note">기산 전 보유분 · 참고값</div>
+      </div>
+      <div class="kpi-col">
+        <div class="kpi-label">Cumulative TWR <span class="kr">누적 수익률</span></div>
+        <div class="kpi-num">0.00%</div>
+        <div class="kpi-sub">기산일 · 기록 1일</div>
+        <div class="kpi-note">일별 연결 TWR · 순보수</div>
+      </div>
+      <div class="kpi-col">
+        <div class="kpi-label">vs Benchmark <span class="kr">벤치마크 대비</span></div>
+        <div class="kpi-num">—</div>
+        <div class="kpi-sub">11-30 첫 종가부터</div>
+        <div class="kpi-note">KOSPI200 50 + Nasdaq100 50</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stone-band">
+  <div class="stone-in">
+    <span class="lbl">원금 대사 · Reconciliation</span>
+    <span class="r">투입원금 <b>18,465,412</b> <span class="tiny">주식 매입</span></span>
+    <span class="op">+</span>
+    <span class="r">평가손익 <b>+610,982</b></span>
+    <span class="op">+</span>
+    <span class="r">현금·CMA <b>1,338,999</b></span>
+    <span class="op">=</span>
+    <span class="r strong">총 운용자산 <b>20,415,393</b> <span class="tiny">NAV</span></span>
+  </div>
+</div>
+<div class="layout">
   <main id="main">
 
-<div class="doc-head">
-  <div>
-    <h1>이동훈 · 개인 계좌 운용 기록</h1>
-    <div class="sub">Donghoon Lee — Personal Equity Record</div>
-    <div class="doc-meta">
-      <span>기준일 <b>2026-11-29</b></span>
-      <span>가격 <b>2026-11-27 종가</b></span>
-      <span>통화 <b>KRW</b></span>
-      <span>기준 <b>순보수·세전</b></span>
-      <span>기산 <b>2026-11-29 · NAV 1,000.00</b></span>
-    </div>
-  </div>
-  <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
-    <span class="badge warn"><i class="dot"></i>OTS 접수</span>
-    <a class="badge" href="factsheet.pdf">A4 팩트시트 PDF</a>
-  </div>
-</div>
-
-<div class="kpi-hero">
-  <div class="kpi-main">
-    <div class="kpi-label">총 운용자산 <span class="mono">NAV</span></div>
-    <div class="kpi-value">20,415,393<span class="unit">원</span></div>
-    <div class="kpi-sub">주식 평가 19,076,394 (93.44%) ·
-      현금·CMA 1,338,999 (6.56%)</div>
-    <div class="stackbar" style="margin-top:14px">
-      <span style="width:93.44%;background:var(--accent)"></span>
-      <span style="width:6.56%;background:var(--surface-3)"></span>
-    </div>
-    <div class="tiny" style="display:flex;justify-content:space-between;margin-top:5px">
-      <span>주식 93.44%</span>
-      <span>현금 6.56%</span>
-    </div>
-    <div class="kpi-sub" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
-      투입원금 18,465,412 · 기산 전 보유 6개 포지션 · 통합 5종목</div>
-  </div>
-  <div class="kpi-side">
-    <div class="kpi-cell">
-      <span class="kpi-label">보유분 평가손익</span>
-      <span class="kpi-num"><span class="up">+610,982</span>원</span>
-      <span class="kpi-note">평단 대비 +3.31% · 참고값</span>
-    </div>
-    <div class="kpi-cell">
-      <span class="kpi-label">누적 TWR</span>
-      <span class="kpi-num">0.00%</span>
-      <span class="kpi-note">기산일 · 기록 1일</span>
-    </div>
-    <div class="kpi-cell">
-      <span class="kpi-label">벤치마크 대비</span>
-      <span class="kpi-num">—</span>
-      <span class="kpi-note">11-30 첫 종가부터</span>
-    </div>
-  </div>
-</div>
-
-<div class="recon">
-  <span class="r">투입원금 <b>18,465,412</b> <span class="tiny">주식 매입</span></span>
-  <span class="op">+</span>
-  <span class="r">평가손익 <b>+610,982</b></span>
-  <span class="op">+</span>
-  <span class="r">현금·CMA <b>1,338,999</b></span>
-  <span class="op">=</span>
-  <span class="r strong">총 운용자산 <b>20,415,393</b> <span class="tiny">NAV</span></span>
-</div>
-
-<div class="callout" style="margin-top:12px">
-  <b>개시 시점 요약</b>
-  최대 기여 서진시스템 <span class="up">+6.77%p</span> · 최대 차감 동운아나텍 <span class="down">-3.08%p</span>
-  (총 <span class="up">+3.31%p</span>). 반도체·AI 하드웨어 84.40%.
-  개별 포지션 최대 손실 ISA(중개형) SK하이닉스 2주 <span class="down">-25.93%</span>.
-  <div class="tiny" style="margin-top:6px">기여도 = 투입원금 대비 · 비중 = NAV 대비 (분모 상이)</div>
-</div>
 
 <div class="stat-grid" style="margin-top:12px">
   <div class="stat"><div class="k">통합 종목</div><div class="v">5</div><div class="n">포지션 6개 · 계좌 3</div></div>
@@ -126,16 +122,36 @@
   <div class="stat"><div class="k">반도체 밸류체인</div><div class="v">84.40%</div><div class="n">메모리 41.27 + 장비·부품 43.13</div></div>
   <div class="stat"><div class="k">회전율 (개시 이후)</div><div class="v">0.0%</div><div class="n">체결 0건</div></div>
 </div>
-<div style="margin-top:26px">
+
+<div class="callout" style="margin-top:12px">
+  <b>개시 시점 요약</b>
+  최대 기여 서진시스템 <b class="num">+6.77%p</b> · 최대 차감 동운아나텍 <b class="num">-3.08%p</b>
+  (총 <b class="num">+3.31%</b>). 반도체·AI 하드웨어 <b class="num">84.40%</b>.
+  개별 포지션 최대 손실 ISA(중개형) SK하이닉스 2주 <b class="num">-25.93%</b>.
+  <div class="tiny" style="margin-top:6px">기여도 = 투입원금 대비 · 비중 = NAV 대비 (분모 상이)</div>
+</div>
+<div style="margin-top:30px">
 <div class="card">
   <div class="card-head">
     <h3>누적 수익률 <span class="tiny">기산 2026-11-29 = 1,000.00</span></h3>
     <div class="aside">일별 종가 · 순보수</div>
   </div>
   <div class="chart-empty">
-  <b>기산점 1,000.00</b>
-  <span>2026-11-29 종가 = NAV 1,000.00. 2026-11-30 첫 종가부터 포트폴리오·벤치마크 곡선 산출.</span>
-  <span class="tiny">산출: 일별 연결 TWR · 벤치마크 KOSPI200 50% + Nasdaq100 50%(원화 환산) · 일별 종가</span>
+  <div class="chart-frame">
+  <svg class="chart" viewBox="0 0 1160 132" role="img" aria-label="누적 수익률 — 기산 기준선 1,000.00">
+    <line class="axis" x1="4" x2="1068" y1="24" y2="24"/>
+    <line class="zero" x1="4" x2="1068" y1="64.8" y2="64.8"/>
+    <text class="axis-label" x="1076" y="67.8">1,000.00</text>
+    <circle class="dot" cx="7" cy="64.8" r="3.5"/>
+    <text class="axis-label" x="7" y="126">기산 11-29</text>
+    <text class="axis-label" x="1068" y="126" text-anchor="end">11-30 첫 종가 →</text>
+  </svg>
+  </div>
+  <div class="note">
+    <b>기산점 1,000.00</b>
+    <span>2026-11-29 종가 = NAV 1,000.00. 2026-11-30 첫 종가부터 포트폴리오·벤치마크 곡선 산출.</span>
+    <span class="tiny">산출: 일별 연결 TWR · 벤치마크 KOSPI200 50% + Nasdaq100 50%(원화 환산) · 일별 종가</span>
+  </div>
 </div>
   <div class="legend">
     <span><i style="background:var(--accent)"></i>포트폴리오 (일별 TWR)</span>
@@ -149,42 +165,51 @@
     <h3>최근 봉인</h3>
     <div class="aside">2026-11-29 · OpenTimestamps</div>
   </div>
-  <div class="grid3">
+  <div class="seal-strip">
     <div>
-      <div class="tiny">스냅샷 해시 (sha256)</div>
-      <div class="mono">c31eb2368a33…60dc</div>
+      <span class="k">스냅샷 해시 (sha256)</span>
+      <span class="v mono">c31eb2368a33…60dc</span>
+      <span class="n">원장 → 스냅샷 재계산 결과</span>
     </div>
     <div>
-      <div class="tiny">상태</div>
-      <div><span class="badge warn"><i class="dot"></i>OTS 접수</span></div>
-      <div class="tiny" style="margin-top:4px">캘린더 3곳 · 비트코인 블록 대기</div>
+      <span class="k">상태</span>
+      <span class="v"><span class="badge warn"><i class="dot"></i>OTS 접수</span></span>
+      <span class="n">캘린더 3곳 · 비트코인 블록 대기</span>
     </div>
     <div>
-      <div class="tiny">원장 변경</div>
-      <div>원장 변경 0건 — 기산 스냅샷이 첫 봉인이다.</div>
+      <span class="k">원장 변경</span>
+      <span class="v">원장 변경 0건 — 기산 스냅샷이 첫 봉인이다.</span>
+      <span class="n">기산 스냅샷 대비</span>
     </div>
   </div>
 </div>
 <section class="section" id="performance">
-  <div class="section-head"><h2>성과 · 리스크</h2><div class="aside">일별 TWR · 순보수 · 12개월 미만 연율화 금지</div></div>
+  <header class="section-head"><h2>성과 · 리스크</h2><div class="aside">일별 TWR · 순보수 · 12개월 미만 연율화 금지</div></header>
+  <div class="section-body">
   
 <div class="callout warn" style="margin-bottom:14px">
   <b>표본 1일 — 아직 계산하지 않는 것.</b>
   비어 있는 칸은 0이 아니라 '계산 전'입니다. 언제 채워지는지만 적습니다.
 </div>
-<div class="grid2">
-  <div class="card"><div class="tiny">누적 수익률 곡선 · 벤치마크</div>
-    <div style="margin-top:4px">11-30(월) 첫 종가부터</div>
-    <div class="muted small">일별 TWR · 포트 / 주 벤치마크 / 섹터 보조선</div></div>
-  <div class="card"><div class="tiny">월별 수익률 · 월별 상세</div>
-    <div style="margin-top:4px">11월 마감 이후</div>
-    <div class="muted small">기초NAV · 현금흐름 · 기말NAV가 갖춰질 때</div></div>
-  <div class="card"><div class="tiny">리스크 (MDD · 변동성 · 베타)</div>
-    <div style="margin-top:4px">20거래일 뒤</div>
-    <div class="muted small">연율 지표는 12개월 전까지 쓰지 않음</div></div>
-  <div class="card"><div class="tiny">낙폭 곡선</div>
-    <div style="margin-top:4px">20거래일 뒤</div>
-    <div class="muted small">고점 대비 일별 NAV</div></div>
+<div class="tbl-wrap">
+<table class="tbl">
+  <caption>표가 비어 있는 항목과, 그 항목이 채워지는 시점입니다. 값은 채우지 않고 시점만 적습니다.</caption>
+  <thead><tr><th>항목</th><th>시작</th><th>조건</th></tr></thead>
+  <tbody>
+    <tr><td class="name">누적 수익률 곡선 · 벤치마크</td>
+      <td class="nowrap">11-30(월) 첫 종가부터</td>
+      <td class="muted small">일별 TWR · 포트 / 주 벤치마크 / 섹터 보조선</td></tr>
+    <tr><td class="name">월별 수익률 · 월별 상세</td>
+      <td class="nowrap">11월 마감 이후</td>
+      <td class="muted small">기초NAV · 현금흐름 · 기말NAV가 갖춰질 때</td></tr>
+    <tr><td class="name">리스크 (MDD · 변동성 · 베타)</td>
+      <td class="nowrap">20거래일 뒤</td>
+      <td class="muted small">연율 지표는 12개월 전까지 쓰지 않음</td></tr>
+    <tr><td class="name">낙폭 곡선</td>
+      <td class="nowrap">20거래일 뒤</td>
+      <td class="muted small">고점 대비 일별 NAV</td></tr>
+  </tbody>
+</table>
 </div><div class='subhead'><b>기간별 수익률</b><span>도달하지 않은 기간은 비웁니다</span></div>
 <div class="tbl-wrap">
 <table class="tbl">
@@ -216,9 +241,11 @@
   <li><span class="n">1</span><span>기산일 당일 — 누적 0.00%. 1개월·3개월·YTD·1년은 기간 미도달(기록 없음).</span></li>
   <li><span class="n">2</span><span>벤치마크: 2026-11-30 첫 종가부터 산출. 그전 비교값 없음.</span></li>
 </ul>
+  </div>
 </section>
 <section class="section" id="attribution">
-  <div class="section-head"><h2>기여도</h2><div class="aside">종목 → 버킷 → 통화 → 계좌</div></div>
+  <header class="section-head"><h2>기여도</h2><div class="aside">종목 → 버킷 → 통화 → 계좌</div></header>
+  <div class="section-body">
   <div class='subhead'><b>종목별</b><span>합계 = 총수익률</span></div>
 <div class="tbl-wrap">
 <table class="tbl">
@@ -315,25 +342,32 @@
         <td class="num">—%</td></tr></tbody>
 </table>
 </div>
+  </div>
 </section>
 
   </main>
 </div>
 <footer class="foot">
-  <p>본 페이지는 개인 계좌의 운용 기록이며 투자 권유가 아닙니다. 수익률은 일별 종가 기준 시간가중수익률(TWR), 순보수 기준입니다. 모든 원장과 일별 스냅샷은 OpenTimestamps로 시점이 기록되어 사후 수정이 불가능하며, 계산 전 과정은 `verify.py`로 재현할 수 있습니다.</p>
-  <div class="row">
-    <a href="factsheet.html">A4 팩트시트</a>
-    <a href="factsheet.pdf">PDF</a>
-    <a href="ips/index.html#ots">OTS 검증</a>
-    <a href="ips/index.html#method">산출 방법론</a>
-    <a href="about/index.html">운용자·제약</a>
+  <div class="foot-in">
+    <div>
+      <div class="brand-mark"><span class="brand-name">이동훈</span><span class="brand-sub">Personal Equity Record</span></div>
+      <p>본 페이지는 개인 계좌의 운용 기록이며 투자 권유가 아닙니다. 수익률은 일별 종가 기준 시간가중수익률(TWR), 순보수 기준입니다. 모든 원장과 일별 스냅샷은 OpenTimestamps로 시점이 기록되어 사후 수정이 불가능하며, 계산 전 과정은 `verify.py`로 재현할 수 있습니다.</p>
+    </div>
+    <div class="row">
+      <span class="lbl">Documents</span>
+      <a href="factsheet.html">A4 팩트시트</a>
+      <a href="factsheet.pdf">PDF</a>
+      <a href="ips/index.html#ots">OTS 검증 절차</a>
+      <a href="ips/index.html#method">산출 방법론</a>
+      <a href="about/index.html">운용자·제약</a>
+    </div>
   </div>
 </footer>
-<nav class="tabbar" aria-label="하단 메뉴"><a href="index.html" aria-current="page"><b>요약</b></a>
-<a href="holdings/index.html"><b>종목</b></a>
-<a href="journal/index.html"><b>일지</b></a>
-<a href="ips/index.html"><b>원칙</b></a>
-<a href="about/index.html"><b>소개</b></a></nav>
+<nav class="tabbar" aria-label="하단 메뉴"><a href="index.html" aria-current="page"><span class="tick">01</span><b>요약</b></a>
+<a href="holdings/index.html"><span class="tick">02</span><b>종목</b></a>
+<a href="journal/index.html"><span class="tick">03</span><b>일지</b></a>
+<a href="ips/index.html"><span class="tick">04</span><b>원칙</b></a>
+<a href="about/index.html"><span class="tick">05</span><b>소개</b></a></nav>
 <script src="assets/site.js" defer></script>
 </body>
 </html>

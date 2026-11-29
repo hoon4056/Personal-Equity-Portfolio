@@ -13,43 +13,40 @@
 <body>
 <a class="skip" href="#main">본문으로</a>
 <header class="topbar">
-  <div class="topbar-in">
-    <a class="brand" href="../index.html">
-      <span class="brand-name">이동훈</span><span class="brand-sub">개인 계좌 운용 기록</span>
-    </a>
-    <div class="topbar-meta">
-      <span>기준일 <b>2026-11-29</b></span>
-      <span>통화 <b>KRW</b></span>
-      <span>기준 <b>순보수·세전</b></span>
-      <span>투자 권유 아님</span>
-      <span class="badge warn"><i class="dot"></i>OTS 접수</span>
+  <div class="utilbar">
+    <div class="utilbar-in">
+      <span class="seal-state">Independent Audit<i class="dot"></i><b>OTS 접수</b></span>
+      <div class="utilbar-right">
+        <span><span class="k">기준일</span><span class="v">2026-11-29</span></span>
+        <span><span class="k">통화</span><span class="v">KRW</span></span>
+        <span><span class="k">기준</span><span class="v">순보수·세전</span></span>
+      </div>
     </div>
+  </div>
+  <div class="navbar-in">
+    <a class="brand" href="../index.html" aria-label="이동훈 · 개인 계좌 운용 기록">
+      <span class="brand-mark"><span class="brand-name">이동훈</span><span class="brand-sub">Personal Equity Record</span></span>
+    </a>
+    <nav class="navtabs" aria-label="주요 문서">
+      <a href="../index.html"><span class="idx">01</span>요약</a>
+<a href="../holdings/index.html"><span class="idx">02</span>종목</a>
+<a href="../journal/index.html"><span class="idx">03</span>일지</a>
+<a href="../ips/index.html" aria-current="page"><span class="idx">04</span>원칙</a>
+<a href="../about/index.html"><span class="idx">05</span>소개</a>
+    </nav>
     <div class="topbar-tools">
-      <button class="seg" type="button" data-act="theme" aria-pressed="false">어둡게</button>
-      <button class="seg" type="button" data-act="colors" aria-pressed="false">색: 한국식</button>
+      <button class="seg" type="button" data-act="colors" aria-pressed="false">색 · 한국식</button>
+      <button class="seg" type="button" data-act="theme" aria-pressed="false">다크</button>
     </div>
   </div>
 </header>
+
 <div class="layout">
-  <nav class="sidenav" aria-label="주요 문서">
-    <ol><li><a href="../index.html"><span class="idx">01</span>요약</a></li>
-<li><a href="../holdings/index.html"><span class="idx">02</span>종목</a></li>
-<li><a href="../journal/index.html"><span class="idx">03</span>일지</a></li>
-<li><a href="../ips/index.html" aria-current="page"><span class="idx">04</span>원칙</a></li>
-<li><a href="../about/index.html"><span class="idx">05</span>소개</a></li>
-      <li><a href="../factsheet.html"><span class="idx">A4</span>팩트시트</a></li>
-      <li><a href="../holdings/index.html#accounts"><span class="idx">↳</span>계좌</a></li>
-    </ol>
-    <div class="sidenav-foot">
-      기산 2026-11-29 · NAV 1,000.00<br>
-      가격 2026-11-27 종가 · KRW<br>
-      오류 없이 재현: <span class="mono">verify.py</span>
-    </div>
-  </nav>
   <main id="main">
 
 <div class="doc-head">
   <div>
+    <p class="eyebrow">Mandate · 투자 원칙과 방법론</p>
     <h1>투자 원칙 · 방법론</h1>
     <div class="sub">v1.0 확정 — 비중·섹터 상한 없이 확신 있는 소수 종목에 집중하고, 무레버리지·사전 thesis·24시간 원장 기록을 지킨다.</div>
     <div class="doc-meta"><span>발효일 <b>2026-11-29</b></span>
@@ -65,7 +62,8 @@
 </div>
 
 <section class="section" id="rules">
-  <div class="section-head"><h2>규칙</h2><div class="aside">확정 / 사실 구분</div></div>
+  <header class="section-head"><h2>규칙</h2><div class="aside">확정 / 사실 구분</div></header>
+  <div class="section-body">
   <ul class="rule-list"><li>
   <span class="rid">IPS-1</span>
   <div><span class="sec">목적</span><p>한국·미국 상장 주식에 장기 집중 투자해 KOSPI200 50% + Nasdaq100(원화 환산) 50% 복합 벤치마크를 3년 초과하는 것을 목표로 한다. 단기 절대수익 목표는 두지 않는다.</p></div>
@@ -106,10 +104,12 @@
       <td class="muted small h-sm">위 상한과 함께 폐지. 현금 비중도 목표·범위 없이 상태로만 기록한다.</td>
       <td><span class="badge">폐지</span></td></tr></tbody>
 </table></div>
+  </div>
 </section>
 
 <section class="section" id="compliance">
-  <div class="section-head"><h2>규칙 점검</h2><div class="aside">원장에서 매일 자동 점검</div></div>
+  <header class="section-head"><h2>규칙 점검</h2><div class="aside">원장에서 매일 자동 점검</div></header>
+  <div class="section-body">
   
 <div class="tbl-wrap"><table class="tbl stick">
   <caption>판정 대상은 비중이 아니라 지킬 수 있는 것들입니다. 비중은 상한이 없으므로 판정하지 않고 모니터링합니다.</caption>
@@ -174,10 +174,12 @@
 <div class="tiny" style="margin-top:8px">비중은 NAV(현금 포함) 대비입니다. 상한이 없으므로 '초과'라는 상태도 만들지 않습니다.
 값이 커지면 그 사실이 여기에 그대로 보이고, 줄일지는 thesis와 기회비용으로 판단합니다.</div>
 
+  </div>
 </section>
 
 <section class="section" id="ots">
-  <div class="section-head"><h2>봉인 · 검증</h2><div class="aside">OpenTimestamps · 원장과 스냅샷만</div></div>
+  <header class="section-head"><h2>봉인 · 검증</h2><div class="aside">OpenTimestamps · 원장과 스냅샷만</div></header>
+  <div class="section-body">
   
 <div class="grid2">
   <div class="card">
@@ -245,10 +247,12 @@ python3 tools/verify_baseline.py   # 브로커 화면 캡처와 1원 대조</pre
   <li><span class="n">3</span><span>봉인 지연: 체결 → 원장 기록 → 제출까지의 시간을 표로 남깁니다. 기산 시점에는 체결 0건입니다.</span></li>
 </ul>
 
+  </div>
 </section>
 
 <section class="section" id="method">
-  <div class="section-head"><h2>산출 방법론</h2><div class="aside">숫자의 조건과 산식</div></div>
+  <header class="section-head"><h2>산출 방법론</h2><div class="aside">숫자의 조건과 산식</div></header>
+  <div class="section-body">
   
 <div class="prose">
   <p><b>수익률.</b> 수익률은 일별 연결 시간가중수익률(Daily-Linked TWR)입니다. 현금흐름이 없는 날은 `r = NAV_t / NAV_{t-1} - 1`, 입출금이 있는 날은 `r = (NAV_t - CF_t) / NAV_{t-1} - 1`로 계산하고, 누적은 `R = Π(1 + r) - 1`입니다. NAV는 평가액 + 예수금(+미수금)이며 예수금은 필수 입력입니다. 배당은 재투자 가정 없이 수령일 현금흐름으로 처리합니다. 12개월 미만 구간은 연율화하지 않고 누적값만 표기합니다.</p>
@@ -262,49 +266,62 @@ python3 tools/verify_baseline.py   # 브로커 화면 캡처와 1원 대조</pre
   두 소스가 일치할 때만 '확인'으로 올리고, 어긋나면 화면에 '교차검증 대기'를 붙입니다.</p>
 </div>
 
+  </div>
 </section>
 
 <section class="section" id="limits">
-  <div class="section-head"><h2>데이터 한계</h2><div class="aside">숨기지 않고 먼저 씁니다</div></div>
+  <header class="section-head"><h2>데이터 한계</h2><div class="aside">숨기지 않고 먼저 씁니다</div></header>
+  <div class="section-body">
   <ul class="notes"><li><span class="n">1</span><span>1. 트랙레코드가 기산일부터 시작합니다. 기산 전 보유분의 평단과 미실현손익은 참고값이며, 공식 수익률 곡선에는 들어가지 않습니다.</span></li><li><span class="n">2</span><span>2. 해외 종목의 원화매입금액은 브로커가 기준환율로 재환산한 값입니다. 실제 지출액과의 차이는 환차손익으로 분해해 보여줍니다.</span></li><li><span class="n">3</span><span>3. 가격 비교: 2026-11-27 종가에서 공개 소스 간 값이 갈렸습니다(서진시스템 33,600 vs 33,450원, 동운아나텍 20,700/20,750/20,850원). 원장은 브로커 화면값을 기준으로 두고, 2개 소스가 일치할 때만 &#x27;확인&#x27;으로 승격합니다.</span></li><li><span class="n">4</span><span>4. 증권사 앱의 자산 요약 탭(종합 17,087,475원)과 계좌 상세 팝업(KRX 시세 기준, 17,096,025원)은 8,550원 다릅니다. 시세 기준 시각 차이로 보이지만 확인되지 않았습니다. 원장은 상세 팝업 값을 씁니다.</span></li><li><span class="n">5</span><span>5. 매수 평균단가는 원 단위로 반올림되어 표시됩니다. 원장의 권위 값은 매입금액이며, 평단은 파생 표시값입니다.</span></li><li><span class="n">6</span><span>6. 매매비용 포함 여부: 기산 스크린샷은 매매비용 토글이 켜진 상태로 보이나 확인되지 않았습니다. 개시 이후 체결부터 수수료·세금을 원장에 분리 기록합니다.</span></li></ul>
+  </div>
 </section>
 
 <section class="section" id="changelog">
-  <div class="section-head"><h2>개정 이력</h2><div class="aside">Changelog + 해시</div></div>
+  <header class="section-head"><h2>개정 이력</h2><div class="aside">Changelog + 해시</div></header>
+  <div class="section-body">
   
 <div class="tbl-wrap"><table class="tbl">
   <thead><tr><th>버전</th><th>날짜</th><th>변경</th><th>해시</th></tr></thead><tbody><tr><td class="mono">v0.1</td><td>2026-11-29</td>
         <td>초안 작성. 기산일·공개 범위·기록 원칙은 확정, 정량 한도는 제안.</td><td class="mono h-sm">e8aafdce2ae4…bfd9</td></tr><tr><td class="mono">v1.0</td><td>2026-11-29</td>
         <td>운용자 확정. 단일 35%·Top3 70%·반도체 80%·현금 0~10% 상한과 &#x27;초과&#x27; 판정을 폐지하고, 집중 투자(상한 없음)·무레버리지·사전 thesis·−25% 가설 재검토를 규칙으로 확정. 집중도는 모니터링 지표로 공시.</td><td class="mono h-sm">5eb3e1bd2df4…828d</td></tr></tbody></table></div>
+  </div>
 </section>
 
 <section class="section" id="disclosure">
-  <div class="section-head"><h2>공시</h2><div class="aside">GIPS · 면책</div></div>
+  <header class="section-head"><h2>공시</h2><div class="aside">GIPS · 면책</div></header>
+  <div class="section-body">
   
 <div class="prose">
   <p>이 기록은 GIPS(Global Investment Performance Standards)를 준수한다고 주장하지 않습니다. 개인 단일 계좌로는 복합(composite) 구성과 제3자 검증이 불가능하고, 운용 기간이 5년에 미치지 않기 때문입니다. 다만 GIPS의 정신에 따라 시간가중수익률, 기준일·통화·순보수 표기, 벤치마크 설명, 기간 전체 제시를 따릅니다.</p>
   <p>이 사이트는 한 개인의 실제 계좌 기록입니다. 종목·수량·금액은 공개하지만, 계좌번호는 끝자리만 표시하고 휴대폰 번호와 증권사 명세서 원본은 공개하지 않습니다. 어떤 종목도 매수·매도 권유가 아니며, 내재가치 추정 밴드는 운용자 개인의 가정입니다. 과거 성과는 미래 수익을 보장하지 않습니다. 운용 기간이 짧아 대부분의 연율 지표는 아직 계산하지 않습니다.</p>
 </div>
 
+  </div>
 </section>
 
   </main>
 </div>
 <footer class="foot">
-  <p>본 페이지는 개인 계좌의 운용 기록이며 투자 권유가 아닙니다. 수익률은 일별 종가 기준 시간가중수익률(TWR), 순보수 기준입니다. 모든 원장과 일별 스냅샷은 OpenTimestamps로 시점이 기록되어 사후 수정이 불가능하며, 계산 전 과정은 `verify.py`로 재현할 수 있습니다.</p>
-  <div class="row">
-    <a href="../factsheet.html">A4 팩트시트</a>
-    <a href="../factsheet.pdf">PDF</a>
-    <a href="../ips/index.html#ots">OTS 검증</a>
-    <a href="../ips/index.html#method">산출 방법론</a>
-    <a href="../about/index.html">운용자·제약</a>
+  <div class="foot-in">
+    <div>
+      <div class="brand-mark"><span class="brand-name">이동훈</span><span class="brand-sub">Personal Equity Record</span></div>
+      <p>본 페이지는 개인 계좌의 운용 기록이며 투자 권유가 아닙니다. 수익률은 일별 종가 기준 시간가중수익률(TWR), 순보수 기준입니다. 모든 원장과 일별 스냅샷은 OpenTimestamps로 시점이 기록되어 사후 수정이 불가능하며, 계산 전 과정은 `verify.py`로 재현할 수 있습니다.</p>
+    </div>
+    <div class="row">
+      <span class="lbl">Documents</span>
+      <a href="../factsheet.html">A4 팩트시트</a>
+      <a href="../factsheet.pdf">PDF</a>
+      <a href="../ips/index.html#ots">OTS 검증 절차</a>
+      <a href="../ips/index.html#method">산출 방법론</a>
+      <a href="../about/index.html">운용자·제약</a>
+    </div>
   </div>
 </footer>
-<nav class="tabbar" aria-label="하단 메뉴"><a href="../index.html"><b>요약</b></a>
-<a href="../holdings/index.html"><b>종목</b></a>
-<a href="../journal/index.html"><b>일지</b></a>
-<a href="../ips/index.html" aria-current="page"><b>원칙</b></a>
-<a href="../about/index.html"><b>소개</b></a></nav>
+<nav class="tabbar" aria-label="하단 메뉴"><a href="../index.html"><span class="tick">01</span><b>요약</b></a>
+<a href="../holdings/index.html"><span class="tick">02</span><b>종목</b></a>
+<a href="../journal/index.html"><span class="tick">03</span><b>일지</b></a>
+<a href="../ips/index.html" aria-current="page"><span class="tick">04</span><b>원칙</b></a>
+<a href="../about/index.html"><span class="tick">05</span><b>소개</b></a></nav>
 <script src="../assets/site.js" defer></script>
 </body>
 </html>

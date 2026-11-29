@@ -12,12 +12,12 @@
     var c = root.dataset.colors === "global" ? "global" : "kr";
     document.querySelectorAll('[data-act="theme"]').forEach(function (b) {
       b.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
-      b.textContent = t === "dark" ? "밝게" : "어둡게";
+      b.textContent = t === "dark" ? "라이트" : "다크";
       b.setAttribute("aria-label", t === "dark" ? "라이트 테마로 전환" : "다크 테마로 전환");
     });
     document.querySelectorAll('[data-act="colors"]').forEach(function (b) {
       b.setAttribute("aria-pressed", c === "global" ? "true" : "false");
-      b.textContent = c === "global" ? "색: 글로벌" : "색: 한국식";
+      b.textContent = c === "global" ? "색 · 글로벌" : "색 · 한국식";
       b.setAttribute("aria-label", c === "global" ? "상승·하락 색을 한국식(빨강 상승)으로 전환" : "상승·하락 색을 글로벌(초록 상승)로 전환");
     });
   }

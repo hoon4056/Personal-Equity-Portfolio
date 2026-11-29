@@ -13,44 +13,41 @@
 <body>
 <a class="skip" href="#main">본문으로</a>
 <header class="topbar">
-  <div class="topbar-in">
-    <a class="brand" href="../../index.html">
-      <span class="brand-name">이동훈</span><span class="brand-sub">개인 계좌 운용 기록</span>
-    </a>
-    <div class="topbar-meta">
-      <span>기준일 <b>2026-11-29</b></span>
-      <span>통화 <b>KRW</b></span>
-      <span>기준 <b>순보수·세전</b></span>
-      <span>투자 권유 아님</span>
-      <span class="badge warn"><i class="dot"></i>OTS 접수</span>
+  <div class="utilbar">
+    <div class="utilbar-in">
+      <span class="seal-state">Independent Audit<i class="dot"></i><b>OTS 접수</b></span>
+      <div class="utilbar-right">
+        <span><span class="k">기준일</span><span class="v">2026-11-29</span></span>
+        <span><span class="k">통화</span><span class="v">KRW</span></span>
+        <span><span class="k">기준</span><span class="v">순보수·세전</span></span>
+      </div>
     </div>
+  </div>
+  <div class="navbar-in">
+    <a class="brand" href="../../index.html" aria-label="이동훈 · 개인 계좌 운용 기록">
+      <span class="brand-mark"><span class="brand-name">이동훈</span><span class="brand-sub">Personal Equity Record</span></span>
+    </a>
+    <nav class="navtabs" aria-label="주요 문서">
+      <a href="../../index.html"><span class="idx">01</span>요약</a>
+<a href="../../holdings/index.html" aria-current="page"><span class="idx">02</span>종목</a>
+<a href="../../journal/index.html"><span class="idx">03</span>일지</a>
+<a href="../../ips/index.html"><span class="idx">04</span>원칙</a>
+<a href="../../about/index.html"><span class="idx">05</span>소개</a>
+    </nav>
     <div class="topbar-tools">
-      <button class="seg" type="button" data-act="theme" aria-pressed="false">어둡게</button>
-      <button class="seg" type="button" data-act="colors" aria-pressed="false">색: 한국식</button>
+      <button class="seg" type="button" data-act="colors" aria-pressed="false">색 · 한국식</button>
+      <button class="seg" type="button" data-act="theme" aria-pressed="false">다크</button>
     </div>
   </div>
 </header>
+
 <div class="layout">
-  <nav class="sidenav" aria-label="주요 문서">
-    <ol><li><a href="../../index.html"><span class="idx">01</span>요약</a></li>
-<li><a href="../../holdings/index.html" aria-current="page"><span class="idx">02</span>종목</a></li>
-<li><a href="../../journal/index.html"><span class="idx">03</span>일지</a></li>
-<li><a href="../../ips/index.html"><span class="idx">04</span>원칙</a></li>
-<li><a href="../../about/index.html"><span class="idx">05</span>소개</a></li>
-      <li><a href="../../factsheet.html"><span class="idx">A4</span>팩트시트</a></li>
-      <li><a href="../../holdings/index.html#accounts"><span class="idx">↳</span>계좌</a></li>
-    </ol>
-    <div class="sidenav-foot">
-      기산 2026-11-29 · NAV 1,000.00<br>
-      가격 2026-11-27 종가 · KRW<br>
-      오류 없이 재현: <span class="mono">verify.py</span>
-    </div>
-  </nav>
   <main id="main">
 
 <div class="doc-head">
   <div>
-    <h1>삼성전자 <span class="mono" style="font-size:12px;color:var(--text-3)">005930</span></h1>
+    <p class="eyebrow">Holding · KOSPI</p>
+    <h1>삼성전자 <span class="ticker-badge">005930</span></h1>
     <div class="sub">KOSPI · 메모리 · 종합</div>
     <div class="doc-meta">
       <span>기준일 <b>2026-11-29</b></span>
@@ -91,7 +88,8 @@
 
 
 <section class="section" id="thesis">
-  <div class="section-head"><h2>투자 논리</h2><div class="aside">thesis 3축 · 매수 전 박제 원칙</div></div>
+  <header class="section-head"><h2>투자 논리</h2><div class="aside">thesis 3축 · 매수 전 박제 원칙</div></header>
+  <div class="section-body">
   
 <div class="callout warn">
   <b>기산(2026-11-29) 전 보유분이라 매수 시점의 문서가 없다. 지난 시점을 되짚어 쓰는 thesis는 검증 가치가 없으므로 소급 작성하지 않는다.</b>
@@ -115,10 +113,12 @@
   <tbody><tr><td class="muted">미설정</td><td>—</td><td><span class="badge">미설정</span></td></tr></tbody>
 </table></div>
 
+  </div>
 </section>
 
 <section class="section" id="trades">
-  <div class="section-head"><h2>체결 이력</h2><div class="aside">원장 · append-only</div></div>
+  <header class="section-head"><h2>체결 이력</h2><div class="aside">원장 · append-only</div></header>
+  <div class="section-body">
   
 <div class="tbl-wrap"><table class="tbl">
   <caption>이 종목의 체결 기록입니다. 기산 전 매수는 원장에 체결일이 없습니다.</caption>
@@ -128,25 +128,32 @@
 </table></div>
 <div class="tiny" style="margin-top:8px">개시 이후 체결부터 날짜·수량·단가·수수료·근거·thesis 해시를 한 행으로 남깁니다.</div>
 
+  </div>
 </section>
 
   </main>
 </div>
 <footer class="foot">
-  <p>본 페이지는 개인 계좌의 운용 기록이며 투자 권유가 아닙니다. 수익률은 일별 종가 기준 시간가중수익률(TWR), 순보수 기준입니다. 모든 원장과 일별 스냅샷은 OpenTimestamps로 시점이 기록되어 사후 수정이 불가능하며, 계산 전 과정은 `verify.py`로 재현할 수 있습니다.</p>
-  <div class="row">
-    <a href="../../factsheet.html">A4 팩트시트</a>
-    <a href="../../factsheet.pdf">PDF</a>
-    <a href="../../ips/index.html#ots">OTS 검증</a>
-    <a href="../../ips/index.html#method">산출 방법론</a>
-    <a href="../../about/index.html">운용자·제약</a>
+  <div class="foot-in">
+    <div>
+      <div class="brand-mark"><span class="brand-name">이동훈</span><span class="brand-sub">Personal Equity Record</span></div>
+      <p>본 페이지는 개인 계좌의 운용 기록이며 투자 권유가 아닙니다. 수익률은 일별 종가 기준 시간가중수익률(TWR), 순보수 기준입니다. 모든 원장과 일별 스냅샷은 OpenTimestamps로 시점이 기록되어 사후 수정이 불가능하며, 계산 전 과정은 `verify.py`로 재현할 수 있습니다.</p>
+    </div>
+    <div class="row">
+      <span class="lbl">Documents</span>
+      <a href="../../factsheet.html">A4 팩트시트</a>
+      <a href="../../factsheet.pdf">PDF</a>
+      <a href="../../ips/index.html#ots">OTS 검증 절차</a>
+      <a href="../../ips/index.html#method">산출 방법론</a>
+      <a href="../../about/index.html">운용자·제약</a>
+    </div>
   </div>
 </footer>
-<nav class="tabbar" aria-label="하단 메뉴"><a href="../../index.html"><b>요약</b></a>
-<a href="../../holdings/index.html" aria-current="page"><b>종목</b></a>
-<a href="../../journal/index.html"><b>일지</b></a>
-<a href="../../ips/index.html"><b>원칙</b></a>
-<a href="../../about/index.html"><b>소개</b></a></nav>
+<nav class="tabbar" aria-label="하단 메뉴"><a href="../../index.html"><span class="tick">01</span><b>요약</b></a>
+<a href="../../holdings/index.html" aria-current="page"><span class="tick">02</span><b>종목</b></a>
+<a href="../../journal/index.html"><span class="tick">03</span><b>일지</b></a>
+<a href="../../ips/index.html"><span class="tick">04</span><b>원칙</b></a>
+<a href="../../about/index.html"><span class="tick">05</span><b>소개</b></a></nav>
 <script src="../../assets/site.js" defer></script>
 </body>
 </html>
