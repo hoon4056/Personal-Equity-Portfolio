@@ -24,6 +24,10 @@ python3 verify.py                    # 원장 → 스냅샷 → 화면 전 구�
 python3 tools/verify_baseline.py     # 증권사 화면 캡처와 1원 대조 (102건)
 ```
 
+`verify.py`는 화면(HTML)까지 대조하므로 `site/`가 필요하다. `main`에는 `site/`를 넣지 않으므로,
+clone한 직후에는 `python3 build/build.py`로 한 번 빌드하거나(Chromium 필요), 숫자만 대조하려면
+`python3 build/compute.py --seal`로 원장 → 스냅샷 해시를 확인한다(이 경로는 원장·규칙만 있으면 된다).
+
 개인정보 검사는 실제 값을 코드에 적지 않는다. 휴대전화·계좌번호 형식은 패턴으로 찾고,
 부대명·지명 목록은 로컬 전용 파일 `.privacy_terms.local.json`에서만 읽는다(공개 저장소에는 없다).
 파일이 없으면 범주 패턴만 적용되며 검사 건수는 같다.
