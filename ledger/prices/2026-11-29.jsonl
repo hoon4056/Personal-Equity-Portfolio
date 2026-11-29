@@ -1,0 +1,6 @@
+{"date":"2026-11-29","price_date":"2026-11-27","ticker":"000660","name":"SK하이닉스","market":"KOSPI","currency":"KRW","close":1111000,"source":"broker_screen_KRX","crosscheck":"pending","note":"2026-11-29은 일요일 휴장. 11-27 종가가 화면 값."}
+{"date":"2026-11-29","price_date":"2026-11-27","ticker":"005930","name":"삼성전자","market":"KOSPI","currency":"KRW","close":179400,"source":"broker_screen_KRX","crosscheck":"pending","note":"2026-11-29은 일요일 휴장."}
+{"date":"2026-11-29","price_date":"2026-11-27","ticker":"094170","name":"동운아나텍","market":"KOSDAQ","currency":"KRW","close":20800,"source":"broker_screen_KRX","crosscheck":"pending","note":"11-27 공개 소스 값이 20,700 / 20,750 / 20,850원으로 갈렸다. 브로커 화면값을 기준으로 두고 교차검증 전까지 '확인 대기'."}
+{"date":"2026-11-29","price_date":"2026-11-27","ticker":"178320","name":"서진시스템","market":"KOSDAQ","currency":"KRW","close":33450,"source":"broker_screen_KRX","crosscheck":"pending","note":"11-27 공개 소스 33,600원과 화면값 33,450원이 달랐다. 브로커 화면값 기준, 교차검증 대기."}
+{"date":"2026-11-29","price_date":"2026-11-27","ticker":"GOOGL","name":"알파벳 A","market":"NASDAQ","currency":"USD","close":274.96,"source":"broker_screen","crosscheck":"pending","note":"정규장 종가(프리·애프터 제외)."}
+{"date":"2026-11-29","price_date":"2026-11-27","fx_pair":"USDKRW","rate":1342.70,"source":"broker_screen_base_rate","crosscheck":"pending","note":"브로커 표시 기준환율. 서울외환시장 매매기준율 고시(15:30) 값과의 대조는 첫 거래일에 한다."}

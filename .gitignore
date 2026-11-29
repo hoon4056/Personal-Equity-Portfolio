@@ -1,0 +1,8 @@
+# 공개하지 않는 로컬 파일
+.privacy_terms.local.json
+audit/reviews/
+
+# 생성물
+site/
+__pycache__/
+*.pyc

@@ -1,0 +1,1451 @@
+{
+  "as_of": "2026-11-29",
+  "generated_at": "2026-11-29T20:12:56+09:00",
+  "inception": {
+    "date": "2026-11-29",
+    "nav_index_base": 1000.0
+  },
+  "currency": "KRW",
+  "fee_basis": "net_of_fees",
+  "price_date": "2026-11-27",
+  "valuation_basis": "증권사 앱 MY자산 캡처 (KRX 시세 상세)",
+  "totals": {
+    "equity_krw": 19076394,
+    "cash_krw": 1338999,
+    "nav_krw": 20415393,
+    "cost_krw": 18465412,
+    "pnl_krw": 610982,
+    "return_pct": 3.3087915937104464,
+    "equity_weight_pct": 93.44122839075398,
+    "cash_weight_pct": 6.5587716092460235
+  },
+  "positions": [
+    {
+      "lot_id": "L1",
+      "account": "ACCT_MAIN",
+      "ticker": "000660",
+      "name": "SK하이닉스",
+      "market": "KOSPI",
+      "currency": "KRW",
+      "bucket": "memory_semis",
+      "qty": 3,
+      "cost_krw": 2782000,
+      "avg_price_local": 927333,
+      "evidence_ref": "증빙 A-4",
+      "price_local": 1111000,
+      "price_date": "2026-11-27",
+      "price_source": "broker_screen_KRX",
+      "price_crosscheck": "pending",
+      "value_usd": null,
+      "value_krw": 3333000,
+      "pnl_krw": 551000,
+      "return_pct": 19.8058950395399,
+      "weight_nav_pct": 16.32591642982332,
+      "weight_equity_pct": 17.47185552992877,
+      "contribution_pct": 2.983957249369795
+    },
+    {
+      "lot_id": "L2",
+      "account": "ACCT_MAIN",
+      "ticker": "005930",
+      "name": "삼성전자",
+      "market": "KOSPI",
+      "currency": "KRW",
+      "bucket": "memory_semis",
+      "qty": 16,
+      "cost_krw": 2630900,
+      "avg_price_local": 164431,
+      "evidence_ref": "증빙 A-4",
+      "price_local": 179400,
+      "price_date": "2026-11-27",
+      "price_source": "broker_screen_KRX",
+      "price_crosscheck": "pending",
+      "value_usd": null,
+      "value_krw": 2870400,
+      "pnl_krw": 239500,
+      "return_pct": 9.1033486639553,
+      "weight_nav_pct": 14.059979153964855,
+      "weight_equity_pct": 15.046868920824345,
+      "contribution_pct": 1.2970195303522065
+    },
+    {
+      "lot_id": "L3",
+      "account": "ACCT_MAIN",
+      "ticker": "094170",
+      "name": "동운아나텍",
+      "market": "KOSDAQ",
+      "currency": "KRW",
+      "bucket": "semi_equipment_parts",
+      "qty": 203,
+      "cost_krw": 4790650,
+      "avg_price_local": 23599,
+      "evidence_ref": "증빙 A-4",
+      "price_local": 20800,
+      "price_date": "2026-11-27",
+      "price_source": "broker_screen_KRX",
+      "price_crosscheck": "pending",
+      "value_usd": null,
+      "value_krw": 4222400,
+      "pnl_krw": -568250,
+      "return_pct": -11.861647166877146,
+      "weight_nav_pct": 20.682433103296123,
+      "weight_equity_pct": 22.134162253096683,
+      "contribution_pct": -3.0773751487375423
+    },
+    {
+      "lot_id": "L4",
+      "account": "ACCT_MAIN",
+      "ticker": "178320",
+      "name": "서진시스템",
+      "market": "KOSDAQ",
+      "currency": "KRW",
+      "bucket": "semi_equipment_parts",
+      "qty": 137,
+      "cost_krw": 3333100,
+      "avg_price_local": 24329,
+      "evidence_ref": "증빙 A-4",
+      "price_local": 33450,
+      "price_date": "2026-11-27",
+      "price_source": "broker_screen_KRX",
+      "price_crosscheck": "pending",
+      "value_usd": null,
+      "value_krw": 4582650,
+      "pnl_krw": 1249550,
+      "return_pct": 37.48912423869671,
+      "weight_nav_pct": 22.447032981437097,
+      "weight_equity_pct": 24.022621885456967,
+      "contribution_pct": 6.766976008983715
+    },
+    {
+      "lot_id": "L5",
+      "account": "ACCT_MAIN",
+      "ticker": "GOOGL",
+      "name": "알파벳 A",
+      "market": "NASDAQ",
+      "currency": "USD",
+      "bucket": "us_platform",
+      "qty": 5,
+      "cost_krw": 1928762,
+      "avg_price_local": 287.296,
+      "evidence_ref": "증빙 A-6·A-7",
+      "price_local": 274.96,
+      "price_date": "2026-11-27",
+      "price_source": "broker_screen",
+      "price_crosscheck": "pending",
+      "value_usd": 1374.8,
+      "value_krw": 1845944,
+      "pnl_krw": -82818,
+      "return_pct": -4.29384237142789,
+      "weight_nav_pct": 9.041922435683702,
+      "weight_equity_pct": 9.676587724074057,
+      "contribution_pct": -0.4485033965123551
+    },
+    {
+      "lot_id": "L6",
+      "account": "ACCT_ISA",
+      "ticker": "000660",
+      "name": "SK하이닉스",
+      "market": "KOSPI",
+      "currency": "KRW",
+      "bucket": "memory_semis",
+      "qty": 2,
+      "cost_krw": 3000000,
+      "avg_price_local": 1500000,
+      "evidence_ref": "증빙 A-5",
+      "price_local": 1111000,
+      "price_date": "2026-11-27",
+      "price_source": "broker_screen_KRX",
+      "price_crosscheck": "pending",
+      "value_usd": null,
+      "value_krw": 2222000,
+      "pnl_krw": -778000,
+      "return_pct": -25.933333333333337,
+      "weight_nav_pct": 10.88394428654888,
+      "weight_equity_pct": 11.647903686619179,
+      "contribution_pct": -4.213282649745373
+    }
+  ],
+  "securities": [
+    {
+      "ticker": "000660",
+      "name": "SK하이닉스",
+      "market": "KOSPI",
+      "currency": "KRW",
+      "bucket": "memory_semis",
+      "bucket_label": "메모리",
+      "qty": 5,
+      "cost_krw": 5782000,
+      "value_krw": 5555000,
+      "pnl_krw": -227000,
+      "return_pct": -3.925977170529229,
+      "avg_price_krw": 1156400.0,
+      "avg_price_local": 1156400.0,
+      "price_local": 1111000,
+      "weight_nav_pct": 27.2098607163722,
+      "weight_equity_pct": 29.119759216547948,
+      "contribution_pct": -1.2293254003755778,
+      "accounts": [
+        "ACCT_ISA",
+        "ACCT_MAIN"
+      ],
+      "lots": [
+        "L1",
+        "L6"
+      ],
+      "opened_before_inception": false,
+      "price_crosscheck": "pending"
+    },
+    {
+      "ticker": "178320",
+      "name": "서진시스템",
+      "market": "KOSDAQ",
+      "currency": "KRW",
+      "bucket": "semi_equipment_parts",
+      "bucket_label": "반도체 장비·부품",
+      "qty": 137,
+      "cost_krw": 3333100,
+      "value_krw": 4582650,
+      "pnl_krw": 1249550,
+      "return_pct": 37.48912423869671,
+      "avg_price_krw": 24329.19708029197,
+      "avg_price_local": 24329.19708029197,
+      "price_local": 33450,
+      "weight_nav_pct": 22.447032981437097,
+      "weight_equity_pct": 24.022621885456967,
+      "contribution_pct": 6.766976008983715,
+      "accounts": [
+        "ACCT_MAIN"
+      ],
+      "lots": [
+        "L4"
+      ],
+      "opened_before_inception": false,
+      "price_crosscheck": "pending"
+    },
+    {
+      "ticker": "094170",
+      "name": "동운아나텍",
+      "market": "KOSDAQ",
+      "currency": "KRW",
+      "bucket": "semi_equipment_parts",
+      "bucket_label": "반도체 장비·부품",
+      "qty": 203,
+      "cost_krw": 4790650,
+      "value_krw": 4222400,
+      "pnl_krw": -568250,
+      "return_pct": -11.861647166877146,
+      "avg_price_krw": 23599.26108374384,
+      "avg_price_local": 23599.26108374384,
+      "price_local": 20800,
+      "weight_nav_pct": 20.682433103296123,
+      "weight_equity_pct": 22.134162253096683,
+      "contribution_pct": -3.0773751487375423,
+      "accounts": [
+        "ACCT_MAIN"
+      ],
+      "lots": [
+        "L3"
+      ],
+      "opened_before_inception": false,
+      "price_crosscheck": "pending"
+    },
+    {
+      "ticker": "005930",
+      "name": "삼성전자",
+      "market": "KOSPI",
+      "currency": "KRW",
+      "bucket": "memory_semis",
+      "bucket_label": "메모리",
+      "qty": 16,
+      "cost_krw": 2630900,
+      "value_krw": 2870400,
+      "pnl_krw": 239500,
+      "return_pct": 9.1033486639553,
+      "avg_price_krw": 164431.25,
+      "avg_price_local": 164431.25,
+      "price_local": 179400,
+      "weight_nav_pct": 14.059979153964855,
+      "weight_equity_pct": 15.046868920824345,
+      "contribution_pct": 1.2970195303522065,
+      "accounts": [
+        "ACCT_MAIN"
+      ],
+      "lots": [
+        "L2"
+      ],
+      "opened_before_inception": false,
+      "price_crosscheck": "pending"
+    },
+    {
+      "ticker": "GOOGL",
+      "name": "알파벳 A",
+      "market": "NASDAQ",
+      "currency": "USD",
+      "bucket": "us_platform",
+      "bucket_label": "미국 플랫폼",
+      "qty": 5,
+      "cost_krw": 1928762,
+      "value_krw": 1845944,
+      "pnl_krw": -82818,
+      "return_pct": -4.29384237142789,
+      "avg_price_krw": 385752.4,
+      "avg_price_local": 287.296,
+      "price_local": 274.96,
+      "weight_nav_pct": 9.041922435683702,
+      "weight_equity_pct": 9.676587724074057,
+      "contribution_pct": -0.4485033965123551,
+      "accounts": [
+        "ACCT_MAIN"
+      ],
+      "lots": [
+        "L5"
+      ],
+      "opened_before_inception": false,
+      "price_crosscheck": "pending"
+    }
+  ],
+  "accounts": [
+    {
+      "id": "ACCT_MAIN",
+      "label": "종합",
+      "kind": "brokerage",
+      "display_no": "종합 *-0",
+      "cash_kind": "주문가능금액",
+      "equity_krw": 16854394,
+      "cash_krw": 241631,
+      "total_krw": 17096025,
+      "cost_krw": 15465412,
+      "pnl_krw": 1388982,
+      "return_pct": 8.981215631371475,
+      "weight_pct": 83.7408567153226,
+      "positions": 5,
+      "evidence_ref": "증빙 A-2",
+      "note": "국내주식 + 해외주식"
+    },
+    {
+      "id": "ACCT_CMA",
+      "label": "CMA",
+      "kind": "cma",
+      "display_no": "CMA *-1",
+      "cash_kind": "예수금",
+      "equity_krw": 0,
+      "cash_krw": 1000955,
+      "total_krw": 1000955,
+      "cost_krw": 0,
+      "pnl_krw": 0,
+      "return_pct": null,
+      "weight_pct": 4.902942598263967,
+      "positions": 0,
+      "evidence_ref": "증빙 A-3",
+      "note": "현금성 자산 (주문가능금액 아님)"
+    },
+    {
+      "id": "ACCT_ISA",
+      "label": "ISA(중개형)",
+      "kind": "isa",
+      "display_no": "ISA *-2",
+      "cash_kind": "주문가능금액",
+      "equity_krw": 2222000,
+      "cash_krw": 96413,
+      "total_krw": 2318413,
+      "cost_krw": 3000000,
+      "pnl_krw": -778000,
+      "return_pct": -25.933333333333337,
+      "weight_pct": 11.356200686413432,
+      "positions": 1,
+      "evidence_ref": "증빙 A-1",
+      "note": "세제 계좌"
+    },
+    {
+      "id": "ACCT_GOLD",
+      "label": "금현물",
+      "kind": "gold",
+      "display_no": "금현물 *-3",
+      "cash_kind": "-",
+      "equity_krw": 0,
+      "cash_krw": 0,
+      "total_krw": 0,
+      "cost_krw": 0,
+      "pnl_krw": 0,
+      "return_pct": null,
+      "weight_pct": 0.0,
+      "positions": 0,
+      "evidence_ref": "증빙 A-3",
+      "note": "0원 (잔고 없음)"
+    }
+  ],
+  "buckets": [
+    {
+      "key": "memory_semis",
+      "label": "메모리",
+      "desc": "DRAM·HBM·낸드 등 메모리 반도체",
+      "order": 1,
+      "value_krw": 8425400,
+      "cost_krw": 8412900,
+      "pnl_krw": 12500,
+      "return_pct": 0.14858134531493303,
+      "weight_nav_pct": 41.26983987033705,
+      "weight_equity_pct": 44.16662813737229,
+      "contribution_pct": 0.06769412997662873,
+      "tickers": [
+        "000660",
+        "005930",
+        "000660"
+      ]
+    },
+    {
+      "key": "semi_equipment_parts",
+      "label": "반도체 장비·부품",
+      "desc": "장비·케이스·부품, 팹리스 IC",
+      "order": 2,
+      "value_krw": 8805050,
+      "cost_krw": 8123750,
+      "pnl_krw": 681300,
+      "return_pct": 8.386521003231266,
+      "weight_nav_pct": 43.12946608473322,
+      "weight_equity_pct": 46.15678413855365,
+      "contribution_pct": 3.6896008602461725,
+      "tickers": [
+        "094170",
+        "178320"
+      ]
+    },
+    {
+      "key": "us_platform",
+      "label": "미국 플랫폼",
+      "desc": "미국 상장 플랫폼·광고",
+      "order": 3,
+      "value_krw": 1845944,
+      "cost_krw": 1928762,
+      "pnl_krw": -82818,
+      "return_pct": -4.29384237142789,
+      "weight_nav_pct": 9.041922435683702,
+      "weight_equity_pct": 9.676587724074057,
+      "contribution_pct": -0.4485033965123551,
+      "tickers": [
+        "GOOGL"
+      ]
+    }
+  ],
+  "cash_bucket": {
+    "key": "cash",
+    "label": "현금·CMA",
+    "desc": "예수금·CMA",
+    "order": 4,
+    "value_krw": 1338999,
+    "cost_krw": 1338999,
+    "pnl_krw": 0,
+    "return_pct": null,
+    "weight_nav_pct": 6.5587716092460235,
+    "weight_equity_pct": null,
+    "contribution_pct": 0.0,
+    "tickers": []
+  },
+  "concentration": {
+    "positions": 6,
+    "securities": 5,
+    "top1_nav_pct": 27.2098607163722,
+    "top3_nav_pct": 70.33932680110541,
+    "top1_equity_pct": 29.119759216547948,
+    "top3_equity_pct": 75.2765433551016,
+    "top1_ticker": "000660",
+    "semis_chain_nav_pct": 84.39930595507028,
+    "semis_chain_equity_pct": 90.32341227592595,
+    "cash_weight_pct": 6.5587716092460235,
+    "equity_weight_pct": 93.44122839075398
+  },
+  "fx": {
+    "date": "2026-11-29",
+    "price_date": "2026-11-27",
+    "fx_pair": "USDKRW",
+    "rate": 1342.7,
+    "source": "broker_screen_base_rate",
+    "crosscheck": "pending",
+    "note": "브로커 표시 기준환율. 서울외환시장 매매기준율 고시(15:30) 값과의 대조는 첫 거래일에 한다."
+  },
+  "currency_decomposition": [
+    {
+      "ticker": "GOOGL",
+      "name": "알파벳 A",
+      "lot_id": "L5",
+      "qty": 5,
+      "avg_price_usd": 287.296,
+      "last_price_usd": 274.96,
+      "fx_buy": 1338.62,
+      "fx_base": null,
+      "cost_usd": 1436.48,
+      "value_usd": 1374.8,
+      "cost_krw_broker": 1928762,
+      "cost_krw_actual": 1922901,
+      "value_krw": 1845944,
+      "price_effect_krw": -82818,
+      "fx_effect_krw": 5861,
+      "total_effect_krw": -76957,
+      "return_local_pct": -4.293829360659396,
+      "return_fx_pct": 0.3047936752133662,
+      "return_krw_pct": -4.002130114862908,
+      "contribution_pct": -0.41676297284891345
+    }
+  ],
+  "performance": {
+    "series": [
+      {
+        "date": "2026-11-29",
+        "nav_krw": 20415393,
+        "nav_index": 1000.0,
+        "twr_cum_pct": 0.0,
+        "bench_index": null,
+        "bench_cum_pct": null,
+        "twr_daily_pct": null
+      }
+    ],
+    "periods": [
+      {
+        "label": "1개월",
+        "port_pct": null,
+        "bench_pct": null,
+        "diff_pp": null,
+        "available": false,
+        "note": "기록 없음"
+      },
+      {
+        "label": "3개월",
+        "port_pct": null,
+        "bench_pct": null,
+        "diff_pp": null,
+        "available": false,
+        "note": "기록 없음"
+      },
+      {
+        "label": "YTD",
+        "port_pct": null,
+        "bench_pct": null,
+        "diff_pp": null,
+        "available": false,
+        "note": "기록 없음"
+      },
+      {
+        "label": "1년",
+        "port_pct": null,
+        "bench_pct": null,
+        "diff_pp": null,
+        "available": false,
+        "note": "기록 없음"
+      },
+      {
+        "label": "개시 이후",
+        "port_pct": 0.0,
+        "bench_pct": null,
+        "diff_pp": null,
+        "available": true,
+        "note": "기록 1일"
+      }
+    ],
+    "monthly": [
+      {
+        "month": "2026-11",
+        "begin_nav": null,
+        "inflow": 0,
+        "outflow": 0,
+        "dividend": 0,
+        "end_nav": 20415393,
+        "twr_pct": 0.0,
+        "bench_pct": null,
+        "excess_pp": null,
+        "trades": 0,
+        "partial": true,
+        "days": 1
+      }
+    ],
+    "drawdown": [
+      {
+        "date": "2026-11-29",
+        "dd_pct": 0.0
+      }
+    ],
+    "risk": [
+      {
+        "key": "mdd",
+        "label": "최대 낙폭 (MDD)",
+        "value": null,
+        "unit": "%",
+        "note": "표본 부족 (n=1)"
+      },
+      {
+        "key": "vol",
+        "label": "일간 변동성",
+        "value": null,
+        "unit": "%",
+        "note": "일수익률 표준편차 (연율화 안 함)"
+      },
+      {
+        "key": "vol_ann",
+        "label": "연변동성",
+        "value": null,
+        "unit": "%",
+        "note": "252거래일 미만 — 참고값"
+      },
+      {
+        "key": "downside",
+        "label": "하방편차",
+        "value": null,
+        "unit": "%",
+        "note": "기준 0%"
+      },
+      {
+        "key": "beta",
+        "label": "베타",
+        "value": null,
+        "unit": "",
+        "note": "복합 벤치마크 · 표본 0일"
+      },
+      {
+        "key": "sharpe",
+        "label": "샤프",
+        "value": null,
+        "unit": "",
+        "note": "rf = 91일 CD, 표본 부족"
+      },
+      {
+        "key": "sortino",
+        "label": "소르티노",
+        "value": null,
+        "unit": "",
+        "note": "하방 기준 0%"
+      },
+      {
+        "key": "ir",
+        "label": "정보비율 (IR)",
+        "value": null,
+        "unit": "",
+        "note": "12개월 미만 — 표시하지 않음"
+      },
+      {
+        "key": "win_month",
+        "label": "월 승률",
+        "value": null,
+        "unit": "",
+        "note": "완결 월 0개"
+      },
+      {
+        "key": "recovery",
+        "label": "최장 회복기간",
+        "value": null,
+        "unit": "일",
+        "note": "미회복 구간 없음"
+      }
+    ],
+    "sample": {
+      "days": 1,
+      "first": "2026-11-29",
+      "last": "2026-11-29"
+    },
+    "benchmark_status": "empty",
+    "benchmark_first_expected": "2026-11-30"
+  },
+  "signals": {
+    "universe_out": [],
+    "leverage": [],
+    "buys": 0,
+    "buys_without_thesis": 0,
+    "late_records": [],
+    "minus25": [
+      {
+        "lot_id": "L6",
+        "ticker": "000660",
+        "account": "ACCT_ISA",
+        "account_label": "ISA(중개형)",
+        "name": "SK하이닉스",
+        "return_pct": -25.933333333333337,
+        "memo_id": "pm_000660_isa"
+      }
+    ],
+    "minus25_without_memo": [],
+    "transactions": 0,
+    "cash_flows": 0
+  },
+  "compliance": [
+    {
+      "id": "IPS-2",
+      "label": "유니버스 밖 자산",
+      "metric": "보유 lot",
+      "actual": 0,
+      "unit": "건",
+      "target": "0건",
+      "status": "ok",
+      "basis": "confirmed",
+      "note": "ETF·파생·가상자산·비상장 없음"
+    },
+    {
+      "id": "IPS-4",
+      "label": "신용·미수·파생·레버리지",
+      "metric": "원장 기록",
+      "actual": 0,
+      "unit": "건",
+      "target": "0건",
+      "status": "ok",
+      "basis": "confirmed",
+      "note": "현물 100% — 신용·미수·레버리지 체결 0건"
+    },
+    {
+      "id": "IPS-5",
+      "label": "사전 thesis 없는 매수",
+      "metric": "체결",
+      "actual": 0,
+      "unit": "건",
+      "target": "0건",
+      "status": "none",
+      "basis": "confirmed",
+      "note": "개시 이후 매수 0건 — 점검할 체결이 없음"
+    },
+    {
+      "id": "IPS-6",
+      "label": "−25% 도달 종목의 가설 재검토",
+      "metric": "도달 lot",
+      "actual": 1,
+      "unit": "건",
+      "target": "전부 메모",
+      "status": "ok",
+      "basis": "confirmed",
+      "note": "ISA(중개형) SK하이닉스 -25.93% → 회고 pm_000660_isa"
+    },
+    {
+      "id": "IPS-8",
+      "label": "체결 24시간 내 원장 기록",
+      "metric": "미기록 체결",
+      "actual": 0,
+      "unit": "건",
+      "target": "0건",
+      "status": "none",
+      "basis": "confirmed",
+      "note": "개시 이후 체결 0건 — 점검할 기록이 없음"
+    },
+    {
+      "id": "IPS-9",
+      "label": "기산점 고정",
+      "metric": "NAV 지수",
+      "actual": 1000.0,
+      "unit": "",
+      "target": "1,000.00",
+      "status": "ok",
+      "basis": "confirmed",
+      "note": "2026-11-29 종가 = 1,000.00"
+    },
+    {
+      "id": "IPS-1",
+      "label": "벤치마크 초과 (개시 이후)",
+      "metric": "초과수익",
+      "actual": null,
+      "unit": "%p",
+      "target": "기준선 0%p",
+      "status": "pending",
+      "basis": "confirmed",
+      "note": "표본 1일 — 첫 거래일(11-30) 종가부터 산출"
+    }
+  ],
+  "monitoring": [
+    {
+      "key": "top1",
+      "label": "Top1",
+      "value": 27.2098607163722,
+      "unit": "%",
+      "note": "SK하이닉스 · 상한 없음"
+    },
+    {
+      "key": "top3",
+      "label": "Top3 합계",
+      "value": 70.33932680110541,
+      "unit": "%",
+      "note": "상한 없음"
+    },
+    {
+      "key": "semis",
+      "label": "반도체·AI 하드웨어",
+      "value": 84.39930595507028,
+      "unit": "%",
+      "note": "메모리 + 장비·부품 · 상한 없음"
+    },
+    {
+      "key": "cash",
+      "label": "현금·CMA",
+      "value": 6.5587716092460235,
+      "unit": "%",
+      "note": "목표·범위 없음"
+    }
+  ],
+  "ips_hash": "5eb3e1bd2df4dca932156237e64d473f5677f69807bd6f220d24354ea0de828d",
+  "ips_file": "meta/ips.json",
+  "prices": {
+    "000660": {
+      "date": "2026-11-29",
+      "price_date": "2026-11-27",
+      "ticker": "000660",
+      "name": "SK하이닉스",
+      "market": "KOSPI",
+      "currency": "KRW",
+      "close": 1111000,
+      "source": "broker_screen_KRX",
+      "crosscheck": "pending",
+      "note": "2026-11-29은 일요일 휴장. 11-27 종가가 화면 값."
+    },
+    "005930": {
+      "date": "2026-11-29",
+      "price_date": "2026-11-27",
+      "ticker": "005930",
+      "name": "삼성전자",
+      "market": "KOSPI",
+      "currency": "KRW",
+      "close": 179400,
+      "source": "broker_screen_KRX",
+      "crosscheck": "pending",
+      "note": "2026-11-29은 일요일 휴장."
+    },
+    "094170": {
+      "date": "2026-11-29",
+      "price_date": "2026-11-27",
+      "ticker": "094170",
+      "name": "동운아나텍",
+      "market": "KOSDAQ",
+      "currency": "KRW",
+      "close": 20800,
+      "source": "broker_screen_KRX",
+      "crosscheck": "pending",
+      "note": "11-27 공개 소스 값이 20,700 / 20,750 / 20,850원으로 갈렸다. 브로커 화면값을 기준으로 두고 교차검증 전까지 '확인 대기'."
+    },
+    "178320": {
+      "date": "2026-11-29",
+      "price_date": "2026-11-27",
+      "ticker": "178320",
+      "name": "서진시스템",
+      "market": "KOSDAQ",
+      "currency": "KRW",
+      "close": 33450,
+      "source": "broker_screen_KRX",
+      "crosscheck": "pending",
+      "note": "11-27 공개 소스 33,600원과 화면값 33,450원이 달랐다. 브로커 화면값 기준, 교차검증 대기."
+    },
+    "GOOGL": {
+      "date": "2026-11-29",
+      "price_date": "2026-11-27",
+      "ticker": "GOOGL",
+      "name": "알파벳 A",
+      "market": "NASDAQ",
+      "currency": "USD",
+      "close": 274.96,
+      "source": "broker_screen",
+      "crosscheck": "pending",
+      "note": "정규장 종가(프리·애프터 제외)."
+    }
+  },
+  "transactions": [],
+  "cash_flows": [],
+  "journal": {
+    "_doc": "매매일지·회고. 체결은 ledger/transactions.jsonl이 원장이고, 이 파일은 그 위의 서사(회고·사건)만 담는다. 회고는 3단(진입 가설 → 무엇이 틀렸나 → 바꾼 규칙) 고정 구조이며, 규칙 개정으로 이어지지 않은 회고는 쓰지 않는다.",
+    "postmortems": [
+      {
+        "id": "pm_000660_isa",
+        "ticker": "000660",
+        "account": "ACCT_ISA",
+        "period": "2026 Q4 (기산 전)",
+        "title": "ISA SK하이닉스 2주 — 계좌가 다르다고 리스크가 나뉘지는 않는다",
+        "status": "초안",
+        "entry_hypothesis": "기산 전, HBM 공급 병목이 이어질 것으로 보고 중개형 ISA에서 SK하이닉스 2주를 평단 1,500,000원(3,000,000원)에 샀다. 같은 종목 3주(평단 927,333원)를 이미 종합 계좌에 갖고 있었다.",
+        "what_went_wrong": [
+          {
+            "kind": "가격",
+            "text": "수요 판단과 별개로, 진입 단가가 현재가보다 35.0% 높다. 지금 평가손실은 -778,000원(-25.93%)이다."
+          },
+          {
+            "kind": "크기",
+            "text": "계좌가 다르다는 이유로 같은 종목의 노출을 따로 셌다. 통합하면 5주·27.21%(NAV 기준)까지 커졌고, 이 2주가 전체 수익률을 -4.21%p 깎았다."
+          }
+        ],
+        "rule_changed": "같은 종목은 계좌와 무관하게 합산해서 본다. 손실 종목에 더 살 때는 직전 매수가 대비 안전마진과 thesis 유지를 먼저 확인한다. (v0.1의 합산 상한은 2026-11-29 IPS v1.0에서 폐지 — 크기를 상한으로 막지 않고, 이 회고처럼 가설 재검토로 판단한다.)",
+        "linked_ips_rule": "IPS-3",
+        "computed": {
+          "qty": 2,
+          "avg_price_krw": 1500000,
+          "cost_krw": 3000000,
+          "market_value_krw": 2222000,
+          "pnl_krw": -778000,
+          "return_pct": -25.93,
+          "contribution_pct": -4.21,
+          "premium_to_current_pct": 35.0
+        }
+      }
+    ],
+    "events": [
+      {
+        "date": "2026-11-29",
+        "type": "inception",
+        "title": "기산 — NAV 1,000.00",
+        "text": "2026-11-29 종가(직전 거래일 11-27 종가)를 기준으로 총 운용자산 20,415,393원을 NAV 1,000.00으로 고정했다. 이후 모든 수익률은 이 점에서 시작한다."
+      },
+      {
+        "date": "2026-11-29",
+        "type": "seal",
+        "title": "원장 개시 · 첫 스냅샷 봉인",
+        "text": "기산 스냅샷을 sha256으로 고정하고 OpenTimestamps 캘린더에 제출했다. 봉인 대상은 원장과 스냅샷이며, 화면(HTML)은 대상이 아니다."
+      },
+      {
+        "date": "2026-11-29",
+        "type": "ips",
+        "title": "IPS v0.1 초안 박제",
+        "text": "정량 한도는 확정 전 제안값임을 명시한 채로 초안 해시를 남겼다. 운용자 확정 시 v1.0으로 개정 이력을 남긴다."
+      },
+      {
+        "date": "2026-11-29",
+        "type": "ips",
+        "title": "IPS v1.0 확정 — 비중·섹터 상한 폐지",
+        "text": "운용자 결정으로 단일 35%·Top3 70%·반도체 80%·현금 0~10% 상한과 '초과' 판정을 폐지했다. 집중 투자(상한 없음)·무레버리지·사전 thesis·−25% 가설 재검토를 규칙으로 확정했다. 초안은 meta/ips/ips-v0.1.json으로 해시 그대로 보관하고, v1.0은 별도 OpenTimestamps 증명으로 봉인했다."
+      }
+    ],
+    "filters": [
+      "전체",
+      "체결",
+      "회고",
+      "리밸런싱",
+      "봉인"
+    ]
+  },
+  "theses": {
+    "000660": {
+      "ticker": "000660",
+      "name": "SK하이닉스",
+      "status": "not_authored_pre_inception",
+      "status_note": "기산(2026-11-29) 전 보유분이라 매수 시점의 문서가 없다. 지난 시점을 되짚어 쓰는 thesis는 검증 가치가 없으므로 소급 작성하지 않는다.",
+      "authored_at": null,
+      "sha256": null,
+      "thesis": {
+        "axis_business": null,
+        "axis_valuation": null,
+        "axis_catalyst": null,
+        "one_line": null
+      },
+      "valuation": {
+        "basis_period": null,
+        "assumptions": null,
+        "fair_value_band_krw": null,
+        "upside_pct": null
+      },
+      "catalysts": [],
+      "kill_switch": [],
+      "policy": "개시 이후 추가 매수부터 매수 집행 전에 3축과 Kill Switch를 쓰고 sha256을 원장에 남긴다."
+    },
+    "005930": {
+      "ticker": "005930",
+      "name": "삼성전자",
+      "status": "not_authored_pre_inception",
+      "status_note": "기산(2026-11-29) 전 보유분이라 매수 시점의 문서가 없다. 지난 시점을 되짚어 쓰는 thesis는 검증 가치가 없으므로 소급 작성하지 않는다.",
+      "authored_at": null,
+      "sha256": null,
+      "thesis": {
+        "axis_business": null,
+        "axis_valuation": null,
+        "axis_catalyst": null,
+        "one_line": null
+      },
+      "valuation": {
+        "basis_period": null,
+        "assumptions": null,
+        "fair_value_band_krw": null,
+        "upside_pct": null
+      },
+      "catalysts": [],
+      "kill_switch": [],
+      "policy": "개시 이후 추가 매수부터 매수 집행 전에 3축과 Kill Switch를 쓰고 sha256을 원장에 남긴다."
+    },
+    "094170": {
+      "ticker": "094170",
+      "name": "동운아나텍",
+      "status": "not_authored_pre_inception",
+      "status_note": "기산(2026-11-29) 전 보유분이라 매수 시점의 문서가 없다. 지난 시점을 되짚어 쓰는 thesis는 검증 가치가 없으므로 소급 작성하지 않는다.",
+      "authored_at": null,
+      "sha256": null,
+      "thesis": {
+        "axis_business": null,
+        "axis_valuation": null,
+        "axis_catalyst": null,
+        "one_line": null
+      },
+      "valuation": {
+        "basis_period": null,
+        "assumptions": null,
+        "fair_value_band_krw": null,
+        "upside_pct": null
+      },
+      "catalysts": [],
+      "kill_switch": [],
+      "policy": "개시 이후 추가 매수부터 매수 집행 전에 3축과 Kill Switch를 쓰고 sha256을 원장에 남긴다."
+    },
+    "178320": {
+      "ticker": "178320",
+      "name": "서진시스템",
+      "status": "not_authored_pre_inception",
+      "status_note": "기산(2026-11-29) 전 보유분이라 매수 시점의 문서가 없다. 지난 시점을 되짚어 쓰는 thesis는 검증 가치가 없으므로 소급 작성하지 않는다.",
+      "authored_at": null,
+      "sha256": null,
+      "thesis": {
+        "axis_business": null,
+        "axis_valuation": null,
+        "axis_catalyst": null,
+        "one_line": null
+      },
+      "valuation": {
+        "basis_period": null,
+        "assumptions": null,
+        "fair_value_band_krw": null,
+        "upside_pct": null
+      },
+      "catalysts": [],
+      "kill_switch": [],
+      "policy": "개시 이후 추가 매수부터 매수 집행 전에 3축과 Kill Switch를 쓰고 sha256을 원장에 남긴다."
+    },
+    "GOOGL": {
+      "ticker": "GOOGL",
+      "name": "알파벳 A",
+      "status": "not_authored_pre_inception",
+      "status_note": "기산(2026-11-29) 전 보유분이라 매수 시점의 문서가 없다. 지난 시점을 되짚어 쓰는 thesis는 검증 가치가 없으므로 소급 작성하지 않는다.",
+      "authored_at": null,
+      "sha256": null,
+      "thesis": {
+        "axis_business": null,
+        "axis_valuation": null,
+        "axis_catalyst": null,
+        "one_line": null
+      },
+      "valuation": {
+        "basis_period": null,
+        "assumptions": null,
+        "fair_value_band_krw": null,
+        "upside_pct": null
+      },
+      "catalysts": [],
+      "kill_switch": [],
+      "policy": "개시 이후 추가 매수부터 매수 집행 전에 3축과 Kill Switch를 쓰고 sha256을 원장에 남긴다."
+    }
+  },
+  "ips": {
+    "_doc": "투자 원칙(IPS) v1.0 — 2026-11-29 운용자 확정. 비중·섹터에 인위적인 상한을 두지 않는다(집중 투자). 각 규칙은 basis 필드로 확정/사실을 구분한다.",
+    "version": "1.0",
+    "status": "confirmed",
+    "status_note": "v1.0 확정 — 비중·섹터 상한 없이 확신 있는 소수 종목에 집중하고, 무레버리지·사전 thesis·24시간 원장 기록을 지킨다.",
+    "effective_from": "2026-11-29",
+    "review_cycle": "연 1회(연초) 검토, 변경은 Changelog + 해시로만",
+    "supersedes": {
+      "version": "0.1",
+      "file": "meta/ips/ips-v0.1.json",
+      "sha256": "e8aafdce2ae495d5c900d84417d49511a196d945ed0cec469f06c40ad69fbfd9",
+      "ots": "audit/ots/ips-v0.1.json.ots",
+      "note": "초안은 지우지 않고 해시 그대로 보관한다. v0.1의 정량 한도는 제안값이었고 v1.0에서 폐지했다."
+    },
+    "rules": [
+      {
+        "id": "IPS-1",
+        "section": "목적",
+        "basis": "confirmed",
+        "text": "한국·미국 상장 주식에 장기 집중 투자해 KOSPI200 50% + Nasdaq100(원화 환산) 50% 복합 벤치마크를 3년 초과하는 것을 목표로 한다. 단기 절대수익 목표는 두지 않는다."
+      },
+      {
+        "id": "IPS-2",
+        "section": "유니버스",
+        "basis": "confirmed",
+        "text": "국내 KOSPI·KOSDAQ 상장 보통주, 미국 NYSE·Nasdaq 상장 보통주. 제외: 레버리지·인버스 ETF, 파생상품, 가상자산, 비상장 주식."
+      },
+      {
+        "id": "IPS-3",
+        "section": "집중 투자",
+        "basis": "confirmed",
+        "text": "확신 있는 소수 종목에 집중 투자한다. 단일 종목·Top3·섹터 비중에 인위적인 상한을 두지 않는다. 계좌가 달라도 같은 종목은 합산해 센다. Top1·Top3·반도체 밸류체인·현금 비중은 제한이 아니라 리스크 모니터링 지표로 매일 공시한다."
+      },
+      {
+        "id": "IPS-4",
+        "section": "무레버리지",
+        "basis": "confirmed",
+        "text": "현물 100%로 운용한다. 신용융자·미수·파생상품·레버리지 ETF를 쓰지 않는다."
+      },
+      {
+        "id": "IPS-5",
+        "section": "매수",
+        "basis": "confirmed",
+        "text": "신규 매수 전에 thesis 3축(사업·밸류·촉매), 내재가치 추정 밴드, Kill Switch를 문서로 남긴다. 사전 기록이 없는 종목은 사지 않는다."
+      },
+      {
+        "id": "IPS-6",
+        "section": "매도·손절",
+        "basis": "confirmed",
+        "text": "가격 손절은 두지 않는다. 매도는 목표 밴드 도달, Kill Switch 확인, 더 나은 대안과의 기회비용 비교 중 하나로 한다. 개별 종목이 매입가 대비 −25%에 닿으면 강제 매도가 아니라 '가설 재검토' 메모를 쓴다 — 무엇이 틀렸고 thesis를 유지할 근거가 있는지. 메모 없이 손실을 이어 가지 않는다."
+      },
+      {
+        "id": "IPS-7",
+        "section": "운용 제약",
+        "basis": "fact",
+        "text": "평일 11:30~21:30(KST)에만 접속할 수 있고, 매매는 모바일 앱으로만 한다. 장중 대응이 불가능해 회전율이 낮아지고 판단이 느려진다. 이 제약의 단점(장중 대응 불가)과 장점(강제된 장기 시야)을 함께 기록한다."
+      },
+      {
+        "id": "IPS-8",
+        "section": "기록·공개",
+        "basis": "confirmed",
+        "text": "모든 신규 체결·현금흐름은 24시간 안에 원장에 남기고 OpenTimestamps로 봉인한다. 수익률은 일별 TWR, 순보수 기준으로 계산한다. 손실·규칙 위반도 지우지 않는다. 계좌번호는 끝자리만, 휴대폰 번호는 어떤 형태로도 공개하지 않는다."
+      },
+      {
+        "id": "IPS-9",
+        "section": "기산일",
+        "basis": "confirmed",
+        "text": "2026-11-29 종가를 NAV 1,000.00으로 두고 공식 트랙레코드를 시작한다. 기산 전 보유분은 평단·수량만 공개하고 수익률 곡선에는 넣지 않는다."
+      }
+    ],
+    "retired": [
+      {
+        "id": "v0.1-IPS-3",
+        "former": "단일 종목 최대 35% · Top3 합계 최대 70% · 반도체·AI 하드웨어 최대 80% · 종목 수 3~10개",
+        "retired_on": "2026-11-29",
+        "reason": "운용자 결정 — 인위적인 비중·섹터 상한을 두지 않는다. 집중도는 모니터링 지표로만 공시한다."
+      },
+      {
+        "id": "v0.1-IPS-6",
+        "former": "현금 비중 0~10% 범위, 한도 초과는 다음 거래일에 정리",
+        "retired_on": "2026-11-29",
+        "reason": "위 상한과 함께 폐지. 현금 비중도 목표·범위 없이 상태로만 기록한다."
+      }
+    ],
+    "changelog": [
+      {
+        "version": "0.1",
+        "date": "2026-11-29",
+        "change": "초안 작성. 기산일·공개 범위·기록 원칙은 확정, 정량 한도는 제안.",
+        "hash_recorded": true
+      },
+      {
+        "version": "1.0",
+        "date": "2026-11-29",
+        "change": "운용자 확정. 단일 35%·Top3 70%·반도체 80%·현금 0~10% 상한과 '초과' 판정을 폐지하고, 집중 투자(상한 없음)·무레버리지·사전 thesis·−25% 가설 재검토를 규칙으로 확정. 집중도는 모니터링 지표로 공시.",
+        "hash_recorded": true
+      }
+    ]
+  },
+  "benchmarks": {
+    "_doc": "벤치마크 정의. 구성은 IPS에 사전 고정하고, 연 1회(연초)에만 검토한다. 구성 변경 시 변경 전/후 시계열을 함께 남기고 과거 성과를 다시 쓰지 않는다.",
+    "as_of": "2026-11-29",
+    "currency": "KRW",
+    "primary": {
+      "id": "BM_A",
+      "name": "KOSPI200 50% + Nasdaq100 50%",
+      "role": "성과 판정 기준",
+      "components": [
+        {
+          "index": "KOSPI200",
+          "weight_pct": 50,
+          "return_type": "total_return",
+          "currency": "KRW"
+        },
+        {
+          "index": "NASDAQ100",
+          "weight_pct": 50,
+          "return_type": "total_return",
+          "currency": "USD",
+          "converted_to": "KRW",
+          "fx_note": "일별 기준환율로 원화 환산"
+        }
+      ],
+      "rationale": "규칙이 한 줄로 설명된다. 보유가 바뀌어도 기준이 흔들리지 않으며, '개별주를 고르지 않고 지수를 샀다면'이라는 기회비용을 잰다.",
+      "fixed_on": "2026-11-29",
+      "rebalance": "일별 가중 복원(매일 50:50으로 재설정한 것과 같은 방식)"
+    },
+    "secondary": {
+      "id": "BM_S",
+      "name": "KRX 반도체 50% + SOX 50%",
+      "role": "해석용 보조선 — 성과 판정에 쓰지 않는다",
+      "components": [
+        {
+          "index": "KRX 반도체",
+          "weight_pct": 50,
+          "currency": "KRW"
+        },
+        {
+          "index": "PHLX Semiconductor (SOX)",
+          "weight_pct": 50,
+          "currency": "USD",
+          "converted_to": "KRW"
+        }
+      ],
+      "use": "종목선정 추정 = 포트폴리오 수익률 - 섹터 기준선 수익률 (추정치 라벨 필수)"
+    },
+    "hurdle": {
+      "id": "BM_C",
+      "name": "KOSPI200 100%",
+      "role": "리포트에 한 줄 병기하는 허들",
+      "components": [
+        {
+          "index": "KOSPI200",
+          "weight_pct": 100,
+          "currency": "KRW"
+        }
+      ]
+    },
+    "series": {
+      "status": "empty",
+      "first_expected_date": "2026-11-30",
+      "note": "기산일(2026-11-29, 일요일)에는 벤치마크 종가가 없다. 첫 거래일 종가부터 일별로 쌓는다."
+    }
+  },
+  "evidence": {
+    "_doc": "원장 각 행의 증빙. 원본 스크린샷은 계좌 헤더에 휴대폰 번호가 찍혀 있어 공개하지 않고 sha256만 공개한다. 증명하려는 사람은 원본을 받아 해시를 대조할 수 있다.",
+    "privacy": "원본 비공개 · sha256 공개 · 요청 시 대조 가능",
+    "as_of": "2026-11-29",
+    "items": [
+      {
+        "ref": "A-1",
+        "desc": "ISA 계좌 평가 상세 (KRX 시세)",
+        "file_name": "1000022077-dfbf5b3497d340dfb60af304be7e69ae.jpg",
+        "sha256": "e3a3c1c8132ea1ffb4a45a61b9581b27ab8c6f974004838f8fe374baf6362856",
+        "bytes": 113678,
+        "content": "현금 96,413 / 평가 2,222,000 / 순자산 2,318,413",
+        "notes": [
+          "숫자 확인"
+        ],
+        "contains": "phone_number_in_account_header",
+        "public": false
+      },
+      {
+        "ref": "A-2",
+        "desc": "종합 계좌 평가 상세 (KRX 시세)",
+        "file_name": "1000022079-01f0726908ba4e5abf1f57bb9f7aba53.jpg",
+        "sha256": "f5e2dd6cbaaeb5a19ba18ca14bc1e16a9429626dd0857c536d1c8034777a288a",
+        "bytes": 114887,
+        "content": "현금 241,631 / 평가 16,854,394 / 순자산 17,096,025",
+        "notes": [
+          "숫자 확인"
+        ],
+        "contains": "phone_number_in_account_header",
+        "public": false
+      },
+      {
+        "ref": "A-3",
+        "desc": "MY자산 계좌 목록",
+        "file_name": "1000022081-4132d0c4268a4c3f9fdc151f1b546645.jpg",
+        "sha256": "c643f8a5c00c22292e2ee2bb11f32eb64167c355a90ba93e9cf5ff3fa9951d85",
+        "bytes": 157100,
+        "content": "종합 17,087,475 / CMA 1,000,955(+308) / ISA 2,318,413 / 금현물 0",
+        "notes": [
+          "요약 탭 값 - 상세와 8,550원 차이"
+        ],
+        "contains": "phone_number_in_account_header",
+        "public": false
+      },
+      {
+        "ref": "A-4",
+        "desc": "종합 국내주식 보유",
+        "file_name": "1000022063-81cccee6d79047f3b4fe5388472fb093.jpg",
+        "sha256": "6f0c5496f318750ff90bc6d3583c1c26ffd50a13b4faf9b8e00419ccb9d703be",
+        "bytes": 205343,
+        "content": "SK하이닉스 3 · 삼성전자 16 · 동운아나텍 203 · 서진시스템 137 (매매비용 토글 켜짐)",
+        "notes": [],
+        "contains": "phone_number_in_account_header",
+        "public": false
+      },
+      {
+        "ref": "A-5",
+        "desc": "ISA 국내주식 보유",
+        "file_name": "1000022067-4ee719d826cf45ed8762404a5f3dc4e6.jpg",
+        "sha256": "463f4106ad5f27509b263aef695523c702bad9c573e2e7013d44828b185d5a73",
+        "bytes": 144927,
+        "content": "SK하이닉스 2 · 평단 1,500,000 · -25.93%",
+        "notes": [],
+        "contains": "phone_number_in_account_header",
+        "public": false
+      },
+      {
+        "ref": "A-6",
+        "desc": "종합 해외주식 평가",
+        "file_name": "1000022069-e1dde7795de94baa94f87834ff6fb081.jpg",
+        "sha256": "d59e17d3a2a2656307e442b0bb2160ab24f1eb79ebac61217ef568efdae14d30",
+        "bytes": 136183,
+        "content": "알파벳 A 5 · 원화매입 1,928,762 · 평가 1,845,944 · -4.29%",
+        "notes": [],
+        "contains": "phone_number_in_account_header",
+        "public": false
+      },
+      {
+        "ref": "A-7",
+        "desc": "해외주식 환차손익잔고",
+        "file_name": "1000022073-2c6e7b7b879e4d9fb3fb876cc9ba53bb.jpg",
+        "sha256": "802af73620d9112763076d7345df6650c9d153e5bcf84a42cac3be2e39074b70",
+        "bytes": 98379,
+        "content": "차손익 5,861 · 기준환율 1,342.70 · 매입환율 1,338.62",
+        "notes": [],
+        "contains": "none",
+        "public": false
+      }
+    ]
+  },
+  "disclosures": {
+    "disclaimer_footer": "본 페이지는 개인 계좌의 운용 기록이며 투자 권유가 아닙니다. 수익률은 일별 종가 기준 시간가중수익률(TWR), 순보수 기준입니다. 모든 원장과 일별 스냅샷은 OpenTimestamps로 시점이 기록되어 사후 수정이 불가능하며, 계산 전 과정은 `verify.py`로 재현할 수 있습니다.",
+    "disclaimer_long": "이 사이트는 한 개인의 실제 계좌 기록입니다. 종목·수량·금액은 공개하지만, 계좌번호는 끝자리만 표시하고 휴대폰 번호와 증권사 명세서 원본은 공개하지 않습니다. 어떤 종목도 매수·매도 권유가 아니며, 내재가치 추정 밴드는 운용자 개인의 가정입니다. 과거 성과는 미래 수익을 보장하지 않습니다. 운용 기간이 짧아 대부분의 연율 지표는 아직 계산하지 않습니다.",
+    "gips": "이 기록은 GIPS(Global Investment Performance Standards)를 준수한다고 주장하지 않습니다. 개인 단일 계좌로는 복합(composite) 구성과 제3자 검증이 불가능하고, 운용 기간이 5년에 미치지 않기 때문입니다. 다만 GIPS의 정신에 따라 시간가중수익률, 기준일·통화·순보수 표기, 벤치마크 설명, 기간 전체 제시를 따릅니다.",
+    "data_limits": "1. 트랙레코드가 기산일부터 시작합니다. 기산 전 보유분의 평단과 미실현손익은 참고값이며, 공식 수익률 곡선에는 들어가지 않습니다.\n2. 해외 종목의 원화매입금액은 브로커가 기준환율로 재환산한 값입니다. 실제 지출액과의 차이는 환차손익으로 분해해 보여줍니다.\n3. 가격 비교: 2026-11-27 종가에서 공개 소스 간 값이 갈렸습니다(서진시스템 33,600 vs 33,450원, 동운아나텍 20,700/20,750/20,850원). 원장은 브로커 화면값을 기준으로 두고, 2개 소스가 일치할 때만 '확인'으로 승격합니다.\n4. 증권사 앱의 자산 요약 탭(종합 17,087,475원)과 계좌 상세 팝업(KRX 시세 기준, 17,096,025원)은 8,550원 다릅니다. 시세 기준 시각 차이로 보이지만 확인되지 않았습니다. 원장은 상세 팝업 값을 씁니다.\n5. 매수 평균단가는 원 단위로 반올림되어 표시됩니다. 원장의 권위 값은 매입금액이며, 평단은 파생 표시값입니다.\n6. 매매비용 포함 여부: 기산 스크린샷은 매매비용 토글이 켜진 상태로 보이나 확인되지 않았습니다. 개시 이후 체결부터 수수료·세금을 원장에 분리 기록합니다.",
+    "method_returns": "수익률은 일별 연결 시간가중수익률(Daily-Linked TWR)입니다. 현금흐름이 없는 날은 `r = NAV_t / NAV_{t-1} - 1`, 입출금이 있는 날은 `r = (NAV_t - CF_t) / NAV_{t-1} - 1`로 계산하고, 누적은 `R = Π(1 + r) - 1`입니다. NAV는 평가액 + 예수금(+미수금)이며 예수금은 필수 입력입니다. 배당은 재투자 가정 없이 수령일 현금흐름으로 처리합니다. 12개월 미만 구간은 연율화하지 않고 누적값만 표기합니다.",
+    "method_contribution": "종목 기여도는 `(평가액_i - 매입금액_i) / 총매입금액`이며, 모든 종목의 합이 총수익률과 같아야 합니다. 화면의 비중은 총 운용자산(현금 포함) 대비이고, 기여도는 투입원금 대비입니다. 두 값의 분모가 다르므로 비중 × 수익률로 기여도를 다시 계산하면 맞지 않습니다.",
+    "method_currency": "해외 종목은 `(1 + r_KRW) = (1 + r_local) × (1 + r_fx)`로 분해합니다. 알파벳 A 5주 실측: 주가효과 -82,818원(USD -4.29%), 환율효과 +5,861원, 합계 -76,957원(원화 -4.00%). 브로커가 표시하는 -4.29%는 주가수익률이고, 투자자가 실제로 겪은 원화 수익률은 -4.00%입니다.",
+    "method_fees": "기본 수익률은 순보수(Net of Fees) 기준입니다. 기산 시점에는 개별 체결의 수수료·세금이 원장에 없어 브로커 표시값을 그대로 씁니다. 개시 이후 체결은 `fee_krw`·`tax_krw`를 분리 기록하고 총보수를 각주로 병기합니다."
+  },
+  "accounts_meta": [
+    {
+      "id": "ACCT_MAIN",
+      "label": "종합",
+      "kind": "brokerage",
+      "display_no": "종합 *-0",
+      "cash_krw": 241631,
+      "cash_kind": "주문가능금액",
+      "note": "국내주식 + 해외주식",
+      "evidence_ref": "증빙 A-2"
+    },
+    {
+      "id": "ACCT_CMA",
+      "label": "CMA",
+      "kind": "cma",
+      "display_no": "CMA *-1",
+      "cash_krw": 1000955,
+      "cash_kind": "예수금",
+      "interest_krw": 308,
+      "note": "현금성 자산 (주문가능금액 아님)",
+      "evidence_ref": "증빙 A-3"
+    },
+    {
+      "id": "ACCT_ISA",
+      "label": "ISA(중개형)",
+      "kind": "isa",
+      "display_no": "ISA *-2",
+      "cash_krw": 96413,
+      "cash_kind": "주문가능금액",
+      "note": "세제 계좌",
+      "evidence_ref": "증빙 A-1"
+    },
+    {
+      "id": "ACCT_GOLD",
+      "label": "금현물",
+      "kind": "gold",
+      "display_no": "금현물 *-3",
+      "cash_krw": 0,
+      "cash_kind": "-",
+      "note": "0원 (잔고 없음)",
+      "evidence_ref": "증빙 A-3"
+    }
+  ],
+  "accounts_meta_at": "2026-11-29T18:29:00+09:00",
+  "seal": {
+    "snapshot_path": "snapshots/2026-11-29.json",
+    "snapshot_hash": "c31eb2368a33252e8a4554805b8c2d72719e0202d5d4246e7618a2ba7a2660dc",
+    "ots_file": "audit/ots/2026-11-29.json.ots",
+    "ots_status": "pending",
+    "attestations": [
+      {
+        "kind": "pending",
+        "calendar": "https://btc.calendar.catallaxy.com",
+        "commitment": "6b0bfca609e7dac3884f516750f700f1b5d4ec5322c8b06135720eb4d5fe5b1817d31e76b3f3d9cb9ffdc869"
+      },
+      {
+        "kind": "pending",
+        "calendar": "https://alice.btc.calendar.opentimestamps.org",
+        "commitment": "6b0bfca3266bd8c816abea49066ca1acc9fcab2082345181b29fd986ba3a5279e041453c732828728d3e3836"
+      },
+      {
+        "kind": "pending",
+        "calendar": "https://bob.btc.calendar.opentimestamps.org",
+        "commitment": "6b0bfca5814c0dc93a58f08f598b93aaace3aecac5e751068d59c9265a58df29f8e58420e45efa1ecb1dca41"
+      }
+    ],
+    "submitted_at": "2026-11-29T19:21:26+09:00",
+    "bitcoin_block": null,
+    "digest": "c31eb2368a33252e8a4554805b8c2d72719e0202d5d4246e7618a2ba7a2660dc",
+    "ledger_change_note": "원장 변경 0건 — 기산 스냅샷이 첫 봉인이다.",
+    "superseded": [
+      {
+        "digest": "a8b4a58106f4b2881e61dcb7cd9322ecf9b9955e70717c62e6b9e132c9a373b2",
+        "submitted_at": "2026-11-29T18:59:41+09:00",
+        "files": [
+          "audit/ots/superseded/2026-11-29.first-submission.json",
+          "audit/ots/superseded/2026-11-29.first-submission.ots"
+        ],
+        "reason": "스냅샷 메타데이터에 증권사 앱명이 들어 있어, 비트코인 블록 확정 전에 같은 숫자로 다시 봉인했다.",
+        "numbers_changed": false
+      }
+    ],
+    "ips_items": [
+      {
+        "name": "ips-v1.0",
+        "file": "meta/ips.json",
+        "ots": "audit/ots/ips-v1.0.json.ots",
+        "digest": "5eb3e1bd2df4dca932156237e64d473f5677f69807bd6f220d24354ea0de828d",
+        "status": "pending",
+        "bitcoin_block": null,
+        "calendars": [
+          "https://alice.btc.calendar.opentimestamps.org",
+          "https://bob.btc.calendar.opentimestamps.org",
+          "https://btc.calendar.catallaxy.com"
+        ],
+        "attestations": [
+          {
+            "kind": "pending",
+            "calendar": "https://btc.calendar.catallaxy.com",
+            "commitment": "6b0bff17d275248860f19c8cb6a9540e6869ddaa9c625eebb70d494f3b210baf82a5f1560e2f79567198a006"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://bob.btc.calendar.opentimestamps.org",
+            "commitment": "6b0bff17b7a45da1063cdd1555ed223871f55ae94e2270276dd21a6f50b5504478186c57881ff327a19a51e6"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://alice.btc.calendar.opentimestamps.org",
+            "commitment": "6b0bff15fa4b7972e74d19fd917122fa208d7ee03ede893c4c467afd9b03a65d8f652d6b5527346fdb307b44"
+          }
+        ],
+        "submitted_at": "2026-11-29T19:31:51+09:00"
+      },
+      {
+        "name": "ips-v0.1",
+        "file": "meta/ips/ips-v0.1.json",
+        "ots": "audit/ots/ips-v0.1.json.ots",
+        "digest": "e8aafdce2ae495d5c900d84417d49511a196d945ed0cec469f06c40ad69fbfd9",
+        "status": "pending",
+        "bitcoin_block": null,
+        "calendars": [
+          "https://alice.btc.calendar.opentimestamps.org",
+          "https://bob.btc.calendar.opentimestamps.org",
+          "https://btc.calendar.catallaxy.com"
+        ],
+        "attestations": [
+          {
+            "kind": "pending",
+            "calendar": "https://bob.btc.calendar.opentimestamps.org",
+            "commitment": "6b0bfca92ae90876fc5c5422861ca8b23b61daffc8c682617b0ead5a7ff375c7a9207e18413a699bbfb188f6"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://alice.btc.calendar.opentimestamps.org",
+            "commitment": "6b0bfca7b24a819f558844b98efbdc85b40326ef583f8c89d3491ca674cfbe91bb1dd7550cb1d1590462bd10"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://btc.calendar.catallaxy.com",
+            "commitment": "6b0bfca930b4a746788483de2ac2805656063f81b7019029b15edb40d31b2fdd84d9bbe4821900549aa4dfbb"
+          }
+        ],
+        "submitted_at": "2026-11-29T19:21:29+09:00",
+        "archived_note": "v0.1 초안. v1.0 확정 시 해시 그대로 보관."
+      }
+    ],
+    "snapshot_object_hash": "27ce3332f82a14458498482fa5e2fe518067fe3bb7e4947e0dee3abecb81cb8f",
+    "prev_hash": null,
+    "ledger_hashes": {
+      "ledger/cash_flows.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ledger/holdings_inception.jsonl": "42d4754e2460ee4630b49ca9fb6bb19c61dbc0c886f3c9bca8fd9eea4a135d5b",
+      "ledger/prices/2026-11-29.jsonl": "b148595f5834c539704bda790e99c3037eca71ed11cfd432ae5b5affeff4b583",
+      "ledger/transactions.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "valuation_captured_at": "2026-11-29T18:29:00+09:00",
+    "seal_lag_minutes": 52
+  },
+  "valuation_captured_at": "2026-11-29T18:29:00+09:00"
+}

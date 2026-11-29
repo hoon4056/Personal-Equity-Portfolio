@@ -1,0 +1,23 @@
+{
+  "ticker": "GOOGL",
+  "name": "알파벳 A",
+  "status": "not_authored_pre_inception",
+  "status_note": "기산(2026-11-29) 전 보유분이라 매수 시점의 문서가 없다. 지난 시점을 되짚어 쓰는 thesis는 검증 가치가 없으므로 소급 작성하지 않는다.",
+  "authored_at": null,
+  "sha256": null,
+  "thesis": {
+    "axis_business": null,
+    "axis_valuation": null,
+    "axis_catalyst": null,
+    "one_line": null
+  },
+  "valuation": {
+    "basis_period": null,
+    "assumptions": null,
+    "fair_value_band_krw": null,
+    "upside_pct": null
+  },
+  "catalysts": [],
+  "kill_switch": [],
+  "policy": "개시 이후 추가 매수부터 매수 집행 전에 3축과 Kill Switch를 쓰고 sha256을 원장에 남긴다."
+}

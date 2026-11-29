@@ -1,0 +1,50 @@
+{
+  "_doc": "계좌 정의. 계좌번호는 전체를 저장하지 않는다 — 화면 표기용 '*-N' 라벨만 쓴다. 현금은 2026-11-29 증권사 앱 MY자산 '계좌 평가 금액 상세(KRX 시세)' 캡처 3장에서 확인했다.",
+  "as_of": "2026-11-29",
+  "currency": "KRW",
+  "accounts": [
+    {
+      "id": "ACCT_MAIN",
+      "label": "종합",
+      "kind": "brokerage",
+      "display_no": "종합 *-0",
+      "cash_krw": 241631,
+      "cash_kind": "주문가능금액",
+      "note": "국내주식 + 해외주식",
+      "evidence_ref": "증빙 A-2"
+    },
+    {
+      "id": "ACCT_CMA",
+      "label": "CMA",
+      "kind": "cma",
+      "display_no": "CMA *-1",
+      "cash_krw": 1000955,
+      "cash_kind": "예수금",
+      "interest_krw": 308,
+      "note": "현금성 자산 (주문가능금액 아님)",
+      "evidence_ref": "증빙 A-3"
+    },
+    {
+      "id": "ACCT_ISA",
+      "label": "ISA(중개형)",
+      "kind": "isa",
+      "display_no": "ISA *-2",
+      "cash_krw": 96413,
+      "cash_kind": "주문가능금액",
+      "note": "세제 계좌",
+      "evidence_ref": "증빙 A-1"
+    },
+    {
+      "id": "ACCT_GOLD",
+      "label": "금현물",
+      "kind": "gold",
+      "display_no": "금현물 *-3",
+      "cash_krw": 0,
+      "cash_kind": "-",
+      "note": "0원 (잔고 없음)",
+      "evidence_ref": "증빙 A-3"
+    }
+  ],
+  "captured_at": "2026-11-29T18:29:00+09:00",
+  "captured_note": "증권사 앱 MY자산 '계좌 평가 금액 상세 (KRX 시세)' 팝업 캡처 시각. 이 시점의 화면 숫자를 원장 기산값으로 쓴다."
+}

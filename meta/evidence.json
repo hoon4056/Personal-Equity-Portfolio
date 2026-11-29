@@ -1,0 +1,90 @@
+{
+  "_doc": "원장 각 행의 증빙. 원본 스크린샷은 계좌 헤더에 휴대폰 번호가 찍혀 있어 공개하지 않고 sha256만 공개한다. 증명하려는 사람은 원본을 받아 해시를 대조할 수 있다.",
+  "privacy": "원본 비공개 · sha256 공개 · 요청 시 대조 가능",
+  "as_of": "2026-11-29",
+  "items": [
+    {
+      "ref": "A-1",
+      "desc": "ISA 계좌 평가 상세 (KRX 시세)",
+      "file_name": "1000022077-dfbf5b3497d340dfb60af304be7e69ae.jpg",
+      "sha256": "e3a3c1c8132ea1ffb4a45a61b9581b27ab8c6f974004838f8fe374baf6362856",
+      "bytes": 113678,
+      "content": "현금 96,413 / 평가 2,222,000 / 순자산 2,318,413",
+      "notes": [
+        "숫자 확인"
+      ],
+      "contains": "phone_number_in_account_header",
+      "public": false
+    },
+    {
+      "ref": "A-2",
+      "desc": "종합 계좌 평가 상세 (KRX 시세)",
+      "file_name": "1000022079-01f0726908ba4e5abf1f57bb9f7aba53.jpg",
+      "sha256": "f5e2dd6cbaaeb5a19ba18ca14bc1e16a9429626dd0857c536d1c8034777a288a",
+      "bytes": 114887,
+      "content": "현금 241,631 / 평가 16,854,394 / 순자산 17,096,025",
+      "notes": [
+        "숫자 확인"
+      ],
+      "contains": "phone_number_in_account_header",
+      "public": false
+    },
+    {
+      "ref": "A-3",
+      "desc": "MY자산 계좌 목록",
+      "file_name": "1000022081-4132d0c4268a4c3f9fdc151f1b546645.jpg",
+      "sha256": "c643f8a5c00c22292e2ee2bb11f32eb64167c355a90ba93e9cf5ff3fa9951d85",
+      "bytes": 157100,
+      "content": "종합 17,087,475 / CMA 1,000,955(+308) / ISA 2,318,413 / 금현물 0",
+      "notes": [
+        "요약 탭 값 - 상세와 8,550원 차이"
+      ],
+      "contains": "phone_number_in_account_header",
+      "public": false
+    },
+    {
+      "ref": "A-4",
+      "desc": "종합 국내주식 보유",
+      "file_name": "1000022063-81cccee6d79047f3b4fe5388472fb093.jpg",
+      "sha256": "6f0c5496f318750ff90bc6d3583c1c26ffd50a13b4faf9b8e00419ccb9d703be",
+      "bytes": 205343,
+      "content": "SK하이닉스 3 · 삼성전자 16 · 동운아나텍 203 · 서진시스템 137 (매매비용 토글 켜짐)",
+      "notes": [],
+      "contains": "phone_number_in_account_header",
+      "public": false
+    },
+    {
+      "ref": "A-5",
+      "desc": "ISA 국내주식 보유",
+      "file_name": "1000022067-4ee719d826cf45ed8762404a5f3dc4e6.jpg",
+      "sha256": "463f4106ad5f27509b263aef695523c702bad9c573e2e7013d44828b185d5a73",
+      "bytes": 144927,
+      "content": "SK하이닉스 2 · 평단 1,500,000 · -25.93%",
+      "notes": [],
+      "contains": "phone_number_in_account_header",
+      "public": false
+    },
+    {
+      "ref": "A-6",
+      "desc": "종합 해외주식 평가",
+      "file_name": "1000022069-e1dde7795de94baa94f87834ff6fb081.jpg",
+      "sha256": "d59e17d3a2a2656307e442b0bb2160ab24f1eb79ebac61217ef568efdae14d30",
+      "bytes": 136183,
+      "content": "알파벳 A 5 · 원화매입 1,928,762 · 평가 1,845,944 · -4.29%",
+      "notes": [],
+      "contains": "phone_number_in_account_header",
+      "public": false
+    },
+    {
+      "ref": "A-7",
+      "desc": "해외주식 환차손익잔고",
+      "file_name": "1000022073-2c6e7b7b879e4d9fb3fb876cc9ba53bb.jpg",
+      "sha256": "802af73620d9112763076d7345df6650c9d153e5bcf84a42cac3be2e39074b70",
+      "bytes": 98379,
+      "content": "차손익 5,861 · 기준환율 1,342.70 · 매입환율 1,338.62",
+      "notes": [],
+      "contains": "none",
+      "public": false
+    }
+  ]
+}

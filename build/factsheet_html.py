@@ -1,0 +1,323 @@
+#!/usr/bin/env python3
+"""팩트시트(A4 1장) HTML — 운용사 공시체 레이아웃.
+
+숫자는 build/derived/{기산일}.json 에서 그대로 옮긴다(화면은 계산하지 않는다).
+문체는 공시체: 명사형 라벨과 단정한 짧은 문장, 설명하는 말투(∼한다·∼합니다) 없음.
+레이아웃·서체는 build/assets/factsheet.css 가 갖는다.
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import common as C  # noqa: E402
+import html  # noqa: E402
+
+BUCKET_COLORS = {"memory_semis": "#2f5d7c", "semi_equipment_parts": "#5c7a56",
+                 "us_platform": "#8a6d8f", "cash": "#b9b6ab"}
+SITE_NAME = "이동훈 · 개인 계좌 운용 기록"
+
+
+def esc(s) -> str:
+    return html.escape(str(s), quote=True)
+
+
+def cls_of(v) -> str:
+    if v is None or v == 0:
+        return ""
+    return "pos" if v > 0 else "neg"
+
+
+def render(d: dict, base: str = "") -> str:
+    t = d["totals"]
+    con = d["concentration"]
+    perf = d["performance"]
+    seal = d["seal"]
+    accounts = [a for a in d["accounts"] if a["total_krw"]]
+
+    tx = d.get("transactions", [])
+    n_tx = len(tx)
+    n_cf = len(d.get("cash_flows", []))
+    fees = sum((x.get("fee_krw") or 0) + (x.get("tax_krw") or 0) for x in tx)
+    twr = next((x["port_pct"] for x in perf["periods"] if x["label"] == "개시 이후"), None)
+
+    # ── 핵심 지표 ──────────────────────────────────────────────────────────
+    nav_rows = [
+        ("주식 / 현금·CMA", f"{C.num(t['equity_krw'])} / {C.num(t['cash_krw'])}"),
+        ("투입원금 / 평가손익", f"{C.num(t['cost_krw'])} / {C.signed(t['pnl_krw'])}"),
+        ("보유분 수익률 (평단)", f"{C.pct(t['return_pct'])}%"),
+        ("누적 TWR (개시 이후)", f"{C.pct(twr)}%" if twr is not None else "—"),
+        ("벤치마크 대비", "—"),
+        ("Top1 / Top3", f"{C.pct(con['top1_nav_pct'], 2, False)}% / {C.pct(con['top3_nav_pct'], 2, False)}%"),
+        ("반도체·AI 하드웨어", f"{C.pct(con['semis_chain_nav_pct'], 2, False)}%"),
+        ("회전율 (개시 이후)", "0.0% · 체결 0건" if n_tx == 0 else f"체결 {n_tx}건"),
+    ]
+    nav_kv = "".join(
+        f'<tr><td class="k">{esc(k)}</td><td class="n">{v}</td></tr>' for k, v in nav_rows)
+
+    # ── 섹터 배분 ──────────────────────────────────────────────────────────
+    alloc_rows = []
+    for b in d["buckets"]:
+        w = b["weight_nav_pct"]
+        alloc_rows.append(
+            f'<tr><td class="lab">{esc(b["label"])}</td>'
+            f'<td class="bar"><span class="fs-bar"><i style="width:{w:.2f}%;'
+            f'background:{BUCKET_COLORS[b["key"]]}"></i></span></td>'
+            f'<td class="val">{C.pct(w, 2, False)}</td></tr>')
+    cash = d["cash_bucket"]
+    alloc_rows.append(
+        f'<tr><td class="lab">{esc(cash["label"])}</td>'
+        f'<td class="bar"><span class="fs-bar"><i style="width:{cash["weight_nav_pct"]:.2f}%;'
+        f'background:{BUCKET_COLORS["cash"]}"></i></span></td>'
+        f'<td class="val">{C.pct(cash["weight_nav_pct"], 2, False)}</td></tr>')
+    alloc_rows.append('<tr class="sum"><td class="lab">합계</td><td class="bar"></td>'
+                      '<td class="val">100.00</td></tr>')
+
+    # ── 계좌 ────────────────────────────────────────────────────────────────
+    acct_rows = "".join(
+        f'<tr><td>{esc(a["label"])}' + (f'<span class="tk">주식 {C.num(a["equity_krw"])}</span>' if a["equity_krw"] else '') + '</td>'
+        f'<td class="n">{C.num(a["total_krw"])}</td>'
+        f'<td class="n">{C.pct(a["weight_pct"], 2, False)}%</td>'
+        f'<td class="n">{C.pct(a["return_pct"], 2) + "%" if a["return_pct"] is not None else "—"}</td>'
+        f'</tr>' for a in accounts)
+
+    # ── 보유 종목 ───────────────────────────────────────────────────────────
+    hold_rows = "".join(
+        f'<tr><td>{esc(s["name"])}<span class="tk">{esc(s["ticker"])}</span></td>'
+        f'<td class="n">{C.pct(s["weight_nav_pct"], 2, False)}%</td>'
+        f'<td class="n {cls_of(s["return_pct"])}">{C.pct(s["return_pct"], 2)}%'
+        + ('<span class="cur">USD</span>' if s["currency"] == "USD" else '') + '</td>'
+        f'<td class="n {cls_of(s["contribution_pct"])}">{C.pct(s["contribution_pct"], 2)}%p</td>'
+        f'</tr>' for s in d["securities"])
+    hold_rows += (
+        f'<tr><td>현금·CMA<span class="tk">예수금</span></td>'
+        f'<td class="n">{C.pct(con["cash_weight_pct"], 2, False)}%</td>'
+        f'<td class="n muted">—</td><td class="n">0.00%p</td></tr>')
+    hold_rows += (
+        f'<tr class="sum"><td>합계</td><td class="n">100.00%</td>'
+        f'<td class="n muted">—</td>'
+        f'<td class="n">{C.pct(t["return_pct"], 2)}%p</td></tr>')
+
+    # ── 수익률 기간표 ───────────────────────────────────────────────────────
+    period_rows = ""
+    for p in perf["periods"]:
+        period_rows += (
+            f'<tr><td>{esc(p["label"])}</td>'
+            f'<td class="n">{C.pct(p["port_pct"]) + "%" if p["port_pct"] is not None else "—"}</td>'
+            f'<td class="n muted">{C.pct(p["bench_pct"]) + "%" if p["bench_pct"] is not None else "—"}</td>'
+            f'<td class="n muted">{C.pct(p["diff_pp"]) + "%p" if p["diff_pp"] is not None else "—"}</td></tr>')
+
+    # ── 월별 수익률 (2026) ──────────────────────────────────────────────────
+    by_month = {m["month"]: m for m in perf["monthly"]}
+    heat_cells = ""
+    for i in range(1, 13):
+        m = by_month.get(f"2026-{i:02d}")
+        if m is None:
+            heat_cells += '<td>·</td>'
+        else:
+            heat_cells += f'<td class="on">{C.pct(m["twr_pct"], 2)}</td>'
+
+    # ── 원칙·검증 ───────────────────────────────────────────────────────────
+    ips_version = esc(d["ips"]["version"])
+    cur = d["currency_decomposition"][0]
+    best = max(d["securities"], key=lambda x: x["contribution_pct"])
+    worst = min(d["securities"], key=lambda x: x["contribution_pct"])
+    isa_lot = next(p for p in d["positions"] if p["account"] == "ACCT_ISA" and p["ticker"] == "000660")
+    isa_sec = next(x for x in d["securities"] if x["ticker"] == "000660")
+    usd_w = sum(x["weight_nav_pct"] for x in d["securities"] if x["currency"] == "USD")
+    krw_w = 100.0 - usd_w
+    snap = C.short_hash(seal.get("snapshot_hash"), 8)
+    ips_hash = C.short_hash(d.get("ips_hash"), 8)
+
+    return f"""<!doctype html>
+<html lang="ko" data-theme="light" data-colors="kr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>팩트시트 · {SITE_NAME} · {d['as_of']}</title>
+<link rel="stylesheet" href="{base}assets/site.css">
+<link rel="stylesheet" href="{base}assets/factsheet.css">
+</head>
+<body class="fs">
+<div class="fs-mobilebar">
+  <a href="{base}index.html">← 요약</a>
+  <a href="{base}factsheet.pdf">A4 PDF로 열기</a>
+</div>
+<main class="sheet">
+
+  <header class="fs-head">
+    <div class="fs-mark">DL</div>
+    <div class="fs-title">
+      <h1>이동훈 · 개인 계좌 운용 기록</h1>
+      <div class="en">Donghoon Lee — Personal Equity Record · 개인 계좌 · 투자 권유 아님</div>
+    </div>
+    <div class="fs-date">
+      <span class="tag">2026년 11월</span>
+      <div class="asof">As of {d['as_of']} (KST)</div>
+    </div>
+  </header>
+
+  <div class="fs-metaline">
+    <span>기준일 <b>{d['as_of']}</b></span>
+    <span>가격 <b>{d['price_date']} 종가</b></span>
+    <span>통화 <b>KRW</b></span>
+    <span>기준 <b>순보수 · 세전</b></span>
+    <span>기산 <b>{d['inception']['date']} · NAV {C.num(d['inception']['nav_index_base'], 2)}</b></span>
+    <span>봉인 <b>OpenTimestamps 접수 · 캘린더 {len(seal.get('attestations', []))}곳</b></span>
+  </div>
+
+  <div class="fs-body">
+    <div class="fs-col">
+
+      <section class="fs-sec">
+        <h2>투자 목적 <span class="as">Investment Objective</span></h2>
+        <p class="fs-lead">한국·미국 상장 주식 장기 집중 투자. 판정 벤치마크 <b>KOSPI200 50% + Nasdaq100(원화 환산) 50%</b>,
+        목표 기간 3년 초과. 단기 절대수익 목표 없음. 운용 단위는 통합 포트폴리오 1개, 계좌는 태그.</p>
+      </section>
+
+      <section class="fs-sec">
+        <h2>운용 방침 <span class="as">Policy · IPS v{ips_version} 확정</span></h2>
+        <table class="fs-policy">
+          <tr><td class="k">유니버스</td><td class="v">KOSPI·KOSDAQ, NYSE·Nasdaq 보통주 (레버리지·파생·가상자산·비상장 제외)</td></tr>
+          <tr><td class="k">집중도</td><td class="v">단일·Top3·섹터 상한 없음 · 같은 종목 계좌 합산 · 집중도 매일 공시</td></tr>
+          <tr><td class="k">매매 규칙</td><td class="v">매수 전 thesis 3축·Kill Switch 기록 · −25%는 가설 재검토 · 현물 100%</td></tr>
+          <tr><td class="k">운용 제약</td><td class="v">평일 11:30–21:30 접속 · 모바일 앱 매매 · 장중 대응 불가(저회전)</td></tr>
+          <tr><td class="k">기록</td><td class="v">체결 24시간 내 원장 · 일별 스냅샷 해시 체인 · OpenTimestamps 봉인</td></tr>
+        </table>
+      </section>
+
+      <section class="fs-sec">
+        <h2>수익률 <span class="as">Performance · 일별 연결 TWR · 순보수·세전</span></h2>
+        <table class="fs-tbl compact">
+          <thead><tr><th>기간</th><th class="n">포트폴리오</th><th class="n">벤치마크</th><th class="n">차이</th></tr></thead>
+          <tbody>{period_rows}</tbody>
+        </table>
+        <div class="fs-note-ref">1개월·3개월·YTD·1년은 기록 없음(기산 2026-11-29). 벤치마크는 2026-11-30 첫 종가부터 산출.</div>
+      </section>
+
+      <section class="fs-sec">
+        <h2>월별 수익률 <span class="as">2026 · 일별 TWR 연결 · %</span></h2>
+        <table class="fs-heat">
+          <tr><th class="y">연도</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr>
+          <tr><td class="y">2026</td>{heat_cells}</tr>
+        </table>
+        <div class="fs-note-ref">2026년 11월은 기산일 1일(부분 월). 완결 월부터 일별 TWR 연결.</div>
+      </section>
+
+      <section class="fs-sec">
+        <h2>보유 종목 <span class="as">Holdings · 비중 = NAV 대비</span></h2>
+        <table class="fs-tbl compact">
+          <thead><tr><th>종목</th><th class="n">비중</th><th class="n">수익률 (현지통화)</th><th class="n">기여도</th></tr></thead>
+          <tbody>{hold_rows}</tbody>
+        </table>
+      </section>
+
+      <section class="fs-sec">
+        <h2>운용 기록 <span class="as">Commentary · 2026-11-29</span></h2>
+        <table class="fs-policy">
+          <tr><td class="k">기산</td><td class="v">기산 전 보유 {con['positions']}개 포지션·통합 {con['securities']}종목. 기산 이후 체결 {n_tx}건, 현금흐름 {n_cf}건</td></tr>
+          <tr><td class="k">기여</td><td class="v">최대 기여 {esc(best["name"])} {C.pct(best["contribution_pct"], 2)}%p, 최대 차감 {esc(worst["name"])} {C.pct(worst["contribution_pct"], 2)}%p (총 {C.pct(t["return_pct"], 2)}%p)</td></tr>
+          <tr><td class="k">회고</td><td class="v">ISA SK하이닉스 {isa_lot["qty"]}주 {C.pct(isa_lot["return_pct"], 2)}% — 계좌 분산 보유로 통합 노출 {C.pct(isa_sec["weight_nav_pct"], 2, False)}% 확대. IPS-3 개정 사유</td></tr>
+        </table>
+      </section>
+
+      <section class="fs-sec">
+        <h2>비용·세제 <span class="as">Fees · Tax</span></h2>
+        <table class="fs-policy">
+          <tr><td class="k">수익률 기준</td><td class="v">순보수(Net of Fees)·세전. 기산 시점 체결 수수료 미기록 → 총보수 병기 없음</td></tr>
+          <tr><td class="k">거래·환율</td><td class="v">기산 이후 체결 {n_tx}건, 수수료·세금 {C.num(fees)}원. 기준 매매기준율 {d['fx']['rate']:,.2f}원, 알파벳 A 매입 {cur['fx_buy']:,.2f}원</td></tr>
+          <tr><td class="k">세제</td><td class="v">ISA 중개형 — 세후 관점 미적용, 실현 시점 과세. 해외 양도세는 확정 전 추정하지 않음</td></tr>
+        </table>
+      </section>
+
+    </div>
+
+    <div class="fs-col">
+
+      <section class="fs-sec">
+        <h2>핵심 지표 <span class="as">Key Facts</span></h2>
+        <div class="fs-nav">
+          <div class="lab">총 운용자산 (NAV)</div>
+          <div class="val">{C.num(t['nav_krw'])}<span class="u">원</span></div>
+          <div class="fs-split">
+            <i style="width:{t['equity_weight_pct']:.2f}%;background:#2f5d7c"></i>
+            <i style="width:{t['cash_weight_pct']:.2f}%;background:#b9b6ab"></i>
+          </div>
+          <div class="sub">주식 {C.num(t['equity_krw'])} ({C.pct(t['equity_weight_pct'], 2, False)}%) · 현금·CMA {C.num(t['cash_krw'])} ({C.pct(t['cash_weight_pct'], 2, False)}%)</div>
+        </div>
+        <table class="fs-kv">{nav_kv}</table>
+      </section>
+
+      <section class="fs-sec">
+        <h2>섹터 배분 <span class="as">Sector Allocation · 반도체 = 메모리+장비</span></h2>
+        <table class="fs-alloc">{''.join(alloc_rows)}</table>
+      </section>
+
+      <section class="fs-sec">
+        <h2>계좌 <span class="as">Accounts · 성과는 통합 기준</span></h2>
+        <table class="fs-tbl acct">
+          <thead><tr><th>계좌</th><th class="n">순자산</th><th class="n">비중</th><th class="n">주식 수익률</th></tr></thead>
+          <tbody>{acct_rows}</tbody>
+        </table>
+        <div class="fs-note-ref">잔고 0원 계좌(금현물)는 표기 제외.</div>
+      </section>
+
+      <section class="fs-sec">
+        <h2>리스크 지표 <span class="as">Risk · 표본 1일</span></h2>
+        <p class="fs-quiet">변동성·최대 낙폭·베타·샤프·소르티노·정보비율은 20거래일 누적 후 산출.
+        기산일 단일 관측치로는 계산하지 않음(연율화 없음).</p>
+      </section>
+
+      <section class="fs-sec">
+        <h2>통화 노출 <span class="as">Currency · 환헤지 미실시</span></h2>
+        <table class="fs-alloc">
+          <tr><td class="lab">KRW (국내 4종목 + CMA)</td>
+            <td class="bar"><span class="fs-bar"><i style="width:{krw_w:.2f}%;background:#2f5d7c"></i></span></td>
+            <td class="val">{C.pct(krw_w, 2, False)}</td></tr>
+          <tr><td class="lab">USD (알파벳 A)</td>
+            <td class="bar"><span class="fs-bar"><i style="width:{usd_w:.2f}%;background:#8a6d8f"></i></span></td>
+            <td class="val">{C.pct(usd_w, 2, False)}</td></tr>
+          <tr class="sum"><td class="lab">합계</td><td class="bar"></td><td class="val">100.00</td></tr>
+        </table>
+      </section>
+
+      <section class="fs-sec">
+        <h2>검증 <span class="as">Verification</span></h2>
+        <table class="fs-kv">
+          <tr><td class="k">스냅샷 sha256</td><td class="n mono">{snap}</td></tr>
+          <tr><td class="k">IPS v{ips_version} sha256</td><td class="n mono">{ips_hash}</td></tr>
+          <tr><td class="k">봉인 상태</td><td class="n">캘린더 {len(seal.get('attestations', []))}곳 · 블록 대기</td></tr>
+          <tr><td class="k">재현</td><td class="n">원장·스냅샷 전 구간 재계산</td></tr>
+        </table>
+      </section>
+
+    </div>
+  </div>
+
+  <footer class="fs-foot">
+    <div class="fs-notes">
+      <p><span class="h">산출 기준</span>
+      <b>1)</b> 수익률: 일별 연결 TWR(r = (NAV − CF) ÷ 전일NAV − 1). 12개월 미만 연율화 없음.
+      <b>2)</b> 비중: 총 운용자산(현금 포함) 대비. 기여도: 투입원금 대비. 분모 상이.
+      <b>3)</b> 가격: KRX·미국 정규장 종가 {d['price_date']}. 환율: 브로커 매매기준율 {d['fx']['rate']:,.2f}원. 소스 불일치 시 '교차검증 대기'.
+      <b>4)</b> 통화: (1+r_KRW) = (1+r_local) × (1+r_fx). 알파벳 A는 표에 USD 수익률({C.pct(cur['return_local_pct'], 2)}%), 원화 환산 {C.pct(cur['return_krw_pct'], 2)}%. 주가효과 = (현재가−평단)×수량×기준환율, 환율효과 = 평단×수량×(기준환율−매입환율). 기여도는 원장의 원화 평가손익 기준(합계 = 보유분 수익률) — 주가 {C.signed(cur['price_effect_krw'])}원(기여 {C.pct(cur['price_effect_krw']/t['cost_krw']*100, 2)}%p) · 환율 {C.signed(cur['fx_effect_krw'])}원 · 실제 원화손익 {C.signed(cur['total_effect_krw'])}원.
+      <b>5)</b> 한계: 기산일부터 1일 기록, 기산 전 체결일 미기록, 해외 매입금액의 기준환율 재환산.
+      <b>6)</b> 봉인: 원장·스냅샷 sha256을 OpenTimestamps {len(seal.get('attestations', []))}개 캘린더에 제출(HTML 제외). 계좌번호 끝자리만 표기, 명세서 원본 비공개(sha256).
+      <b>7)</b> 배당은 수령일 현금흐름으로 TWR 반영(재투자 가정 없음, 기산 이후 0건). 환헤지 미실시(환노출 100%). 11월은 부분 월(1일).
+      </p>
+      <p><span class="h">유의사항</span>
+      본 자료는 개인 계좌의 운용 기록. 투자 권유 아님. 수익률은 일별 종가 기준 시간가중수익률(TWR), 순보수·세전.
+      GIPS(Global Investment Performance Standards) 준수 주장 아님 — 개인 단일 계좌, 복합(composite) 미구성, 운용 기간 5년 미만.
+      과거 성과는 미래 수익을 보장하지 않음.</p>
+    </div>
+    <div class="fs-footrow">
+      <span>자료원: 자체 계좌 원장(ledger) {d['as_of']} 스냅샷 · 가격 {d['price_date']} 종가 · 환율 {d['fx']['rate']:,.2f}원 · OpenTimestamps 봉인</span>
+      <span>IPS v{ips_version} · 스냅샷 <span class="mono">{snap}</span> · 캘린더 {len(seal.get('attestations', []))}곳 · 개시 이후 체결 {n_tx}건</span>
+    </div>
+  </footer>
+
+</main>
+</body>
+</html>
+"""

@@ -1,0 +1,143 @@
+{
+  "as_of": "2026-11-29",
+  "network": "OpenTimestamps (public calendars)",
+  "items": [
+    {
+      "name": "snapshot",
+      "file": "snapshots/2026-11-29.json",
+      "ots": "audit/ots/2026-11-29.json.ots",
+      "digest": "c31eb2368a33252e8a4554805b8c2d72719e0202d5d4246e7618a2ba7a2660dc",
+      "status": "pending",
+      "bitcoin_block": null,
+      "calendars": [
+        "https://alice.btc.calendar.opentimestamps.org",
+        "https://bob.btc.calendar.opentimestamps.org",
+        "https://btc.calendar.catallaxy.com"
+      ],
+      "attestations": [
+        {
+          "kind": "pending",
+          "calendar": "https://btc.calendar.catallaxy.com",
+          "commitment": "6b0bfca609e7dac3884f516750f700f1b5d4ec5322c8b06135720eb4d5fe5b1817d31e76b3f3d9cb9ffdc869"
+        },
+        {
+          "kind": "pending",
+          "calendar": "https://alice.btc.calendar.opentimestamps.org",
+          "commitment": "6b0bfca3266bd8c816abea49066ca1acc9fcab2082345181b29fd986ba3a5279e041453c732828728d3e3836"
+        },
+        {
+          "kind": "pending",
+          "calendar": "https://bob.btc.calendar.opentimestamps.org",
+          "commitment": "6b0bfca5814c0dc93a58f08f598b93aaace3aecac5e751068d59c9265a58df29f8e58420e45efa1ecb1dca41"
+        }
+      ],
+      "submitted_at": "2026-11-29T19:21:26+09:00"
+    },
+    {
+      "name": "ips-v1.0",
+      "file": "meta/ips.json",
+      "ots": "audit/ots/ips-v1.0.json.ots",
+      "digest": "5eb3e1bd2df4dca932156237e64d473f5677f69807bd6f220d24354ea0de828d",
+      "status": "pending",
+      "bitcoin_block": null,
+      "calendars": [
+        "https://alice.btc.calendar.opentimestamps.org",
+        "https://bob.btc.calendar.opentimestamps.org",
+        "https://btc.calendar.catallaxy.com"
+      ],
+      "attestations": [
+        {
+          "kind": "pending",
+          "calendar": "https://btc.calendar.catallaxy.com",
+          "commitment": "6b0bff17d275248860f19c8cb6a9540e6869ddaa9c625eebb70d494f3b210baf82a5f1560e2f79567198a006"
+        },
+        {
+          "kind": "pending",
+          "calendar": "https://bob.btc.calendar.opentimestamps.org",
+          "commitment": "6b0bff17b7a45da1063cdd1555ed223871f55ae94e2270276dd21a6f50b5504478186c57881ff327a19a51e6"
+        },
+        {
+          "kind": "pending",
+          "calendar": "https://alice.btc.calendar.opentimestamps.org",
+          "commitment": "6b0bff15fa4b7972e74d19fd917122fa208d7ee03ede893c4c467afd9b03a65d8f652d6b5527346fdb307b44"
+        }
+      ],
+      "submitted_at": "2026-11-29T19:31:51+09:00"
+    },
+    {
+      "name": "ips-v0.1",
+      "file": "meta/ips/ips-v0.1.json",
+      "ots": "audit/ots/ips-v0.1.json.ots",
+      "digest": "e8aafdce2ae495d5c900d84417d49511a196d945ed0cec469f06c40ad69fbfd9",
+      "status": "pending",
+      "bitcoin_block": null,
+      "calendars": [
+        "https://alice.btc.calendar.opentimestamps.org",
+        "https://bob.btc.calendar.opentimestamps.org",
+        "https://btc.calendar.catallaxy.com"
+      ],
+      "attestations": [
+        {
+          "kind": "pending",
+          "calendar": "https://bob.btc.calendar.opentimestamps.org",
+          "commitment": "6b0bfca92ae90876fc5c5422861ca8b23b61daffc8c682617b0ead5a7ff375c7a9207e18413a699bbfb188f6"
+        },
+        {
+          "kind": "pending",
+          "calendar": "https://alice.btc.calendar.opentimestamps.org",
+          "commitment": "6b0bfca7b24a819f558844b98efbdc85b40326ef583f8c89d3491ca674cfbe91bb1dd7550cb1d1590462bd10"
+        },
+        {
+          "kind": "pending",
+          "calendar": "https://btc.calendar.catallaxy.com",
+          "commitment": "6b0bfca930b4a746788483de2ac2805656063f81b7019029b15edb40d31b2fdd84d9bbe4821900549aa4dfbb"
+        }
+      ],
+      "submitted_at": "2026-11-29T19:21:29+09:00",
+      "archived_note": "v0.1 초안. v1.0 확정 시 해시 그대로 보관."
+    }
+  ],
+  "ledger_change_note": "원장 변경 0건 — 기산 스냅샷이 첫 봉인이다.",
+  "updated_at": "2026-11-29T19:34:49+09:00",
+  "snapshot": "snapshots/2026-11-29.json",
+  "ots": "audit/ots/2026-11-29.json.ots",
+  "status": "pending",
+  "digest": "c31eb2368a33252e8a4554805b8c2d72719e0202d5d4246e7618a2ba7a2660dc",
+  "bitcoin_block": null,
+  "submitted_at": "2026-11-29T19:21:26+09:00",
+  "calendars": [
+    "https://alice.btc.calendar.opentimestamps.org",
+    "https://bob.btc.calendar.opentimestamps.org",
+    "https://btc.calendar.catallaxy.com"
+  ],
+  "attestations": [
+    {
+      "kind": "pending",
+      "calendar": "https://btc.calendar.catallaxy.com",
+      "commitment": "6b0bfca609e7dac3884f516750f700f1b5d4ec5322c8b06135720eb4d5fe5b1817d31e76b3f3d9cb9ffdc869"
+    },
+    {
+      "kind": "pending",
+      "calendar": "https://alice.btc.calendar.opentimestamps.org",
+      "commitment": "6b0bfca3266bd8c816abea49066ca1acc9fcab2082345181b29fd986ba3a5279e041453c732828728d3e3836"
+    },
+    {
+      "kind": "pending",
+      "calendar": "https://bob.btc.calendar.opentimestamps.org",
+      "commitment": "6b0bfca5814c0dc93a58f08f598b93aaace3aecac5e751068d59c9265a58df29f8e58420e45efa1ecb1dca41"
+    }
+  ],
+  "superseded": [
+    {
+      "digest": "a8b4a58106f4b2881e61dcb7cd9322ecf9b9955e70717c62e6b9e132c9a373b2",
+      "submitted_at": "2026-11-29T18:59:41+09:00",
+      "files": [
+        "audit/ots/superseded/2026-11-29.first-submission.json",
+        "audit/ots/superseded/2026-11-29.first-submission.ots"
+      ],
+      "reason": "스냅샷 메타데이터에 증권사 앱명이 들어 있어, 비트코인 블록 확정 전에 같은 숫자로 다시 봉인했다.",
+      "numbers_changed": false
+    }
+  ],
+  "resubmitted_at": "2026-11-29T19:21:26+09:00"
+}

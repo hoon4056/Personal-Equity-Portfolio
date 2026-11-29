@@ -1,0 +1,38 @@
+{
+  "_doc": "벤치마크 정의. 구성은 IPS에 사전 고정하고, 연 1회(연초)에만 검토한다. 구성 변경 시 변경 전/후 시계열을 함께 남기고 과거 성과를 다시 쓰지 않는다.",
+  "as_of": "2026-11-29",
+  "currency": "KRW",
+  "primary": {
+    "id": "BM_A",
+    "name": "KOSPI200 50% + Nasdaq100 50%",
+    "role": "성과 판정 기준",
+    "components": [
+      {"index": "KOSPI200", "weight_pct": 50, "return_type": "total_return", "currency": "KRW"},
+      {"index": "NASDAQ100", "weight_pct": 50, "return_type": "total_return", "currency": "USD", "converted_to": "KRW", "fx_note": "일별 기준환율로 원화 환산"}
+    ],
+    "rationale": "규칙이 한 줄로 설명된다. 보유가 바뀌어도 기준이 흔들리지 않으며, '개별주를 고르지 않고 지수를 샀다면'이라는 기회비용을 잰다.",
+    "fixed_on": "2026-11-29",
+    "rebalance": "일별 가중 복원(매일 50:50으로 재설정한 것과 같은 방식)"
+  },
+  "secondary": {
+    "id": "BM_S",
+    "name": "KRX 반도체 50% + SOX 50%",
+    "role": "해석용 보조선 — 성과 판정에 쓰지 않는다",
+    "components": [
+      {"index": "KRX 반도체", "weight_pct": 50, "currency": "KRW"},
+      {"index": "PHLX Semiconductor (SOX)", "weight_pct": 50, "currency": "USD", "converted_to": "KRW"}
+    ],
+    "use": "종목선정 추정 = 포트폴리오 수익률 - 섹터 기준선 수익률 (추정치 라벨 필수)"
+  },
+  "hurdle": {
+    "id": "BM_C",
+    "name": "KOSPI200 100%",
+    "role": "리포트에 한 줄 병기하는 허들",
+    "components": [{"index": "KOSPI200", "weight_pct": 100, "currency": "KRW"}]
+  },
+  "series": {
+    "status": "empty",
+    "first_expected_date": "2026-11-30",
+    "note": "기산일(2026-11-29, 일요일)에는 벤치마크 종가가 없다. 첫 거래일 종가부터 일별로 쌓는다."
+  }
+}

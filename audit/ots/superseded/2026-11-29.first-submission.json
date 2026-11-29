@@ -1,0 +1,161 @@
+{
+  "snapshot_id": "snap_2026-11-29",
+  "as_of": "2026-11-29",
+  "valuation": {
+    "price_date": "2026-11-27",
+    "basis": "M-STOCK MY자산 '계좌 평가 금액 상세 (KRX 시세)' 캡처",
+    "market_note": "2026-11-29은 일요일 휴장 — 직전 거래일(11-27) 종가로 평가",
+    "fx": {
+      "pair": "USDKRW",
+      "rate": 1342.7,
+      "source": "broker_screen_base_rate"
+    }
+  },
+  "inception": {
+    "date": "2026-11-29",
+    "nav_index_base": 1000.0
+  },
+  "nav": {
+    "equity_krw": 19076394,
+    "cash_krw": 1338999,
+    "nav_krw": 20415393,
+    "nav_index": 1000.0,
+    "cost_krw": 18465412,
+    "pnl_krw": 610982,
+    "return_pct_preinception": 3.3087915937104464
+  },
+  "accounts": [
+    {
+      "id": "ACCT_MAIN",
+      "label": "종합",
+      "display_no": "종합 *-0",
+      "equity_krw": 16854394,
+      "cash_krw": 241631,
+      "total_krw": 17096025,
+      "cost_krw": 15465412,
+      "pnl_krw": 1388982,
+      "return_pct": 8.981215631371475
+    },
+    {
+      "id": "ACCT_CMA",
+      "label": "CMA",
+      "display_no": "CMA *-1",
+      "equity_krw": 0,
+      "cash_krw": 1000955,
+      "total_krw": 1000955,
+      "cost_krw": 0,
+      "pnl_krw": 0,
+      "return_pct": null
+    },
+    {
+      "id": "ACCT_ISA",
+      "label": "ISA(중개형)",
+      "display_no": "ISA *-2",
+      "equity_krw": 2222000,
+      "cash_krw": 96413,
+      "total_krw": 2318413,
+      "cost_krw": 3000000,
+      "pnl_krw": -778000,
+      "return_pct": -25.933333333333337
+    },
+    {
+      "id": "ACCT_GOLD",
+      "label": "금현물",
+      "display_no": "금현물 *-3",
+      "equity_krw": 0,
+      "cash_krw": 0,
+      "total_krw": 0,
+      "cost_krw": 0,
+      "pnl_krw": 0,
+      "return_pct": null
+    }
+  ],
+  "positions": [
+    {
+      "lot_id": "L1",
+      "account": "ACCT_MAIN",
+      "ticker": "000660",
+      "qty": 3,
+      "avg_price_local": 927333,
+      "currency": "KRW",
+      "cost_krw": 2782000,
+      "price_local": 1111000,
+      "value_krw": 3333000,
+      "pnl_krw": 551000,
+      "return_pct": 19.8058950395399
+    },
+    {
+      "lot_id": "L2",
+      "account": "ACCT_MAIN",
+      "ticker": "005930",
+      "qty": 16,
+      "avg_price_local": 164431,
+      "currency": "KRW",
+      "cost_krw": 2630900,
+      "price_local": 179400,
+      "value_krw": 2870400,
+      "pnl_krw": 239500,
+      "return_pct": 9.1033486639553
+    },
+    {
+      "lot_id": "L3",
+      "account": "ACCT_MAIN",
+      "ticker": "094170",
+      "qty": 203,
+      "avg_price_local": 23599,
+      "currency": "KRW",
+      "cost_krw": 4790650,
+      "price_local": 20800,
+      "value_krw": 4222400,
+      "pnl_krw": -568250,
+      "return_pct": -11.861647166877146
+    },
+    {
+      "lot_id": "L4",
+      "account": "ACCT_MAIN",
+      "ticker": "178320",
+      "qty": 137,
+      "avg_price_local": 24329,
+      "currency": "KRW",
+      "cost_krw": 3333100,
+      "price_local": 33450,
+      "value_krw": 4582650,
+      "pnl_krw": 1249550,
+      "return_pct": 37.48912423869671
+    },
+    {
+      "lot_id": "L5",
+      "account": "ACCT_MAIN",
+      "ticker": "GOOGL",
+      "qty": 5,
+      "avg_price_local": 287.296,
+      "currency": "USD",
+      "cost_krw": 1928762,
+      "price_local": 274.96,
+      "value_krw": 1845944,
+      "pnl_krw": -82818,
+      "return_pct": -4.29384237142789
+    },
+    {
+      "lot_id": "L6",
+      "account": "ACCT_ISA",
+      "ticker": "000660",
+      "qty": 2,
+      "avg_price_local": 1500000,
+      "currency": "KRW",
+      "cost_krw": 3000000,
+      "price_local": 1111000,
+      "value_krw": 2222000,
+      "pnl_krw": -778000,
+      "return_pct": -25.933333333333337
+    }
+  ],
+  "ledger_hashes": {
+    "ledger/cash_flows.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ledger/holdings_inception.jsonl": "42d4754e2460ee4630b49ca9fb6bb19c61dbc0c886f3c9bca8fd9eea4a135d5b",
+    "ledger/prices/2026-11-29.jsonl": "b148595f5834c539704bda790e99c3037eca71ed11cfd432ae5b5affeff4b583",
+    "ledger/transactions.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "prev_hash": null,
+  "hash": "4dfcdfa08f7b556e4e4640132cc7f645b1a76bf2923e240950f26255b0dfd94d"
+}
