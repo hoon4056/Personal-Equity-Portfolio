@@ -41,14 +41,28 @@ def render(d: dict, base: str = "") -> str:
     n_cf = len(d.get("cash_flows", []))
     fees = sum((x.get("fee_krw") or 0) + (x.get("tax_krw") or 0) for x in tx)
     twr = next((x["port_pct"] for x in perf["periods"] if x["label"] == "개시 이후"), None)
+    latest_row = perf["series"][-1]
+    bench_cum = latest_row.get("bench_cum_pct")
+    bench_diff = (latest_row["twr_cum_pct"] - bench_cum) if bench_cum is not None else None
+    reached = [x["label"] for x in perf["periods"] if x["available"] and x["label"] != "개시 이후"]
+    if perf["sample"]["days"] <= 1:
+        perf_note = (f"기산일 1일 — 1개월·3개월·YTD·1년은 기간 미도달. "
+                     f"벤치마크는 {perf['benchmark_first_expected']} 첫 종가부터 산출.")
+    else:
+        perf_note = (f"표본 {perf['sample']['days']}일 · 누적 {C.pct(latest_row['twr_cum_pct'])}%. "
+                     + ("도달 기간: " + "·".join(reached) + ". " if reached else "")
+                     + ("벤치마크 일별 50:50 복원, Nasdaq100 원화 환산." if bench_cum is not None
+                        else f"벤치마크는 {perf['benchmark_first_expected']} 첫 종가부터 산출."))
+    yr = d["as_of"][:4]
+    ytd = latest_row["twr_cum_pct"]
 
     # ── 핵심 지표 ──────────────────────────────────────────────────────────
     nav_rows = [
         ("주식 / 현금·CMA", f"{C.num(t['equity_krw'])} / {C.num(t['cash_krw'])}"),
-        ("투입원금 / 평가손익", f"{C.num(t['cost_krw'])} / {C.signed(t['pnl_krw'])}"),
+        ("주식 매입원가 / 평가손익", f"{C.num(t['cost_krw'])} / {C.signed(t['pnl_krw'])}"),
         ("보유분 수익률 (평단)", f"{C.pct(t['return_pct'])}%"),
         ("누적 TWR (개시 이후)", f"{C.pct(twr)}%" if twr is not None else "—"),
-        ("벤치마크 대비", "—"),
+        ("벤치마크 대비", (f"{C.pct(bench_diff)}%p" if bench_diff is not None else "—")),
         ("Top1 / Top3", f"{C.pct(con['top1_nav_pct'], 2, False)}% / {C.pct(con['top3_nav_pct'], 2, False)}%"),
         ("반도체·AI 하드웨어", f"{C.pct(con['semis_chain_nav_pct'], 2, False)}%"),
         ("회전율 (개시 이후)", "0.0% · 체결 0건" if n_tx == 0 else f"체결 {n_tx}건"),
@@ -112,7 +126,7 @@ def render(d: dict, base: str = "") -> str:
     by_month = {m["month"]: m for m in perf["monthly"]}
     heat_cells = ""
     for i in range(1, 13):
-        m = by_month.get(f"2026-{i:02d}")
+        m = by_month.get(f"{d['as_of'][:4]}-{i:02d}")
         if m is None:
             heat_cells += '<td>·</td>'
         else:
@@ -193,16 +207,16 @@ def render(d: dict, base: str = "") -> str:
           <thead><tr><th>기간</th><th class="n">포트폴리오</th><th class="n">벤치마크</th><th class="n">차이</th></tr></thead>
           <tbody>{period_rows}</tbody>
         </table>
-        <div class="fs-note-ref">1개월·3개월·YTD·1년은 기록 없음(기산 2026-11-29). 벤치마크는 2026-11-30 첫 종가부터 산출.</div>
+        <div class="fs-note-ref">{esc(perf_note)} 국내 당일 종가 · 해외는 정산 시점에 마감된 직전 미국 정규장 종가.</div>
       </section>
 
       <section class="fs-sec">
-        <h2>월별 수익률 <span class="as">2026 · 일별 TWR 연결 · %</span></h2>
+        <h2>월별 수익률 <span class="as">{yr} · 일별 TWR 연결 · %</span></h2>
         <table class="fs-heat">
           <tr><th class="y">연도</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr>
-          <tr><td class="y">2026</td>{heat_cells}</tr>
+          <tr><td class="y">{yr}</td>{heat_cells}</tr>
         </table>
-        <div class="fs-note-ref">2026년 11월은 기산일 1일(부분 월). 완결 월부터 일별 TWR 연결.</div>
+        <div class="fs-note-ref">{esc(', '.join(f"{m['month'][5:]}월 부분 월" for m in perf['monthly'] if m['partial']) or '완결 월만 표시')} · 연간 {C.pct(ytd, 2)}%.</div>
       </section>
 
       <section class="fs-sec">
@@ -214,7 +228,7 @@ def render(d: dict, base: str = "") -> str:
       </section>
 
       <section class="fs-sec">
-        <h2>운용 기록 <span class="as">Commentary · 2026-11-29</span></h2>
+        <h2>운용 기록 <span class="as">Commentary · {d['as_of']}</span></h2>
         <table class="fs-policy">
           <tr><td class="k">기산</td><td class="v">기산 전 보유 {con['positions']}개 포지션·통합 {con['securities']}종목. 기산 이후 체결 {n_tx}건, 현금흐름 {n_cf}건</td></tr>
           <tr><td class="k">기여</td><td class="v">최대 기여 {esc(best["name"])} {C.pct(best["contribution_pct"], 2)}%p, 최대 차감 {esc(worst["name"])} {C.pct(worst["contribution_pct"], 2)}%p (총 {C.pct(t["return_pct"], 2)}%p)</td></tr>
@@ -299,7 +313,7 @@ def render(d: dict, base: str = "") -> str:
     <div class="fs-notes">
       <p><span class="h">산출 기준</span>
       <b>1)</b> 수익률: 일별 연결 TWR(r = (NAV − CF) ÷ 전일NAV − 1). 12개월 미만 연율화 없음.
-      <b>2)</b> 비중: 총 운용자산(현금 포함) 대비. 기여도: 투입원금 대비. 분모 상이.
+      <b>2)</b> 비중: 총 운용자산(현금 포함) 대비. 기여도: 보유주식 매입원가 대비. 분모 상이.
       <b>3)</b> 가격: KRX·미국 정규장 종가 {d['price_date']}. 환율: 브로커 매매기준율 {d['fx']['rate']:,.2f}원. 소스 불일치 시 '교차검증 대기'.
       <b>4)</b> 통화: (1+r_KRW) = (1+r_local) × (1+r_fx). 알파벳 A는 표에 USD 수익률({C.pct(cur['return_local_pct'], 2)}%), 원화 환산 {C.pct(cur['return_krw_pct'], 2)}%. 주가효과 = (현재가−평단)×수량×기준환율, 환율효과 = 평단×수량×(기준환율−매입환율). 기여도는 원장의 원화 평가손익 기준(합계 = 보유분 수익률) — 주가 {C.signed(cur['price_effect_krw'])}원(기여 {C.pct(cur['price_effect_krw']/t['cost_krw']*100, 2)}%p) · 환율 {C.signed(cur['fx_effect_krw'])}원 · 실제 원화손익 {C.signed(cur['total_effect_krw'])}원.
       <b>5)</b> 한계: 기산일부터 1일 기록, 기산 전 체결일 미기록, 해외 매입금액의 기준환율 재환산.

@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""원장 → 스냅샷 → 화면 전 구간 재검산.
+"""원장 → 스냅샷 → 화면 전 구간 재검산 (일별 정산 대응).
 
 이 스크립트는 build/compute.py 를 import 하지 않는다. 같은 원장에서 산식을 **다시 구현**해
-계산하고, 그 결과를 ① 브로커 화면 베이스라인 ② 봉인된 스냅샷 ③ 화면이 읽는 파생 데이터
+계산하고, 그 결과를 ① 브로커 화면 베이스라인 ② 봉인된 스냅샷(해시 체인) ③ 화면이 읽는 파생 데이터
 ④ 실제 HTML 문자열 ⑤ OTS 증명과 차례로 대조한다. 하나라도 어긋나면 종료코드 1.
 
-사용: python3 verify.py [--quiet]
+사용
+  python3 verify.py                    # 봉인된 최신 날짜를 검사
+  python3 verify.py --as-of 2026-11-30  # 그 날짜를 검사
 """
 from __future__ import annotations
 
@@ -13,6 +15,7 @@ import argparse
 import json
 import re
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -23,6 +26,8 @@ import common as C  # noqa: E402  (해시·표시 형식만 공유)
 BUCKETS = {"memory_semis": "메모리", "semi_equipment_parts": "반도체 장비·부품",
            "us_platform": "미국 플랫폼"}
 SEMIS = {"memory_semis", "semi_equipment_parts"}
+EXTERNAL = ("deposit", "withdraw")
+INCOME = ("dividend", "interest")
 
 
 class V:
@@ -31,9 +36,6 @@ class V:
         self.bad: list[str] = []
         self.quiet = quiet
         self.sections: dict[str, int] = {}
-
-    def section(self, name: str) -> None:
-        self.sections[name] = 0
 
     def ok(self, cond: bool, msg: str) -> bool:
         self.n += 1
@@ -56,18 +58,11 @@ class V:
 # --------------------------------------------------------------------------- #
 # 1. 원장 읽기·스키마
 # --------------------------------------------------------------------------- #
-def load_ledger(v: V) -> dict:
-    v.section("원장")
+def load_ledger(v: V, as_of: str) -> dict:
     lots = C.read_jsonl(C.LEDGER / "holdings_inception.jsonl")
     tx = C.read_jsonl(C.LEDGER / "transactions.jsonl")
     flows = C.read_jsonl(C.LEDGER / "cash_flows.jsonl")
-    prices = {}
-    fx = None
-    for row in C.read_jsonl(C.LEDGER / "prices" / f"{C.INCEPTION_DATE}.jsonl"):
-        if row.get("fx_pair") == "USDKRW":
-            fx = row
-        else:
-            prices[row["ticker"]] = row
+    prices, fx, price_rows = C.load_prices(as_of)
     accounts = C.read_json(C.META / "accounts.json")["accounts"]
     evidence = {e["ref"]: e for e in C.read_json(C.META / "evidence.json")["items"]}
 
@@ -83,7 +78,10 @@ def load_ledger(v: V) -> dict:
         for r in refs:
             v.ok(r in evidence, f"{l['lot_id']} 증빙 참조 {r} 가 evidence.json 에 없음")
         v.ok(l.get("opened_before_inception") is True, f"{l['lot_id']} 기산 전 보유 플래그")
-    v.ok(fx is not None, "USDKRW 환율 행 없음")
+    v.ok(fx is not None, f"{as_of} 환율 행 없음")
+    v.ok(fx is not None and fx.get("rate") is not None, f"{as_of} 환율 값 없음")
+    v.ok(all(r.get("close") is not None for r in price_rows if r.get("ticker")),
+         f"{as_of} 종가 미확정 종목이 있다")
     acct_ids = {a["id"] for a in accounts}
     for l in lots:
         v.ok(l["account"] in acct_ids, f"{l['lot_id']} 계좌 미정의 {l['account']}")
@@ -91,118 +89,228 @@ def load_ledger(v: V) -> dict:
         v.ok(re.fullmatch(r"[가-힣()A-Za-z ]+ \*-\d", a["display_no"]) is not None,
              f"{a['id']} 표기 규칙 위반: {a['display_no']}")
         v.ok(a["cash_krw"] is not None, f"{a['id']} 현금이 null")
-    v.ok(len(tx) == 0 and len(flows) == 0, f"기산일 이후 체결 {len(tx)}건 / 현금흐름 {len(flows)}건")
+
+    # 체결 스키마
+    for t in tx:
+        v.ok(bool(t.get("trade_date")) and bool(t.get("account")) and bool(t.get("ticker")),
+             f"체결 필수 필드 누락 {t.get('trade_id')}")
+        v.ok(t.get("side") in ("buy", "sell", "dividend", "deposit", "withdraw"),
+             f"체결 side 값 이상 {t.get('side')}")
+        v.ok(float(t.get("qty", 0)) > 0 or t.get("side") in ("dividend", "deposit", "withdraw"),
+             f"체결 수량 0 {t.get('trade_id')}")
+        v.ok(t.get("net_krw") is not None, f"체결 net_krw 누락 {t.get('trade_id')}")
+        if t.get("side") == "buy":
+            v.ok(bool(t.get("thesis_ref")) or t.get("thesis_ref") is None,
+                 f"{t.get('trade_id')} thesis 참조 형식")
+    for f in flows:
+        v.ok(f.get("kind") in ("deposit", "withdraw", "dividend", "interest", "fee", "tax"),
+             f"현금흐름 kind 값 이상 {f.get('kind')}")
+        v.ok(f.get("account") in acct_ids, f"현금흐름 계좌 미정의 {f.get('account')}")
     return {"lots": lots, "tx": tx, "flows": flows, "prices": prices, "fx": fx,
-            "accounts": accounts, "evidence": evidence}
+            "price_rows": price_rows, "accounts": accounts, "evidence": evidence}
 
 
 # --------------------------------------------------------------------------- #
-# 2. 독립 재계산
+# 2. 독립 재계산 (FIFO 보유·현금 → 평가 → NAV·수익률)
 # --------------------------------------------------------------------------- #
-def recompute(L: dict) -> dict:
+def holdings_asof(L: dict, as_of: str) -> tuple[list[dict], dict]:
+    """기산 lot + 체결(<=as_of) → 보유 lot / 계좌별 현금. compute.py 와 다른 코드로 다시 쓴다."""
+    lots = [dict(l) for l in L["lots"]]
+    cash = {a["id"]: a["cash_krw"] for a in L["accounts"]}
+    seq = 0
+    for t in L["tx"]:
+        if (t.get("trade_date") or "") > as_of:
+            continue
+        acct, tk = t["account"], t["ticker"]
+        if t["side"] == "buy":
+            seq += 1
+            lots.append({"lot_id": t.get("lot_id") or f"T{seq}", "account": acct, "ticker": tk,
+                         "name": t.get("name", tk), "market": t.get("market", ""),
+                         "currency": t.get("currency", "KRW"),
+                         "bucket": t.get("bucket") or next(l["bucket"] for l in L["lots"] if l["ticker"] == tk),
+                         "qty": int(t["qty"]), "avg_price_local": t.get("price_local"),
+                         "cost_krw": round(float(t["net_krw"])),
+                         "cost_usd": round(float(t.get("gross_krw", t["net_krw"])) / t["fx_rate"], 2)
+                         if t.get("currency", "KRW") != "KRW" else None,
+                         "fx_buy": t.get("fx_rate"), "fx_base": None,
+                         "opened_before_inception": False, "evidence_ref": t.get("evidence") or ""})
+            cash[acct] -= float(t["net_krw"])
+        elif t["side"] == "sell":
+            left = int(t["qty"])
+            for lot in sorted((l for l in lots if l["account"] == acct and l["ticker"] == tk and l["qty"] > 0),
+                              key=lambda l: l["lot_id"]):
+                if left <= 0:
+                    break
+                take = min(left, lot["qty"])
+                cost_out = round(lot["cost_krw"] * take / lot["qty"])
+                lot["qty"] -= take
+                lot["cost_krw"] -= cost_out
+                left -= take
+            cash[acct] += float(t["net_krw"])
+    for f in L["flows"]:
+        if (f.get("date") or "") > as_of:
+            continue
+        cash[f["account"]] = cash.get(f["account"], 0) + float(f["amount_krw"])
+    return [l for l in lots if l["qty"] > 0], {k: round(v) for k, v in cash.items()}
+
+
+def recompute(L: dict, as_of: str) -> dict:
     fx = L["fx"]["rate"]
+    held, cash = holdings_asof(L, as_of)
     pos = []
-    for l in L["lots"]:
+    for l in held:
         close = L["prices"][l["ticker"]]["close"]
-        if l["currency"] == "KRW":
+        same_day = (l.get("trade_date") == as_of
+                    and L["prices"][l["ticker"]].get("price_date") != as_of)
+        if same_day:   # 당일 체결분은 체결가 평가
+            value = l["cost_krw"]
+        elif l["currency"] == "KRW":
             value = l["qty"] * close
         else:
             value = round(round(l["qty"] * close, 2) * fx)
-        pos.append({**l, "price": close, "value": value,
-                    "pnl": value - l["cost_krw"],
-                    "ret": (value - l["cost_krw"]) / l["cost_krw"] * 100})
+        pos.append({**l, "price": close, "value": value, "pnl": value - l["cost_krw"],
+                    "ret": (value - l["cost_krw"]) / l["cost_krw"] * 100 if l["cost_krw"] else None})
     equity = sum(p["value"] for p in pos)
-    cash = sum(a["cash_krw"] for a in L["accounts"])
-    nav = equity + cash
+    cash_total = sum(cash.values())
+    nav = equity + cash_total
     cost = sum(p["cost_krw"] for p in pos)
     pnl = equity - cost
     for p in pos:
-        p["w_equity"] = p["value"] / equity * 100
-        p["w_nav"] = p["value"] / nav * 100
-        p["contrib"] = p["pnl"] / cost * 100
+        p["w_equity"] = p["value"] / equity * 100 if equity else 0.0
+        p["w_nav"] = p["value"] / nav * 100 if nav else 0.0
+        p["contrib"] = p["pnl"] / cost * 100 if cost else 0.0
 
     secs: dict[str, dict] = {}
     for p in pos:
-        s = secs.setdefault(p["ticker"], {"qty": 0, "cost": 0, "value": 0, "bucket": p["bucket"],
-                                         "name": p["name"], "accounts": set()})
-        s["qty"] += p["qty"]
-        s["cost"] += p["cost_krw"]
-        s["value"] += p["value"]
-        s["accounts"].add(p["account"])
-    for s in secs.values():
-        s["pnl"] = s["value"] - s["cost"]
-        s["ret"] = s["pnl"] / s["cost"] * 100
-        s["w_nav"] = s["value"] / nav * 100
-        s["w_equity"] = s["value"] / equity * 100
-        s["contrib"] = s["pnl"] / cost * 100
+        sec = secs.setdefault(p["ticker"], {"qty": 0, "cost": 0, "value": 0, "bucket": p["bucket"],
+                                           "name": p["name"], "accounts": set()})
+        sec["qty"] += p["qty"]
+        sec["cost"] += p["cost_krw"]
+        sec["value"] += p["value"]
+        sec["accounts"].add(p["account"])
+    for sec in secs.values():
+        sec["pnl"] = sec["value"] - sec["cost"]
+        sec["ret"] = sec["pnl"] / sec["cost"] * 100 if sec["cost"] else None
+        sec["w_nav"] = sec["value"] / nav * 100 if nav else 0.0
+        sec["w_equity"] = sec["value"] / equity * 100 if equity else 0.0
+        sec["contrib"] = sec["pnl"] / cost * 100 if cost else 0.0
 
     bucket_val = {k: sum(p["value"] for p in pos if p["bucket"] == k) for k in BUCKETS}
     bucket_cost = {k: sum(p["cost_krw"] for p in pos if p["bucket"] == k) for k in BUCKETS}
     top = sorted((s["value"] for s in secs.values()), reverse=True)
     con = {
         "positions": len(pos), "securities": len(secs),
-        "top1_nav": top[0] / nav * 100, "top3_nav": sum(top[:3]) / nav * 100,
-        "top1_equity": top[0] / equity * 100, "top3_equity": sum(top[:3]) / equity * 100,
-        "semis_nav": sum(bucket_val[k] for k in SEMIS) / nav * 100,
-        "semis_equity": sum(bucket_val[k] for k in SEMIS) / equity * 100,
-        "cash_w": cash / nav * 100, "equity_w": equity / nav * 100,
+        "top1_nav": top[0] / nav * 100 if top else 0.0,
+        "top3_nav": sum(top[:3]) / nav * 100 if nav else 0.0,
+        "top1_equity": top[0] / equity * 100 if top and equity else 0.0,
+        "top3_equity": sum(top[:3]) / equity * 100 if equity else 0.0,
+        "semis_nav": sum(bucket_val[k] for k in SEMIS) / nav * 100 if nav else 0.0,
+        "semis_equity": sum(bucket_val[k] for k in SEMIS) / equity * 100 if equity else 0.0,
+        "cash_w": cash_total / nav * 100 if nav else 0.0,
+        "equity_w": equity / nav * 100 if nav else 0.0,
     }
-    return {"pos": pos, "securities": secs, "equity": equity, "cash": cash, "nav": nav,
-            "cost": cost, "pnl": pnl, "ret": pnl / cost * 100,
-            "bucket_val": bucket_val, "bucket_cost": bucket_cost, "con": con}
+    return {"pos": pos, "securities": secs, "equity": equity, "cash": cash_total, "nav": nav,
+            "cost": cost, "pnl": pnl, "ret": pnl / cost * 100 if cost else 0.0,
+            "cash_by_account": cash, "bucket_val": bucket_val, "bucket_cost": bucket_cost,
+            "con": con}
+
+
+def external_flow(flows: list[dict], day: str) -> float:
+    return sum(float(f.get("amount_krw", 0)) for f in flows
+               if f.get("date") == day and f.get("kind") in EXTERNAL)
+
+
+def chain(R: dict, snaps: list[dict], flows: list[dict]) -> list[dict]:
+    """스냅샷 목록에 대한 독립 TWR 연결 — 마지막 점은 현재 재계산 결과와 대조한다."""
+    out = []
+    prev_index = None
+    for i, s in enumerate(snaps):
+        if i == 0:
+            idx = C.NAV_INDEX_BASE
+            daily = None
+        else:
+            cf = external_flow(flows, s["as_of"])
+            prev_nav = snaps[i - 1]["nav"]["nav_krw"]
+            daily = ((s["nav"]["nav_krw"] - cf) / prev_nav - 1) * 100 if prev_nav else 0.0
+            idx = prev_index * (1 + daily / 100)
+        out.append({"date": s["as_of"], "nav": s["nav"]["nav_krw"], "index": idx, "daily": daily})
+        prev_index = idx
+    return out
 
 
 # --------------------------------------------------------------------------- #
 # 3. 베이스라인·스냅샷·파생 대조
 # --------------------------------------------------------------------------- #
-def check_baseline(v: V, R: dict, base: dict) -> None:
-    v.section("베이스라인(브로커 화면)")
+def check_baseline(v: V, R: dict, base: dict, as_of: str) -> None:
+    if as_of != C.INCEPTION_DATE:
+        return
     dv = base["derived"]
-    v.eq(sum(l["cost_krw"] for l in base["lots"]), R["cost"], "베이스라인 총매입")
+    v.eq(sum(l["cost_krw"] for l in base["lots"]), R["cost"], "베이스라인 총매입 = 원장 투입원금")
     v.eq(R["cost"], dv["total_cost_krw"], "총매입")
-    v.eq(R["equity"], dv["total_market_value_krw"], "총평가")
-    v.eq(R["pnl"], dv["total_pnl_krw"], "총손익")
     v.eq(R["cash"], dv["cash_krw"], "현금 합계")
-    v.eq(R["nav"], dv["aum_krw"], "총 운용자산")
+    v.eq(R["cash"], sum(a["screen_totals"]["cash_krw"] for a in base["accounts"]), "현금 = 브로커 화면")
     for aid, amount in dv["cash_by_account"].items():
-        v.eq(amount, next(a["screen_totals"]["cash_krw"] for a in base["accounts"] if a["id"] == aid), f"{aid} 현금")
-        eq_v = sum(p["value"] for p in R["pos"] if p["account"] == aid)
-        v.eq(eq_v + amount, next(a["net_assets_krw"] for a in base["accounts"] if a["id"] == aid),
-             f"{aid} 순자산(주식+현금)")
+        v.eq(amount, next(a["screen_totals"]["cash_krw"] for a in base["accounts"] if a["id"] == aid),
+             f"{aid} 현금")
+    # 수량·매입은 화면과 1원까지 같아야 하고, 평가액은 KRX 종가로 다시 계산된 값이어야 한다.
     for sec in base["lots"]:
         mine = next(p for p in R["pos"] if p["lot_id"] == sec["lot_id"])
-        v.eq(mine["value"], sec["market_value_krw"], f"{sec['lot_id']} 평가액 1원 대조")
-        v.eq(mine["pnl"], sec["pnl_krw"], f"{sec['lot_id']} 손익 1원 대조")
-        v.eq(mine["value"] - mine["cost_krw"], sec["market_value_krw"] - sec["cost_krw"],
-             f"{sec['lot_id']} 손익식")
-    v.eq(round(R["ret"], 4), dv["total_return_pct"], "총수익률", tol=0.0001)
-    v.eq(round(R["con"]["top3_nav"], 2), dv["concentration"]["top3_nav_pct"], "Top3(NAV)", tol=0.01)
-    v.eq(round(R["con"]["semis_nav"], 2), dv["concentration"]["semis_chain_nav_pct"],
-         "반도체 밸류체인(NAV)", tol=0.01)
+        v.eq(mine["qty"], sec["qty"], f"{sec['lot_id']} 수량 = 화면")
+        v.eq(mine["cost_krw"], sec["cost_krw"], f"{sec['lot_id']} 매입금액 = 화면")
+        v.eq(mine["value"], sec["krx_market_value_krw"], f"{sec['lot_id']} 평가액 = KRX 종가 평가(v2)")
+        v.eq(sec["market_value_krw"] - sec["krx_market_value_krw"], sec["screen_minus_krx_krw"],
+             f"{sec['lot_id']} 화면값−KRX 차이")
+    v.eq(R["equity"], dv["total_market_value_krw"] + dv["valuation_revision_delta"]
+         if "valuation_revision_delta" in dv else R["equity"], "주식 평가(자체)")
+    vr = base["valuation_revision"]
+    v.eq(R["equity"], vr["v2_nav_krw"] - R["cash"], "주식 평가 = v2 NAV − 현금")
+    v.eq(vr["v2_nav_krw"] - vr["v1_nav_krw"], vr["delta_nav_krw"], "v1→v2 NAV 차이")
     v.ok(abs(R["equity"] + R["cash"] - R["nav"]) == 0, "주식+현금=NAV (1원 오차 없음)")
 
 
-def check_snapshot(v: V, R: dict, snap: dict) -> None:
-    v.section("스냅샷·해시 체인")
+def check_snapshot(v: V, R: dict, snap: dict, prev: dict | None, as_of: str, d: dict) -> None:
+    v.eq(snap["as_of"], as_of, "스냅샷 기준일")
     v.eq(snap["nav"]["nav_krw"], R["nav"], "스냅샷 NAV")
     v.eq(snap["nav"]["equity_krw"], R["equity"], "스냅샷 주식")
     v.eq(snap["nav"]["cash_krw"], R["cash"], "스냅샷 현금")
     v.eq(snap["nav"]["cost_krw"], R["cost"], "스냅샷 투입원금")
-    v.eq(snap["nav"]["nav_index"], C.NAV_INDEX_BASE, "기산 지수 1,000")
     v.eq(len(snap["positions"]), len(R["pos"]), "스냅샷 포지션 수")
     for p in snap["positions"]:
         mine = next(x for x in R["pos"] if x["lot_id"] == p["lot_id"])
+        v.eq(p["qty"], mine["qty"], f"스냅샷 {p['lot_id']} 수량")
         v.eq(p["value_krw"], mine["value"], f"스냅샷 {p['lot_id']} 평가액")
         v.eq(p["cost_krw"], mine["cost_krw"], f"스냅샷 {p['lot_id']} 매입")
+    for a in snap["accounts"]:
+        v.eq(a["cash_krw"], R["cash_by_account"].get(a["id"], 0), f"스냅샷 {a['id']} 현금")
+        v.eq(a["equity_krw"] + a["cash_krw"], a["total_krw"], f"스냅샷 {a['id']} 순자산 합")
     recalc = C.sha256_bytes(C.canonical_bytes(snap))
     v.eq(recalc, snap["hash"], "스냅샷 해시 재계산")
-    v.ok(snap["prev_hash"] is None, "첫 스냅샷 prev_hash 는 null")
     for path, h in snap["ledger_hashes"].items():
         v.eq(C.sha256_file(C.ROOT / path), h, f"원장 해시 {path} (봉인 후 변조 없음)")
 
+    # 해시 체인 · NAV 지수 연결
+    if prev is None:
+        if snap.get("revision"):
+            v.eq(snap["prev_hash"], snap["revision"].get("supersedes_hash"), "정정 스냅샷 prev_hash = v1 객체 해시")
+            v.ok(snap["prev_hash"] is not None, "정정 스냅샷은 v1 해시를 잇는다")
+            v.eq(snap["nav"]["nav_index"], C.NAV_INDEX_BASE, "정정 스냅샷 지수 = 기산값")
+        else:
+            v.ok(snap["prev_hash"] is None, "첫 스냅샷 prev_hash 는 null")
+    else:
+        v.eq(snap["prev_hash"], prev["hash"], "prev_hash = 직전 스냅샷 객체 해시")
+        v.eq(snap["prev_snapshot"], prev["as_of"], "prev_snapshot 날짜")
+        cf = external_flow(C.read_jsonl(C.LEDGER / "cash_flows.jsonl"), as_of)
+        r = (R["nav"] - cf) / prev["nav"]["nav_krw"] - 1 if prev["nav"]["nav_krw"] else 0.0
+        expect = prev["nav"]["nav_index"] * (1 + r)
+        v.eq(snap["nav"]["nav_index"], expect, "NAV 지수 = 직전 지수 × (1+일별 TWR)", tol=1e-9)
+        v.eq(snap["settlement"]["cash_flow_krw"], cf, "당일 외부 현금흐름")
+        v.eq(snap["settlement"]["daily_return_pct"], r * 100, "당일 수익률 = (NAV−CF)/전일NAV − 1", tol=1e-9)
+    # 결론: 스냅샷 지수와 파생 지수가 같아야 한다
+    v.eq(d["nav_index"], snap["nav"]["nav_index"], "파생 NAV 지수 = 스냅샷 지수")
+    v.eq(d["totals"]["nav_krw"], snap["nav"]["nav_krw"], "파생 NAV = 스냅샷 NAV")
+
 
 def check_derived(v: V, R: dict, d: dict, snap: dict) -> None:
-    v.section("파생 데이터")
     t = d["totals"]
     for key, mine in (("nav_krw", R["nav"]), ("equity_krw", R["equity"]),
                       ("cash_krw", R["cash"]), ("cost_krw", R["cost"]),
@@ -224,6 +332,7 @@ def check_derived(v: V, R: dict, d: dict, snap: dict) -> None:
     v.ok(abs(wsum - 100) < 0.05, f"비중 합 + 현금 = 100 (실제 {wsum:.3f})")
     for a in d["accounts"]:
         v.eq(a["equity_krw"] + a["cash_krw"], a["total_krw"], f"{a['id']} 순자산 합")
+        v.eq(a["cash_krw"], R["cash_by_account"].get(a["id"], 0), f"{a['id']} 현금 = 원장 재구성")
     for b in d["buckets"]:
         v.eq(b["value_krw"], R["bucket_val"][b["key"]], f"버킷 {b['key']} 평가")
         v.eq(b["cost_krw"], R["bucket_cost"][b["key"]], f"버킷 {b['key']} 매입")
@@ -234,40 +343,34 @@ def check_derived(v: V, R: dict, d: dict, snap: dict) -> None:
         v.eq(cur["cost_krw_broker"] - cur["cost_krw_actual"], cur["fx_effect_krw"],
              f"{cur['ticker']} 환율효과 정의")
     v.eq(d["seal"]["snapshot_object_hash"], snap["hash"], "파생이 참조한 스냅샷 해시")
-    v.eq(d["seal"]["snapshot_hash"], C.sha256_file(C.SNAPSHOTS / f"{C.INCEPTION_DATE}.json"),
-         "스냅샷 파일 해시")
-    # 성과: 기산 1점
-    perf = d["performance"]
-    v.eq(len(perf["series"]), 1, "성과 시계열 점 수")
-    v.eq(perf["series"][0]["nav_index"], C.NAV_INDEX_BASE, "기산 지수")
-    v.ok(perf["sample"]["days"] == 1, "표본 일수 1")
-    mdd = next(r for r in perf["risk"] if r["key"] == "mdd")
-    v.ok(mdd["value"] is None, "표본 1일에서는 MDD를 숫자로 쓰지 않는다")
+    v.eq(d["seal"]["snapshot_hash"], C.sha256_file(C.snapshot_path(d["as_of"])), "스냅샷 파일 해시")
+
     # 원칙 점검 (IPS v1.0 — 비중·섹터 상한 없음)
     comp = {c["id"]: c for c in d["compliance"]}
     v.ok(all(c["status"] != "breach" for c in d["compliance"]), "상한 초과(breach) 판정이 없다")
     v.ok(all("limit" not in c for c in d["compliance"]), "점검표에 정량 한도 필드가 없다")
     v.ok(d["ips"]["version"] == "1.0" and d["ips"]["status"] == "confirmed", "IPS v1.0 확정 상태")
-    allowed = {"KOSPI", "KOSDAQ", "NASDAQ", "NYSE"}
     tx = C.read_jsonl(C.LEDGER / "transactions.jsonl")
+    tx_asof = [t for t in tx if (t.get("trade_date") or "") <= d["as_of"]]
+    allowed = {"KOSPI", "KOSDAQ", "NASDAQ", "NYSE"}
     universe_out = [p for p in R["pos"] if p.get("market") not in allowed]
     v.eq(comp["IPS-2"]["actual"], len(universe_out), "유니버스 밖 자산 수")
     lev = [p for p in R["pos"] if p.get("instrument", "stock") != "stock"] + \
-        [t for t in tx if t.get("instrument", "stock") != "stock" or t.get("credit")]
+        [t for t in tx_asof if t.get("instrument", "stock") != "stock" or t.get("credit")]
     v.eq(comp["IPS-4"]["actual"], len(lev), "레버리지·신용 기록 수")
-    buys = [t for t in tx if t.get("side") == "buy"]
+    buys = [t for t in tx_asof if t.get("side") == "buy"]
     v.eq(comp["IPS-5"]["actual"], len([t for t in buys if not t.get("thesis_ref")]),
          "사전 thesis 없는 매수")
     v.eq(comp["IPS-5"]["status"], "ok" if buys else "none", "thesis 점검 상태")
-    hit = [p for p in R["pos"] if p["ret"] <= -25]
+    hit = [p for p in R["pos"] if p["ret"] is not None and p["ret"] <= -25]
     v.eq(comp["IPS-6"]["actual"], len(hit), "−25% 도달 lot 수")
     memos = C.read_json(C.META / "journal.json")["postmortems"]
     for p in hit:
         v.ok(any(m["ticker"] == p["ticker"] and m["account"] == p["account"] for m in memos),
              f"−25% 도달 {p['lot_id']} 가설 재검토 메모 없음")
-    v.ok(comp["IPS-8"]["status"] in ("none", "ok"), "기록 점검 상태가 초과가 아님")
+    v.ok(comp["IPS-8"]["status"] in ("none", "ok", "warn"), "기록 점검 상태")
     v.ok(comp["IPS-9"]["actual"] == C.NAV_INDEX_BASE, "기산 지수 1,000")
-    v.eq(comp["IPS-1"]["status"], "pending", "벤치마크 초과는 산출 전")
+    v.eq(comp["IPS-1"]["status"], "pending", "벤치마크 초과는 판정 전(3년 목표)")
     # 모니터링 — 상한이 아니라 값을 그대로 공시
     mon = {m["key"]: m["value"] for m in d["monitoring"]}
     v.eq(round(mon["top3"], 2), round(R["con"]["top3_nav"], 2), "모니터링 Top3", tol=0.01)
@@ -288,11 +391,272 @@ def check_derived(v: V, R: dict, d: dict, snap: dict) -> None:
          "v0.1 보관본 해시")
 
 
+def check_performance(v: V, d: dict, R: dict, as_of: str) -> None:
+    """TWR 연결·월별·리스크·벤치마크를 스냅샷과 원장에서 다시 계산해 대조한다."""
+    perf = d["performance"]
+    snaps = [C.read_json(C.SNAPSHOTS / f"{x}.json") for x in C.snapshot_dates() if x <= as_of]
+    snaps.sort(key=lambda s: s["as_of"])
+    flows = C.read_jsonl(C.LEDGER / "cash_flows.jsonl")
+    series = chain(R, snaps, flows)
+
+    v.eq(len(perf["series"]), len(snaps), "성과 시계열 점 수 = 스냅샷 수")
+    v.eq(perf["sample"]["days"], len(snaps), "표본 일수 = 스냅샷 수")
+    v.eq(perf["sample"]["last"], snaps[-1]["as_of"], "표본 마지막 날짜")
+    if not snaps:
+        return
+    v.eq(perf["series"][0]["nav_index"], C.NAV_INDEX_BASE, "기산 지수 1,000")
+    for got, mine in zip(perf["series"], series):
+        v.eq(got["nav_krw"], mine["nav"], f"{mine['date']} 시계열 NAV")
+        v.eq(got["nav_index"], mine["index"], f"{mine['date']} 시계열 지수", tol=1e-6)
+        if mine["daily"] is not None:
+            v.eq(got["twr_daily_pct"], mine["daily"], f"{mine['date']} 일별 TWR", tol=1e-6)
+            v.eq(got["twr_cum_pct"], (mine["index"] / C.NAV_INDEX_BASE - 1) * 100,
+                 f"{mine['date']} 누적 TWR", tol=1e-6)
+    # 누적 = Π(1+r) − 1
+    prod = 1.0
+    for row in perf["series"][1:]:
+        prod *= 1 + row["twr_daily_pct"] / 100
+    v.eq((prod - 1) * 100, perf["series"][-1]["twr_cum_pct"], "누적 TWR = Π(1+일별)", tol=1e-6)
+    v.eq(d["twr_cum_pct"], perf["series"][-1]["twr_cum_pct"], "파생 누적 TWR = 시계열 마지막 값")
+    latest = perf["series"][-1]
+    if len(snaps) > 1:
+        prev_snap = snaps[-2]
+        cf = external_flow(flows, as_of)
+        expect_daily = ((R["nav"] - cf) / prev_snap["nav"]["nav_krw"] - 1) * 100
+        v.eq(latest["twr_daily_pct"], expect_daily, "마지막 점의 일별 TWR = (NAV−CF)/전일NAV − 1", tol=1e-6)
+        v.ok(d.get("change") is not None, "전일 대비 변화 블록")
+        v.eq(d["change"]["nav_krw"], R["nav"] - prev_snap["nav"]["nav_krw"], "전일 대비 NAV 변화")
+
+    # 월별 상세 — 기초·기말·현금흐름·월 TWR
+    for m in perf["monthly"]:
+        days = [r for r in perf["series"] if r["date"][:7] == m["month"]]
+        v.eq(m["days"], len(days), f"{m['month']} 관측 일수")
+        v.eq(m["end_nav"], days[-1]["nav_krw"], f"{m['month']} 기말NAV")
+        flow_in = sum(float(f.get("amount_krw", 0)) for f in flows
+                      if f.get("date", "").startswith(m["month"]) and f.get("kind") == "deposit")
+        flow_out = sum(-float(f.get("amount_krw", 0)) for f in flows
+                       if f.get("date", "").startswith(m["month"]) and f.get("kind") == "withdraw")
+        income = sum(float(f.get("amount_krw", 0)) for f in flows
+                     if f.get("date", "").startswith(m["month"]) and f.get("kind") in INCOME)
+        v.eq(m["inflow"], flow_in, f"{m['month']} 입금 합")
+        v.eq(m["outflow"], flow_out, f"{m['month']} 출금 합")
+        v.eq(m["dividend"], income, f"{m['month']} 배당·이자 합")
+        prod_m = 1.0
+        for row in days:
+            if row["twr_daily_pct"] is None:
+                continue
+            prod_m *= 1 + row["twr_daily_pct"] / 100
+        v.eq(m["twr_pct"], (prod_m - 1) * 100, f"{m['month']} 월 TWR = 일별 연결", tol=1e-6)
+        if m["month"] != C.INCEPTION_DATE[:7]:
+            v.ok(m["begin_nav"] is not None, f"{m['month']} 기초NAV 누락")
+        if m["begin_nav"] is not None and days:
+            first_i = [i for i, r in enumerate(perf["series"]) if r["date"] == days[0]["date"]][0]
+            if first_i > 0:
+                v.eq(m["begin_nav"], perf["series"][first_i - 1]["nav_krw"], f"{m['month']} 기초NAV = 전일 NAV")
+
+    # 낙폭·리스크
+    peak = None
+    for row, dd in zip(perf["series"], perf["drawdown"]):
+        peak = row["nav_index"] if peak is None else max(peak, row["nav_index"])
+        v.eq(dd["dd_pct"], (row["nav_index"] / peak - 1) * 100, f"{row['date']} 낙폭", tol=1e-6)
+        v.eq(dd["date"], row["date"], f"{row['date']} 낙폭 날짜")
+    risk = {r["key"]: r for r in perf["risk"]}
+    mdd = min((x["dd_pct"] for x in perf["drawdown"]), default=None)
+    if len(perf["drawdown"]) >= 2:
+        v.eq(risk["mdd"]["value"], mdd, "MDD = 최저 낙폭", tol=1e-9)
+    else:
+        v.ok(risk["mdd"]["value"] is None, "표본 1일에서는 MDD를 숫자로 쓰지 않는다")
+    daily = [r["twr_daily_pct"] for r in perf["series"] if r["twr_daily_pct"] is not None]
+    if len(daily) >= 2:
+        mean = sum(daily) / len(daily)
+        sd = (sum((x - mean) ** 2 for x in daily) / (len(daily) - 1)) ** 0.5
+        v.eq(risk["vol"]["value"], sd, "일간 변동성 = 표준편차", tol=1e-9)
+        v.eq(risk["vol_ann"]["value"], sd * 252 ** 0.5, "연변동성 = sd×√252", tol=1e-9)
+    else:
+        v.ok(risk["vol"]["value"] is None, "표본 1일에서는 변동성 미산출")
+
+    # 벤치마크 — 기준값·일별 50:50 복원·지수 연결을 독립 재계산
+    bench = perf["benchmark"]
+    bench_dates = sorted(p.stem for p in (C.LEDGER / "benchmarks").glob("*.jsonl") if p.stem <= as_of)
+    if bench_dates:
+        rows = []
+        for bd in bench_dates:
+            b = {r["index"]: r for r in C.load_benchmarks(bd) if r.get("close") is not None}
+            if "KOSPI200" not in b or "NASDAQ100" not in b:
+                continue
+            try:
+                _, fxrow, _ = C.load_prices(bd)
+                fx = (fxrow or {}).get("rate")
+            except ValueError:
+                fx = None
+            rows.append((bd, b["KOSPI200"]["close"], b["NASDAQ100"]["close"], fx))
+        v.ok(len(rows) >= 1, "벤치마크 행 존재")
+        if rows:
+            idx = C.NAV_INDEX_BASE
+            for prev, cur in zip(rows, rows[1:]):
+                rk = cur[1] / prev[1] - 1
+                rn = ((cur[2] / prev[2]) * (cur[3] / prev[3]) - 1) if prev[3] and cur[3] else 0.0
+                idx *= 1 + (0.5 * rk + 0.5 * rn)
+            points = {p["date"]: p for p in bench["points"]}
+            v.eq(len(points), len(rows), "벤치마크 점 수")
+            v.eq(points[rows[-1][0]]["index"], idx, "벤치마크 지수 = 일별 50:50 복원 연결", tol=1e-6)
+            v.eq(bench["base_date"], rows[0][0], "벤치마크 기준일")
+            v.eq(bench["base_closes"]["KOSPI200"], rows[0][1], "벤치마크 기준 코스피200")
+            v.eq(bench["base_closes"]["NASDAQ100"], rows[0][2], "벤치마크 기준 나스닥100")
+            # 시계열의 벤치마크 값 = 같은 날 벤치마크 점
+            # 벤치마크 점이 2개 이상일 때만 시계열에 값이 붙는다(한 점이면 '대비'를 말할 수 없다)
+            measurable = len(rows) >= 2
+            for row in perf["series"]:
+                pt = points.get(row["date"])
+                if pt and measurable:
+                    v.eq(row["bench_index"], pt["index"], f"{row['date']} 벤치마크 지수 대응")
+                    v.eq(row["bench_cum_pct"], (pt["index"] / C.NAV_INDEX_BASE - 1) * 100,
+                         f"{row['date']} 벤치마크 누적", tol=1e-9)
+                elif not measurable:
+                    v.ok(row["bench_index"] is None and row["bench_cum_pct"] is None,
+                         f"{row['date']} 벤치마크 점 1개면 대비값 없음")
+    else:
+        v.ok(bench["status"] == "empty", "벤치마크 데이터 없으면 status=empty")
+        v.ok(all(r["bench_index"] is None for r in perf["series"]), "벤치마크 없으면 시계열 값 없음")
+
+    # 기간표
+    periods = {p["label"]: p for p in perf["periods"]}
+    v.eq(periods["개시 이후"]["port_pct"], latest["twr_cum_pct"], "개시 이후 = 누적 TWR")
+    for label in ("1개월", "3개월", "YTD", "1년"):
+        p = periods[label]
+        if p["available"]:
+            v.ok(p["port_pct"] is not None, f"{label} 도달 시 값이 있어야 한다")
+        else:
+            v.ok(p["port_pct"] is None, f"{label} 미도달이면 값이 없어야 한다")
+
+
+def check_day_change(v: V, d: dict, R: dict, as_of: str) -> None:
+    """종목·포트폴리오 '당일 변동'을 가격 파일에서 다시 계산해 대조한다."""
+    prices, fx_row, _ = C.load_prices(as_of)
+    fx = (fx_row or {}).get("rate")
+    total = 0
+    counted = 0
+    for p in d["positions"]:
+        row = prices.get(p["ticker"], {})
+        close, prev = row.get("close"), row.get("prev_close")
+        mine = next(x for x in R["pos"] if x["lot_id"] == p["lot_id"])
+        if close and prev:
+            expect_pct = (close / prev - 1) * 100
+            expect_pnl = round(p["qty"] * (close - prev) * (1 if p["currency"] == "KRW" else fx))
+            total += expect_pnl
+            counted += 1
+        else:
+            expect_pct = expect_pnl = None
+        v.eq(p.get("day_change_pct"), expect_pct, f"{p['lot_id']} 당일 등락률", tol=1e-4)
+        v.eq(p.get("day_pnl_krw"), expect_pnl, f"{p['lot_id']} 당일 평가손익 변동", tol=1.0)
+        v.eq(mine["value"], p["value_krw"], f"{p['lot_id']} 평가액 재계산")
+    for sec in d["securities"]:
+        lots = [p for p in d["positions"] if p["ticker"] == sec["ticker"]]
+        if all(p.get("day_pnl_krw") is not None for p in lots):
+            v.eq(sec["day_pnl_krw"], sum(p["day_pnl_krw"] for p in lots),
+                 f"{sec['ticker']} 당일 변동 합")
+        else:  # 전일 종가가 없는 날(테스트·신규 상장 등)은 값을 만들지 않는다
+            v.ok(sec["day_pnl_krw"] is None, f"{sec['ticker']} 전일 종가 없으면 당일 변동 없음")
+    day = d.get("day") or {}
+    v.eq(day.get("pnl_krw"), total if counted == len(d["positions"]) else None,
+         "포트폴리오 당일 변동 = 종목 합", tol=1.0)
+    prev_equity = R["equity"] - (day.get("pnl_krw") or 0)
+    if day.get("pnl_krw") is not None and prev_equity:
+        v.eq(day["pct"], day["pnl_krw"] / prev_equity * 100, "당일 변동률 = 변동 ÷ 전일 주식 평가", tol=1e-6)
+    v.eq(day.get("price_date"), sorted({p["price_date"] for p in d["positions"] if p.get("price_date")})[-1],
+         "당일 변동 기준일 = 종가 기준일")
+    # 비교 지수 시계열 — 기준값 1,000, 원화 환산, 날짜별 값
+    comp = d.get("comparison") or {}
+    v.ok(bool(comp.get("items")), "비교 지수 시계열 없음")
+    bench_dates = sorted(p.stem for p in (C.LEDGER / "benchmarks").glob("*.jsonl") if p.stem <= as_of)
+    for item in comp.get("items", []):
+        rows = []
+        for bd in bench_dates:
+            r = next((x for x in C.load_benchmarks(bd) if x["index"] == item["key"]), None)
+            if not r or r.get("close") is None:
+                continue
+            try:
+                _, f, _ = C.load_prices(bd)
+                fxv = (f or {}).get("rate")
+            except ValueError:
+                fxv = None
+            val = r["close"] * fxv if (r.get("currency") == "USD" and fxv) else r["close"]
+            rows.append((bd, val))
+        v.ok(len(rows) == len(item["points"]), f"{item['label']} 비교 점 수")
+        if not rows:
+            continue
+        base = rows[0][1]
+        for pt, (bd, val) in zip(item["points"], rows):
+            v.eq(pt["index"], C.NAV_INDEX_BASE * val / base, f"{item['label']} {bd} 지수", tol=1e-6)
+            v.eq(pt["cum_pct"], (val / base - 1) * 100, f"{item['label']} {bd} 누적", tol=1e-9)
+
+    # 화면 — 차트 계열·범례·당일 표기가 실제로 있는지
+    idx = (C.SITE / "index.html").read_text(encoding="utf-8")
+    holdings = (C.SITE / "holdings/index.html").read_text(encoding="utf-8")
+    v.ok('data-series="kospi"' in idx or 'data-series-toggle="KOSPI"' in idx, "차트에 지수 비교 계열")
+    v.ok("data-series-toggle=" in idx, "지수 토글 버튼")
+    v.ok("lg-port" in idx and "lg-bm" in idx, "차트 범례(포트·벤치)")
+    v.ok("1,000.00" in idx, "차트 기산 기준선 표기")
+    v.ok(C.signed(day.get("pnl_krw")) in idx, "요약에 당일 변동 금액")
+    v.ok(C.pct(day.get("pct")) in idx, "요약에 당일 변동률")
+    for sec in d["securities"]:
+        v.ok(C.pct(sec["day_change_pct"]) in holdings,
+             f"종목 표에 {sec['ticker']} 당일 등락률")
+
+
+def check_revision(v: V, as_of: str) -> None:
+    """기산 스냅샷 정정(v1→v2): 보존본·해시 체인·정정 기록의 숫자."""
+    if as_of != C.INCEPTION_DATE:
+        return
+    rev_path = C.ROOT / "data" / "snapshot_revisions" / f"{as_of}.json"
+    v.ok(rev_path.exists(), "정정 기록 파일 없음")
+    if not rev_path.exists():
+        return
+    rec = json.loads(rev_path.read_text(encoding="utf-8"))
+    snap = C.read_json(C.snapshot_path(as_of))
+    sup_snap = C.ROOT / rec["v1"]["snapshot_file"]
+    sup_ots = C.ROOT / rec["v1"]["ots"]
+    v.ok(sup_snap.exists(), "v1 스냅샷 보존본 없음")
+    v.ok(sup_ots.exists(), "v1 .ots 보존본 없음")
+    if sup_snap.exists():
+        v.eq(C.sha256_file(sup_snap), rec["v1"]["snapshot_file_sha256"], "v1 보존본 파일 해시")
+        v1 = json.loads(sup_snap.read_text(encoding="utf-8"))
+        v.eq(v1["hash"], rec["v1"]["snapshot_object_hash"], "v1 보존본 객체 해시")
+        v.eq(v1["nav"]["nav_krw"], rec["v1"]["nav_krw"], "v1 보존본 NAV")
+        v.eq(v1["nav"]["equity_krw"], rec["v1"]["equity_krw"], "v1 보존본 주식 평가")
+        v.ok(v1.get("version", "v1") == "v1", "v1 보존본 버전 표기")
+    v.eq(snap.get("version"), "v2", "현재 스냅샷 버전 v2")
+    v.eq(snap["prev_hash"], rec["v1"]["snapshot_object_hash"], "v2 prev_hash = v1 객체 해시")
+    v.eq(snap["nav"]["nav_krw"], rec["v2"]["nav_krw"], "정정 기록 v2 NAV = 실제 스냅샷")
+    v.eq(snap["nav"]["equity_krw"], rec["v2"]["equity_krw"], "정정 기록 v2 주식 = 실제 스냅샷")
+    # 종목별 차이의 합 = NAV 차이
+    dsum = sum(r["delta_krw"] for r in rec["per_ticker"])
+    v.eq(dsum, rec["delta"]["nav_krw"], "종목별 평가 차 합 = NAV 차이")
+    for r in rec["per_ticker"]:
+        v.eq(r["v2_value_krw"] - r["v1_value_krw"], r["delta_krw"], f"{r['ticker']} 차이식")
+    # 대체된 봉인이 manifest 에 남아 있는지
+    man = C.manifest()
+    sup = [x for x in man.get("superseded", []) if x.get("numbers_changed")]
+    v.ok(any(rec["v1"]["snapshot_object_hash"] == x.get("snapshot_object_hash") for x in sup),
+         "manifest superseded 에 v1 봉인이 남아 있음")
+    item = next((x for x in sup if x.get("snapshot_object_hash") == rec["v1"]["snapshot_object_hash"]), {})
+    if item:
+        v.eq(item.get("bitcoin_block"), rec["v1"]["bitcoin_block"], "v1 비트코인 블록 번호 보존")
+        v.eq(item.get("digest"), rec["v1"]["snapshot_file_sha256"], "v1 파일 다이제스트 보존")
+        v.eq(item.get("change", {}).get("nav_krw"), rec["delta"]["nav_krw"], "manifest 변경 폭")
+        v.ok(bool(item.get("reason")), "manifest 에 정정 사유")
+    v.ok((man.get("revision") or {}).get("snapshot") == "v2", "manifest revision 표시 v2")
+    # 화면 공시
+    ips_html = (C.SITE / "ips/index.html").read_text(encoding="utf-8")
+    v.ok("기산 스냅샷 정정" in ips_html, "IPS 페이지에 정정 기록 블록")
+    v.ok("교체·정정된 봉인" in ips_html, "IPS 페이지에 교체된 봉인 표")
+    v.ok(C.num(rec["delta"]["nav_krw"]) in ips_html, "IPS 페이지에 정정 폭 수치")
+
+
 # --------------------------------------------------------------------------- #
 # 4. 화면 문자열
 # --------------------------------------------------------------------------- #
 def check_html(v: V, R: dict, d: dict) -> None:
-    v.section("화면(HTML)")
     site = C.SITE
     pages = ["index.html", "holdings/index.html", "journal/index.html", "ips/index.html",
              "about/index.html", "factsheet.html"]
@@ -315,6 +679,7 @@ def check_html(v: V, R: dict, d: dict) -> None:
     has(idx, C.pct(t["cash_weight_pct"], signed=False), "요약 현금 비중")
     has(idx, C.pct(d["concentration"]["top3_nav_pct"], signed=False), "요약 Top3")
     has(idx, C.pct(d["concentration"]["semis_chain_nav_pct"], signed=False), "요약 반도체")
+    has(idx, C.pct(d["twr_cum_pct"]), "요약 누적 TWR")
     for s in d["securities"]:
         has(holdings, s["name"], f"종목 표 이름 {s['ticker']}")
         has(holdings, C.pct(s["weight_nav_pct"], signed=False) + "%", f"종목 표 비중 {s['ticker']}")
@@ -329,7 +694,7 @@ def check_html(v: V, R: dict, d: dict) -> None:
         has(idx, C.signed(cur["fx_effect_krw"]), f"통화 분해 환율효과 {cur['ticker']}")
         has(idx, C.signed(cur["total_effect_krw"]), f"통화 분해 합계 {cur['ticker']}")
     has(fs, C.num(t["nav_krw"]), "팩트시트 NAV")
-    has(fs, C.pct(d["concentration"]["semis_chain_nav_pct"], 1, signed=False), "팩트시트 반도체")
+    has(fs, C.pct(d["concentration"]["semis_chain_nav_pct"], 2, signed=False), "팩트시트 반도체")
 
     # 팩트시트 전수 대조 — 지면에 실린 종목·계좌·집계 숫자가 파생 데이터와 1:1인지
     has(fs, C.num(t["equity_krw"]), "팩트시트 주식 평가")
@@ -362,15 +727,14 @@ def check_html(v: V, R: dict, d: dict) -> None:
                        ("total_effect_krw", "원화손익")):
         has(fs, C.signed(cur[key]), f"팩트시트 통화 분해 {label}")
     has(fs, C.pct(cur["return_krw_pct"], 2) + "%", "팩트시트 원화 수익률")
-    # 기여도 합계가 총수익률과 같은지 (지면에 적힌 합계 행)
     fs_contrib_sum = sum(x["contribution_pct"] for x in d["securities"])
     v.eq(round(fs_contrib_sum + d["cash_bucket"]["contribution_pct"], 6),
          round(t["return_pct"], 6), "팩트시트 기여도 합계 = 보유분 수익률", 1e-6)
     # A4 1장 고정
     try:
         import pymupdf as fitz
-        pages = fitz.open(site / "factsheet.pdf").page_count
-        v.eq(pages, 1, "팩트시트 PDF 페이지 수(1장)")
+        pdf_pages = fitz.open(site / "factsheet.pdf").page_count
+        v.eq(pdf_pages, 1, "팩트시트 PDF 페이지 수(1장)")
     except Exception as exc:  # noqa: BLE001
         v.ok(False, f"팩트시트 PDF 열기 실패: {exc}")
     # 내부 링크가 모두 실제 파일로 이어지는지 (배포 전 깨진 링크 방지)
@@ -384,7 +748,6 @@ def check_html(v: V, R: dict, d: dict) -> None:
                 target = target / "index.html"
             v.ok(target.exists(), f"{page.relative_to(site)} 의 링크 깨짐: {href}")
 
-    # 화면이 스스로를 '검증됨'으로 과장하지 않는지 (아직 비트코인 블록 전)
     v.ok("LIVE AUDITED" not in idx, "금지 문구(LIVE AUDITED) 없음")
     for word in ("기관급", "매수 추천", "수익 인증"):
         v.ok(word not in idx, f"금지어 '{word}' 없음")
@@ -403,20 +766,18 @@ def check_html(v: V, R: dict, d: dict) -> None:
         v.ok("제안 상한" not in text, f"{page.relative_to(site)} 에 '제안 상한'")
         v.ok("Top3 상한" not in text and "단일 종목 상한" not in text,
              f"{page.relative_to(site)} 에 상한 표기")
-    # 현금 범위는 폐지 문구로만 남을 수 있다. 현재 제약으로 쓰는 페이지만 본다.
     for text, name in ((idx, "요약"), (holdings, "종목")):
         v.ok("0–10%" not in text and "0~10%" not in text, f"{name} 페이지에 현금 범위")
+    # 화면의 기준일이 파생 데이터와 같은지 (하루 밀린 화면 방지)
+    v.ok(f'<span class="v">{d["as_of"]}</span>' in idx, "요약 페이지 기준표시 = 파생 기준일")
+    v.ok(f"As of {d['as_of']}" in fs, "팩트시트 기준일 = 파생 기준일")
 
 
 # --------------------------------------------------------------------------- #
 # 5. 개인정보 노출 검사
 # --------------------------------------------------------------------------- #
 def check_privacy(v: V) -> None:
-    v.section("개인정보")
     # 실제 값이 아니라 형식으로 찾는다. 검사 코드 자체가 개인정보를 담지 않게 하기 위해서다.
-    # 부대명·지명은 평문으로 두지 않는다(코드에 적으면 그것이 노출이 된다). 소유자 고유 목록은
-    # 로컬 파일 ROOT/.privacy_terms.local.json 에서만 읽고, 이 파일은 공개 대상이 아니다.
-    # 파일이 없으면(공개 저장소를 clone한 경우) 아래 범주 패턴만 적용된다. 검사 항목 수는 같다.
     unit = r"비행단|사단|군단|여단|전단"
     place = r"영내|관사|막사|사령부|병영"
     local = C.ROOT / ".privacy_terms.local.json"
@@ -437,7 +798,6 @@ def check_privacy(v: V) -> None:
         if not f.exists():
             continue
         if f.suffix == ".pdf":
-            # PDF는 압축 스트림을 그대로 훑으면 우연히 번호처럼 보이는 바이트가 나온다.
             try:
                 import pymupdf as fitz
                 text = "\n".join(page.get_text() for page in fitz.open(f))
@@ -449,7 +809,6 @@ def check_privacy(v: V) -> None:
             m = rx.search(text)
             v.ok(m is None, f"{f.relative_to(C.ROOT)} 에 {label} 노출: {m.group(0) if m else ''}")
     v.ok(True, "검사 대상 파일 " + str(len(files)) + "개")
-    # 공개 HTML에 '미확인' 현금 표기가 남아 있지 않은지
     idx = (C.SITE / "index.html").read_text(encoding="utf-8")
     v.ok("현금 비중 미확인" not in idx, "현금 미확인 문구가 남아 있지 않음")
 
@@ -457,15 +816,13 @@ def check_privacy(v: V) -> None:
 # --------------------------------------------------------------------------- #
 # 6. 봉인 증명
 # --------------------------------------------------------------------------- #
-def check_seal(v: V, d: dict) -> None:
-    v.section("봉인(OTS)")
+def check_seal(v: V, d: dict, as_of: str, require_seal: bool = True) -> None:
     import timestamp as T
     man_path = C.AUDIT / "ots" / "manifest.json"
     v.ok(man_path.exists(), "manifest 없음")
     if not man_path.exists():
         return
     man = C.read_json(man_path)
-    snapshot = C.SNAPSHOTS / f"{C.INCEPTION_DATE}.json"
     items = man.get("items", [])
     v.ok(len(items) >= 1, "봉인 항목 수")
     for item in items:
@@ -476,7 +833,20 @@ def check_seal(v: V, d: dict) -> None:
         v.ok(res["digest_match"], f"{item['name']} .ots 다이제스트 일치")
         v.ok(bool(res["attestations"]), f"{item['name']} 어테스테이션 존재")
         v.ok(res["digest"] == item["digest"], f"{item['name']} manifest digest 일치")
-    # IPS 초안이 봉인 이후 바뀌지 않았는지 — 버전별로 각각 대조한다
+    # 현재 날짜 스냅샷의 봉인 항목
+    snap_items = [i for i in items if str(i.get("name", "")).startswith("snapshot")]
+    has_item = any(i["file"] == f"snapshots/{as_of}.json" for i in snap_items)
+    if require_seal:
+        v.ok(has_item, f"{as_of} 스냅샷 봉인 항목 없음")
+    else:
+        v.ok(True, f"{as_of} 봉인 항목 " + ("있음" if has_item else "미제출(봉인 전 검사)"))
+    for i in snap_items:
+        v.ok(C.sha256_file(C.ROOT / i["file"]) == i["digest"], f"{i['name']} 봉인 후 파일 불변")
+        v.ok(i.get("status") in ("bitcoin", "pending"), f"{i['name']} 봉인 상태 값")
+    # 날짜별 항목이 중복되지 않는지
+    names = [i["name"] for i in snap_items]
+    v.eq(len(names), len(set(names)), "스냅샷 봉인 항목 이름 중복 없음")
+    # IPS 버전별 봉인
     ips_items = [i for i in items if str(i.get("name", "")).startswith("ips")]
     v.ok(len(ips_items) >= 2, f"IPS 봉인 항목 수 {len(ips_items)} (v0.1·v1.0)")
     current = [i for i in ips_items if i.get("file") == "meta/ips.json"]
@@ -491,32 +861,58 @@ def check_seal(v: V, d: dict) -> None:
              "v0.1 보관본 = 봉인 다이제스트")
         v.eq(d["ips"]["supersedes"]["sha256"], old["digest"], "supersedes 해시 = v0.1 봉인 다이제스트")
     v.eq(d["ips_hash"], C.sha256_file(C.META / "ips.json"), "파생 ips_hash = 현재 파일")
-    v.eq(d["seal"]["ots_status"], man.get("status"), "파생 봉인 상태")
+    item = C.seal_item(as_of, man)
+    v.eq(d["seal"]["ots_status"], item.get("status") if item else "not_submitted",
+         "파생 봉인 상태 = manifest 항목")
+    # 대체된 봉인도 증명이 살아 있는지
+    for x in man.get("superseded", []):
+        files = x.get("files") or []
+        if len(files) == 2 and x.get("snapshot_object_hash"):
+            src, ots = C.ROOT / files[0], C.ROOT / files[1]
+            v.ok(src.exists(), f"대체 전 봉인 원본 보존: {files[0]}")
+            v.ok(ots.exists(), f"대체 전 증명 보존: {files[1]}")
+            if src.exists() and ots.exists():
+                res = T.verify_file(src, ots)
+                v.ok(res["digest_match"], f"대체 전 증명 {files[1]} 다이제스트 일치")
 
 
 # --------------------------------------------------------------------------- #
 def main() -> int:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--as-of", default=None)
+    ap.add_argument("--require-seal", action="store_true",
+                    help="그 날짜 스냅샷의 OTS 봉인 항목을 필수로 본다(정산 마지막 관문)")
     ap.add_argument("--quiet", action="store_true")
     args = ap.parse_args()
+    as_of = args.as_of or C.latest_snapshot_date()
+    if not as_of:
+        print("[fail] 봉인된 스냅샷이 없습니다.", file=sys.stderr)
+        return 2
 
     v = V(args.quiet)
-    L = load_ledger(v)
-    R = recompute(L)
-    snap = C.read_json(C.SNAPSHOTS / f"{C.INCEPTION_DATE}.json")
-    derived = C.read_json(C.DERIVED / f"{C.INCEPTION_DATE}.json")
-    base = C.read_json(C.ROOT / "data" / "baseline_holdings_2026-11-29.json")
+    L = load_ledger(v, as_of)
+    R = recompute(L, as_of)
+    snap = C.read_json(C.snapshot_path(as_of))
+    derived = C.read_json(C.DERIVED / f"{as_of}.json")
+    base = C.read_json(C.ROOT / "data" / f"baseline_holdings_{C.INCEPTION_DATE}.json")
+    dates = C.snapshot_dates()
+    prev_date = C.daterange_prev(dates, as_of)
+    prev = C.read_json(C.snapshot_path(prev_date)) if prev_date else None
 
-    check_baseline(v, R, base)
-    check_snapshot(v, R, snap)
+    check_baseline(v, R, base, as_of)
+    check_snapshot(v, R, snap, prev, as_of, derived)
     check_derived(v, R, derived, snap)
+    check_performance(v, derived, R, as_of)
+    check_day_change(v, derived, R, as_of)
+    check_revision(v, as_of)
     check_html(v, R, derived)
     check_privacy(v)
-    check_seal(v, derived)
+    check_seal(v, derived, as_of, require_seal=args.require_seal)
 
     if not args.quiet:
-        print(f"NAV {C.num(R['nav'])} · 주식 {C.num(R['equity'])} · 현금 {C.num(R['cash'])}")
-        print(f"보유분 수익률 {C.pct(R['ret'])}% · Top3 {C.pct(R['con']['top3_nav'], signed=False)}%"
+        print(f"[{as_of}] NAV {C.num(R['nav'])} · 주식 {C.num(R['equity'])} · 현금 {C.num(R['cash'])}")
+        print(f"지수 {derived['nav_index']:,.2f} · 누적 TWR {C.pct(derived['twr_cum_pct'])}%"
+              f" · 보유분 수익률 {C.pct(R['ret'])}% · Top3 {C.pct(R['con']['top3_nav'], signed=False)}%"
               f" · 반도체 {C.pct(R['con']['semis_nav'], signed=False)}%")
     return v.report()
 

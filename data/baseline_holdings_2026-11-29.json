@@ -90,7 +90,10 @@
       "cost_krw": 2782000,
       "market_value_krw": 3333000,
       "pnl_krw": 551000,
-      "return_pct": 19.81
+      "return_pct": 19.81,
+      "krx_close": 1110000,
+      "krx_market_value_krw": 3330000,
+      "screen_minus_krx_krw": 3000
     },
     {
       "lot_id": "L2",
@@ -105,7 +108,10 @@
       "cost_krw": 2630900,
       "market_value_krw": 2870400,
       "pnl_krw": 239500,
-      "return_pct": 9.1
+      "return_pct": 9.1,
+      "krx_close": 179100,
+      "krx_market_value_krw": 2865600,
+      "screen_minus_krx_krw": 4800
     },
     {
       "lot_id": "L3",
@@ -120,7 +126,10 @@
       "cost_krw": 4790650,
       "market_value_krw": 4222400,
       "pnl_krw": -568250,
-      "return_pct": -11.86
+      "return_pct": -11.86,
+      "krx_close": 20850,
+      "krx_market_value_krw": 4232550,
+      "screen_minus_krx_krw": -10150
     },
     {
       "lot_id": "L4",
@@ -135,7 +144,10 @@
       "cost_krw": 3333100,
       "market_value_krw": 4582650,
       "pnl_krw": 1249550,
-      "return_pct": 37.49
+      "return_pct": 37.49,
+      "krx_close": 33600,
+      "krx_market_value_krw": 4603200,
+      "screen_minus_krx_krw": -20550
     },
     {
       "lot_id": "L5",
@@ -159,7 +171,10 @@
       "cost_usd_at_buy_fx_krw": 1922901,
       "return_krw_incl_fx_pct": -4.0,
       "cost_krw_actual": 1922901,
-      "cost_basis": "broker_screen_restated_at_base_fx"
+      "cost_basis": "broker_screen_restated_at_base_fx",
+      "krx_close": 274.96,
+      "krx_market_value_krw": 1845944,
+      "screen_minus_krx_krw": 0
     },
     {
       "lot_id": "L6",
@@ -174,7 +189,10 @@
       "cost_krw": 3000000,
       "market_value_krw": 2222000,
       "pnl_krw": -778000,
-      "return_pct": -25.93
+      "return_pct": -25.93,
+      "krx_close": 1110000,
+      "krx_market_value_krw": 2220000,
+      "screen_minus_krx_krw": 2000
     }
   ],
   "derived": {
@@ -274,5 +292,14 @@
     }
   },
   "account_number_policy": "전체 계좌번호·휴대폰 번호는 저장·공개하지 않는다. 화면 표기는 '종합 *-0' 형식만 쓴다.",
-  "cash_note": "2026-11-29 MY자산 캡처 3장(A-1·A-2·A-3)에서 확인. 현금은 더 이상 '미확인'이 아니다."
+  "cash_note": "2026-11-29 MY자산 캡처 3장(A-1·A-2·A-3)에서 확인. 현금은 더 이상 '미확인'이 아니다.",
+  "valuation_revision": {
+    "_doc": "이 파일의 last_price·market_value_krw 는 증권사 앱 화면값(v1 봉인의 근거)이고, krx_close·krx_market_value_krw 는 같은 날 KRX 정규장 확정 종가(v2 봉인의 근거)다. 화면값은 증거이므로 덮어쓰지 않고 두 값을 나란히 남긴다.",
+    "record": "data/snapshot_revisions/2026-11-29.json",
+    "v1_nav_krw": 20415393,
+    "v2_nav_krw": 20436293,
+    "delta_nav_krw": 20900,
+    "decided_by": "이동훈 · 2026-11-30 기산 스냅샷 가격 기준 선택 카드에서 'KRX 정규장 종가로 기산 스냅샷(v2) 재봉인 + 일별 KRX 통일(추천)' 선택",
+    "reason_short": "NXT 시간외 체결가가 섞인 화면값 → KRX 정규장 확정 종가로 통일"
+  }
 }

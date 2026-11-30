@@ -1,0 +1,509 @@
+#!/usr/bin/env python3
+"""일별 종가·환율·벤치마크 수집 (다중 소스 교차검증).
+
+배경
+  기산(2026-11-29) 가격은 증권사 앱 화면 캡처에서 옮겨 적었다. 화면값은 대체거래소(NXT)
+  시간외 체결가가 섞일 수 있어, 공개 소스의 KRX 정규장 종가와 3종목이 어긋났다
+  (11-27 기준 SK하이닉스 1,111,000 vs 1,110,000 · 삼성전자 179,400 vs 179,100 ·
+  동운아나텍 20,800 vs 20,850 · 서진시스템 33,450 vs 33,600). 일별 정산은 화면 캡처가
+  아니라 공개 소스에서 기계적으로 받아야 재현·검증이 된다.
+
+원칙 (모의펀드 tools/price_sources.py에서 확립한 규칙을 이 저장소용으로 복사)
+  1. 종가는 최소 2개 독립 소스에서 받아 교차검증한다.
+  2. KRX 정규장 공표 종가 계열(다음금융·Yahoo Finance)이 일치하면 그 값을 확정치로 채택한다.
+  3. 네이버 일별시세는 NXT 시간외 포함 계열로 보고, 괴리가 있으면 숨기지 않고 기록한다.
+  4. 소스 간 괴리가 허용치(기본 0.3%)를 넘으면 그날 정산을 보류(차단)한다. 정규장 종가 계열끼리는 0.05% 안에서
+     일치해야 '확정'이고, 그보다 벌어지면 액면분할·배당락 같은 데이터 사고로 본다.
+  5. 소스가 1개뿐이면 상태를 'single_source'로 남긴다(정산은 하되 화면에 교차검증 대기).
+
+출력 (compute.py가 읽는 형식과 같은 행 스키마)
+  ledger/prices/{date}.jsonl       종목 4 + GOOGL + USDKRW
+  ledger/benchmarks/{date}.jsonl   KOSPI200 · NASDAQ100 (기준 지수, 봉인 대상 아님)
+
+사용
+  python3 tools/prices.py --date 2026-11-30            # 수집·교차검증·기록
+  python3 tools/prices.py --date 2026-11-30 --dry-run   # 기록 없이 확인
+  python3 tools/prices.py --date 2026-11-27 --price-date 2026-11-27 --dry-run   # 리허설
+  종료코드: 0 확정 / 1 차단·미확보 / 2 수집 실패 / 3 장 마감 전(종가 미발표)
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PRICES = ROOT / "ledger" / "prices"
+BENCH = ROOT / "ledger" / "benchmarks"
+
+KST = dt.timezone(dt.timedelta(hours=9))
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/120.0 Safari/537.36")
+
+REGULAR_SOURCES = ("daum", "yahoo")   # KRX 정규장 종가 계열
+REFERENCE_SOURCES = ("naver",)        # NXT 시간외 포함 계열
+AGREE_PCT = 0.05                      # 소스 일치 판정(0.05%)
+MAX_SPREAD_PCT = 0.3                  # 이보다 벌어지면 정산 보류 (2소스가 같은 KRX 피드면 0에 수렴해야 한다)
+
+# 원장 정의 — compute.py/verify.py 가 읽는 종목과 같아야 한다.
+KRX = [
+    {"ticker": "000660", "name": "SK하이닉스", "market": "KOSPI", "yahoo": "000660.KS"},
+    {"ticker": "005930", "name": "삼성전자", "market": "KOSPI", "yahoo": "005930.KS"},
+    {"ticker": "094170", "name": "동운아나텍", "market": "KOSDAQ", "yahoo": "094170.KQ"},
+    {"ticker": "178320", "name": "서진시스템", "market": "KOSDAQ", "yahoo": "178320.KQ"},
+]
+US = [{"ticker": "GOOGL", "name": "알파벳 A", "market": "NASDAQ", "yahoo": "GOOGL", "naver": "GOOGL.O"}]
+INDICES = [
+    {"index": "KOSPI200", "name": "코스피200", "currency": "KRW",
+     "naver": "KPI200", "yahoo": "^KS200", "role": "BM_A 구성(50%)"},
+    {"index": "NASDAQ100", "name": "나스닥100", "currency": "USD",
+     "naver": ".NDX", "yahoo": "^NDX", "role": "BM_A 구성(50%, 원화 환산)"},
+    {"index": "KOSPI", "name": "코스피", "currency": "KRW",
+     "naver": "KOSPI", "yahoo": "^KS11", "role": "비교"},
+    {"index": "KOSDAQ", "name": "코스닥", "currency": "KRW",
+     "naver": "KOSDAQ", "yahoo": "^KQ11", "role": "비교"},
+    {"index": "SP500", "name": "S&P500", "currency": "USD",
+     "naver": ".INX", "yahoo": "^GSPC", "role": "비교"},
+]
+
+
+# --------------------------------------------------------------------------- #
+# HTTP
+# --------------------------------------------------------------------------- #
+def _get(url: str, referer: str | None = None, timeout: int = 25, retries: int = 2) -> str:
+    headers = {"User-Agent": UA, "Accept": "application/json, text/plain, */*"}
+    if referer:
+        headers["Referer"] = referer
+    last: Exception | None = None
+    for attempt in range(max(retries, 3)):
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            return urllib.request.urlopen(req, timeout=timeout).read().decode("utf-8", "replace")
+        except Exception as exc:  # noqa: BLE001 — 일시 오류·레이트리밋은 조금씩 늘려 재시도
+            last = exc
+            if attempt + 1 < max(retries, 3):
+                time.sleep(1.5 * (attempt + 1))
+    raise last  # type: ignore[misc]
+
+
+def _fmt(v: float | None, digits: int = 0) -> str:
+    return "" if v is None else f"{v:,.{digits}f}"
+
+
+def _kst_date(ts: float) -> str:
+    return dt.datetime.fromtimestamp(ts, KST).date().isoformat()
+
+
+# --------------------------------------------------------------------------- #
+# 소스별 일별 계열 {YYYY-MM-DD: close}
+# --------------------------------------------------------------------------- #
+def naver_daily(symbol: str, start: dt.date, end: dt.date) -> dict[str, float]:
+    url = ("https://api.finance.naver.com/siseJson.naver?"
+           f"symbol={urllib.parse.quote(symbol)}&requestType=1"
+           f"&startTime={start:%Y%m%d}&endTime={end:%Y%m%d}&timeframe=day")
+    raw = _get(url, referer="https://finance.naver.com/")
+    out: dict[str, float] = {}
+    for day, close in re.findall(r'\["(\d{8})",\s*[\d.]+,\s*[\d.]+,\s*[\d.]+,\s*([\d.]+)', raw):
+        out[f"{day[:4]}-{day[4:6]}-{day[6:]}"] = float(close)
+    return out
+
+
+def daum_daily(code: str, pages: int = 2) -> dict[str, float]:
+    sym = code if code.startswith("A") else f"A{code}"
+    out: dict[str, float] = {}
+    for page in range(1, pages + 1):
+        url = (f"https://finance.daum.net/api/quote/{sym}/days?"
+               f"symbol={sym}&page={page}&perPage=60&pagination=true")
+        data = json.loads(_get(url, referer=f"https://finance.daum.net/quotes/{sym}"))
+        rows = data.get("data") or []
+        if not rows:
+            break
+        for row in rows:
+            out[row["date"][:10]] = float(row["tradePrice"])
+    return out
+
+
+def yahoo_daily(ticker: str, rng: str = "3mo") -> dict[str, float]:
+    url = (f"https://query1.finance.yahoo.com/v8/finance/chart/"
+           f"{urllib.parse.quote(ticker)}?range={rng}&interval=1d")
+    data = json.loads(_get(url))
+    res = data["chart"]["result"][0]
+    out: dict[str, float] = {}
+    for ts, close in zip(res["timestamp"], res["indicators"]["quote"][0]["close"]):
+        if close is None:
+            continue
+        out[_kst_date(ts)] = round(float(close), 4)
+    # 지수(^KS200 등)는 일별 계열이 비어 있고 최근값만 오는 경우가 있다
+    if not out and res["meta"].get("regularMarketPrice"):
+        out[_kst_date(res["meta"]["regularMarketTime"])] = round(
+            float(res["meta"]["regularMarketPrice"]), 4)
+    return out
+
+
+def naver_latest(symbol: str) -> dict[str, float]:
+    """네이버 현재가 API(해외·지수). 최근 체결일 종가만 돌려준다."""
+    url = f"https://api.stock.naver.com/{'index' if symbol.startswith('.') else 'stock'}/{symbol}/basic"
+    if symbol == "FX_USDKRW":
+        url = "https://api.stock.naver.com/marketindex/exchange/FX_USDKRW"
+    data = json.loads(_get(url, referer="https://m.stock.naver.com/"))
+    close = data.get("closePrice") or data.get("closePriceRaw")
+    if close is None:
+        raise ValueError(f"네이버 응답에 종가가 없습니다: {list(data)[:6]}")
+    day = (data.get("localTradedAt") or data.get("tradedAt") or "")[:10]
+    if not day:
+        raise ValueError("네이버 응답에 체결일이 없습니다")
+    return {day: float(str(close).replace(",", ""))}
+
+
+def ecb_fx(start: dt.date, end: dt.date) -> dict[str, float]:
+    """ECB 기준환율(프랑크푸르트 16:00 CET 고시). 시장 환율·은행 고시와 시각이 다르다."""
+    url = (f"https://api.frankfurter.app/{start:%Y-%m-%d}..{end:%Y-%m-%d}"
+           "?from=USD&to=KRW")
+    data = json.loads(_get(url))
+    return {day: float(v["KRW"]) for day, v in (data.get("rates") or {}).items()}
+
+
+def naver_fx() -> dict[str, float]:
+    data = json.loads(_get("https://api.stock.naver.com/marketindex/exchange/FX_USDKRW",
+                           referer="https://m.stock.naver.com/"))
+    info = data.get("exchangeInfo", {})
+    close = info.get("closePrice") or data.get("closePrice")
+    day = (info.get("localTradedAt") or info.get("tradedAt") or data.get("localTradedAt") or "")[:10]
+    if close is None or not day:
+        raise ValueError(f"네이버 환율 응답 해석 실패: {list(data)[:6]}")
+    return {day: float(str(close).replace(",", ""))}
+
+
+def yahoo_fx() -> dict[str, float]:
+    return yahoo_daily("KRW=X")
+
+
+def prev_close(series_list: list[dict[str, float]], price_date: str) -> tuple[str | None, float | None]:
+    """확정 종가일 바로 앞 거래일의 종가 — 종목 '당일 변동'의 기준값."""
+    days = sorted({d for s in series_list for d in s if d < price_date})
+    if not days:
+        return None, None
+    day = days[-1]
+    for s in series_list:
+        if day in s:
+            return day, s[day]
+    return None, None
+
+
+# --------------------------------------------------------------------------- #
+# 교차검증
+# --------------------------------------------------------------------------- #
+def crosscheck(price_date: str, quotes: dict[str, dict[str, float]],
+               agree_pct: float = AGREE_PCT, max_spread_pct: float = MAX_SPREAD_PCT,
+               regular: tuple[str, ...] = REGULAR_SOURCES,
+               reference: tuple[str, ...] = REFERENCE_SOURCES) -> dict:
+    got = {src: q[price_date] for src, q in quotes.items() if price_date in q}
+    warnings: list[str] = []
+    if not got:
+        return {"close": None, "source": None, "status": "blocked", "sources": {},
+                "spread_pct": None,
+                "warnings": [f"{price_date} 종가를 어느 소스에서도 받지 못했습니다."]}
+
+    def agree(a: float, b: float) -> bool:
+        return abs(a - b) <= max(abs(b) * agree_pct / 100, 1.0)
+
+    closes = sorted(got.values())
+    spread = (closes[-1] - closes[0]) / closes[0] * 100 if closes[0] else None
+    regular_got = {s: v for s, v in got.items() if s in regular}
+    reference_got = {s: v for s, v in got.items() if s in reference}
+
+    if len(got) == 1:
+        src, close = next(iter(got.items()))
+        warnings.append(f"단일 소스({src})만 응답 — 교차검증 미완료.")
+        return {"close": close, "source": src, "status": "single_source", "sources": got,
+                "spread_pct": 0.0, "warnings": warnings}
+
+    if spread is not None and spread > max_spread_pct:
+        warnings.append(f"소스 간 괴리 {spread:.2f}% > 허용 {max_spread_pct}% — 시세 이상, 정산 보류.")
+        return {"close": None, "source": None, "status": "blocked", "sources": got,
+                "spread_pct": round(spread, 4), "warnings": warnings}
+
+    if len(regular_got) >= 2:
+        vals = list(regular_got.values())
+        if not agree(vals[0], vals[1]):
+            warnings.append("정규장 계열 소스가 서로 불일치 — 확정 불가, 정산 보류.")
+            return {"close": None, "source": None, "status": "blocked", "sources": got,
+                    "spread_pct": round(spread or 0, 4), "warnings": warnings}
+        base = vals[0]
+        label = "krx" if regular == REGULAR_SOURCES else next(iter(regular_got))
+        for src, val in reference_got.items():
+            if not agree(val, base):
+                diff = val - base
+                warnings.append(f"{src} {_fmt(val, 2)} vs {label} {_fmt(base, 2)} "
+                                f"({diff:+,.2f}, {diff / base * 100:+.2f}%) — 정규장 종가 채택.")
+        return {"close": base, "source": label,
+                "status": "krx_priority" if warnings else "confirmed",
+                "sources": got, "spread_pct": round(spread or 0, 4), "warnings": warnings}
+
+    # 정규장 계열이 1개 → 그 값을 쓰고 상태를 single_source로 남긴다(참고 소스는 차이만 기록)
+    if len(regular_got) == 1:
+        src, close = next(iter(regular_got.items()))
+        for rsrc, rval in reference_got.items():
+            if not agree(rval, close):
+                warnings.append(f"{rsrc} {_fmt(rval, 2)}는 {src} {_fmt(close, 2)}와 "
+                                f"{rval / close * 100 - 100:+.2f}% 차이 — 고시 시각·산정 방식이 달라 참고로만 남긴다.")
+        warnings.append(f"확정 소스는 {src} 1개 — 교차검증 미완료.")
+        return {"close": close, "source": src, "status": "single_source", "sources": got,
+                "spread_pct": round(spread or 0, 4), "warnings": warnings}
+
+    # 그 외 → 가용 소스 다수값
+    counts: dict[float, int] = {}
+    for val in got.values():
+        counts[round(val, 4)] = counts.get(round(val, 4), 0) + 1
+    best = max(counts.items(), key=lambda kv: kv[1])[0]
+    warnings.append("정규장 계열 소스 부족 — 가용 소스 다수값으로 대체.")
+    return {"close": best, "source": "fallback", "status": "fallback", "sources": got,
+            "spread_pct": round(spread or 0, 4), "warnings": warnings}
+
+
+# --------------------------------------------------------------------------- #
+# 수집
+# --------------------------------------------------------------------------- #
+def latest_date_with_data(series_list: list[dict[str, float]], not_after: str) -> str | None:
+    days = set()
+    for s in series_list:
+        days |= {d for d in s if d <= not_after}
+    return max(days) if days else None
+
+
+def collect_krx(item: dict, start: dt.date, end: dt.date) -> dict:
+    quotes, errors = {}, {}
+    for src, fn in (("daum", lambda: daum_daily(item["ticker"])),
+                    ("yahoo", lambda: yahoo_daily(item["yahoo"])),
+                    ("naver", lambda: naver_daily(item["ticker"], start, end))):
+        try:
+            quotes[src] = fn()
+        except Exception as exc:  # noqa: BLE001 — 소스 장애는 치명적이지 않다
+            errors[src] = f"{type(exc).__name__}: {exc}"
+    return {"quotes": quotes, "errors": {k: v for k, v in errors.items() if k not in quotes}}
+
+
+def collect_us(item: dict, start: dt.date, end: dt.date) -> dict:
+    quotes, errors = {}, {}
+    for src, fn in (("yahoo", lambda: yahoo_daily(item["yahoo"])),
+                    ("naver", lambda: naver_latest(item["naver"]))):
+        try:
+            quotes[src] = fn()
+        except Exception as exc:  # noqa: BLE001
+            errors[src] = f"{type(exc).__name__}: {exc}"
+    return {"quotes": quotes, "errors": {k: v for k, v in errors.items() if k not in quotes}}
+
+
+def collect_fx(start: dt.date, end: dt.date) -> dict:
+    quotes, errors = {}, {}
+    for src, fn in (("yahoo", yahoo_fx), ("ecb", lambda: ecb_fx(start, end)),
+                    ("naver", naver_fx)):
+        try:
+            quotes[src] = fn()
+        except Exception as exc:  # noqa: BLE001
+            errors[src] = f"{type(exc).__name__}: {exc}"
+    return {"quotes": quotes, "errors": {k: v for k, v in errors.items() if k not in quotes}}
+
+
+def collect_index(item: dict, start: dt.date, end: dt.date) -> dict:
+    quotes, errors = {}, {}
+    try:
+        hist = naver_daily(item["naver"], start, end)   # 지수 일별 계열(없으면 최근값 API로 대체)
+        if hist:
+            quotes["naver"] = hist
+        else:
+            quotes["naver"] = naver_latest(item["naver"])
+    except Exception as exc:  # noqa: BLE001
+        try:
+            quotes["naver"] = naver_latest(item["naver"])
+        except Exception as exc2:  # noqa: BLE001
+            errors["naver"] = f"{type(exc).__name__}: {exc} / {type(exc2).__name__}: {exc2}"
+    try:
+        quotes["yahoo"] = yahoo_daily(item["yahoo"])
+    except Exception as exc:  # noqa: BLE001
+        errors["yahoo"] = f"{type(exc).__name__}: {exc}"
+    return {"quotes": quotes, "errors": {k: v for k, v in errors.items() if k not in quotes}}
+
+
+# --------------------------------------------------------------------------- #
+# main
+# --------------------------------------------------------------------------- #
+def main() -> int:
+    ap = argparse.ArgumentParser(description="일별 종가·환율·벤치마크 수집·교차검증")
+    ap.add_argument("--date", required=True, help="정산 기준일 YYYY-MM-DD")
+    ap.add_argument("--price-date", default=None,
+                    help="종가 기준일 강제 지정(리허설용). 기본은 --date 이하 최근 체결일")
+    ap.add_argument("--dry-run", action="store_true", help="기록하지 않고 결과만 출력")
+    args = ap.parse_args()
+
+    target = args.date
+    tdate = dt.date.fromisoformat(target)
+    start = tdate - dt.timedelta(days=20)
+    stamp = dt.datetime.now(KST).isoformat(timespec="seconds")
+    rc = 0
+
+    price_rows: list[dict] = []
+    bench_rows: list[dict] = []
+    problems: list[str] = []
+
+    # ── 국내 4종목 ──────────────────────────────────────────────
+    krx_data = {item["ticker"]: collect_krx(item, start, tdate) for item in KRX}
+    if args.price_date:
+        price_date = args.price_date
+    else:
+        price_date = latest_date_with_data([d["quotes"].get("daum", {}) for d in krx_data.values()],
+                                           target) or ""
+    if not price_date:
+        print("[fail] 국내 종가 계열을 하나도 받지 못했습니다.", file=sys.stderr)
+        return 2
+    if price_date < target and not args.price_date:
+        print(f"[guard] {target} 종가는 아직 없습니다(최근 체결일 {price_date}). "
+              f"장 마감 뒤 다시 실행하세요.", file=sys.stderr)
+        return 3
+
+    print(f"[prices] 정산일 {target} · 종가 기준일 {price_date}")
+    for item in KRX:
+        data = krx_data[item["ticker"]]
+        res = crosscheck(price_date, data["quotes"])
+        err = {**data["errors"]}
+        note = " · ".join(res["warnings"]) or "정규장 계열 일치"
+        prev_day, prev_val = prev_close([data["quotes"].get("daum", {}),
+                                         data["quotes"].get("yahoo", {})], price_date)
+        price_rows.append({
+            "date": target, "price_date": price_date, "ticker": item["ticker"],
+            "name": item["name"], "market": item["market"], "currency": "KRW",
+            "close": res["close"], "source": res["source"], "crosscheck": res["status"],
+            "prev_close": prev_val, "prev_close_date": prev_day,
+            "change_pct": ((res["close"] / prev_val - 1) * 100) if (res["close"] and prev_val) else None,
+            "sources": res["sources"], "spread_pct": res["spread_pct"],
+            "fetch_errors": err or None, "note": note, "verified_at": stamp,
+        })
+        state = res["status"]
+        shown = '—' if res['close'] is None else format(res['close'], ',.0f')
+        print(f"  {item['ticker']} {item['name']:<8} {shown:>12} "
+              f"[{state}] {res['sources']}")
+        if res["close"] is None:
+            problems.append(f"{item['name']}: {state} — {' '.join(res['warnings'])}")
+            rc = max(rc, 1)
+        elif state == "single_source":
+            rc = max(rc, 1)
+
+    # ── 해외 GOOGL ─────────────────────────────────────────────
+    for item in US:
+        data = collect_us(item, start, tdate)
+        if args.price_date:
+            pdate = args.price_date
+        else:
+            pdate = latest_date_with_data(list(data["quotes"].values()), target) or price_date
+        res = crosscheck(pdate, data["quotes"], regular=("yahoo", "naver"), reference=())
+        note = " · ".join(res["warnings"]) or "정규장 종가 일치(프리·애프터 제외)"
+        prev_day, prev_val = prev_close(list(data["quotes"].values()), pdate)
+        price_rows.append({
+            "date": target, "price_date": pdate, "ticker": item["ticker"],
+            "name": item["name"], "market": item["market"], "currency": "USD",
+            "close": res["close"], "source": res["source"], "crosscheck": res["status"],
+            "prev_close": prev_val, "prev_close_date": prev_day,
+            "change_pct": ((res["close"] / prev_val - 1) * 100) if (res["close"] and prev_val) else None,
+            "sources": res["sources"], "spread_pct": res["spread_pct"],
+            "fetch_errors": data["errors"] or None, "note": note, "verified_at": stamp,
+        })
+        shown = '—' if res['close'] is None else format(res['close'], ',.2f')
+        print(f"  {item['ticker']:<8} {item['name']:<8} {shown:>12} "
+              f"[{res['status']}] {res['sources']}")
+        if res["close"] is None:
+            problems.append(f"{item['name']}: {res['status']}")
+            rc = max(rc, 1)
+
+    # ── 환율 ───────────────────────────────────────────────────
+    fx = collect_fx(start, tdate)
+    if args.price_date:
+        fx_date = args.price_date
+    else:
+        fx_date = latest_date_with_data([fx["quotes"].get("yahoo", {})], target) or price_date
+    # 원화 환산 기준은 서울외환 매매기준율 계열(네이버 하나은행 고시). 같은 날짜 고시가 있으면 그것을,
+    # 없으면 Yahoo 시장 환율을 쓴다. ECB는 시각이 달라 참고로만 남긴다.
+    fx_res = crosscheck(fx_date, fx["quotes"], agree_pct=1.0,
+                        regular=("yahoo",), reference=("ecb",))
+    naver_fx_value = (fx["quotes"].get("naver") or {}).get(fx_date)
+    if naver_fx_value is not None:
+        fx_res = {**fx_res, "close": naver_fx_value, "source": "naver 고시(하나은행)"}
+    price_rows.append({
+        "date": target, "price_date": fx_date, "fx_pair": "USDKRW",
+        "rate": fx_res["close"], "source": fx_res["source"],
+        "crosscheck": fx_res["status"], "sources": fx_res["sources"],
+        "source_dates": {src: max(q) for src, q in fx["quotes"].items() if q},
+        "spread_pct": fx_res["spread_pct"], "fetch_errors": fx["errors"] or None,
+        "note": " · ".join(fx_res["warnings"])
+                or "매매기준율(네이버 하나은행 고시)·Yahoo 시장 환율 일치",
+        "verified_at": stamp,
+    })
+    print(f"  USDKRW   {'' if fx_res['close'] is None else format(fx_res['close'], ',.2f'):>12} "
+          f"[{fx_res['status']}] {fx_res['sources']}")
+    if fx_res["close"] is None:
+        problems.append("USDKRW 확정 실패")
+        rc = max(rc, 1)
+
+    # ── 벤치마크 ───────────────────────────────────────────────
+    for item in INDICES:
+        data = collect_index(item, start, tdate)
+        if args.price_date:
+            idx_date = args.price_date
+        else:
+            idx_date = latest_date_with_data(list(data["quotes"].values()), target) or price_date
+        # 지수는 KRX·거래소 공표값(네이버)을 확정치로 두고 Yahoo 는 대조용으로 남긴다.
+        # 장중에 두 소스가 몇 초 차이로 어긋나도 '정산 보류'로 번지지 않게 하기 위해서다.
+        res = crosscheck(idx_date, data["quotes"], agree_pct=0.1,
+                         regular=("naver",), reference=("yahoo",))
+        i_prev_day, i_prev = prev_close(list(data["quotes"].values()), idx_date)
+        bench_rows.append({
+            "date": target, "price_date": idx_date, "index": item["index"],
+            "name": item["name"], "currency": item["currency"], "role": item.get("role"),
+            "close": res["close"], "source": res["source"], "crosscheck": res["status"],
+            "prev_close": i_prev, "prev_close_date": i_prev_day,
+            "change_pct": ((res["close"] / i_prev - 1) * 100) if (res["close"] and i_prev) else None,
+            "sources": res["sources"], "spread_pct": res["spread_pct"],
+            "fetch_errors": data["errors"] or None,
+            "note": " · ".join(res["warnings"]) or "지수 종가 일치", "verified_at": stamp,
+        })
+        print(f"  {item['index']:<9} {'' if res['close'] is None else format(res['close'], ',.2f'):>12} "
+              f"[{res['status']}] {res['sources']}")
+        if res["close"] is None:
+            # 참고 지수는 없어도 정산을 막지 않는다(판정에 쓰지 않기 때문).
+            if item.get("role") == "비교":
+                print(f"  (참고) {item['index']} 미확보 — 정산에는 영향 없음")
+            else:
+                problems.append(f"{item['index']} 확정 실패")
+                rc = max(rc, 1)
+
+    if problems:
+        print("\n[주의] 확정하지 못한 항목:")
+        for p in problems:
+            print("  -", p)
+
+    if args.dry_run:
+        print("\n[dry-run] 기록하지 않았습니다. (--dry-run 제거 시 ledger/prices·ledger/benchmarks에 기록)")
+        return rc
+
+    def write_jsonl(path: Path, rows: list[dict]) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows),
+                        encoding="utf-8")
+        try:
+            shown = path.relative_to(ROOT)
+        except ValueError:
+            shown = path
+        print(f"[write] {shown} · {len(rows)}행")
+
+    write_jsonl(PRICES / f"{target}.jsonl", price_rows)
+    write_jsonl(BENCH / f"{target}.jsonl", bench_rows)
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main())

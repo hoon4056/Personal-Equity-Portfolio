@@ -2,22 +2,31 @@
 """원장 → 일별 스냅샷 → 화면용 파생 데이터.
 
 역할
-  * ledger/ 의 체결·기산 보유·가격을 읽어 평가액·수익률·기여도·집중도·리스크를 계산한다.
-  * `--seal` 을 주면 snapshots/{as_of}.json 을 해시 체인으로 만들어 쓴다(이미 있으면 대조만).
+  * ledger/ 의 기산 보유·체결·현금흐름·가격을 읽어 `--as-of` 날짜의 평가액·수익률·기여도·집중도·리스크를 계산한다.
+  * `--seal` 을 주면 snapshots/{as_of}.json 을 해시 체인(직전 스냅샷 hash → prev_hash)으로 만들어 쓴다
+    (이미 있으면 대조만 하고 새로 덮어쓰지 않는다).
   * 결과는 build/derived/{as_of}.json 하나로 떨어지고, 화면(render.py)은 이 파일만 읽는다.
     숫자를 만드는 코드가 둘이 되지 않게 하려는 것이며, 화면은 계산하지 않는다.
 
+일별 정산
+  * 보유 수량·평단·예수금은 원장(기산 lot + transactions.jsonl + cash_flows.jsonl)에서 `--as-of` 까지 재구성한다.
+    매도는 FIFO 로 lot 을 깎고, 매수는 새 lot(T{n})을 만든다.
+  * NAV 지수는 NAV 비율이 아니라 **일별 TWR 연결**이다: r_t = (NAV_t − CF_t)/NAV_{t−1} − 1, index_t = index_{t−1}(1+r_t).
+    CF 는 외부 입출금만이며 배당·이자는 NAV 에 남겨 수익률에 들어간다.
+  * 벤치마크(BM_A)는 ledger/benchmarks/{date}.jsonl 로 KOSPI200 50% + Nasdaq100(원화) 50% 를 매일 50:50 복원해 연결한다.
+
 사용
-  python3 build/compute.py            # 계산만, 요약 출력
-  python3 build/compute.py --seal     # 스냅샷 봉인 + 계산
+  python3 build/compute.py                       # 기산일 계산 (요약 출력)
+  python3 build/compute.py --as-of 2026-11-30     # 그 날짜 계산
+  python3 build/compute.py --as-of 2026-11-30 --seal   # 스냅샷 봉인 + 계산
+  python3 build/compute.py --revision v2          # 기산 스냅샷 재봉인(v1 보존, 사유 기록)
 """
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 from collections import OrderedDict
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -38,28 +47,27 @@ BUCKET_OF = {}  # ticker → bucket (원장에서 채운다)
 # --------------------------------------------------------------------------- #
 # 입력
 # --------------------------------------------------------------------------- #
-def load_inputs() -> dict:
-    lots = C.read_jsonl(C.LEDGER / "holdings_inception.jsonl")
-    prices = {r["ticker"]: r for r in
-              C.read_jsonl(C.LEDGER / "prices" / f"{C.INCEPTION_DATE}.jsonl")
-              if "ticker" in r}
-    fx = next(r for r in
-              C.read_jsonl(C.LEDGER / "prices" / f"{C.INCEPTION_DATE}.jsonl")
-              if r.get("fx_pair") == "USDKRW")
+def load_inputs(as_of: str) -> dict:
+    prices, fx, price_rows = C.load_prices(as_of)
+    if fx is None or fx.get("rate") is None:
+        raise SystemExit(f"[fail] {as_of} 환율(USDKRW) 행이 없습니다: {C.prices_path(as_of)}")
+    accounts_all = C.read_json(C.META / "accounts.json")
     return {
-        "lots": lots,
+        "as_of": as_of,
+        "lots": C.read_jsonl(C.LEDGER / "holdings_inception.jsonl"),
+        "transactions": C.read_jsonl(C.LEDGER / "transactions.jsonl"),
+        "cash_flows": C.read_jsonl(C.LEDGER / "cash_flows.jsonl"),
         "prices": prices,
+        "price_rows": price_rows,
         "fx": fx,
-        "accounts": C.read_json(C.META / "accounts.json")["accounts"],
-        "accounts_meta_at": C.read_json(C.META / "accounts.json").get("captured_at"),
+        "accounts_base": accounts_all["accounts"],
+        "accounts_meta_at": accounts_all.get("captured_at"),
         "ips": C.read_json(C.META / "ips.json"),
         "benchmarks": C.read_json(C.META / "benchmarks.json"),
         "journal": C.read_json(C.META / "journal.json"),
         "evidence": C.read_json(C.META / "evidence.json"),
         "disclosures": parse_disclosures(C.META / "disclosures.md"),
         "theses": {p.stem: C.read_json(p) for p in sorted((C.META / "theses").glob("*.json"))},
-        "transactions": C.read_jsonl(C.LEDGER / "transactions.jsonl"),
-        "cash_flows": C.read_jsonl(C.LEDGER / "cash_flows.jsonl"),
     }
 
 
@@ -81,34 +89,133 @@ def parse_disclosures(path: Path) -> dict:
 
 
 # --------------------------------------------------------------------------- #
+# 원장 상태 재구성 (기산 lot + 체결 + 현금흐름 → as_of 보유·예수금)
+# --------------------------------------------------------------------------- #
+def state_asof(inp: dict) -> dict:
+    as_of = inp["as_of"]
+    lots: list[dict] = [{**dict(l), "source": "inception"} for l in inp["lots"]]
+    cash = {a["id"]: a["cash_krw"] for a in inp["accounts_base"]}
+    notes: list[str] = []
+    seq = 0
+
+    for t in sorted(inp["transactions"], key=lambda r: (r.get("trade_date", ""), r.get("trade_id", ""))):
+        td = t.get("trade_date")
+        if not td or td > as_of:
+            continue
+        acct, ticker = t.get("account"), t.get("ticker")
+        qty, net = int(t.get("qty", 0)), float(t.get("net_krw", 0))
+        side = t.get("side")
+        if side == "buy":
+            seq += 1
+            currency = t.get("currency", "KRW")
+            cost_usd = round(t.get("gross_krw", net) / (t["fx_rate"] or inp["fx"]["rate"]), 2) \
+                if currency != "KRW" else None
+            lots.append({
+                "lot_id": t.get("lot_id") or f"T{seq}",
+                "account": acct, "ticker": ticker, "name": t.get("name", ticker),
+                "market": t.get("market", ""), "currency": currency,
+                "bucket": t.get("bucket") or BUCKET_OF.get(ticker) or next(
+                    (l["bucket"] for l in inp["lots"] if l["ticker"] == ticker), "semi_equipment_parts"),
+                "qty": qty, "avg_price_local": t.get("price_local"),
+                "cost_krw": round(net), "cost_usd": cost_usd,
+                "fx_buy": t.get("fx_rate"), "fx_base": None,
+                "opened_before_inception": False,
+                "evidence_ref": t.get("evidence") or "", "source": "transaction",
+                "trade_id": t.get("trade_id"), "trade_date": td,
+            })
+            cash[acct] = cash.get(acct, 0) - net
+            notes.append(f"{td} {acct} {ticker} 매수 {qty}주 · 현금 {C.signed(-round(net))}원")
+        elif side == "sell":
+            remaining = qty
+            for lot in sorted((l for l in lots if l["account"] == acct and l["ticker"] == ticker
+                               and l["qty"] > 0), key=lambda l: l["lot_id"]):
+                if remaining <= 0:
+                    break
+                take = min(remaining, lot["qty"])
+                removed = round(lot["cost_krw"] * take / lot["qty"]) if lot["qty"] else 0
+                lot["qty"] -= take
+                lot["cost_krw"] -= removed
+                if lot.get("cost_usd") is not None and lot["qty"] + take:
+                    usd_removed = round(lot["cost_usd"] * take / (lot["qty"] + take), 2)
+                    lot["cost_usd"] = round(lot["cost_usd"] - usd_removed, 2)
+                remaining -= take
+            if remaining > 0:
+                notes.append(f"{td} {acct} {ticker} 매도 {qty}주 중 {remaining}주를 원장에서 찾지 못함")
+            cash[acct] = cash.get(acct, 0) + net
+            notes.append(f"{td} {acct} {ticker} 매도 {qty}주 · 현금 {C.signed(round(net))}원")
+
+    for f in sorted(inp["cash_flows"], key=lambda r: r.get("date", "")):
+        if f.get("date", "") > as_of:
+            continue
+        acct = f.get("account")
+        amt = float(f.get("amount_krw", 0))
+        cash[acct] = cash.get(acct, 0) + amt
+        notes.append(f"{f['date']} {acct} {f.get('kind')} {C.signed(round(amt))}원")
+
+    active = [l for l in lots if l["qty"] > 0]
+    accounts = [{**a, "cash_krw": round(cash.get(a["id"], 0))} for a in inp["accounts_base"]]
+    return {"lots": active, "accounts": accounts, "notes": notes}
+
+
+def external_flow(as_of: str, flows: list[dict]) -> float:
+    """그 날짜의 외부 현금흐름(입금 +, 출금 −). 배당·이자는 수익으로 본다."""
+    return sum(float(f.get("amount_krw", 0)) for f in flows
+               if f.get("date") == as_of and f.get("kind") in C.EXTERNAL_FLOW_KINDS)
+
+
+# --------------------------------------------------------------------------- #
 # 평가
 # --------------------------------------------------------------------------- #
-def value_positions(inp: dict) -> list[dict]:
+def value_positions(inp: dict, state: dict) -> list[dict]:
     """lot 단위 평가. 원화 종목은 수량×종가, 해외는 수량×USD종가×기준환율."""
     fx = inp["fx"]["rate"]
     rows = []
-    for lot in inp["lots"]:
+    for lot in state["lots"]:
         BUCKET_OF[lot["ticker"]] = lot["bucket"]
-        price = inp["prices"][lot["ticker"]]
-        if lot["currency"] == "KRW":
+        price = inp["prices"].get(lot["ticker"])
+        if price is None or price.get("close") is None:
+            raise SystemExit(f"[fail] {inp['as_of']} {lot['ticker']} 종가가 확정되지 않았습니다 "
+                             f"(crosscheck={price.get('crosscheck') if price else 'missing'})")
+        # 당일 체결분인데 그 종목의 종가 기준일이 오늘보다 앞서면(해외 정규장 미마감)
+        # 종가가 아니라 체결가(장부가)로 평가한다 — 시차가 만드는 인위적 손익을 막는다.
+        same_day_trade = (lot.get("trade_date") == inp["as_of"]
+                          and price.get("price_date") != inp["as_of"])
+        if same_day_trade:
+            value = lot["cost_krw"]
+            usd_value = round(lot["qty"] * price["close"], 2) if lot["currency"] != "KRW" else None
+            priced = False
+        elif lot["currency"] == "KRW":
             value = lot["qty"] * price["close"]
             usd_value = None
+            priced = True
         else:
             usd_value = round(lot["qty"] * price["close"], 2)
             value = round(usd_value * fx)
+            priced = True
         pnl = value - lot["cost_krw"]
+        prev = price.get("prev_close")
+        if prev:
+            day_pnl = lot["qty"] * (price["close"] - prev) * (1 if lot["currency"] == "KRW" else fx)
+        else:
+            day_pnl = None
         rows.append({
-            **{k: lot[k] for k in ("lot_id", "account", "ticker", "name", "market",
-                                   "currency", "bucket", "qty", "cost_krw",
-                                   "avg_price_local", "evidence_ref")},
+            **{k: lot.get(k) for k in ("lot_id", "account", "ticker", "name", "market",
+                                       "currency", "bucket", "qty", "cost_krw",
+                                       "avg_price_local", "evidence_ref")},
+            "opened_before_inception": lot.get("opened_before_inception", False),
             "price_local": price["close"],
-            "price_date": price["price_date"],
-            "price_source": price["source"],
-            "price_crosscheck": price["crosscheck"],
+            "prev_close": prev,
+            "prev_close_date": price.get("prev_close_date"),
+            "day_change_pct": price.get("change_pct"),
+            "day_pnl_krw": round(day_pnl) if day_pnl is not None else None,
+            "price_date": price.get("price_date"),
+            "price_source": price.get("source"),
+            "price_crosscheck": price.get("crosscheck"),
             "value_usd": usd_value,
             "value_krw": value,
+            "valued_at_cost": not priced,
             "pnl_krw": pnl,
-            "return_pct": pnl / lot["cost_krw"] * 100,
+            "return_pct": pnl / lot["cost_krw"] * 100 if lot["cost_krw"] else None,
         })
     return rows
 
@@ -121,9 +228,9 @@ def aggregate(positions: list[dict], accounts: list[dict], fx_rate: float) -> di
     pnl = equity - cost
 
     for p in positions:
-        p["weight_nav_pct"] = p["value_krw"] / nav * 100
-        p["weight_equity_pct"] = p["value_krw"] / equity * 100
-        p["contribution_pct"] = p["pnl_krw"] / cost * 100
+        p["weight_nav_pct"] = p["value_krw"] / nav * 100 if nav else None
+        p["weight_equity_pct"] = p["value_krw"] / equity * 100 if equity else None
+        p["contribution_pct"] = p["pnl_krw"] / cost * 100 if cost else None
 
     # 통합 종목
     securities = []
@@ -143,14 +250,22 @@ def aggregate(positions: list[dict], accounts: list[dict], fx_rate: float) -> di
             "cost_krw": sec_cost,
             "value_krw": sec_value,
             "pnl_krw": sec_pnl,
-            "return_pct": sec_pnl / sec_cost * 100,
-            "avg_price_krw": sec_cost / qty,
+            "return_pct": sec_pnl / sec_cost * 100 if sec_cost else None,
+            "avg_price_krw": sec_cost / qty if qty else None,
             "avg_price_local": (sec_cost / qty) if group[0]["currency"] == "KRW"
                                else sum(p["avg_price_local"] * p["qty"] for p in group) / qty,
             "price_local": group[0]["price_local"],
-            "weight_nav_pct": sec_value / nav * 100,
-            "weight_equity_pct": sec_value / equity * 100,
-            "contribution_pct": sec_pnl / cost * 100,
+            "price_date": group[0]["price_date"],
+            "prev_close": group[0].get("prev_close"),
+            "prev_close_date": group[0].get("prev_close_date"),
+            "day_change_pct": group[0].get("day_change_pct"),
+            "day_pnl_krw": (sum(p["day_pnl_krw"] for p in group
+                                if p.get("day_pnl_krw") is not None)
+                            if all(p.get("day_pnl_krw") is not None for p in group) else None),
+            "day_contribution_pct": None,
+            "weight_nav_pct": sec_value / nav * 100 if nav else None,
+            "weight_equity_pct": sec_value / equity * 100 if equity else None,
+            "contribution_pct": sec_pnl / cost * 100 if cost else None,
             "accounts": sorted({p["account"] for p in group}),
             "lots": [p["lot_id"] for p in group],
             "opened_before_inception": all(p.get("opened_before_inception", False) for p in group),
@@ -172,7 +287,7 @@ def aggregate(positions: list[dict], accounts: list[dict], fx_rate: float) -> di
             "total_krw": a_equity + a["cash_krw"],
             "cost_krw": a_cost, "pnl_krw": a_pnl,
             "return_pct": (a_pnl / a_cost * 100) if a_cost else None,
-            "weight_pct": (a_equity + a["cash_krw"]) / nav * 100,
+            "weight_pct": (a_equity + a["cash_krw"]) / nav * 100 if nav else None,
             "positions": len(lots),
             "evidence_ref": a["evidence_ref"],
             "note": a.get("note", ""),
@@ -188,14 +303,14 @@ def aggregate(positions: list[dict], accounts: list[dict], fx_rate: float) -> di
             "key": key, "label": meta["label"], "desc": meta["desc"], "order": meta["order"],
             "value_krw": b_value, "cost_krw": b_cost, "pnl_krw": b_value - b_cost,
             "return_pct": ((b_value - b_cost) / b_cost * 100) if b_cost else None,
-            "weight_nav_pct": b_value / nav * 100,
-            "weight_equity_pct": b_value / equity * 100,
-            "contribution_pct": (b_value - b_cost) / cost * 100,
+            "weight_nav_pct": b_value / nav * 100 if nav else None,
+            "weight_equity_pct": b_value / equity * 100 if equity else None,
+            "contribution_pct": (b_value - b_cost) / cost * 100 if cost else None,
             "tickers": [p["ticker"] for p in grp],
         })
     cash_bucket = {"key": "cash", "label": "현금·CMA", "desc": "예수금·CMA", "order": 4,
                    "value_krw": cash, "cost_krw": cash, "pnl_krw": 0, "return_pct": None,
-                   "weight_nav_pct": cash / nav * 100, "weight_equity_pct": None,
+                   "weight_nav_pct": cash / nav * 100 if nav else None, "weight_equity_pct": None,
                    "contribution_pct": 0.0, "tickers": []}
 
     semis_value = sum(p["value_krw"] for p in positions if p["bucket"] in SEMIS)
@@ -203,22 +318,37 @@ def aggregate(positions: list[dict], accounts: list[dict], fx_rate: float) -> di
     concentration = {
         "positions": len(positions),
         "securities": len(securities),
-        "top1_nav_pct": top[0]["weight_nav_pct"],
+        "top1_nav_pct": top[0]["weight_nav_pct"] if top else 0.0,
         "top3_nav_pct": sum(s["weight_nav_pct"] for s in top[:3]),
-        "top1_equity_pct": top[0]["weight_equity_pct"],
+        "top1_equity_pct": top[0]["weight_equity_pct"] if top else 0.0,
         "top3_equity_pct": sum(s["weight_equity_pct"] for s in top[:3]),
-        "top1_ticker": top[0]["ticker"],
-        "semis_chain_nav_pct": semis_value / nav * 100,
-        "semis_chain_equity_pct": semis_value / equity * 100,
-        "cash_weight_pct": cash / nav * 100,
-        "equity_weight_pct": equity / nav * 100,
+        "top1_ticker": top[0]["ticker"] if top else None,
+        "semis_chain_nav_pct": semis_value / nav * 100 if nav else 0.0,
+        "semis_chain_equity_pct": semis_value / equity * 100 if equity else 0.0,
+        "cash_weight_pct": cash / nav * 100 if nav else 0.0,
+        "equity_weight_pct": equity / nav * 100 if nav else 0.0,
     }
+
+    day_pnl = (sum(p["day_pnl_krw"] for p in positions
+                   if p.get("day_pnl_krw") is not None)
+               if positions and all(p.get("day_pnl_krw") is not None for p in positions) else None)
+    prev_equity = equity - day_pnl if day_pnl is not None else None
+    day_pct = (day_pnl / prev_equity * 100) if (day_pnl is not None and prev_equity) else None
+    for sec in securities:
+        sec["day_contribution_pct"] = (sec["day_pnl_krw"] / cost * 100) if (sec.get("day_pnl_krw") is not None and cost) else None
 
     return {
         "equity_krw": equity, "cash_krw": cash, "nav_krw": nav,
-        "cost_krw": cost, "pnl_krw": pnl, "return_pct": pnl / cost * 100,
-        "equity_weight_pct": equity / nav * 100,
-        "cash_weight_pct": cash / nav * 100,
+        "cost_krw": cost, "pnl_krw": pnl,
+        "day_pnl_krw": day_pnl, "day_pnl_pct": day_pct,
+        "prev_equity_krw": prev_equity,
+        "prev_price_date": sorted({p.get("prev_close_date") for p in positions if p.get("prev_close_date")})[-1]
+                           if any(p.get("prev_close_date") for p in positions) else None,
+        "price_date_cur": sorted({p.get("price_date") for p in positions if p.get("price_date")})[-1]
+                          if any(p.get("price_date") for p in positions) else None,
+        "return_pct": pnl / cost * 100 if cost else 0.0,
+        "equity_weight_pct": equity / nav * 100 if nav else 0.0,
+        "cash_weight_pct": cash / nav * 100 if nav else 0.0,
         "positions": positions, "securities": securities, "accounts": acct_rows,
         "buckets": buckets, "cash_bucket": cash_bucket, "concentration": concentration,
         "fx_rate": fx_rate,
@@ -235,13 +365,27 @@ def group_by(rows: list[dict], key: str) -> dict:
 # --------------------------------------------------------------------------- #
 # 통화 분해
 # --------------------------------------------------------------------------- #
-def currency_decomposition(positions: list[dict], total_cost: float) -> list[dict]:
+def currency_decomposition(positions: list[dict], total_cost: float, inp: dict) -> list[dict]:
+    lots = {l["lot_id"]: l for l in inp["lots"]}
     rows = []
     for p in positions:
         if p["currency"] == "KRW":
             continue
-        lot = next(l for l in C.read_jsonl(C.LEDGER / "holdings_inception.jsonl")
-                   if l["lot_id"] == p["lot_id"])
+        lot = lots.get(p["lot_id"])
+        if lot is None:  # 개시 이후 매수분은 매입환율이 곧 실제 지출이다
+            rows.append({
+                "ticker": p["ticker"], "name": p["name"], "lot_id": p["lot_id"], "qty": p["qty"],
+                "avg_price_usd": p["avg_price_local"], "last_price_usd": p["price_local"],
+                "fx_buy": None, "fx_base": inp["fx"]["rate"],
+                "cost_usd": p["value_usd"], "value_usd": p["value_usd"],
+                "cost_krw_broker": p["cost_krw"], "cost_krw_actual": p["cost_krw"],
+                "value_krw": p["value_krw"], "price_effect_krw": p["value_krw"] - p["cost_krw"],
+                "fx_effect_krw": 0, "total_effect_krw": p["value_krw"] - p["cost_krw"],
+                "return_local_pct": 0.0, "return_fx_pct": 0.0, "return_krw_pct": 0.0,
+                "contribution_pct": (p["value_krw"] - p["cost_krw"]) / total_cost * 100,
+                "note": "개시 이후 매수분 — 매입환율이 실제 지출이므로 환율효과 0",
+            })
+            continue
         actual_cost = lot.get("cost_krw_actual", p["cost_krw"])
         price_effect = p["value_krw"] - p["cost_krw"]        # 주가(USD) 효과
         fx_effect = p["cost_krw"] - actual_cost               # 매입환율→기준환율
@@ -250,7 +394,7 @@ def currency_decomposition(positions: list[dict], total_cost: float) -> list[dic
             "ticker": p["ticker"], "name": p["name"], "lot_id": p["lot_id"],
             "qty": p["qty"],
             "avg_price_usd": lot["avg_price_local"], "last_price_usd": p["price_local"],
-            "fx_buy": lot["fx_buy"], "fx_base": None,
+            "fx_buy": lot["fx_buy"], "fx_base": inp["fx"]["rate"],
             "cost_usd": lot["cost_usd"], "value_usd": p["value_usd"],
             "cost_krw_broker": p["cost_krw"], "cost_krw_actual": actual_cost,
             "value_krw": p["value_krw"],
@@ -268,59 +412,226 @@ def currency_decomposition(positions: list[dict], total_cost: float) -> list[dic
 # --------------------------------------------------------------------------- #
 # 성과(일별 연결 TWR)
 # --------------------------------------------------------------------------- #
-def load_snapshots() -> list[dict]:
-    snaps = []
-    for p in sorted(C.SNAPSHOTS.glob("*.json")):
-        snaps.append(C.read_json(p))
+def load_snapshots(upto: str | None = None) -> list[dict]:
+    snaps = [C.read_json(C.SNAPSHOTS / f"{d}.json") for d in C.snapshot_dates()]
+    if upto:
+        snaps = [s for s in snaps if s["as_of"] <= upto]
     return sorted(snaps, key=lambda s: s["as_of"])
 
 
-def performance(snaps: list[dict], benchmarks: dict) -> dict:
-    base = snaps[0]["nav"]["nav_krw"] if snaps else None
-    series = []
-    for s in snaps:
-        idx = s["nav"]["nav_krw"] / base * C.NAV_INDEX_BASE
+def twr_series(snaps: list[dict], flows: list[dict]) -> list[dict]:
+    """스냅샷 목록 → NAV 지수·일별 TWR. 기산 스냅샷의 nav_index 를 시작값으로 쓴다."""
+    series: list[dict] = []
+    for i, s in enumerate(snaps):
+        if i == 0:
+            idx = C.NAV_INDEX_BASE
+            daily = None
+        else:
+            prev = series[i - 1]
+            cf = external_flow(s["as_of"], flows)
+            r = ((s["nav"]["nav_krw"] - cf) / prev["nav_krw"] - 1) if prev["nav_krw"] else 0.0
+            idx = prev["nav_index"] * (1 + r)
+            daily = r * 100
         series.append({
             "date": s["as_of"],
             "nav_krw": s["nav"]["nav_krw"],
             "nav_index": idx,
             "twr_cum_pct": (idx / C.NAV_INDEX_BASE - 1) * 100,
-            "bench_index": None,
-            "bench_cum_pct": None,
+            "twr_daily_pct": daily,
+            "cash_flow_krw": external_flow(s["as_of"], flows),
+            "price_date": s.get("valuation", {}).get("price_date"),
         })
-    for i, row in enumerate(series):
-        row["twr_daily_pct"] = None if i == 0 else (row["nav_index"] / series[i - 1]["nav_index"] - 1) * 100
+    return series
 
-    latest = series[-1]
+
+def benchmark_series(upto: str | None = None) -> dict:
+    """BM_A(KOSPI200 50% + Nasdaq100 원화 50%, 매일 50:50 복원) 지수.
+
+    기준값은 기산 스냅샷의 가격 기준일(첫 벤치마크 행) 종가다.
+    """
+    dates = sorted(p.stem for p in (C.LEDGER / "benchmarks").glob("*.jsonl"))
+    if upto:
+        dates = [d for d in dates if d <= upto]
+    rows = []
+    for d in dates:
+        bench = {r["index"]: r for r in C.load_benchmarks(d) if r.get("close") is not None}
+        if "KOSPI200" not in bench or "NASDAQ100" not in bench:
+            continue
+        fx = None
+        try:
+            _, fxrow, _ = C.load_prices(d)
+            fx = (fxrow or {}).get("rate")
+        except ValueError:
+            fx = None
+        rows.append({"date": d, "kospi200": bench["KOSPI200"]["close"],
+                     "ndx": bench["NASDAQ100"]["close"],
+                     "kospi200_ref": bench["KOSPI200"].get("price_date"),
+                     "fx": fx,
+                     "extra": {k: v["close"] for k, v in bench.items()}})
+    if not rows:
+        return {"status": "empty", "points": [], "base_date": None}
+    rows.sort(key=lambda r: r["date"])
+    base = rows[0]
+    idx = C.NAV_INDEX_BASE
+    points = [{"date": base["date"], "index": idx, "daily_pct": None,
+               "kospi200": base["kospi200"], "ndx": base["ndx"], "fx": base["fx"]}]
+    for prev, cur in zip(rows, rows[1:]):
+        rk = cur["kospi200"] / prev["kospi200"] - 1 if prev["kospi200"] else 0.0
+        if prev["ndx"] and cur["ndx"]:
+            r_usd = cur["ndx"] / prev["ndx"] - 1
+            r_fx = (cur["fx"] / prev["fx"] - 1) if (prev["fx"] and cur["fx"]) else 0.0
+            rn = (1 + r_usd) * (1 + r_fx) - 1
+        else:
+            rn = 0.0
+        r = 0.5 * rk + 0.5 * rn
+        idx = idx * (1 + r)
+        points.append({"date": cur["date"], "index": idx, "daily_pct": r * 100,
+                       "kospi200_r": rk * 100, "ndx_krw_r": rn * 100,
+                       "kospi200": cur["kospi200"], "ndx": cur["ndx"], "fx": cur["fx"]})
+    return {"status": "active", "points": points, "base_date": points[0]["date"],
+            "base_closes": {"KOSPI200": base["kospi200"], "NASDAQ100": base["ndx"],
+                            "USDKRW": base["fx"]}}
+
+
+COMPARISON_LABELS = {"KOSPI": "코스피", "KOSDAQ": "코스닥", "SP500": "S&P500",
+                     "NASDAQ100": "나스닥100", "KOSPI200": "코스피200"}
+COMPARISON_ORDER = ["KOSPI", "KOSDAQ", "SP500", "NASDAQ100", "KOSPI200"]
+
+
+def comparison_series(upto: str | None = None) -> dict:
+    """대표 지수 비교 시계열 — 기산 가격 기준일 종가를 1,000으로 맞춘다.
+
+    해외 지수는 그날 기준환율로 원화 환산한다(포트폴리오와 같은 축). 성과 판정에는 쓰지 않는다.
+    """
+    dates = sorted(p.stem for p in (C.LEDGER / "benchmarks").glob("*.jsonl"))
+    if upto:
+        dates = [d for d in dates if d <= upto]
+    raw: dict[str, list[dict]] = {}
+    for d in dates:
+        try:
+            _, fxrow, _ = C.load_prices(d)
+            fx = (fxrow or {}).get("rate")
+        except ValueError:
+            fx = None
+        for r in C.load_benchmarks(d):
+            if r.get("close") is None or r.get("index") not in COMPARISON_LABELS:
+                continue
+            value = r["close"] * fx if (r.get("currency") == "USD" and fx) else r["close"]
+            raw.setdefault(r["index"], []).append({"date": d, "value": value,
+                                                   "local_close": r["close"],
+                                                   "fx": fx if r.get("currency") == "USD" else None})
+    items = []
+    for key in COMPARISON_ORDER:
+        if key not in raw:
+            continue
+        pts = sorted(raw[key], key=lambda x: x["date"])
+        base = pts[0]["value"]
+        points = []
+        for i, pt in enumerate(pts):
+            idx = C.NAV_INDEX_BASE * pt["value"] / base if base else C.NAV_INDEX_BASE
+            daily = None
+            if i > 0 and pts[i - 1]["value"]:
+                daily = (pt["value"] / pts[i - 1]["value"] - 1) * 100
+            points.append({"date": pt["date"], "index": idx,
+                           "cum_pct": (idx / C.NAV_INDEX_BASE - 1) * 100, "daily_pct": daily})
+        items.append({"key": key, "label": COMPARISON_LABELS[key],
+                      "currency": "KRW" if key in ("KOSPI", "KOSDAQ", "KOSPI200") else "USD→KRW",
+                      "base_date": pts[0]["date"], "base_value": base,
+                      "points": points,
+                      "cum_pct": points[-1]["cum_pct"]})
+    return {"base_date": items[0]["base_date"] if items else None, "items": items}
+
+
+def performance(snaps: list[dict], benchmarks: dict, flows: list[dict],
+                bench: dict) -> dict:
+    series = twr_series(snaps, flows)
+    # 벤치마크는 최소 두 점(기준값 + 첫 거래일)이 있어야 '대비'를 말할 수 있다.
+    # 한 점뿐이면 벤치 수익률은 아직 측정되지 않은 것이므로 값을 붙이지 않는다.
+    bench_by_date = {p["date"]: p for p in bench["points"]} if len(bench["points"]) >= 2 else {}
+
+    for row in series:
+        b = bench_by_date.get(row["date"]) or (bench_by_date.get(row["price_date"]) if row.get("price_date") else None)
+        if b:
+            row["bench_index"] = b["index"]
+            row["bench_cum_pct"] = (b["index"] / C.NAV_INDEX_BASE - 1) * 100
+        else:
+            row["bench_index"] = None
+            row["bench_cum_pct"] = None
+        # 벤치마크도 같은 '가격 기준일'로 맞춘다: 스냅샷의 price_date 에 대응하는 벤치마크 점
+        pd_point = bench_by_date.get(row["price_date"]) if row.get("price_date") else None
+        if pd_point and row["bench_index"] is None:
+            row["bench_index"] = pd_point["index"]
+            row["bench_cum_pct"] = (pd_point["index"] / C.NAV_INDEX_BASE - 1) * 100
+
+    latest = series[-1] if series else {"twr_cum_pct": 0.0, "date": None, "nav_index": C.NAV_INDEX_BASE}
     n = len(series)
-    periods = []
-    for label, target in (("1개월", 30), ("3개월", 91), ("YTD", None), ("1년", 365)):
-        periods.append({
-            "label": label, "port_pct": None, "bench_pct": None, "diff_pp": None,
-            "available": False,
-            "note": "기록 없음" if n < 2 else "기간 미도달",
-        })
+
+    def period(label: str, days: int | None) -> dict:
+        if n < 2:
+            return {"label": label, "port_pct": None, "bench_pct": None, "diff_pp": None,
+                    "available": False, "note": "기록 없음"}
+        if days is None:  # YTD
+            start = f"{latest['date'][:4]}-01-01"
+            then = next((r for r in series if r["date"] >= start), None)
+        else:
+            cutoff = (date.fromisoformat(latest["date"]) - timedelta(days=days)).isoformat()
+            then = next((r for r in reversed(series) if r["date"] <= cutoff), None)
+        if then is None or then["date"] == latest["date"]:
+            return {"label": label, "port_pct": None, "bench_pct": None, "diff_pp": None,
+                    "available": False, "note": "기간 미도달"}
+        port = ((1 + latest["twr_cum_pct"] / 100) / (1 + then["twr_cum_pct"] / 100) - 1) * 100
+        bp = None
+        if latest.get("bench_cum_pct") is not None and then.get("bench_cum_pct") is not None:
+            bp = ((1 + latest["bench_cum_pct"] / 100) / (1 + then["bench_cum_pct"] / 100) - 1) * 100
+        return {"label": label, "port_pct": port, "bench_pct": bp,
+                "diff_pp": (port - bp) if (bp is not None) else None,
+                "available": True, "note": f"{then['date']} 기준"}
+
+    periods = [period("1개월", 30), period("3개월", 91), period("YTD", None), period("1년", 365)]
     periods.append({
-        "label": "개시 이후", "port_pct": latest["twr_cum_pct"], "bench_pct": None,
-        "diff_pp": None, "available": True, "note": f"기록 {n}일",
+        "label": "개시 이후", "port_pct": latest["twr_cum_pct"],
+        "bench_pct": latest.get("bench_cum_pct"),
+        "diff_pp": (latest["twr_cum_pct"] - latest["bench_cum_pct"])
+                   if latest.get("bench_cum_pct") is not None else None,
+        "available": True, "note": f"기록 {n}일 · 기산 {series[0]['date']}",
     })
 
-    # 월별 상세 — 기산월은 부분월
-    monthly = []
-    for s in snaps:
+    # 월별 상세
+    monthly: list[dict] = []
+    for i, s in enumerate(snaps):
         ym = s["as_of"][:7]
         row = next((m for m in monthly if m["month"] == ym), None)
+        cf = external_flow(s["as_of"], flows)
+        income = sum(float(f.get("amount_krw", 0)) for f in flows
+                     if f.get("date") == s["as_of"] and f.get("kind") in C.INCOME_FLOW_KINDS)
+        day_ret = series[i]["twr_daily_pct"]
+        bench_pt = next((p for p in bench["points"] if p["date"] == s["as_of"]), None)
         if row is None:
-            monthly.append({"month": ym, "begin_nav": None, "inflow": 0, "outflow": 0,
+            begin = series[i - 1]["nav_krw"] if i > 0 else None
+            monthly.append({"month": ym, "begin_nav": begin, "inflow": 0, "outflow": 0,
                             "dividend": 0, "end_nav": s["nav"]["nav_krw"],
                             "twr_pct": 0.0, "bench_pct": None, "excess_pp": None,
-                            "trades": 0, "partial": True, "days": 1})
+                            "trades": 0, "partial": ym == C.INCEPTION_DATE[:7],
+                            "days": 1, "ret_product": 1.0})
+            row = monthly[-1]
         else:
             row["end_nav"] = s["nav"]["nav_krw"]
             row["days"] += 1
-            row["twr_pct"] = (s["nav"]["nav_krw"] / row["begin_nav"] - 1) * 100 if row["begin_nav"] else 0.0
+        if i > 0:
+            if cf > 0:
+                row["inflow"] += cf
+            elif cf < 0:
+                row["outflow"] += -cf
+            row["dividend"] += income
+            row["ret_product"] *= (1 + (day_ret or 0.0) / 100)
+            row["twr_pct"] = (row["ret_product"] - 1) * 100
+        if bench_pt:
+            row["bench_pct"] = (bench_pt["index"] / C.NAV_INDEX_BASE - 1) * 100
+        row["trades"] = sum(1 for t in C.read_jsonl(C.LEDGER / "transactions.jsonl")
+                            if (t.get("trade_date") or "")[:7] == ym)
     for m in monthly:
-        m["twr_pct"] = 0.0 if m["partial"] and m["begin_nav"] is None else m["twr_pct"]
+        # 기산월은 기초NAV가 없지만 월 수익률은 기산일 이후 일별 수익의 곱이다(기산일 자체는 0).
+        m["excess_pp"] = (m["twr_pct"] - m["bench_pct"]) if m["bench_pct"] is not None else None
 
     drawdown = []
     peak = None
@@ -329,21 +640,27 @@ def performance(snaps: list[dict], benchmarks: dict) -> dict:
         drawdown.append({"date": row["date"], "dd_pct": (row["nav_index"] / peak - 1) * 100})
 
     daily = [r["twr_daily_pct"] for r in series if r["twr_daily_pct"] is not None]
-    risk = risk_metrics(daily, drawdown)
+    risk = risk_metrics(daily, drawdown, series)
 
+    first_expected = benchmarks.get("series", {}).get("first_expected_date", "2026-11-30")
     return {
         "series": series,
         "periods": periods,
         "monthly": monthly,
         "drawdown": drawdown,
         "risk": risk,
-        "sample": {"days": n, "first": series[0]["date"], "last": latest["date"]},
-        "benchmark_status": benchmarks["series"]["status"],
-        "benchmark_first_expected": benchmarks["series"]["first_expected_date"],
+        "sample": {"days": n, "first": series[0]["date"] if series else None,
+                   "last": latest["date"], "daily_returns": len(daily)},
+        "benchmark_status": "active" if bench["status"] == "active" else benchmarks.get("series", {}).get("status", "empty"),
+        "benchmark_first_expected": first_expected,
+        "benchmark": {"status": bench["status"], "base_date": bench.get("base_date"),
+                      "base_closes": bench.get("base_closes"), "points": bench["points"]},
+        "secondary_status": "pending",
+        "benchmark_points": len(bench["points"]),
     }
 
 
-def risk_metrics(daily: list[float], drawdown: list[dict]) -> list[dict]:
+def risk_metrics(daily: list[float], drawdown: list[dict], series: list[dict]) -> list[dict]:
     def stdev(xs):
         if len(xs) < 2:
             return None
@@ -354,23 +671,53 @@ def risk_metrics(daily: list[float], drawdown: list[dict]) -> list[dict]:
     # 기산점 1개만 있으면 낙폭은 '0%'가 아니라 '계산 불가'다.
     mdd = min((d["dd_pct"] for d in drawdown), default=None) if len(drawdown) >= 2 else None
     sd = stdev(daily)
+
+    # 벤치마크가 있으면 베타·추적오차를 일별로 계산한다(12개월 미만은 참고값 라벨).
+    beta = te = corr = None
+    bench_pairs = []
+    for prev, cur in zip(series, series[1:]):
+        if cur.get("bench_cum_pct") is None or prev.get("bench_cum_pct") is None:
+            continue
+        rb = ((1 + cur["bench_cum_pct"] / 100) / (1 + prev["bench_cum_pct"] / 100) - 1) * 100
+        bench_pairs.append((cur["twr_daily_pct"], rb))
+    if len(bench_pairs) >= 20:
+        xs = [p[1] for p in bench_pairs]
+        ys = [p[0] for p in bench_pairs]
+        mxs, mys = sum(xs) / len(xs), sum(ys) / len(ys)
+        cov = sum((x - mxs) * (y - mys) for x, y in zip(xs, ys)) / (len(xs) - 1)
+        var = sum((x - mxs) ** 2 for x in xs) / (len(xs) - 1)
+        if var:
+            beta = cov / var
+        diffs = [y - x for x, y in zip(xs, ys)]
+        te = stdev(diffs)
+        sdx, sdy = stdev(xs), stdev(ys)
+        if sdx and sdy:
+            corr = cov / (sdx * sdy)
+
     rows = [
         {"key": "mdd", "label": "최대 낙폭 (MDD)", "value": mdd, "unit": "%",
-         "note": "일별 NAV 고점 대비" if mdd is not None else "표본 부족 (n=1)"}, 
+         "note": "일별 NAV 고점 대비" if mdd is not None else "표본 부족 (n=1)"},
         {"key": "vol", "label": "일간 변동성", "value": sd, "unit": "%",
-         "note": "일수익률 표준편차 (연율화 안 함)"},
+         "note": "일수익률 표준편차 (연율화 안 함)" if sd is not None else "표본 부족 (n<2)"},
         {"key": "vol_ann", "label": "연변동성", "value": (sd * 252 ** 0.5) if sd is not None else None,
          "unit": "%", "note": "252거래일 미만 — 참고값" if n < 252 else ""},
-        {"key": "downside", "label": "하방편차", "value": None, "unit": "%", "note": "기준 0%"},
-        {"key": "beta", "label": "베타", "value": None, "unit": "",
-         "note": f"복합 벤치마크 · 표본 {n}일"},
+        {"key": "downside", "label": "하방편차", "value": stdev([x for x in daily if x < 0]) if len([x for x in daily if x < 0]) >= 2 else None,
+         "unit": "%", "note": "기준 0% · 음의 일수익률만"},
+        {"key": "beta", "label": "베타", "value": beta, "unit": "",
+         "note": (f"복합 벤치마크 · 표본 {len(bench_pairs)}일 — 12개월 미만 참고값" if beta is not None
+                  else f"복합 벤치마크 · 표본 {len(bench_pairs)}일 (20거래일 후 계산)")},
+        {"key": "te", "label": "추적오차 (TE)", "value": te, "unit": "%",
+         "note": "일별 초과수익 표준편차 · 연율화 안 함" if te is not None else "20거래일 후 계산"},
+        {"key": "corr", "label": "상관계수", "value": corr, "unit": "",
+         "note": "일별 벤치마크 대비" if corr is not None else "20거래일 후 계산"},
         {"key": "sharpe", "label": "샤프", "value": None, "unit": "",
-         "note": "rf = 91일 CD, 표본 부족"},
-        {"key": "sortino", "label": "소르티노", "value": None, "unit": "", "note": "하방 기준 0%"},
+         "note": "rf = 91일 CD · 12개월 미만 계산하지 않음"},
+        {"key": "sortino", "label": "소르티노", "value": None, "unit": "", "note": "하방 기준 0% · 12개월 미만 미산출"},
         {"key": "ir", "label": "정보비율 (IR)", "value": None, "unit": "",
          "note": "12개월 미만 — 표시하지 않음"},
         {"key": "win_month", "label": "월 승률", "value": None, "unit": "", "note": "완결 월 0개"},
-        {"key": "recovery", "label": "최장 회복기간", "value": None, "unit": "일", "note": "미회복 구간 없음"},
+        {"key": "recovery", "label": "최장 회복기간", "value": None, "unit": "일",
+         "note": "미회복 구간 없음" if (mdd is None or mdd == 0) else "미회복(진행)"},
     ]
     return rows
 
@@ -404,16 +751,19 @@ def signals(inp: dict, agg: dict) -> dict:
         if not rec or not td:
             continue
         try:
-            gap = (datetime.fromisoformat(rec) - datetime.fromisoformat(td)).total_seconds() / 3600
+            rec_dt = datetime.fromisoformat(rec)
+            if rec_dt.tzinfo is not None:  # 기록 시각은 KST 오프셋, 거래일은 날짜 — 벽시계로 비교
+                rec_dt = rec_dt.replace(tzinfo=None)
+            gap = (rec_dt - datetime.fromisoformat(td)).total_seconds() / 3600
         except ValueError:
             continue
         if gap > 24:
             late.append(t.get("trade_id") or f"{td}:{t.get('ticker')}")
 
     minus25 = []
-    labels = {a["id"]: a["label"] for a in inp["accounts"]}
+    labels = {a["id"]: a["label"] for a in inp["accounts_base"]}
     for p in agg["positions"]:
-        if p["return_pct"] > -25:
+        if p["return_pct"] is None or p["return_pct"] > -25:
             continue
         memo = next((m["id"] for m in memos
                      if m["ticker"] == p["ticker"] and m["account"] == p["account"]), None)
@@ -429,12 +779,13 @@ def signals(inp: dict, agg: dict) -> dict:
         "late_records": late,
         "minus25": minus25,
         "minus25_without_memo": [m["lot_id"] for m in minus25 if not m["memo_id"]],
-        "transactions": len(tx),
-        "cash_flows": len(inp["cash_flows"]),
+        "transactions": len([t for t in tx if (t.get("trade_date") or "") <= inp["as_of"]]),
+        "cash_flows": len([f for f in inp["cash_flows"] if (f.get("date") or "") <= inp["as_of"]]),
     }
 
 
-def compliance(sig: dict, ips: dict) -> list[dict]:
+def compliance(sig: dict, ips: dict, as_of: str, bench_cum: float | None,
+               port_cum: float) -> list[dict]:
     """원칙 점검표. status: ok(지킴) / none(점검 대상 없음) / warn(확인 필요) / pending(산출 전)."""
     def row(cid: str, label: str, metric: str, actual, unit: str, target: str,
             status: str, note: str) -> dict:
@@ -468,6 +819,15 @@ def compliance(sig: dict, ips: dict) -> list[dict]:
     else:
         hit_status, hit_note = "none", "−25% 도달 종목 없음"
 
+    if bench_cum is None:
+        ips1_status, ips1_note = "pending", f"벤치마크 기준값 대기 — 기준일 {as_of} 스냅샷에 벤치마크 없음"
+        ips1_actual = None
+    else:
+        # IPS-1은 3년 목표다. 초과/미달을 판정하지 않고 참고값만 싣는다.
+        ips1_status = "pending"
+        ips1_actual = port_cum - bench_cum
+        ips1_note = f"3년 목표 — 표본 부족, 참고값 (포트 {C.pct(port_cum)}% vs 벤치 {C.pct(bench_cum)}%)"
+
     return [
         row("IPS-2", "유니버스 밖 자산", "보유 lot", n_out, "건", "0건",
             "ok" if n_out == 0 else "warn",
@@ -482,19 +842,19 @@ def compliance(sig: dict, ips: dict) -> list[dict]:
         row("IPS-8", "체결 24시간 내 원장 기록", "미기록 체결", 0 if not sig["late_records"] else len(sig["late_records"]),
             "건", "0건", rec_status, rec_note),
         row("IPS-9", "기산점 고정", "NAV 지수", C.NAV_INDEX_BASE, "", C.num(C.NAV_INDEX_BASE, 2),
-            "ok", "2026-11-29 종가 = 1,000.00"),
-        row("IPS-1", "벤치마크 초과 (개시 이후)", "초과수익", None, "%p", "기준선 0%p",
-            "pending", "표본 1일 — 첫 거래일(11-30) 종가부터 산출"),
+            "ok", f"{C.INCEPTION_DATE} 종가 = 1,000.00"),
+        row("IPS-1", "벤치마크 초과 (개시 이후)", "초과수익", ips1_actual, "%p", "기준선 0%p",
+            ips1_status, ips1_note),
     ]
 
 
 def monitoring(agg: dict) -> list[dict]:
     """집중도 — 상한이 아니라 매일 공시하는 리스크 지표."""
     con = agg["concentration"]
-    top1 = next(s for s in agg["securities"] if s["ticker"] == con["top1_ticker"])
+    top1 = next((s for s in agg["securities"] if s["ticker"] == con["top1_ticker"]), None)
     return [
         {"key": "top1", "label": "Top1", "value": con["top1_nav_pct"], "unit": "%",
-         "note": f"{top1['name']} · 상한 없음"},
+         "note": f"{top1['name'] if top1 else '—'} · 상한 없음"},
         {"key": "top3", "label": "Top3 합계", "value": con["top3_nav_pct"], "unit": "%",
          "note": "상한 없음"},
         {"key": "semis", "label": "반도체·AI 하드웨어", "value": con["semis_chain_nav_pct"],
@@ -507,25 +867,38 @@ def monitoring(agg: dict) -> list[dict]:
 # --------------------------------------------------------------------------- #
 # 스냅샷
 # --------------------------------------------------------------------------- #
-def build_snapshot(inp: dict, agg: dict) -> dict:
-    ledger_hashes = {}
-    for p in sorted(C.LEDGER.rglob("*.jsonl")):
-        ledger_hashes[str(p.relative_to(C.ROOT))] = C.sha256_file(p)
+def ledger_hashes() -> dict:
+    return {str(p.relative_to(C.ROOT)): C.sha256_file(p)
+            for p in sorted(C.LEDGER.rglob("*.jsonl"))}
+
+
+def build_snapshot(inp: dict, agg: dict, rev: dict | None = None,
+                   nav_index: float = C.NAV_INDEX_BASE, prev: dict | None = None,
+                   prev_hash: str | None = None) -> dict:
+    as_of = inp["as_of"]
+    price_dates = sorted({r.get("price_date") for r in inp["price_rows"] if r.get("price_date")})
     snap = {
-        "snapshot_id": f"snap_{C.INCEPTION_DATE}",
-        "as_of": C.INCEPTION_DATE,
+        "snapshot_id": f"snap_{as_of}",
+        "as_of": as_of,
+        "version": (rev or {}).get("version", "v1"),
         "valuation": {
-            "price_date": inp["prices"]["000660"]["price_date"],
-            "basis": "증권사 앱 MY자산 '계좌 평가 금액 상세 (KRX 시세)' 캡처",
-            "market_note": "2026-11-29은 일요일 휴장 — 직전 거래일(11-27) 종가로 평가",
+            "price_date": price_dates[-1] if price_dates else None,
+            "basis": (rev or {}).get("basis") or "KRX 정규장 확정 종가 · 정규장 종가(해외) · 매매기준율(환율)",
+            "market_note": (rev or {}).get("market_note") or "",
             "fx": {"pair": "USDKRW", "rate": inp["fx"]["rate"], "source": inp["fx"]["source"]},
         },
         "inception": {"date": C.INCEPTION_DATE, "nav_index_base": C.NAV_INDEX_BASE},
         "nav": {
             "equity_krw": agg["equity_krw"], "cash_krw": agg["cash_krw"],
-            "nav_krw": agg["nav_krw"], "nav_index": C.NAV_INDEX_BASE,
+            "nav_krw": agg["nav_krw"], "nav_index": nav_index,
             "cost_krw": agg["cost_krw"], "pnl_krw": agg["pnl_krw"],
             "return_pct_preinception": agg["return_pct"],
+        },
+        "settlement": {
+            "cash_flow_krw": external_flow(as_of, inp["cash_flows"]),
+            "daily_return_pct": None,
+            "prev_nav_krw": prev["nav"]["nav_krw"] if prev else None,
+            "trade_count": len([t for t in inp["transactions"] if t.get("trade_date") == as_of]),
         },
         "accounts": [{k: a[k] for k in ("id", "label", "display_no", "equity_krw",
                                         "cash_krw", "total_krw", "cost_krw",
@@ -534,15 +907,39 @@ def build_snapshot(inp: dict, agg: dict) -> dict:
                                          "avg_price_local", "currency", "cost_krw",
                                          "price_local", "value_krw", "pnl_krw",
                                          "return_pct")} for p in agg["positions"]],
-        "ledger_hashes": ledger_hashes,
-        "prev_hash": None,
+        "ledger_hashes": ledger_hashes(),
+        "prev_snapshot": prev["as_of"] if prev else None,
+        "prev_hash": prev_hash if prev_hash is not None else (prev["hash"] if prev else None),
     }
+    if rev:
+        snap["revision"] = rev
+    if prev:
+        cf = external_flow(as_of, inp["cash_flows"])
+        snap["settlement"]["daily_return_pct"] = (
+            (agg["nav_krw"] - cf) / prev["nav"]["nav_krw"] - 1) * 100 if prev["nav"]["nav_krw"] else 0.0
     return C.seal_object(snap)
 
 
-def write_snapshot(inp: dict, agg: dict) -> tuple[dict, str]:
-    path = C.SNAPSHOTS / f"{C.INCEPTION_DATE}.json"
-    fresh = build_snapshot(inp, agg)
+def write_snapshot(inp: dict, agg: dict, revision: dict | None = None) -> tuple[dict, str]:
+    as_of = inp["as_of"]
+    path = C.snapshot_path(as_of)
+    prior = load_snapshots(as_of)
+    if prior and prior[-1]["as_of"] == as_of:
+        prior = prior[:-1]
+    prev = prior[-1] if prior else None
+    prev_hash = None
+    if revision:  # 같은 시점의 정정 — 지수는 기산 기준값 그대로, 체인만 v1 해시를 잇는다
+        nav_index = C.NAV_INDEX_BASE
+        prev_hash = revision.get("supersedes_hash")
+        prev = None
+    elif prev is None:
+        nav_index = C.NAV_INDEX_BASE
+    else:
+        cf = external_flow(as_of, inp["cash_flows"])
+        r = ((agg["nav_krw"] - cf) / prev["nav"]["nav_krw"] - 1) if prev["nav"]["nav_krw"] else 0.0
+        nav_index = prev["nav"]["nav_index"] * (1 + r)
+    fresh = build_snapshot(inp, agg, rev=revision, nav_index=nav_index, prev=prev,
+                           prev_hash=prev_hash)
     if path.exists():
         existing = C.read_json(path)
         if existing.get("hash") != fresh["hash"]:
@@ -552,39 +949,80 @@ def write_snapshot(inp: dict, agg: dict) -> tuple[dict, str]:
     return fresh, "written"
 
 
+def revision_for(as_of: str) -> dict | None:
+    """기산 스냅샷 재봉인(v2) 정보. data/snapshot_revisions/{date}.json 이 있으면 그 내용을 쓴다."""
+    path = C.ROOT / "data" / "snapshot_revisions" / f"{as_of}.json"
+    if not path.exists():
+        return None
+    rev = C.read_json(path)
+    return rev.get("v2", {}).get("snapshot_fields") or None
+
+
 # --------------------------------------------------------------------------- #
 # 조립
 # --------------------------------------------------------------------------- #
-def build() -> dict:
-    inp = load_inputs()
-    positions = value_positions(inp)
-    agg = aggregate(positions, inp["accounts"], inp["fx"]["rate"])
+def build(as_of: str | None = None, revision: dict | None = None) -> dict:
+    as_of = as_of or C.INCEPTION_DATE
+    inp = load_inputs(as_of)
+    state = state_asof(inp)
+    positions = value_positions(inp, state)
+    agg = aggregate(positions, state["accounts"], inp["fx"]["rate"])
     sig = signals(inp, agg)
-    snaps = load_snapshots()
+
+    snaps = load_snapshots(as_of)
+    if not any(s["as_of"] == as_of for s in snaps):
+        prior = [s for s in snaps if s["as_of"] < as_of]
+        prev = prior[-1] if prior else None
+        if prev is None:
+            nav_index = C.NAV_INDEX_BASE
+        else:
+            cf = external_flow(as_of, inp["cash_flows"])
+            r = ((agg["nav_krw"] - cf) / prev["nav"]["nav_krw"] - 1) if prev["nav"]["nav_krw"] else 0.0
+            nav_index = prev["nav"]["nav_index"] * (1 + r)
+        series = twr_series(prior, inp["cash_flows"])
+        last_cum = series[-1]["twr_cum_pct"] if series else 0.0
+        cur_cum = (nav_index / C.NAV_INDEX_BASE - 1) * 100
+        snaps = prior + [{"as_of": as_of, "nav": {"nav_krw": agg["nav_krw"], "nav_index": nav_index},
+                          "valuation": {"price_date": inp["price_rows"][0].get("price_date")}}]
+    else:
+        cur = next(s for s in snaps if s["as_of"] == as_of)
+        nav_index = cur["nav"]["nav_index"]
+
+    bench = benchmark_series(as_of)
+    perf = performance(snaps, inp["benchmarks"], inp["cash_flows"], bench)
+    latest = perf["series"][-1]
 
     derived = {
-        "as_of": C.INCEPTION_DATE,
+        "as_of": as_of,
         "generated_at": datetime.now().astimezone().isoformat(timespec="seconds"),
         "inception": {"date": C.INCEPTION_DATE, "nav_index_base": C.NAV_INDEX_BASE},
         "currency": "KRW",
         "fee_basis": "net_of_fees",
-        "price_date": inp["prices"]["000660"]["price_date"],
-        "valuation_basis": "증권사 앱 MY자산 캡처 (KRX 시세 상세)",
+        "price_date": snaps[-1]["valuation"].get("price_date") or inp["price_rows"][0].get("price_date"),
+        "valuation_basis": "KRX 정규장 확정 종가 (국내) · 정규장 종가 (해외) · 매매기준율 (환율)",
         "totals": {k: agg[k] for k in ("equity_krw", "cash_krw", "nav_krw", "cost_krw",
                                        "pnl_krw", "return_pct", "equity_weight_pct",
-                                       "cash_weight_pct")},
+                                       "cash_weight_pct", "day_pnl_krw", "day_pnl_pct",
+                                       "prev_equity_krw")},
+        "nav_index": nav_index,
+        "twr_cum_pct": latest["twr_cum_pct"],
+        "twr_daily_pct": latest["twr_daily_pct"],
         "positions": agg["positions"],
         "securities": agg["securities"],
         "accounts": agg["accounts"],
         "buckets": agg["buckets"],
         "cash_bucket": agg["cash_bucket"],
         "concentration": agg["concentration"],
-        "currency": "KRW",
         "fx": inp["fx"],
-        "currency_decomposition": currency_decomposition(agg["positions"], agg["cost_krw"]),
-        "performance": performance(snaps, inp["benchmarks"]),
+        "currency_decomposition": currency_decomposition(agg["positions"], agg["cost_krw"], inp),
+        "performance": perf,
+        "day": {"price_date": agg["price_date_cur"], "prev_price_date": agg["prev_price_date"],
+                "pnl_krw": agg["day_pnl_krw"], "pct": agg["day_pnl_pct"]},
+        "comparison": comparison_series(as_of),
+        "state_notes": state["notes"],
         "signals": sig,
-        "compliance": compliance(sig, inp["ips"]),
+        "compliance": compliance(sig, inp["ips"], as_of, latest.get("bench_cum_pct"),
+                                 latest["twr_cum_pct"]),
         "monitoring": monitoring(agg),
         "ips_hash": C.sha256_file(C.META / "ips.json"),
         "ips_file": "meta/ips.json",
@@ -597,40 +1035,56 @@ def build() -> dict:
         "benchmarks": inp["benchmarks"],
         "evidence": inp["evidence"],
         "disclosures": inp["disclosures"],
-        "accounts_meta": inp["accounts"],
+        "accounts_meta": state["accounts"],
     }
     derived["accounts_meta_at"] = inp.get("accounts_meta_at")
 
+    # 기산 스냅샷 정정 기록(v1→v2) — 있으면 화면이 사유·종목별 차이를 그대로 보여준다
+    rev_path = C.ROOT / "data" / "snapshot_revisions" / f"{C.INCEPTION_DATE}.json"
+    derived["revision_record"] = C.read_json(rev_path) if rev_path.exists() else None
+
+    # 전일 대비 변화(있을 때만)
+    if len(perf["series"]) >= 2:
+        prev_row = perf["series"][-2]
+        derived["change"] = {
+            "prev_date": prev_row["date"],
+            "nav_krw": agg["nav_krw"] - prev_row["nav_krw"],
+            "nav_pct": ((agg["nav_krw"] - prev_row["nav_krw"]) / prev_row["nav_krw"] * 100)
+                       if prev_row["nav_krw"] else None,
+            "twr_pct": latest["twr_daily_pct"],
+            "cash_flow_krw": latest["cash_flow_krw"],
+        }
+    else:
+        derived["change"] = None
+
     # 봉인 정보
-    snap_path = C.SNAPSHOTS / f"{C.INCEPTION_DATE}.json"
-    manifest_path = C.AUDIT / "ots" / "manifest.json"
+    snap_path = C.snapshot_path(as_of)
+    man = C.manifest()
+    item = C.seal_item(as_of, man) or {}
     derived["seal"] = {
-        "snapshot_path": f"snapshots/{C.INCEPTION_DATE}.json",
+        "snapshot_path": f"snapshots/{as_of}.json",
         "snapshot_hash": C.sha256_file(snap_path) if snap_path.exists() else None,
-        "ots_file": None, "ots_status": "not_submitted", "attestations": [],
-        "submitted_at": None, "bitcoin_block": None,
+        "ots_file": item.get("ots"), "ots_status": item.get("status", "not_submitted"),
+        "attestations": item.get("attestations", []),
+        "submitted_at": item.get("submitted_at"), "bitcoin_block": item.get("bitcoin_block"),
+        "digest": item.get("digest"),
+        "ledger_change_note": man.get("ledger_change_note"),
+        "superseded": man.get("superseded", []),
+        "revision": man.get("revision"),
+        "ips_items": [i for i in man.get("items", []) if str(i.get("name", "")).startswith("ips")],
+        "snapshot_items": [i for i in man.get("items", []) if str(i.get("name", "")).startswith("snapshot")],
     }
-    if manifest_path.exists():
-        man = C.read_json(manifest_path)
-        derived["seal"].update({
-            "ots_file": man.get("ots"),
-            "ots_status": man.get("status", "unknown"),
-            "attestations": man.get("attestations", []),
-            "submitted_at": man.get("submitted_at"),
-            "bitcoin_block": man.get("bitcoin_block"),
-            "digest": man.get("digest"),
-            "ledger_change_note": man.get("ledger_change_note"),
-            "superseded": man.get("superseded", []),
-            "ips_items": [i for i in man.get("items", []) if str(i.get("name", "")).startswith("ips")],
-        })
     if snap_path.exists():
         snap = C.read_json(snap_path)
         derived["seal"]["snapshot_object_hash"] = snap.get("hash")
         derived["seal"]["prev_hash"] = snap.get("prev_hash")
+        derived["seal"]["prev_snapshot"] = snap.get("prev_snapshot")
         derived["seal"]["ledger_hashes"] = snap.get("ledger_hashes", {})
+        derived["seal"]["snapshot_version"] = snap.get("version", "v1")
+        derived["seal"]["revision"] = snap.get("revision") or derived["seal"]["revision"]
 
     # 봉인 지연: 화면 캡처 시각 → OTS 제출 시각
-    captured = inp["accounts_meta_at"] if "accounts_meta_at" in inp else None
+    captured = inp.get("accounts_meta_at")
     derived["seal"]["valuation_captured_at"] = captured
     lag = None
     if captured and derived["seal"].get("submitted_at"):
@@ -645,32 +1099,58 @@ def build() -> dict:
     return derived
 
 
+def agg_date_txt(d: dict) -> str:
+    day = d.get("day") or {}
+    return f"{day.get('prev_price_date') or '—'} → {day.get('price_date') or '—'} 종가"
+
+
 def summary(d: dict) -> str:
     t = d["totals"]
     c = d["concentration"]
+    perf = d["performance"]
+    bench = perf["series"][-1].get("bench_cum_pct")
     return "\n".join([
-        f"기산일 {d['as_of']} · 가격 {d['price_date']} 종가 · IPS v{d['ips']['version']} ({d['ips']['status']})",
-        f"주식 {C.kwr(t['equity_krw'])} + 현금 {C.kwr(t['cash_krw'])} = NAV {C.kwr(t['nav_krw'])}",
+        f"기준일 {d['as_of']} · 가격 {d['price_date']} 종가 · IPS v{d['ips']['version']} ({d['ips']['status']})"
+        f" · 스냅샷 {d['seal'].get('snapshot_version', 'v1')}",
+        f"주식 {C.kwr(t['equity_krw'])} + 현금 {C.kwr(t['cash_krw'])} = NAV {C.kwr(t['nav_krw'])}"
+        f" · 지수 {d['nav_index']:,.2f}",
+        f"누적 TWR {C.pct(d['twr_cum_pct'])}% · 일일 {C.pct(d['twr_daily_pct']) if d['twr_daily_pct'] is not None else '—'}%"
+        f" · 벤치마크 {C.pct(bench) if bench is not None else '—'}%"
+        f" · 표본 {perf['sample']['days']}일",
+        f"당일 변동 {C.signed(t['day_pnl_krw']) if t['day_pnl_krw'] is not None else '—'}원"
+        f" ({C.pct(t['day_pnl_pct']) if t['day_pnl_pct'] is not None else '—'}%)"
+        f" · {agg_date_txt(d)}",
         f"투입원금 {C.kwr(t['cost_krw'])} · 평가손익 {C.signed(t['pnl_krw'])} ({C.pct(t['return_pct'])}%)",
         f"모니터링(상한 없음): 현금 {C.pct(c['cash_weight_pct'], signed=False)}% · Top1 {C.pct(c['top1_nav_pct'], signed=False)}%"
         f" · Top3 {C.pct(c['top3_nav_pct'], signed=False)}% · 반도체 {C.pct(c['semis_chain_nav_pct'], signed=False)}%",
-        f"원칙 점검: " + ", ".join(f"{x['id']}={x['status']}" for x in d["compliance"]),
+        "원칙 점검: " + ", ".join(f"{x['id']}={x['status']}" for x in d["compliance"]),
     ])
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--as-of", default=None, help="기준일 YYYY-MM-DD (기본: 기산일)")
     ap.add_argument("--seal", action="store_true", help="스냅샷 파일을 봉인해 쓴다")
+    ap.add_argument("--revision", default=None, help="기산 스냅샷 재봉인 버전(v2 등). data/snapshot_revisions/{기산일}.json 참조")
     args = ap.parse_args()
 
-    inp = load_inputs()
-    positions = value_positions(inp)
-    agg = aggregate(positions, inp["accounts"], inp["fx"]["rate"])
+    as_of = args.as_of or C.INCEPTION_DATE
+    if as_of < C.INCEPTION_DATE:
+        print(f"[fail] 기준일이 기산일({C.INCEPTION_DATE})보다 앞섭니다: {as_of}", file=sys.stderr)
+        return 2
+
+    revision = revision_for(as_of) if args.revision else None
+    inp = load_inputs(as_of)
+    state = state_asof(inp)
+    positions = value_positions(inp, state)
+    agg = aggregate(positions, state["accounts"], inp["fx"]["rate"])
+    # 1차: 스냅샷을 쓰기 전에 계산 경로를 한 번 완주한다(계산이 깨진 채로 봉인하지 않기 위해)
+    build(as_of, revision=revision)
     if args.seal:
-        snap, state = write_snapshot(inp, agg)
-        print(f"[seal] {state} · hash {snap['hash'][:16]}…")
-    d = build()
-    out = C.DERIVED / f"{C.INCEPTION_DATE}.json"
+        snap, st = write_snapshot(inp, agg, revision=revision)
+        print(f"[seal] {as_of} {st} · version {snap.get('version')} · hash {snap['hash'][:16]}…")
+    d = build(as_of, revision=revision)
+    out = C.DERIVED / f"{as_of}.json"
     C.write_json(out, d)
     print(summary(d))
     print(f"→ {out.relative_to(C.ROOT)}")

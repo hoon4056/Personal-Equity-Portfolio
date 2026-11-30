@@ -36,6 +36,17 @@
       return;
     }
 
+    var chip = ev.target.closest("[data-series-toggle]");
+    if (chip) {
+      var key = chip.dataset.seriesToggle;
+      var on = chip.getAttribute("aria-pressed") !== "true";
+      chip.setAttribute("aria-pressed", on ? "true" : "false");
+      document.querySelectorAll(".chart-wrap").forEach(function (w) {
+        w.classList.toggle("off-" + key, !on);
+      });
+      return;
+    }
+
     var sort = ev.target.closest("[data-sort]");
     if (sort) {
       var table = document.querySelector(sort.dataset.target);

@@ -8,21 +8,34 @@ OpenTimestamps로 시점이 기록됩니다. 계산 전 과정은 `verify.py` �
 - 라이브 **https://hoon4056.github.io/Personal-Equity-Portfolio/** · 저장소 **hoon4056/Personal-Equity-Portfolio** (`main` = 원장·검증, `gh-pages` = 사이트)
 - 가격 기준 **2026-11-27 종가** (11-29은 일요일 휴장)
 - 통화 **KRW** · 기준 **순보수(Net of Fees)**
-- 기산 시점 총 운용자산 **20,415,393원** (주식 19,076,394 · 현금·CMA 1,338,999)
+- 기산 시점 총 운용자산 **20,436,293원** (주식 19,097,294 · 현금·CMA 1,338,999) — v2, KRX 정규장 확정 종가 기준
 - 투자 권유가 아닙니다. GIPS를 준수한다고 주장하지 않습니다.
 
 > 이 저장소는 모의펀드 기록(`equity-research-portfolio`)과 **코드·데이터·커밋 이력을 공유하지 않습니다.**
 > 같은 이름의 도구 모듈(`tools/timestamp.py`)은 복사해 왔고 import로 연결하지 않았습니다.
 
-## 검증 (3줄)
+## 검증 (한 번에)
 
 ```bash
+python3 build/settle.py --date 2026-11-30        # 시세 수집 → 정산 → 검증 → 해시 체인 → OTS → (--publish)
+python3 verify.py --as-of 2026-11-30 --require-seal   # 원장 → 스냅샷 → 파생 → 화면 → OTS (738건)
+python3 tools/verify_baseline.py                 # 증권사 화면 캡처와 1원 대조 + v1/v2 차이 (126건)
+python3 tools/test_engine.py                     # 가상 날짜로 TWR·벤치마크·당일변동 단위 테스트 (35건)
 python3 tools/timestamp.py verify snapshots/2026-11-29.json --ots audit/ots/2026-11-29.json.ots
-python3 tools/timestamp.py verify meta/ips.json --ots audit/ots/ips-v1.0.json.ots   # IPS v1.0
-python3 build/compute.py --seal      # 원장 → 스냅샷 재계산 (해시가 같아야 통과)
-python3 verify.py                    # 원장 → 스냅샷 → 화면 전 구간 대조 (594건)
-python3 tools/verify_baseline.py     # 증권사 화면 캡처와 1원 대조 (102건)
 ```
+
+일별 정산은 손으로 숫자를 넣지 않는다. `tools/prices.py`가 그날 종가·환율·지수를 2개 이상 소스로
+교차검증해 `ledger/prices/{날짜}.jsonl`에 남기고, `compute.py`가 보유·예수금을 원장에서 재구성해
+TWR·NAV·기여도·당일 변동을 만든다. 확정되지 않은 시세(괴리 0.3% 초과·미확정)면 그날 정산을 보류하고,
+휴장일이면 새 스냅샷을 만들지 않는다.
+
+## 기산 스냅샷 정정 (v1 → v2)
+
+기산 스냅샷은 두 번 봉인됐다. v1은 증권사 앱 화면값(대체거래소 NXT 시간외 체결가 포함)으로 평가했고,
+v2는 같은 시점을 **KRX 정규장 확정 종가**로 다시 평가했다(NAV 20,415,393 → 20,436,293, +20,900원 / +0.10%).
+v1 파일과 그 OTS 증명(비트코인 블록 #978059)은 지우지 않고 `snapshots/superseded/`·`audit/ots/superseded/`에
+보존했으며, v2의 `prev_hash`가 v1 객체 해시를 잇는다. 종목별 차이는 `data/snapshot_revisions/2026-11-29.json`과
+사이트 `/ips`의 '기산 스냅샷 정정' 블록에 있다.
 
 `verify.py`는 화면(HTML)까지 대조하므로 `site/`가 필요하다. `main`에는 `site/`를 넣지 않으므로,
 clone한 직후에는 `python3 build/build.py`로 한 번 빌드하거나(Chromium 필요), 숫자만 대조하려면
@@ -39,7 +52,8 @@ ledger/            체결·기산 보유·가격·환율 (append-only)
   holdings_inception.jsonl   기산 전 보유 6개 lot (체결일 미기록 — 소급하지 않음)
   transactions.jsonl         기산 이후 체결 (현재 0행)
   cash_flows.jsonl           입출금·배당·이자 (현재 0행)
-  prices/2026-11-29.jsonl    종가 4종 + GOOGL + USD/KRW
+  prices/{날짜}.jsonl        종가 4종 + GOOGL + USD/KRW (+ 직전 거래일 종가 = 당일 변동 기준)
+  benchmarks/{날짜}.jsonl    KOSPI200 · NASDAQ100 · KOSPI · KOSDAQ · S&P500
 meta/              규칙(IPS v1.0)·벤치마크·계좌·thesis·회고·공시 문구·증빙 해시
   ips.json                   현재 투자 원칙 v1.0 (비중·섹터 상한 없음)
   ips/ips-v0.1.json          v0.1 초안 보관본 (해시 그대로, OTS 증명 유지)
@@ -55,6 +69,8 @@ build/
   factsheet_pdf.py site/factsheet.html → A4 1장 PDF (Chromium, 인쇄 미디어 고정)
   fonts.py         Pretendard 서브셋 생성(화면 글자만) → site/assets/fonts/
   seal.py          스냅샷·IPS를 OTS 캘린더에 제출
+  settle.py        일별 정산 원스톱(시세 → 계산 → 검증 → 봉인 → 배포)
+  reseal.py        기산 스냅샷 정정(v1 보존 + 사유 기록 + 새 봉인)
   build.py         위 단계를 순서대로 실행
   assets/          site.css · site.js · factsheet.css · fonts/PretendardVariable.woff2(원본)
 site/              빌드 산출물 (main에는 커밋하지 않고 gh-pages 브랜치 루트로 배포)

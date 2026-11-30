@@ -69,18 +69,21 @@ def main() -> int:
                 out = SHOTS / "pe-v3-desktop.png"
                 page.screenshot(path=str(out), full_page=True)
                 made.append(out)
+            # 다크 모드 — 모든 탭에서 대비·가독성을 확인한다(헤더 버튼 포함)
+            page.click('[data-act="theme"]')
+            page.wait_for_timeout(150)
+            out = SHOTS / f"desktop-{name}-dark.png"
+            page.screenshot(path=str(out), full_page=True)
+            made.append(out)
             if name == "index":
-                page.click('[data-act="theme"]')
-                page.wait_for_timeout(120)
-                out = SHOTS / "desktop-index-dark.png"
-                page.screenshot(path=str(out), full_page=True)
-                made.append(out)
-                page.click('[data-act="theme"]')
                 page.click('[data-act="colors"]')
                 page.wait_for_timeout(80)
                 out = SHOTS / "desktop-index-global.png"
                 page.screenshot(path=str(out), full_page=False)
                 made.append(out)
+                page.click('[data-act="colors"]')
+            page.click('[data-act="theme"]')
+            page.wait_for_timeout(100)
             ctx.close()
 
             ctx = mob_ctx()
@@ -99,11 +102,20 @@ def main() -> int:
                 page.screenshot(path=str(out), full_page=False)
                 made.append(out)
             if name == "index":
-                page.click('[data-act="theme"]')
-                page.wait_for_timeout(120)
-                out = SHOTS / "mobile-index-dark.png"
-                page.screenshot(path=str(out), full_page=True)
+                # 지수 비교 토글도 실제 클릭으로 확인한다(차트에 계열이 나타나는지)
+                for key in ("KOSDAQ", "SP500"):
+                    el = page.query_selector(f'[data-series-toggle="{key}"]')
+                    if el and el.is_enabled():
+                        el.click()
+                page.wait_for_timeout(150)
+                out = SHOTS / "mobile-index-series.png"
+                page.screenshot(path=str(out), full_page=False)
                 made.append(out)
+            page.click('[data-act="theme"]')
+            page.wait_for_timeout(150)
+            out = SHOTS / f"mobile-{name}-dark.png"
+            page.screenshot(path=str(out), full_page=True)
+            made.append(out)
             ctx.close()
 
         browser.close()

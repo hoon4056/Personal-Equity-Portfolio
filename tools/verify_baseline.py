@@ -173,6 +173,30 @@ def main() -> int:
         c.check(a["display_no"].endswith(("-0", "-1", "-2", "-3")), f"{a['id']} 표기")
         c.check(len(a["display_no"]) <= 12, f"{a['id']} 표기가 계좌번호를 담고 있다")
 
+    # 10) 기산 스냅샷 v2(KRX 정규장 확정 종가) — 화면값(v1)과 나란히, 차이는 1원까지
+    vr = d["valuation_revision"]
+    krx_value = 0
+    screen_value = 0
+    for lot in lots:
+        c.check("krx_close" in lot and "krx_market_value_krw" in lot, f"{lot['lot_id']} KRX 종가 기록")
+        if lot["currency"] == "KRW":
+            c.eq_money(lot["qty"] * lot["krx_close"], lot["krx_market_value_krw"],
+                       f"{lot['lot_id']} KRX 평가액(수량×KRX 종가)")
+        else:
+            c.eq_money(round(round(lot["qty"] * lot["krx_close"], 2) * lot["fx_base"]),
+                       lot["krx_market_value_krw"], f"{lot['lot_id']} KRX 원화평가(USD×기준환율)")
+        c.eq_money(lot["market_value_krw"] - lot["krx_market_value_krw"],
+                   lot["screen_minus_krx_krw"], f"{lot['lot_id']} 화면값−KRX 차이")
+        krx_value += lot["krx_market_value_krw"]
+        screen_value += lot["market_value_krw"]
+    cash = dv["cash_krw"]
+    c.eq_money(krx_value, vr["v2_nav_krw"] - cash, "v2 주식 평가 합계")
+    c.eq_money(screen_value, vr["v1_nav_krw"] - cash, "v1 주식 평가 합계")
+    c.eq_money(vr["v2_nav_krw"] - vr["v1_nav_krw"], vr["delta_nav_krw"], "v1→v2 NAV 차이")
+    c.eq_money(krx_value - screen_value, vr["delta_nav_krw"], "종목 평가 차이 합 = NAV 차이")
+    c.check(abs(vr["delta_nav_krw"]) < vr["v2_nav_krw"] * 0.01, "정정 폭 1% 미만")
+    c.check("snapshot_revisions" in vr["record"], "정정 기록 경로가 남아 있음")
+
     return c.report()
 
 

@@ -22,6 +22,17 @@ SITE = ROOT / "site"
 INCEPTION_DATE = "2026-11-29"
 NAV_INDEX_BASE = 1000.0
 
+# 외부 현금흐름(수익률에서 빼는 것)과 수익(수익률에 넣는 것)의 구분.
+# 배당·이자는 '받은 돈'이지만 운용 성과이므로 NAV에 남겨 수익률에 포함한다.
+EXTERNAL_FLOW_KINDS = ("deposit", "withdraw")
+INCOME_FLOW_KINDS = ("dividend", "interest")
+
+
+def daterange_prev(dates: list[str], target: str) -> str | None:
+    """target 보다 앞선 가장 가까운 날짜(스냅샷·가격일 목록에서)."""
+    earlier = [d for d in dates if d < target]
+    return max(earlier) if earlier else None
+
 
 # --------------------------------------------------------------------------- #
 # 읽기
@@ -126,3 +137,60 @@ def r2(value: float | None) -> float | None:
 
 def r4(value: float | None) -> float | None:
     return None if value is None else round(value, 4)
+
+
+# --------------------------------------------------------------------------- #
+# 날짜별 파일·스냅샷 (일별 정산)
+# --------------------------------------------------------------------------- #
+def snapshot_dates() -> list[str]:
+    """봉인된 스냅샷의 기준일 목록(오름차순). superseded/ 는 제외한다."""
+    return sorted(p.stem for p in SNAPSHOTS.glob("*.json"))
+
+
+def latest_snapshot_date() -> str | None:
+    dates = snapshot_dates()
+    return dates[-1] if dates else None
+
+
+def snapshot_path(date: str) -> Path:
+    return SNAPSHOTS / f"{date}.json"
+
+
+def prices_path(date: str) -> Path:
+    return LEDGER / "prices" / f"{date}.jsonl"
+
+
+def benchmarks_path(date: str) -> Path:
+    return LEDGER / "benchmarks" / f"{date}.jsonl"
+
+
+def load_prices(date: str) -> tuple[dict[str, dict], dict | None, list[dict]]:
+    """(티커→행, 환율행, 전체 행). 해당 날짜 가격 파일이 없으면 ValueError."""
+    path = prices_path(date)
+    if not path.exists():
+        raise ValueError(f"가격 파일이 없습니다: {path.relative_to(ROOT)}")
+    rows = read_jsonl(path)
+    prices = {r["ticker"]: r for r in rows if r.get("ticker")}
+    fx = next((r for r in rows if r.get("fx_pair") == "USDKRW"), None)
+    return prices, fx, rows
+
+
+def load_benchmarks(date: str) -> list[dict]:
+    return read_jsonl(benchmarks_path(date))
+
+
+def manifest() -> dict:
+    path = AUDIT / "ots" / "manifest.json"
+    return read_json(path) if path.exists() else {"items": [], "superseded": []}
+
+
+def seal_item(date: str, man: dict | None = None) -> dict | None:
+    """manifest 에서 그 날짜 스냅샷의 봉인 항목."""
+    man = man or manifest()
+    for name in (f"snapshot:{date}", "snapshot"):
+        item = next((i for i in man.get("items", [])
+                     if i.get("name") == name and i.get("file", "").endswith(f"{date}.json")), None)
+        if item:
+            return item
+    return next((i for i in man.get("items", [])
+                 if i.get("file") == f"snapshots/{date}.json"), None)

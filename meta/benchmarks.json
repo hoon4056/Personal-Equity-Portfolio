@@ -7,8 +7,20 @@
     "name": "KOSPI200 50% + Nasdaq100 50%",
     "role": "성과 판정 기준",
     "components": [
-      {"index": "KOSPI200", "weight_pct": 50, "return_type": "total_return", "currency": "KRW"},
-      {"index": "NASDAQ100", "weight_pct": 50, "return_type": "total_return", "currency": "USD", "converted_to": "KRW", "fx_note": "일별 기준환율로 원화 환산"}
+      {
+        "index": "KOSPI200",
+        "weight_pct": 50,
+        "return_type": "total_return",
+        "currency": "KRW"
+      },
+      {
+        "index": "NASDAQ100",
+        "weight_pct": 50,
+        "return_type": "total_return",
+        "currency": "USD",
+        "converted_to": "KRW",
+        "fx_note": "일별 기준환율로 원화 환산"
+      }
     ],
     "rationale": "규칙이 한 줄로 설명된다. 보유가 바뀌어도 기준이 흔들리지 않으며, '개별주를 고르지 않고 지수를 샀다면'이라는 기회비용을 잰다.",
     "fixed_on": "2026-11-29",
@@ -19,8 +31,17 @@
     "name": "KRX 반도체 50% + SOX 50%",
     "role": "해석용 보조선 — 성과 판정에 쓰지 않는다",
     "components": [
-      {"index": "KRX 반도체", "weight_pct": 50, "currency": "KRW"},
-      {"index": "PHLX Semiconductor (SOX)", "weight_pct": 50, "currency": "USD", "converted_to": "KRW"}
+      {
+        "index": "KRX 반도체",
+        "weight_pct": 50,
+        "currency": "KRW"
+      },
+      {
+        "index": "PHLX Semiconductor (SOX)",
+        "weight_pct": 50,
+        "currency": "USD",
+        "converted_to": "KRW"
+      }
     ],
     "use": "종목선정 추정 = 포트폴리오 수익률 - 섹터 기준선 수익률 (추정치 라벨 필수)"
   },
@@ -28,11 +49,58 @@
     "id": "BM_C",
     "name": "KOSPI200 100%",
     "role": "리포트에 한 줄 병기하는 허들",
-    "components": [{"index": "KOSPI200", "weight_pct": 100, "currency": "KRW"}]
+    "components": [
+      {
+        "index": "KOSPI200",
+        "weight_pct": 100,
+        "currency": "KRW"
+      }
+    ]
   },
   "series": {
     "status": "empty",
     "first_expected_date": "2026-11-30",
     "note": "기산일(2026-11-29, 일요일)에는 벤치마크 종가가 없다. 첫 거래일 종가부터 일별로 쌓는다."
+  },
+  "comparison": {
+    "_doc": "대표 지수 비교 — 성과 판정이 아니라 '같은 기간 시장이 어디까지 갔는가'를 보여주는 참고선이다. 모두 기산 가격 기준일 종가를 1,000으로 맞추고, 해외 지수는 그날 기준환율로 원화 환산한다.",
+    "as_of": "2026-11-29",
+    "indices": [
+      {
+        "index": "KOSPI",
+        "label": "코스피",
+        "currency": "KRW",
+        "source": "네이버/야후"
+      },
+      {
+        "index": "KOSDAQ",
+        "label": "코스닥",
+        "currency": "KRW",
+        "source": "네이버/야후"
+      },
+      {
+        "index": "SP500",
+        "label": "S&P500",
+        "currency": "USD",
+        "converted_to": "KRW"
+      },
+      {
+        "index": "NASDAQ100",
+        "label": "나스닥100",
+        "currency": "USD",
+        "converted_to": "KRW"
+      },
+      {
+        "index": "KOSPI200",
+        "label": "코스피200",
+        "currency": "KRW",
+        "role": "BM_A 구성"
+      }
+    ],
+    "default_visible": [
+      "BM_A",
+      "KOSPI"
+    ],
+    "note": "판정 기준은 BM_A(KOSPI200 50 + Nasdaq100 50) 하나다. 비교선은 해석용이며 토글로 켜고 끈다."
   }
 }

@@ -3,12 +3,12 @@
   "network": "OpenTimestamps (public calendars)",
   "items": [
     {
-      "name": "snapshot",
+      "name": "snapshot:2026-11-29",
       "file": "snapshots/2026-11-29.json",
       "ots": "audit/ots/2026-11-29.json.ots",
-      "digest": "c31eb2368a33252e8a4554805b8c2d72719e0202d5d4246e7618a2ba7a2660dc",
-      "status": "bitcoin",
-      "bitcoin_block": 978059,
+      "digest": "ee6eedd9c8fc6b1e28d3fdbe475d2a1a9394870f91fa00df98f7110cf7fccae5",
+      "status": "pending",
+      "bitcoin_block": null,
       "calendars": [
         "https://alice.btc.calendar.opentimestamps.org",
         "https://bob.btc.calendar.opentimestamps.org",
@@ -17,33 +17,21 @@
       "attestations": [
         {
           "kind": "pending",
+          "calendar": "https://bob.btc.calendar.opentimestamps.org",
+          "commitment": "6b0d08c7a0b3e2c2e77d7fa95141ec514a33fdb6e3d3f53e2b81c419321b0679eb3322819539e7367bdccaf8"
+        },
+        {
+          "kind": "pending",
           "calendar": "https://btc.calendar.catallaxy.com",
-          "commitment": "6b0bfca609e7dac3884f516750f700f1b5d4ec5322c8b06135720eb4d5fe5b1817d31e76b3f3d9cb9ffdc869"
+          "commitment": "6b0d08c809c5ae4d81573164889c39e2ea743291739f71677e0c46c1e2458d5ec3ff66c0d118356fa8b01661"
         },
         {
           "kind": "pending",
           "calendar": "https://alice.btc.calendar.opentimestamps.org",
-          "commitment": "6b0bfca3266bd8c816abea49066ca1acc9fcab2082345181b29fd986ba3a5279e041453c732828728d3e3836"
-        },
-        {
-          "kind": "block",
-          "chain": "bitcoin",
-          "block_height": 978059,
-          "commitment": "b6b6376845e48fec878bc019e7d55634e441a968e84de248c05e17b56aa82411"
-        },
-        {
-          "kind": "pending",
-          "calendar": "https://bob.btc.calendar.opentimestamps.org",
-          "commitment": "6b0bfca5814c0dc93a58f08f598b93aaace3aecac5e751068d59c9265a58df29f8e58420e45efa1ecb1dca41"
-        },
-        {
-          "kind": "block",
-          "chain": "bitcoin",
-          "block_height": 978059,
-          "commitment": "b6b6376845e48fec878bc019e7d55634e441a968e84de248c05e17b56aa82411"
+          "commitment": "6b0d08c5070242230f9f0066f412947c11f213d1aab533ec9e75b61957825a26bd1a24ef51abc4e567efae70"
         }
       ],
-      "submitted_at": "2026-11-29T19:21:26+09:00"
+      "submitted_at": "2026-11-30T14:25:28+09:00"
     },
     {
       "name": "ips-v1.0",
@@ -51,7 +39,7 @@
       "ots": "audit/ots/ips-v1.0.json.ots",
       "digest": "5eb3e1bd2df4dca932156237e64d473f5677f69807bd6f220d24354ea0de828d",
       "status": "bitcoin",
-      "bitcoin_block": 978062,
+      "bitcoin_block": 978094,
       "calendars": [
         "https://alice.btc.calendar.opentimestamps.org",
         "https://bob.btc.calendar.opentimestamps.org",
@@ -62,6 +50,12 @@
           "kind": "pending",
           "calendar": "https://btc.calendar.catallaxy.com",
           "commitment": "6b0bff17d275248860f19c8cb6a9540e6869ddaa9c625eebb70d494f3b210baf82a5f1560e2f79567198a006"
+        },
+        {
+          "kind": "block",
+          "chain": "bitcoin",
+          "block_height": 978094,
+          "commitment": "b94edd0579f9bb35365f3cf37653d60c62ef53a32c183f45cec7e87af9f600fc"
         },
         {
           "kind": "pending",
@@ -127,20 +121,26 @@
           "kind": "pending",
           "calendar": "https://btc.calendar.catallaxy.com",
           "commitment": "6b0bfca930b4a746788483de2ac2805656063f81b7019029b15edb40d31b2fdd84d9bbe4821900549aa4dfbb"
+        },
+        {
+          "kind": "block",
+          "chain": "bitcoin",
+          "block_height": 978094,
+          "commitment": "b94edd0579f9bb35365f3cf37653d60c62ef53a32c183f45cec7e87af9f600fc"
         }
       ],
       "submitted_at": "2026-11-29T19:21:29+09:00",
       "archived_note": "v0.1 초안. v1.0 확정 시 해시 그대로 보관."
     }
   ],
-  "ledger_change_note": "원장 변경 0건 — 기산 스냅샷이 첫 봉인이다.",
-  "updated_at": "2026-11-29T23:06:11+09:00",
+  "ledger_change_note": "수량·매입·현금 변경 0건 — 가격 기준만 브로커 화면값에서 KRX 정규장 확정 종가로 정정(v1→v2).",
+  "updated_at": "2026-11-30T14:43:42+09:00",
   "snapshot": "snapshots/2026-11-29.json",
   "ots": "audit/ots/2026-11-29.json.ots",
-  "status": "bitcoin",
-  "digest": "c31eb2368a33252e8a4554805b8c2d72719e0202d5d4246e7618a2ba7a2660dc",
-  "bitcoin_block": 978059,
-  "submitted_at": "2026-11-29T19:21:26+09:00",
+  "status": "pending",
+  "digest": "ee6eedd9c8fc6b1e28d3fdbe475d2a1a9394870f91fa00df98f7110cf7fccae5",
+  "bitcoin_block": null,
+  "submitted_at": "2026-11-30T14:25:28+09:00",
   "calendars": [
     "https://alice.btc.calendar.opentimestamps.org",
     "https://bob.btc.calendar.opentimestamps.org",
@@ -149,30 +149,18 @@
   "attestations": [
     {
       "kind": "pending",
+      "calendar": "https://bob.btc.calendar.opentimestamps.org",
+      "commitment": "6b0d08c7a0b3e2c2e77d7fa95141ec514a33fdb6e3d3f53e2b81c419321b0679eb3322819539e7367bdccaf8"
+    },
+    {
+      "kind": "pending",
       "calendar": "https://btc.calendar.catallaxy.com",
-      "commitment": "6b0bfca609e7dac3884f516750f700f1b5d4ec5322c8b06135720eb4d5fe5b1817d31e76b3f3d9cb9ffdc869"
+      "commitment": "6b0d08c809c5ae4d81573164889c39e2ea743291739f71677e0c46c1e2458d5ec3ff66c0d118356fa8b01661"
     },
     {
       "kind": "pending",
       "calendar": "https://alice.btc.calendar.opentimestamps.org",
-      "commitment": "6b0bfca3266bd8c816abea49066ca1acc9fcab2082345181b29fd986ba3a5279e041453c732828728d3e3836"
-    },
-    {
-      "kind": "block",
-      "chain": "bitcoin",
-      "block_height": 978059,
-      "commitment": "b6b6376845e48fec878bc019e7d55634e441a968e84de248c05e17b56aa82411"
-    },
-    {
-      "kind": "pending",
-      "calendar": "https://bob.btc.calendar.opentimestamps.org",
-      "commitment": "6b0bfca5814c0dc93a58f08f598b93aaace3aecac5e751068d59c9265a58df29f8e58420e45efa1ecb1dca41"
-    },
-    {
-      "kind": "block",
-      "chain": "bitcoin",
-      "block_height": 978059,
-      "commitment": "b6b6376845e48fec878bc019e7d55634e441a968e84de248c05e17b56aa82411"
+      "commitment": "6b0d08c5070242230f9f0066f412947c11f213d1aab533ec9e75b61957825a26bd1a24ef51abc4e567efae70"
     }
   ],
   "superseded": [
@@ -185,7 +173,104 @@
       ],
       "reason": "스냅샷 메타데이터에 증권사 앱명이 들어 있어, 비트코인 블록 확정 전에 같은 숫자로 다시 봉인했다.",
       "numbers_changed": false
+    },
+    {
+      "name": "snapshot 2026-11-29 v1",
+      "digest": "c31eb2368a33252e8a4554805b8c2d72719e0202d5d4246e7618a2ba7a2660dc",
+      "snapshot_object_hash": "27ce3332f82a14458498482fa5e2fe518067fe3bb7e4947e0dee3abecb81cb8f",
+      "bitcoin_block": 978059,
+      "submitted_at": "2026-11-29T19:21:26+09:00",
+      "attestations": [
+        {
+          "kind": "pending",
+          "calendar": "https://btc.calendar.catallaxy.com",
+          "commitment": "6b0bfca609e7dac3884f516750f700f1b5d4ec5322c8b06135720eb4d5fe5b1817d31e76b3f3d9cb9ffdc869"
+        },
+        {
+          "kind": "pending",
+          "calendar": "https://alice.btc.calendar.opentimestamps.org",
+          "commitment": "6b0bfca3266bd8c816abea49066ca1acc9fcab2082345181b29fd986ba3a5279e041453c732828728d3e3836"
+        },
+        {
+          "kind": "block",
+          "chain": "bitcoin",
+          "block_height": 978059,
+          "commitment": "b6b6376845e48fec878bc019e7d55634e441a968e84de248c05e17b56aa82411"
+        },
+        {
+          "kind": "pending",
+          "calendar": "https://bob.btc.calendar.opentimestamps.org",
+          "commitment": "6b0bfca5814c0dc93a58f08f598b93aaace3aecac5e751068d59c9265a58df29f8e58420e45efa1ecb1dca41"
+        },
+        {
+          "kind": "block",
+          "chain": "bitcoin",
+          "block_height": 978059,
+          "commitment": "b6b6376845e48fec878bc019e7d55634e441a968e84de248c05e17b56aa82411"
+        }
+      ],
+      "files": [
+        "snapshots/superseded/2026-11-29-v1.json",
+        "audit/ots/superseded/2026-11-29-v1.ots"
+      ],
+      "superseded_at": "2026-11-30T14:05:06+09:00",
+      "reason": "기산 스냅샷 v1 은 증권사 앱 MY자산 화면값으로 평가됐고, 국내 4종목 중 3종목이 공개 소스의 KRX 정규장 확정 종가와 달랐다. 화면값에는 대체거래소(NXT) 시간외 체결가가 섞여 있어 재현·검증이 되지 않는다. 일별 정산을 KRX 종가 단일 기준으로 통일하면 첫날 수익률에 화면값→KRX 사이의 인위적 점프가 섞이므로, 같은 시점의 평가를 KRX 확정 종가로 다시 봉인하고 이후 일별 정산도 같은 기준을 쓴다.",
+      "numbers_changed": true,
+      "change": {
+        "equity_krw": 20900,
+        "nav_krw": 20900,
+        "nav_pct": 0.10237373338833106
+      },
+      "record": "data/snapshot_revisions/2026-11-29.json"
+    },
+    {
+      "name": "snapshot 2026-11-29 v2 (1차 제출)",
+      "digest": "658f244f59412cb23c9aebca7239070a24bcdcec3aff80a2f6b90e03246ae1e5",
+      "snapshot_object_hash": "a2402d46a89b29d7556c1c171a9bbbdc7a20f4d3c3c2f04a9de8ee1b773525c8",
+      "bitcoin_block": null,
+      "submitted_at": "2026-11-30T14:05:28+09:00",
+      "attestations": [
+        {
+          "kind": "pending",
+          "calendar": "https://btc.calendar.catallaxy.com",
+          "commitment": "6b0d041767027d238990d40e4d83d9329e2953719575904a8e498efbca752ebf25bb121fed4ff6e66804768c"
+        },
+        {
+          "kind": "pending",
+          "calendar": "https://alice.btc.calendar.opentimestamps.org",
+          "commitment": "6b0d041522d0e95c0fa514d064fa8017a1e576db0ff88b60f7a991a19645c3bdddc98cc5bc11c3fa0be9587f"
+        },
+        {
+          "kind": "pending",
+          "calendar": "https://bob.btc.calendar.opentimestamps.org",
+          "commitment": "6b0d041691b6d89f8b4180962f8b6a31b1a0e1b607b087c0c24cceb6a10a13eb9498c5497a35788b994ef625"
+        }
+      ],
+      "files": [
+        "snapshots/superseded/2026-11-29-v2a.json",
+        "audit/ots/superseded/2026-11-29-v2a.ots"
+      ],
+      "superseded_at": "2026-11-30T14:25:24+09:00",
+      "reason": "같은 평가액(v2)으로 제출했으나, 그 뒤 종목별 '당일 변동'(전일 종가) 필드를 가격 원장에 추가하면서 원장 해시가 바뀌었다. 평가 숫자는 그대로이고 원장 파일만 확장됐으므로, 새 원장 해시로 다시 봉인했다.",
+      "numbers_changed": false,
+      "change": {
+        "equity_krw": 0,
+        "nav_krw": 0,
+        "nav_pct": 0.0
+      },
+      "record": "data/snapshot_revisions/2026-11-29.json"
     }
   ],
-  "resubmitted_at": "2026-11-29T19:21:26+09:00"
+  "resubmitted_at": "2026-11-29T19:21:26+09:00",
+  "revision": {
+    "snapshot": "v2",
+    "as_of": "2026-11-29",
+    "superseded_items": 2,
+    "record": "data/snapshot_revisions/2026-11-29.json",
+    "note": "v1 봉인은 지우지 않고 superseded 에 보존. v2 는 prev_hash 로 v1 객체 해시를 잇는다.",
+    "submissions": 2
+  },
+  "snapshots": [
+    "2026-11-29"
+  ]
 }
