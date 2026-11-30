@@ -22,7 +22,7 @@ body.fs {
 }
 .sheet {
   width: 210mm; height: 297mm; box-sizing: border-box;
-  padding: 9.5mm 11mm 7mm;
+  padding: 8.6mm 11mm 5.6mm;
   display: flex; flex-direction: column; overflow: hidden;
 }
 
@@ -60,7 +60,7 @@ body.fs {
 .fs-col + .fs-col { border-left: 0.5pt solid #e2e0d8; padding-left: 6mm; }
 .fs-col { min-width: 0; }
 
-.fs-sec { margin-top: 2.95mm; }
+.fs-sec { margin-top: 2.0mm; }
 .fs-sec:first-child { margin-top: 2.6mm; }
 .fs-sec > h2 {
   display: flex; justify-content: space-between; align-items: baseline;
@@ -69,7 +69,7 @@ body.fs {
 }
 .fs-sec > h2 .as { font-size: 6pt; font-weight: 400; letter-spacing: 0; color: #6b7078; }
 
-.fs-lead { margin: 0; font-size: 8pt; line-height: 1.52; color: #26292d; }
+.fs-lead { margin: 0; font-size: 7.8pt; line-height: 1.48; color: #26292d; }
 .fs-note-ref { font-size: 6pt; color: #6b7078; margin-top: 1.1mm; line-height: 1.4; }
 .fs-quiet {
   margin: 0; font-size: 6.9pt; line-height: 1.55; color: #4a4f57;
@@ -94,7 +94,7 @@ body.fs {
 .fs-tbl .muted { color: #8b8f97; }
 .fs-tbl .cur { font-size: 5.4pt; color: #7a7f87; margin-left: 0.7mm; letter-spacing: 0; }
 .fs-tbl.dense td { padding: 0.7mm 0.7mm; }
-.fs-tbl.compact td { padding: 0.62mm 0.8mm; }
+.fs-tbl.compact td { padding: 0.55mm 0.8mm; }
 .fs-tbl.acct { font-size: 7pt; }
 .fs-tbl.acct .tk { display: block; margin-left: 0; font-size: 5.8pt; color: #7a7f87; }
 .fs-tbl.acct th { font-size: 5.9pt; }
@@ -144,7 +144,7 @@ body.fs {
 .fs-heat td.on { background: #e6eae4; color: #16181b; font-weight: 600; }
 
 /* 각주·유의사항 */
-.fs-foot { flex: 0 0 auto; margin-top: 3.2mm; border-top: 1pt solid #16181b; padding-top: 1.8mm; }
+.fs-foot { flex: 0 0 auto; margin-top: 2.6mm; border-top: 1pt solid #16181b; padding-top: 1.8mm; }
 .fs-notes {
   column-count: 2; column-gap: 7mm; font-size: 6.15pt; line-height: 1.45; color: #4a4f57;
 }

@@ -49,10 +49,9 @@ def render(d: dict, base: str = "") -> str:
         perf_note = (f"기산일 1일 — 1개월·3개월·YTD·1년은 기간 미도달. "
                      f"벤치마크는 {perf['benchmark_first_expected']} 첫 종가부터 산출.")
     else:
-        perf_note = (f"표본 {perf['sample']['days']}일 · 누적 {C.pct(latest_row['twr_cum_pct'])}%. "
-                     + ("도달 기간: " + "·".join(reached) + ". " if reached else "")
-                     + ("벤치마크 일별 50:50 복원, Nasdaq100 원화 환산." if bench_cum is not None
-                        else f"벤치마크는 {perf['benchmark_first_expected']} 첫 종가부터 산출."))
+        perf_note = (f"표본 {perf['sample']['days']}일 · 누적 {C.pct(latest_row['twr_cum_pct'])}%."
+                     + (" 도달: " + "·".join(reached) + "." if reached else " 기간 미도달.")
+                     + (" 벤치마크 일별 50:50 복원." if bench_cum is not None else ""))
     yr = d["as_of"][:4]
     ytd = latest_row["twr_cum_pct"]
 
@@ -186,8 +185,8 @@ def render(d: dict, base: str = "") -> str:
 
       <section class="fs-sec">
         <h2>투자 목적 <span class="as">Investment Objective</span></h2>
-        <p class="fs-lead">한국·미국 상장 주식 장기 집중 투자. 판정 벤치마크 <b>KOSPI200 50% + Nasdaq100(원화 환산) 50%</b>,
-        목표 기간 3년 초과. 단기 절대수익 목표 없음. 운용 단위는 통합 포트폴리오 1개, 계좌는 태그.</p>
+        <p class="fs-lead">한국·미국 상장 주식 장기 집중 투자. 판정 벤치마크 <b>KOSPI200 50% + Nasdaq100(원화) 50%</b>,
+        목표 3년 초과. 단기 절대수익 목표 없음. 계좌는 태그, 운용 단위는 통합 1개.</p>
       </section>
 
       <section class="fs-sec">
@@ -207,7 +206,7 @@ def render(d: dict, base: str = "") -> str:
           <thead><tr><th>기간</th><th class="n">포트폴리오</th><th class="n">벤치마크</th><th class="n">차이</th></tr></thead>
           <tbody>{period_rows}</tbody>
         </table>
-        <div class="fs-note-ref">{esc(perf_note)} 국내 당일 종가 · 해외는 정산 시점에 마감된 직전 미국 정규장 종가.</div>
+        <div class="fs-note-ref">{esc(perf_note)}</div>
       </section>
 
       <section class="fs-sec">
@@ -230,18 +229,17 @@ def render(d: dict, base: str = "") -> str:
       <section class="fs-sec">
         <h2>운용 기록 <span class="as">Commentary · {d['as_of']}</span></h2>
         <table class="fs-policy">
-          <tr><td class="k">기산</td><td class="v">기산 전 보유 {con['positions']}개 포지션·통합 {con['securities']}종목. 기산 이후 체결 {n_tx}건, 현금흐름 {n_cf}건</td></tr>
+          <tr><td class="k">기산</td><td class="v">기산 전 보유 {con['positions']}포지션·{con['securities']}종목 · 이후 체결 {n_tx}건 · 현금흐름 {n_cf}건</td></tr>
           <tr><td class="k">기여</td><td class="v">최대 기여 {esc(best["name"])} {C.pct(best["contribution_pct"], 2)}%p, 최대 차감 {esc(worst["name"])} {C.pct(worst["contribution_pct"], 2)}%p (총 {C.pct(t["return_pct"], 2)}%p)</td></tr>
-          <tr><td class="k">회고</td><td class="v">ISA SK하이닉스 {isa_lot["qty"]}주 {C.pct(isa_lot["return_pct"], 2)}% — 계좌 분산 보유로 통합 노출 {C.pct(isa_sec["weight_nav_pct"], 2, False)}% 확대. IPS-3 개정 사유</td></tr>
+          <tr><td class="k">회고</td><td class="v">ISA SK하이닉스 {isa_lot["qty"]}주 {C.pct(isa_lot["return_pct"], 2)}% — 계좌 분산 보유로 통합 노출 {C.pct(isa_sec["weight_nav_pct"], 2, False)}% 확대(IPS-3)</td></tr>
         </table>
       </section>
 
       <section class="fs-sec">
         <h2>비용·세제 <span class="as">Fees · Tax</span></h2>
         <table class="fs-policy">
-          <tr><td class="k">수익률 기준</td><td class="v">순보수(Net of Fees)·세전. 기산 시점 체결 수수료 미기록 → 총보수 병기 없음</td></tr>
-          <tr><td class="k">거래·환율</td><td class="v">기산 이후 체결 {n_tx}건, 수수료·세금 {C.num(fees)}원. 기준 매매기준율 {d['fx']['rate']:,.2f}원, 알파벳 A 매입 {cur['fx_buy']:,.2f}원</td></tr>
-          <tr><td class="k">세제</td><td class="v">ISA 중개형 — 세후 관점 미적용, 실현 시점 과세. 해외 양도세는 확정 전 추정하지 않음</td></tr>
+          <tr><td class="k">수익률 기준</td><td class="v">순보수(Net of Fees)·세전. 기산 체결 수수료 미기록. ISA 중개형 — 세후 관점은 실현 시점 과세</td></tr>
+          <tr><td class="k">거래·환율</td><td class="v">기산 이후 체결 {n_tx}건, 수수료·세금 {C.num(fees)}원 · 매매기준율 {d['fx']['rate']:,.2f}원 · 알파벳 A 매입 {cur['fx_buy']:,.2f}원. 해외 양도세는 확정 전 추정하지 않음</td></tr>
         </table>
       </section>
 
