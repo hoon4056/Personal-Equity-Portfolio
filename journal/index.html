@@ -15,7 +15,7 @@
 <header class="topbar">
   <div class="utilbar">
     <div class="utilbar-in">
-      <span class="seal-state">Independent Audit<i class="dot"></i><b>비트코인 봉인</b></span>
+      <span class="seal-state">Independent Audit<i class="dot"></i><b>OTS 접수</b></span>
       <div class="utilbar-right">
         <span><span class="k">기준일</span><span class="v">2026-11-29</span></span>
         <span><span class="k">통화</span><span class="v">KRW</span></span>
@@ -91,7 +91,7 @@
 </table>
 </div>
 <div class="callout" id="filter-empty" hidden style="margin-top:10px">
-  <b>개시 이후 체결 0건.</b> 기산일(2026-11-29) 이후 매매가 없습니다. 표가 비어 있는 것은 기록이 없기 때문이며, 채우지 않습니다.
+  <b>개시 이후 체결 0건.</b> 2026-11-29 기산 이후 매매가 없는 상태입니다. 표가 비어 있는 것은 기록이 없기 때문이며, 채우지 않습니다.
 </div>
 
 <section class="section" id="timeline">
@@ -113,6 +113,14 @@
   <div class="when">2026-11-29</div>
   <h3>IPS v1.0 확정 — 비중·섹터 상한 폐지</h3>
   <p>운용자 결정으로 단일 35%·Top3 70%·반도체 80%·현금 0~10% 상한과 &#x27;초과&#x27; 판정을 폐지했다. 집중 투자(상한 없음)·무레버리지·사전 thesis·−25% 가설 재검토를 규칙으로 확정했다. 초안은 meta/ips/ips-v0.1.json으로 해시 그대로 보관하고, v1.0은 별도 OpenTimestamps 증명으로 봉인했다.</p>
+</li><li class="" data-kind="기타">
+  <div class="when">2026-11-30</div>
+  <h3>기산 스냅샷 정정 · v1 → v2 (KRX 정규장 확정 종가)</h3>
+  <p>기산 스냅샷의 국내 3종목 가격이 화면값(NXT 시간외 혼입)과 KRX 정규장 확정 종가에서 갈렸다. 일별 정산을 KRX 종가 단일 기준으로 통일하기로 정하고, 기산 스냅샷을 v2로 다시 봉인했다. v1과 그 증명은 지우지 않고 superseded 로 보존했으며, v2의 prev_hash 가 v1 해시를 잇는다. 항목별 차이는 data/snapshot_revisions/2026-11-29.json.</p>
+</li><li class="" data-kind="기타">
+  <div class="when">2026-11-30</div>
+  <h3>일별 정산 엔진 · settle.py</h3>
+  <p>compute·verify·render·seal 이 기준일을 인자로 받도록 개조했다. tools/prices.py 로 그날 종가·환율·벤치마크를 수집·교차검증하고, build/settle.py 한 번으로 원장 갱신 → TWR·NAV 산출 → verify → 스냅샷 해시 체인 → OTS 제출까지 돈다. 휴장일은 직전 영업일 종가로 넘기거나 skip 한다.</p>
 </li></ol>
   </div>
 </section>

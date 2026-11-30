@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>운용자 · 운용 제약 · 2026-11-29</title>
-<meta name="description" content="운용자 소개, 운용 제약(접속 시간·모바일·저회전), 공개 범위와 재현 방법.">
+<meta name="description" content="운용자 소개, 운용 원칙·제약(접속 시간·모바일·저회전), 공개 범위와 재현 방법.">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="../assets/site.css">
 
@@ -15,7 +15,7 @@
 <header class="topbar">
   <div class="utilbar">
     <div class="utilbar-in">
-      <span class="seal-state">Independent Audit<i class="dot"></i><b>비트코인 봉인</b></span>
+      <span class="seal-state">Independent Audit<i class="dot"></i><b>OTS 접수</b></span>
       <div class="utilbar-right">
         <span><span class="k">기준일</span><span class="v">2026-11-29</span></span>
         <span><span class="k">통화</span><span class="v">KRW</span></span>
@@ -46,34 +46,63 @@
 
 <div class="doc-head">
   <div>
-    <p class="eyebrow">About · 기록의 조건</p>
-    <h1>운용자 · 운용 제약</h1>
-    <div class="sub">기록의 조건 — 운용자 · 제약 · 공개 범위</div>
+    <p class="eyebrow">About · 운용자</p>
+    <h1>이동훈 <span class="en-inline">Donghoon Lee</span></h1>
+    <div class="sub">개인 계좌 운용 기록 — 2026년 11월 개시 · KRW · 순보수 기준</div>
+    <div class="doc-meta">
+      <span>기산 <b>2026-11-29</b></span>
+      <span>기록 <b>1일</b></span>
+      <span>체결 <b>0건</b></span>
+      <span>봉인 <b>OpenTimestamps</b></span>
+    </div>
   </div>
 </div>
 
-<div class="grid2" style="margin-top:18px">
+<div class="grid2" style="margin-top:20px">
   <div class="card">
-    <div class="card-head"><h3>운용자</h3><div class="aside">이동훈</div></div>
-    <div class="prose">
-      <p>성균관대학교 글로벌경영학과 재학(휴학 중). 공군 현역 복무 2026.05–2028.02.</p>
-      <p>기록의 목적: 무엇을 들고 있는지보다, 어떤 규칙으로 판단했고 그 판단을 나중에 반박할 수 있는지.
-      매매가 없어도 판단의 근거와 원장의 시점이 남는다.</p>
+    <div class="card-head"><h3>운용자</h3><div class="aside">Profile</div></div>
+    <div class="prose about-prose">
+      <p>성균관대학교 글로벌경영학과. 현재 공군에서 복무 중이며(2026.05–2028.02), 복무 기간을 운용 기록으로 남긴다.</p>
+      <p>국내 반도체 밸류체인과 미국 플랫폼 기업에 집중하는 장기 보유 전략을 쓴다. 종목을 고른 이유와
+      반증 조건을 매수 전에 문서로 남기고, 그 문서를 지우지 않는 것을 원칙으로 삼는다.</p>
+      <p>기록의 목적은 성과 자랑이 아니라 검증이다. 매일의 평가액·현금흐름·가격 출처·원장 해시를 남기면,
+      제3자가 숫자를 처음부터 다시 계산해 같은 결론에 도달할 수 있다.</p>
     </div>
   </div>
   <div class="card">
-    <div class="card-head"><h3>운용 제약</h3><div class="aside">IPS-7 · 사실</div></div>
-    <div class="prose">
-      <ul>
-        <li>평일 <b>11:30–21:30</b>(KST)에만 접속할 수 있습니다.</li>
-        <li>매매는 <b>모바일 앱</b>으로만 합니다.</li>
-        <li>장중 대응이 불가능해 회전율이 낮고 판단이 느립니다.</li>
+    <div class="card-head"><h3>운용 원칙</h3><div class="aside">IPS v1.0 · 요약</div></div>
+    <div class="prose about-prose">
+      <ul class="about-list">
+        <li><b>유니버스</b> 한국·미국 상장 보통주. 레버리지·파생·가상자산은 쓰지 않는다.</li>
+        <li><b>집중</b> 비중·섹터 상한을 두지 않는다. 대신 집중도를 매일 숫자로 공시한다.</li>
+        <li><b>무레버리지</b> 현물 100%. 신용·미수 없음.</li>
+        <li><b>매수</b> thesis 3축과 Kill Switch를 문서로 남긴 뒤에만.</li>
+        <li><b>−25%</b> 가격 손절이 아니라 가설 재검토의 신호로 읽는다.</li>
+        <li><b>기록</b> 체결 24시간 내 원장, 일별 스냅샷 해시 체인, OpenTimestamps 봉인.</li>
       </ul>
-      <p>단점: 급락 대응 불가, 호가 확인 불가. 장점: 강제된 장기 시야, 기록이 판단보다 앞서지 않음.
-      이 기록은 그 조건 위에서 읽어야 한다.</p>
     </div>
   </div>
 </div>
+
+<section class="section" id="constraints">
+  <header class="section-head"><h2>운용 제약</h2><div class="aside">IPS-7 · 사실 그대로</div></header>
+  <div class="section-body">
+  
+<div class="prose about-prose">
+  <p>복무 중이라 접속 시간이 정해져 있다. 평일 <b>11:30–21:30</b>(KST)에만 접속할 수 있고, 주문은
+  <b>모바일 앱</b>으로만 낸다. 장 시작과 동시에 대응하거나 호가를 보며 체결을 쫓는 방식은 쓸 수 없다.</p>
+  <p>이 제약은 회전율을 낮추고 판단을 느리게 만든다. 급락에 즉시 대응할 수 없다는 것은 분명한 약점이고,
+  반대로 판단을 미루게 만든다는 점에서는 장기 보유 원칙과 같은 방향을 가리킨다. 기록은 그 조건 위에서 읽어야 한다.</p>
+</div>
+<div class="stat-grid" style="margin-top:4px">
+  <div class="stat"><div class="k">접속 가능 시간</div><div class="v">11:30–21:30</div><div class="n">평일(KST) · 부대 일과 기준</div></div>
+  <div class="stat"><div class="k">주문 수단</div><div class="v">모바일</div><div class="n">장중 호가 확인 불가</div></div>
+  <div class="stat"><div class="k">기록 일수</div><div class="v">1일</div><div class="n">기산 2026-11-29 이후</div></div>
+  <div class="stat"><div class="k">체결</div><div class="v">0건</div><div class="n">저회전 · 원장 기록</div></div>
+</div>
+
+  </div>
+</section>
 
 <section class="section" id="scope">
   <header class="section-head"><h2>공개 범위</h2><div class="aside">L1 전체 공개 · 개인정보만 제외</div></header>
@@ -99,16 +128,16 @@
   <header class="section-head"><h2>재현</h2><div class="aside">누구나 같은 숫자를 얻을 수 있게</div></header>
   <div class="section-body">
   
-<div class="prose">
-  <p>화면의 모든 숫자는 <span class="mono">ledger/</span>의 원장에서 스크립트로 다시 계산됩니다. 화면은 계산하지 않고,
-  계산 결과를 문자열로 옮기기만 합니다. 손으로 입력한 숫자는 0개입니다.</p>
+<div class="prose about-prose">
+  <p>화면의 모든 숫자는 <span class="mono">ledger/</span>의 원장에서 스크립트로 다시 계산된다. 화면은 계산하지 않고
+  계산 결과를 문자열로 옮기기만 한다. 손으로 입력한 숫자는 0개다.</p>
 </div>
-<div class="card"><pre class="mono" style="margin:0;white-space:pre-wrap;font-size:11.5px;line-height:1.7">python3 build/compute.py --seal   # 원장 → 일별 스냅샷(해시 체인) + 파생 데이터
-python3 build/render.py           # 파생 데이터 → 정적 사이트
-python3 verify.py                 # 원장 → 스냅샷 → 화면 전 구간 재계산 대조</pre></div>
+<div class="card"><pre class="mono" style="margin:0;white-space:pre-wrap;font-size:11.5px;line-height:1.75">python3 build/settle.py --date 2026-11-29   # 시세 수집 → 정산 → 검증 → 해시 체인 → OTS
+python3 verify.py --as-of 2026-11-29      # 원장 → 스냅샷 → 화면 전 구간 재계산 대조
+python3 tools/verify_baseline.py            # 브로커 화면 캡처와 1원 대조</pre></div>
 <div class="notes" style="margin-top:12px">
-  <li><span class="n">1</span><span>저장소는 모의펀드 기록과 코드·데이터·커밋 이력을 공유하지 않습니다.</span></li>
-  <li><span class="n">2</span><span>공개 저장소와 Pages 주소는 배포 단계에서 연결합니다. 현재 빌드는 로컬에서 완결됩니다.</span></li>
+  <li><span class="n">1</span><span>저장소는 모의펀드 기록과 코드·데이터·커밋 이력을 공유하지 않는다.</span></li>
+  <li><span class="n">2</span><span>기산 스냅샷은 KRX 정규장 확정 종가로 재봉인(v2)했고, 이전 봉인은 삭제하지 않았다 — <a href="../ips/index.html#revision">정정 기록</a>.</span></li>
 </div>
 
   </div>
