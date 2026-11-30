@@ -294,13 +294,20 @@ def svg_cumulative(series: list[dict], comparison: dict | None = None,
         grid.append(f'<text class="axis-label" x="{x(i):.1f}" y="{h - 8}" text-anchor="{anchor}">{series[i]["date"][5:]}</text>')
 
     def poly(key: str, pts: list[tuple[float, float]], cls: str) -> str:
+        # CSS·토글 스크립트는 소문자 키(series-kospi · off-kospi)로 맞춘다 — 대소문자가 어긋나면
+        # 선에 색이 붙지 않아 지수 비교선이 그려지지 않는다.
         d = " ".join(f"{px:.1f},{y(py):.1f}" for px, py in pts)
-        return f'<polyline class="{cls} series-{key}" data-series="{key}" points="{d}"/>'
+        k = key.lower()
+        return f'<polyline class="{cls} series-{k}" data-series="{k}" points="{d}"/>'
 
     drawn = [poly(k, pts, cls) for k, pts, cls in lines]
     drawn += [poly(k, pts, cls) for k, pts, cls in extra]
+    # 기본으로 켜 둔 선(포트폴리오·BM_A·코스피) 외에는 감춘 상태로 시작한다 — 칩 표시(aria-pressed)와
+    # 실제 화면이 어긋나면 첫 클릭이 아무 일도 하지 않는 것처럼 보인다.
+    off = " ".join(f"off-{k.lower()}" for k in comp_keys if k.lower() not in visible)
+    wrap_cls = f"chart-wrap {off}" if off else "chart-wrap"
     last = series[-1]
-    return f"""<div class="chart-wrap">
+    return f"""<div class="{wrap_cls}">
 <svg class="chart" viewBox="0 0 {w} {h}" role="img" aria-label="누적 수익률 곡선">
   {''.join(grid)}
   {''.join(drawn)}
@@ -489,10 +496,10 @@ def render_index(d: dict, base: str) -> str:
     comp_keys = [i["key"] for i in comp["items"]]
     chips_live = perf["benchmark_points"] >= 2
     idx_chips = "".join(
-        f'<button class="chip chip-line" type="button" data-series-toggle="{i["key"]}" '
+        f'<button class="chip chip-line" type="button" data-series-toggle="{i["key"].lower()}" '
         f'{"disabled" if not chips_live else ""} '
         f'aria-pressed="{"true" if i["key"] in ("KOSPI",) and chips_live else "false"}">'
-        f'<i class="lg-ref series-{i["key"]}"></i>{esc(i["label"])}</button>'
+        f'<i class="lg-ref series-{i["key"].lower()}"></i>{esc(i["label"])}</button>'
         for i in comp["items"] if i["key"] in ("KOSPI", "KOSDAQ", "SP500", "NASDAQ100"))
     idx_note = ("비교선은 첫 일별 정산(두 번째 점)부터 그려집니다. 지금은 기준값만 있으므로 토글이 잠겨 있습니다."
                 if not chips_live else

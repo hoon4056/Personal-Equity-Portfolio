@@ -593,7 +593,7 @@ def check_day_change(v: V, d: dict, R: dict, as_of: str) -> None:
     # 화면 — 차트 계열·범례·당일 표기가 실제로 있는지
     idx = (C.SITE / "index.html").read_text(encoding="utf-8")
     holdings = (C.SITE / "holdings/index.html").read_text(encoding="utf-8")
-    v.ok('data-series="kospi"' in idx or 'data-series-toggle="KOSPI"' in idx, "차트에 지수 비교 계열")
+    v.ok('data-series="kospi"' in idx or 'data-series-toggle="kospi"' in idx, "차트에 지수 비교 계열")
     v.ok("data-series-toggle=" in idx, "지수 토글 버튼")
     v.ok("lg-port" in idx and "lg-bm" in idx, "차트 범례(포트·벤치)")
     v.ok("1,000.00" in idx, "차트 기산 기준선 표기")

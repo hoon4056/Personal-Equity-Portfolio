@@ -125,6 +125,28 @@ def main() -> int:
     cp(ROOT, repo)
     # 복사본에서만 정산한다 — site 는 다시 만들기 때문에 지워도 된다
     try:
+        # 이 저장소는 정산할수록 스냅샷이 쌓인다. 테스트는 기산 스냅샷 하나에서 시작해야 아래 손 계산이
+        # 성립하므로, 복사본에서 기산 이후 산출물(스냅샷·OTS·정산 로그·파생)을 먼저 지운다.
+        # 원본 저장소의 원장·기록은 건드리지 않는다.
+        inception = "2026-11-29"
+        for p in sorted((repo / "snapshots").glob("*.json")):
+            if p.stem != inception:
+                p.unlink()
+        for p in sorted((repo / "audit" / "ots").glob("*.ots")):
+            if not (p.name.startswith(inception) or p.name.startswith("ips")):
+                p.unlink()
+        man_path = repo / "audit" / "ots" / "manifest.json"
+        if man_path.exists():
+            man = json.loads(man_path.read_text(encoding="utf-8"))
+            man["items"] = [i for i in man.get("items", [])
+                            if i["name"].startswith("ips") or inception in i.get("file", "")]
+            man["as_of"] = inception
+            man_path.write_text(json.dumps(man, ensure_ascii=False, indent=1), encoding="utf-8")
+        for p in sorted((repo / "audit" / "settle").glob("*.json")) if (repo / "audit" / "settle").exists() else []:
+            p.unlink()
+        for p in sorted((repo / "build" / "derived").glob("*.json")):
+            if p.stem != inception:
+                p.unlink()
         snaps = sorted(p.stem for p in (repo / "snapshots").glob("*.json"))
         t.eq(len(snaps), 1, "복사본 기산 스냅샷 1건")
         snap0 = json.loads((repo / "snapshots" / "2026-11-29.json").read_text(encoding="utf-8"))
