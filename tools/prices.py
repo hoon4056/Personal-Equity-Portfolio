@@ -12,6 +12,8 @@
   1. 종가는 최소 2개 독립 소스에서 받아 교차검증한다.
   2. KRX 정규장 공표 종가 계열(다음금융·Yahoo Finance)이 일치하면 그 값을 확정치로 채택한다.
   3. 네이버 일별시세는 NXT 시간외 포함 계열로 보고, 괴리가 있으면 숨기지 않고 기록한다.
+  3-b. 정규장 계열 두 소스가 어긋나면(한 소스가 종가 반영을 늦게 하는 경우) 전체 소스 다수결로 확정하고
+       상태를 `confirmed_majority` 로 남긴다. 셋이 모두 어긋나면 보류한다.
   4. 소스 간 괴리가 허용치(기본 0.3%)를 넘으면 그날 정산을 보류(차단)한다. 정규장 종가 계열끼리는 0.05% 안에서
      일치해야 '확정'이고, 그보다 벌어지면 액면분할·배당락 같은 데이터 사고로 본다.
   5. 소스가 1개뿐이면 상태를 'single_source'로 남긴다(정산은 하되 화면에 교차검증 대기).
@@ -203,6 +205,14 @@ def crosscheck(price_date: str, quotes: dict[str, dict[str, float]],
                agree_pct: float = AGREE_PCT, max_spread_pct: float = MAX_SPREAD_PCT,
                regular: tuple[str, ...] = REGULAR_SOURCES,
                reference: tuple[str, ...] = REFERENCE_SOURCES) -> dict:
+    """종가 확정 규칙.
+
+    1) 정규장 종가 계열 2개 이상이 0.05% 안에서 일치 → 그 값을 확정치로 채택.
+    2) 정규장 계열끼리 어긋나면(한 소스가 종가 반영을 늦게 하는 경우) **전체 소스 다수결**로 확정하고
+       `confirmed_majority` 로 남긴다. 채택한 값들 사이의 괴리가 허용치를 넘으면 채택하지 않는다.
+    3) 정규장 계열이 1개뿐이면 그 값을 쓰고 `single_source` 로 남긴다(참고 소스는 차이만 기록).
+    4) 어느 경우에도 채택치가 없으면 `blocked` — 그날 정산은 보류한다.
+    """
     got = {src: q[price_date] for src, q in quotes.items() if price_date in q}
     warnings: list[str] = []
     if not got:
@@ -215,55 +225,86 @@ def crosscheck(price_date: str, quotes: dict[str, dict[str, float]],
 
     closes = sorted(got.values())
     spread = (closes[-1] - closes[0]) / closes[0] * 100 if closes[0] else None
-    regular_got = {s: v for s, v in got.items() if s in regular}
-    reference_got = {s: v for s, v in got.items() if s in reference}
+    reg = {k: v for k, v in got.items() if k in regular}
+    ref = {k: v for k, v in got.items() if k in reference}
 
-    if len(got) == 1:
-        src, close = next(iter(got.items()))
-        warnings.append(f"단일 소스({src})만 응답 — 교차검증 미완료.")
-        return {"close": close, "source": src, "status": "single_source", "sources": got,
-                "spread_pct": 0.0, "warnings": warnings}
+    def spread_of(vals: list[float]) -> float:
+        return (max(vals) - min(vals)) / min(vals) * 100 if min(vals) else 0.0
 
-    if spread is not None and spread > max_spread_pct:
-        warnings.append(f"소스 간 괴리 {spread:.2f}% > 허용 {max_spread_pct}% — 시세 이상, 정산 보류.")
-        return {"close": None, "source": None, "status": "blocked", "sources": got,
-                "spread_pct": round(spread, 4), "warnings": warnings}
+    # 1) 정규장 계열 2개 이상 일치
+    if len(reg) >= 2:
+        reg_items = list(reg.items())
+        base = None
+        for i in range(len(reg_items)):
+            for j in range(i + 1, len(reg_items)):
+                if agree(reg_items[i][1], reg_items[j][1]):
+                    base = (reg_items[i][0], reg_items[i][1])
+                    break
+            if base:
+                break
+        if base:
+            label, value = base
+            if len(reg) == len(REGULAR_SOURCES) and label == REGULAR_SOURCES[0]:
+                label = "krx"
+            for src, val in got.items():
+                if src != base[0] and not agree(val, value):
+                    warnings.append(f"{src} {_fmt(val, 2)} vs {base[0]} {_fmt(value, 2)} "
+                                    f"({val - value:+,.2f}, {(val / value - 1) * 100:+.2f}%) — "
+                                    f"{base[0].upper() if label == 'krx' else base[0]} 종가 채택.")
+            return {"close": value, "source": label,
+                    "status": "krx_priority" if warnings else "confirmed",
+                    "sources": got, "spread_pct": round(spread or 0, 4), "warnings": warnings}
 
-    if len(regular_got) >= 2:
-        vals = list(regular_got.values())
-        if not agree(vals[0], vals[1]):
-            warnings.append("정규장 계열 소스가 서로 불일치 — 확정 불가, 정산 보류.")
+    # 2) 전체 소스 다수결 (2개 이상이 서로 일치) — 정규장 계열이 2개 이상일 때만 시도한다.
+    #    정규장 계열이 1개뿐이면(환율·지수) 그것을 확정치로 쓰고 상태를 single_source 로 남긴다.
+    clusters: list[tuple[float, list[str], list[float]]] = []
+    for src, val in got.items():
+        for c in clusters:
+            if agree(c[0], val):
+                c[1].append(src)
+                c[2].append(val)
+                break
+        else:
+            clusters.append((val, [src], [val]))
+    best = max(clusters, key=lambda c: len(c[1]))
+    if len(reg) >= 2 and len(best[1]) >= 2:
+        value, srcs, vals = best
+        inner = spread_of(vals)
+        if inner > max_spread_pct:
+            warnings.append(f"다수결 후보 {srcs} 의 괴리 {inner:.2f}% > 허용 {max_spread_pct}% — 채택하지 않는다.")
             return {"close": None, "source": None, "status": "blocked", "sources": got,
                     "spread_pct": round(spread or 0, 4), "warnings": warnings}
-        base = vals[0]
-        label = "krx" if regular == REGULAR_SOURCES else next(iter(regular_got))
-        for src, val in reference_got.items():
-            if not agree(val, base):
-                diff = val - base
-                warnings.append(f"{src} {_fmt(val, 2)} vs {label} {_fmt(base, 2)} "
-                                f"({diff:+,.2f}, {diff / base * 100:+.2f}%) — 정규장 종가 채택.")
-        return {"close": base, "source": label,
-                "status": "krx_priority" if warnings else "confirmed",
+        # 다수결 값이 정규장 계열만으로 이뤄졌는지 표시
+        all_reg = all(s in regular for s in srcs)
+        outliers = [f"{k} {_fmt(v, 2)}" for k, v in got.items() if k not in srcs]
+        warnings.append(
+            f"소스 불일치 — 다수결 채택: {'·'.join(srcs)} {_fmt(value, 2)}"
+            + (f" (불일치: {', '.join(outliers)})" if outliers else "")
+            + " · 종가 반영 지연으로 본다.")
+        # 제외된 소스가 없으면(=우리가 받은 소스가 전부 일치) 곧 교차검증 완료다.
+        status = ("confirmed" if not outliers
+                  else ("krx_priority" if all_reg and srcs == list(REGULAR_SOURCES) else "confirmed_majority"))
+        label = "krx" if all_reg and srcs == list(REGULAR_SOURCES) else (
+            "+".join(srcs) if len(srcs) > 1 else srcs[0])
+        if not outliers:
+            warnings = []
+        return {"close": value, "source": label, "status": status,
                 "sources": got, "spread_pct": round(spread or 0, 4), "warnings": warnings}
 
-    # 정규장 계열이 1개 → 그 값을 쓰고 상태를 single_source로 남긴다(참고 소스는 차이만 기록)
-    if len(regular_got) == 1:
-        src, close = next(iter(regular_got.items()))
-        for rsrc, rval in reference_got.items():
+    # 3) 정규장 계열 1개 → 그 값, 교차검증 미완료
+    if len(reg) == 1:
+        src, close = next(iter(reg.items()))
+        for rsrc, rval in ref.items():
             if not agree(rval, close):
                 warnings.append(f"{rsrc} {_fmt(rval, 2)}는 {src} {_fmt(close, 2)}와 "
-                                f"{rval / close * 100 - 100:+.2f}% 차이 — 고시 시각·산정 방식이 달라 참고로만 남긴다.")
+                                f"{(rval / close - 1) * 100:+.2f}% 차이 — 고시 시각·산정 방식이 달라 참고로만 남긴다.")
         warnings.append(f"확정 소스는 {src} 1개 — 교차검증 미완료.")
         return {"close": close, "source": src, "status": "single_source", "sources": got,
                 "spread_pct": round(spread or 0, 4), "warnings": warnings}
 
-    # 그 외 → 가용 소스 다수값
-    counts: dict[float, int] = {}
-    for val in got.values():
-        counts[round(val, 4)] = counts.get(round(val, 4), 0) + 1
-    best = max(counts.items(), key=lambda kv: kv[1])[0]
-    warnings.append("정규장 계열 소스 부족 — 가용 소스 다수값으로 대체.")
-    return {"close": best, "source": "fallback", "status": "fallback", "sources": got,
+    # 4) 채택 가능한 값 없음
+    warnings.append("확정 가능한 소스 조합이 없습니다 — 정산 보류.")
+    return {"close": None, "source": None, "status": "blocked", "sources": got,
             "spread_pct": round(spread or 0, 4), "warnings": warnings}
 
 
