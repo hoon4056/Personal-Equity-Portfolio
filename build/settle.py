@@ -26,6 +26,7 @@ import argparse
 import json
 import subprocess
 import sys
+import time
 from datetime import date, datetime
 from pathlib import Path
 
@@ -60,9 +61,13 @@ def settle(target: str, *, skip_prices: bool = False, ots: bool = True,
     prev_date = C.latest_snapshot_date()
     prev = C.read_json(C.snapshot_path(prev_date)) if prev_date else None
 
-    # 1) 시세 수집
+    # 1) 시세 수집 — 괴리로 보류되면 1회만 60초 뒤 다시 받아 본다(종가 전파 지연 대비)
     if not skip_prices:
         rc = run("tools/prices.py", "--date", target)
+        if rc == 1:
+            print("[retry] 시세가 확정되지 않았습니다 — 60초 뒤 한 번만 다시 받습니다.")
+            time.sleep(60)
+            rc = run("tools/prices.py", "--date", target)
         if rc == 3:
             print("[skip] 장 마감 전이거나 종가가 없습니다 — 오늘 정산을 건너뜁니다.")
             log(target, {"result": "skip", "reason": "no_close"})
