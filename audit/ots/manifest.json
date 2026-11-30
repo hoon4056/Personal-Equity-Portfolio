@@ -1,12 +1,12 @@
 {
-  "as_of": "2026-11-29",
+  "as_of": "2026-11-30",
   "network": "OpenTimestamps (public calendars)",
   "items": [
     {
-      "name": "snapshot:2026-11-29",
-      "file": "snapshots/2026-11-29.json",
-      "ots": "audit/ots/2026-11-29.json.ots",
-      "digest": "ee6eedd9c8fc6b1e28d3fdbe475d2a1a9394870f91fa00df98f7110cf7fccae5",
+      "name": "snapshot:2026-11-30",
+      "file": "snapshots/2026-11-30.json",
+      "ots": "audit/ots/2026-11-30.json.ots",
+      "digest": "54bbdba883df21258559e8779e9c92fee0892f8d3bd84295c3b42d7709bc34ea",
       "status": "pending",
       "bitcoin_block": null,
       "calendars": [
@@ -18,20 +18,20 @@
         {
           "kind": "pending",
           "calendar": "https://bob.btc.calendar.opentimestamps.org",
-          "commitment": "6b0d08c7a0b3e2c2e77d7fa95141ec514a33fdb6e3d3f53e2b81c419321b0679eb3322819539e7367bdccaf8"
+          "commitment": "6b0d1dc92edd052009233769254b3e571db78dca65d95f0bea57b2b0891f5cc84a54b35ec519c01d2871e43e"
         },
         {
           "kind": "pending",
           "calendar": "https://btc.calendar.catallaxy.com",
-          "commitment": "6b0d08c809c5ae4d81573164889c39e2ea743291739f71677e0c46c1e2458d5ec3ff66c0d118356fa8b01661"
+          "commitment": "6b0d1dcb2477f25be976e65216e293ada1b0d3eb70aef6a3062352a29c5c0d7a0eb3beef2d0845938b1b16e9"
         },
         {
           "kind": "pending",
           "calendar": "https://alice.btc.calendar.opentimestamps.org",
-          "commitment": "6b0d08c5070242230f9f0066f412947c11f213d1aab533ec9e75b61957825a26bd1a24ef51abc4e567efae70"
+          "commitment": "6b0d1dc8fac22c010e1efae19466fe9a5199fc9e7e8dd88d21e9e313b0540a5c3dabedc5f57641a329822f8b"
         }
       ],
-      "submitted_at": "2026-11-30T14:25:28+09:00"
+      "submitted_at": "2026-11-30T15:55:07+09:00"
     },
     {
       "name": "ips-v1.0",
@@ -81,6 +81,37 @@
         }
       ],
       "submitted_at": "2026-11-29T19:31:51+09:00"
+    },
+    {
+      "name": "snapshot:2026-11-29",
+      "file": "snapshots/2026-11-29.json",
+      "ots": "audit/ots/2026-11-29.json.ots",
+      "digest": "ee6eedd9c8fc6b1e28d3fdbe475d2a1a9394870f91fa00df98f7110cf7fccae5",
+      "status": "pending",
+      "bitcoin_block": null,
+      "calendars": [
+        "https://alice.btc.calendar.opentimestamps.org",
+        "https://bob.btc.calendar.opentimestamps.org",
+        "https://btc.calendar.catallaxy.com"
+      ],
+      "attestations": [
+        {
+          "kind": "pending",
+          "calendar": "https://bob.btc.calendar.opentimestamps.org",
+          "commitment": "6b0d08c7a0b3e2c2e77d7fa95141ec514a33fdb6e3d3f53e2b81c419321b0679eb3322819539e7367bdccaf8"
+        },
+        {
+          "kind": "pending",
+          "calendar": "https://btc.calendar.catallaxy.com",
+          "commitment": "6b0d08c809c5ae4d81573164889c39e2ea743291739f71677e0c46c1e2458d5ec3ff66c0d118356fa8b01661"
+        },
+        {
+          "kind": "pending",
+          "calendar": "https://alice.btc.calendar.opentimestamps.org",
+          "commitment": "6b0d08c5070242230f9f0066f412947c11f213d1aab533ec9e75b61957825a26bd1a24ef51abc4e567efae70"
+        }
+      ],
+      "submitted_at": "2026-11-30T14:25:28+09:00"
     },
     {
       "name": "ips-v0.1",
@@ -134,13 +165,13 @@
     }
   ],
   "ledger_change_note": "수량·매입·현금 변경 0건 — 가격 기준만 브로커 화면값에서 KRX 정규장 확정 종가로 정정(v1→v2).",
-  "updated_at": "2026-11-30T14:43:42+09:00",
-  "snapshot": "snapshots/2026-11-29.json",
-  "ots": "audit/ots/2026-11-29.json.ots",
+  "updated_at": "2026-11-30T15:55:07+09:00",
+  "snapshot": "snapshots/2026-11-30.json",
+  "ots": "audit/ots/2026-11-30.json.ots",
   "status": "pending",
-  "digest": "ee6eedd9c8fc6b1e28d3fdbe475d2a1a9394870f91fa00df98f7110cf7fccae5",
+  "digest": "54bbdba883df21258559e8779e9c92fee0892f8d3bd84295c3b42d7709bc34ea",
   "bitcoin_block": null,
-  "submitted_at": "2026-11-30T14:25:28+09:00",
+  "submitted_at": "2026-11-30T15:55:07+09:00",
   "calendars": [
     "https://alice.btc.calendar.opentimestamps.org",
     "https://bob.btc.calendar.opentimestamps.org",
@@ -150,17 +181,17 @@
     {
       "kind": "pending",
       "calendar": "https://bob.btc.calendar.opentimestamps.org",
-      "commitment": "6b0d08c7a0b3e2c2e77d7fa95141ec514a33fdb6e3d3f53e2b81c419321b0679eb3322819539e7367bdccaf8"
+      "commitment": "6b0d1dc92edd052009233769254b3e571db78dca65d95f0bea57b2b0891f5cc84a54b35ec519c01d2871e43e"
     },
     {
       "kind": "pending",
       "calendar": "https://btc.calendar.catallaxy.com",
-      "commitment": "6b0d08c809c5ae4d81573164889c39e2ea743291739f71677e0c46c1e2458d5ec3ff66c0d118356fa8b01661"
+      "commitment": "6b0d1dcb2477f25be976e65216e293ada1b0d3eb70aef6a3062352a29c5c0d7a0eb3beef2d0845938b1b16e9"
     },
     {
       "kind": "pending",
       "calendar": "https://alice.btc.calendar.opentimestamps.org",
-      "commitment": "6b0d08c5070242230f9f0066f412947c11f213d1aab533ec9e75b61957825a26bd1a24ef51abc4e567efae70"
+      "commitment": "6b0d1dc8fac22c010e1efae19466fe9a5199fc9e7e8dd88d21e9e313b0540a5c3dabedc5f57641a329822f8b"
     }
   ],
   "superseded": [
@@ -271,6 +302,7 @@
     "submissions": 2
   },
   "snapshots": [
-    "2026-11-29"
+    "2026-11-29",
+    "2026-11-30"
   ]
 }
