@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""임시 검수: 모바일 390 · 데스크톱 1440 스크린샷 (v4).
+"""요약 페이지 검수 캡처 — 히어로(첫 화면)와 누적 수익률 카드.
 
-요소 스크린샷·전체 페이지 캡처는 이 환경(모바일 에뮬레이션)에서 왼쪽으로 밀려
-나온다. 뷰포트 캡처는 정확하므로 카드를 화면 안에 앉히고 뷰포트를 찍은 뒤
-PIL 로 카드 영역만 잘라 낸다.
+모바일 390 · 데스크톱 1440에서 첫 화면과 카드만 잘라 `shots/*-v4*.png`로 남긴다.
+전체 페이지 캡처는 이 환경(모바일 에뮬레이션)에서 왼쪽으로 밀려 나오므로,
+카드가 화면 안에 오도록 스크롤한 뒤 **뷰포트**를 찍고 PIL로 그 영역만 crop한다.
+
+사용: python3 tools/shot_v4.py [mobile|desktop|all]
 """
 import os
 import sys
@@ -27,7 +29,7 @@ def card_box(page):
         c.querySelector('h3') && c.querySelector('h3').innerText.includes('누적 수익률'));
       if (!card) return null;
       const r = card.getBoundingClientRect();
-      return {x: r.left, y: r.top, w: r.width, h: r.height, vh: innerHeight};
+      return {x: r.left, y: r.top, w: r.width, h: r.height};
     }""")
 
 
@@ -84,5 +86,4 @@ with sync_playwright() as p:
         ctx.close()
     b.close()
 (SHOTS / "_vp-tmp.png").unlink(missing_ok=True)
-(SHOTS / "probe-vp.png").unlink(missing_ok=True)
 print("ok")
