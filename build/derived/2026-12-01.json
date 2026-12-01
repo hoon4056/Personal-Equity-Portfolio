@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-01",
-  "generated_at": "2026-12-01T15:41:27+09:00",
+  "generated_at": "2026-12-01T23:08:38+09:00",
   "inception": {
     "date": "2026-11-29",
     "nav_index_base": 1000.0
@@ -2108,7 +2108,7 @@
     "snapshot_path": "snapshots/2026-12-01.json",
     "snapshot_hash": "a6eb050bd5578a46482a984682a113c59c616bde54f221a3a91d42362417b973",
     "ots_file": "audit/ots/2026-12-01.json.ots",
-    "ots_status": "pending",
+    "ots_status": "bitcoin",
     "attestations": [
       {
         "kind": "pending",
@@ -2116,18 +2116,36 @@
         "commitment": "6b0e6c148e3062fb8f6e34874399570b0abadd10ab61c421bc6c0b2a4bb7b4e1c23e4f9f34c67523cf269800"
       },
       {
+        "kind": "block",
+        "chain": "bitcoin",
+        "block_height": 978298,
+        "commitment": "d21acb956d4026c704c2c5bfeb2e8db0d69042d52c9099e976ed3a069f5eae9d"
+      },
+      {
         "kind": "pending",
         "calendar": "https://bob.btc.calendar.opentimestamps.org",
         "commitment": "6b0e6c15ed92ce691d641cbc346594cdccc62b8c7dac8b2fce1b3f30ea2e7a00891cb8dbd071664b9a2db06b"
       },
       {
+        "kind": "block",
+        "chain": "bitcoin",
+        "block_height": 978298,
+        "commitment": "d21acb956d4026c704c2c5bfeb2e8db0d69042d52c9099e976ed3a069f5eae9d"
+      },
+      {
         "kind": "pending",
         "calendar": "https://btc.calendar.catallaxy.com",
         "commitment": "6b0e6c168ccbea2751e40bb3f898f67bfc915998944130952031bc274e95f4b97cc0076c56ea7425348b5a25"
+      },
+      {
+        "kind": "block",
+        "chain": "bitcoin",
+        "block_height": 978307,
+        "commitment": "52770916dc29a9ff7fa8c55f157d16671943c692df96e4f5c4ce3bdd5f8ea8d3"
       }
     ],
     "submitted_at": "2026-12-01T15:41:26+09:00",
-    "bitcoin_block": null,
+    "bitcoin_block": 978298,
     "digest": "a6eb050bd5578a46482a984682a113c59c616bde54f221a3a91d42362417b973",
     "ledger_change_note": "수량·매입·현금 변경 0건 — 가격 기준만 브로커 화면값에서 KRX 정규장 확정 종가로 정정(v1→v2).",
     "superseded": [
@@ -2343,8 +2361,8 @@
         "file": "snapshots/2026-12-01.json",
         "ots": "audit/ots/2026-12-01.json.ots",
         "digest": "a6eb050bd5578a46482a984682a113c59c616bde54f221a3a91d42362417b973",
-        "status": "pending",
-        "bitcoin_block": null,
+        "status": "bitcoin",
+        "bitcoin_block": 978298,
         "calendars": [
           "https://alice.btc.calendar.opentimestamps.org",
           "https://bob.btc.calendar.opentimestamps.org",
@@ -2357,14 +2375,32 @@
             "commitment": "6b0e6c148e3062fb8f6e34874399570b0abadd10ab61c421bc6c0b2a4bb7b4e1c23e4f9f34c67523cf269800"
           },
           {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978298,
+            "commitment": "d21acb956d4026c704c2c5bfeb2e8db0d69042d52c9099e976ed3a069f5eae9d"
+          },
+          {
             "kind": "pending",
             "calendar": "https://bob.btc.calendar.opentimestamps.org",
             "commitment": "6b0e6c15ed92ce691d641cbc346594cdccc62b8c7dac8b2fce1b3f30ea2e7a00891cb8dbd071664b9a2db06b"
           },
           {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978298,
+            "commitment": "d21acb956d4026c704c2c5bfeb2e8db0d69042d52c9099e976ed3a069f5eae9d"
+          },
+          {
             "kind": "pending",
             "calendar": "https://btc.calendar.catallaxy.com",
             "commitment": "6b0e6c168ccbea2751e40bb3f898f67bfc915998944130952031bc274e95f4b97cc0076c56ea7425348b5a25"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978307,
+            "commitment": "52770916dc29a9ff7fa8c55f157d16671943c692df96e4f5c4ce3bdd5f8ea8d3"
           }
         ],
         "submitted_at": "2026-12-01T15:41:26+09:00"
