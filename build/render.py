@@ -9,6 +9,8 @@
 from __future__ import annotations
 
 import html
+import json
+import math
 import shutil
 import sys
 from datetime import date
@@ -202,119 +204,202 @@ def section(title: str, aside: str, inner: str, anchor: str = "") -> str:
 
 
 # --------------------------------------------------------------------------- #
-# 차트 (인라인 SVG, 계산 없음 — 좌표만 그린다)
+# 누적 수익률 차트 — HTML 좌표 + 0~100 정규화 SVG 선
+#
+# 왜 SVG 하나에 다 그리지 않는가: viewBox 폭을 고정하면 좁은 화면에서 글자가
+# 같이 줄어든다(680 → 390px 이면 9px 눈금이 4.6px). 그래서 축 눈금·날짜·끝점
+# 값은 HTML 텍스트(px 고정)로 얹고, 선만 viewBox 0~100 + preserveAspectRatio=
+# none + vector-effect(non-scaling-stroke)로 그린다. 어떤 폭에서도 글자는
+# 11~12px, 선은 2px로 남는다. (2026-12-01 사용자 지적: "가독성이 좀 떨어져")
 # --------------------------------------------------------------------------- #
-def svg_cumulative(series: list[dict], comparison: dict | None = None,
-                   height: int = 210, visible: tuple[str, ...] = ("bm", "kospi")) -> str:
-    """누적 수익률 곡선 — 포트폴리오 실선 + 벤치마크 점선 + 비교 지수(토글).
+WD = ("월", "화", "수", "목", "금", "토", "일")
 
-    기산점이 1개뿐이어도 '빈 상자'로 두지 않는다: 1,000.00 기준선, y축 눈금, 날짜 축,
-    다음 정산일 표시를 그려서 화면이 무엇을 기다리는지 읽히게 한다.
+
+def date_wd(ds: str) -> str:
+    """'2026-12-01' → '12-01 (화)'"""
+    try:
+        y, m, dd = ds.split("-")
+        return f"{m}-{dd} ({WD[date(int(y), int(m), int(dd)).weekday()]})"
+    except (ValueError, IndexError):
+        return ds
+
+
+def nice_ticks(lo: float, hi: float, min_n: int = 4, max_n: int = 6) -> list[float]:
+    """사람이 읽는 Y축 눈금 — 1·2·2.5·5·10 × 10^k 중 눈금이 4~6개가 되는 첫 간격.
+
+    981·1,011·1,040·1,069 같은 어중간한 값 대신 1,000·1,020·1,040·1,060 을 쓴다.
+    """
+    span = hi - lo
+    if span <= 0:
+        return [lo]
+    base = math.floor(math.log10(span)) - 2
+    for e in range(base, base + 5):
+        for m in (1, 2, 2.5, 5, 10):
+            step = m * 10 ** e
+            first = math.ceil(lo / step) * step
+            count = int(math.floor((hi - first) / step + 1e-9)) + 1
+            if min_n <= count <= max_n:
+                return [round(first + i * step, 6) for i in range(count)]
+    return [round(lo, 2), round(hi, 2)]
+
+
+def chart_cumulative(series: list[dict], comparison: dict | None = None) -> str:
+    """누적 수익률 곡선 — 포트폴리오 실선 + BM_A 점선 + 비교 지수(토글).
+
+    기산점이 1개뿐이어도 '빈 상자'로 두지 않는다: 1,000.00 기준선과 다음 정산일을
+    보여 주어 화면이 무엇을 기다리는지 읽히게 한다.
     """
     comp_items = {i["key"]: i for i in ((comparison or {}).get("items") or [])}
     comp_keys = [k for k in ("KOSPI", "KOSDAQ", "SP500", "NASDAQ100") if k in comp_items]
-    dates = [p["date"] for p in series]
-    w = 680
-
-    def series_points(key: str) -> list[tuple[str, float]]:
-        item = comp_items.get(key)
-        if not item:
-            return []
-        by_date = {p["date"]: p["index"] for p in item["points"]}
-        return [(d, by_date[d]) for d in dates if d in by_date]
-
-    def fmt(v: float) -> str:
-        return f"{v:,.0f}"
 
     # ── 기산점 하나뿐인 상태 ────────────────────────────────────────────────
     if len(series) < 2:
         s = series[0] if series else {"nav_index": C.NAV_INDEX_BASE, "date": "—"}
-        h = 104                      # 곡선이 없는 동안 화면을 비우지 않도록 낮게 잡는다
-        pad_l, pad_r, pad_t, pad_b = 44, 96, 14, 22
-        base_y = pad_t + (h - pad_t - pad_b) * 0.5
-        x0 = pad_l + 6
         return f"""<div class="chart-wrap chart-empty">
-  <svg class="chart" viewBox="0 0 {w} {h}" role="img" aria-label="누적 수익률 — 기산 기준선 {s['nav_index']:,.2f}">
-    <line class="axis" x1="{pad_l}" x2="{w - pad_r}" y1="{pad_t - 4}" y2="{pad_t - 4}"/>
-    <line class="zero" x1="{pad_l}" x2="{w - pad_r}" y1="{base_y:.1f}" y2="{base_y:.1f}"/>
-    <text class="axis-label" x="{pad_l - 8}" y="{base_y + 3.5:.1f}" text-anchor="end">1,000</text>
-    <text class="axis-label strong" x="{w - pad_r + 8}" y="{base_y + 3.5:.1f}">1,000.00</text>
-    <circle class="dot-port" cx="{x0}" cy="{base_y:.1f}" r="4"/>
-    <text class="axis-label" x="{x0}" y="{h - 8}">{s.get('date', '—')[5:]} 기산</text>
-    <text class="axis-label" x="{w - pad_r}" y="{h - 8}" text-anchor="end">다음 정산일 →</text>
-  </svg>
+  <div class="cf-row">
+    <b class="cf-v">{s['nav_index']:,.2f}</b>
+    <span class="cf-k">기산 {s.get('date', '—')} = 1,000.00 · 다음 정산일 →</span>
+  </div>
   <div class="note">
-    <b>기산점 {s['nav_index']:,.2f}</b>
-    <span>기산일 종가를 1,000.00으로 고정했습니다. 다음 일별 정산(첫 종가)부터 곡선이 그려집니다.</span>
+    <span>다음 일별 정산(첫 종가)부터 곡선이 그려집니다.</span>
     <span class="tiny">산출: 일별 연결 TWR · 수익률 = (NAV − 입출금) ÷ 전일 NAV − 1</span>
   </div>
 </div>"""
 
-    # ── 2점 이상 ───────────────────────────────────────────────────────────
-    h = height
-    pad_l, pad_r, pad_t, pad_b = 46, 60, 16, 26
+    dates = [p["date"] for p in series]
+    n = len(series)
 
-    def x(i):
-        return pad_l + (w - pad_l - pad_r) * i / (len(series) - 1)
+    def xp(i: int) -> float:
+        return i / (n - 1) * 100
 
-    lines: list[tuple[str, list[tuple[float, float]], str]] = []
-    port = [(x(i), p["nav_index"]) for i, p in enumerate(series)]
-    lines.append(("portfolio", port, "line-port"))
-    bm = [(x(i), p["bench_index"]) for i, p in enumerate(series) if p.get("bench_index") is not None]
-    if len(bm) >= 2:
-        lines.append(("bm", bm, "line-bm"))
-    extra: list[tuple[str, list[tuple[float, float]], str]] = []
+    rows = [{
+        "key": "portfolio", "label": "포트폴리오", "sw": "portfolio", "cls": "line-port",
+        "v": [p["nav_index"] for p in series],
+        "p": [p["twr_cum_pct"] for p in series],
+        "nav": [p["nav_krw"] for p in series],
+    }]
+    if any(p.get("bench_index") is not None for p in series):
+        rows.append({"key": "bm", "label": "BM_A", "sw": "bm", "cls": "line-bm",
+                     "v": [p.get("bench_index") for p in series],
+                     "p": [p.get("bench_cum_pct") for p in series]})
     for k in comp_keys:
-        pts = [(x(dates.index(d)), v) for d, v in series_points(k)]
-        if len(pts) >= 2:
-            extra.append((k, pts, "line-ref"))
+        by_date = {pt["date"]: pt for pt in comp_items[k]["points"]}
+        rows.append({"key": k.lower(), "label": comp_items[k]["label"],
+                     "sw": f"series-{k.lower()}", "cls": f"line-ref series-{k.lower()}",
+                     "v": [by_date[d]["index"] if d in by_date else None for d in dates],
+                     "p": [by_date[d]["cum_pct"] if d in by_date else None for d in dates]})
 
-    vals = [v for _, pts, _ in lines + extra for _, v in pts] or [C.NAV_INDEX_BASE]
-    lo, hi = min(vals), max(vals)
-    if hi == lo:
-        hi, lo = hi + 1, lo - 1
-    span = hi - lo
-    lo, hi = lo - span * 0.10, hi + span * 0.10
+    vals = [v for r in rows for v in r["v"] if v is not None]
+    data_lo, data_hi = min(vals), max(vals)
+    if data_hi - data_lo < 1e-6:
+        data_hi, data_lo = data_hi + 1, data_lo - 1
+    # 눈금은 여백을 준 정의역 위에서 고른다 — 데이터가 마지막 눈금보다 위로 떠서
+    # 축 기준을 잃는 일이 없다(상단 눈금까지 데이터가 모두 안에 들어온다).
+    pad = (data_hi - data_lo) * 0.06
+    lo, hi = data_lo - pad, data_hi + pad
+    ticks = nice_ticks(lo, hi)
+    lo = min(lo, ticks[0])
+    hi = max(hi, ticks[-1])
 
-    def y(v):
-        return pad_t + (h - pad_t - pad_b) * (hi - v) / (hi - lo)
+    def yp(v: float) -> float:
+        """값 → 캔버스 위에서의 %(위가 0)."""
+        return (hi - v) / (hi - lo) * 100
 
-    grid = []
-    for k in range(4):
-        v = lo + (hi - lo) * k / 3
-        grid.append(f'<line class="axis" x1="{pad_l}" x2="{w - pad_r}" y1="{y(v):.1f}" y2="{y(v):.1f}"/>')
-        grid.append(f'<text class="axis-label" x="{pad_l - 6}" y="{y(v) + 3:.1f}" text-anchor="end">{v:,.0f}</text>')
-    base_y = y(C.NAV_INDEX_BASE)
-    if lo <= C.NAV_INDEX_BASE <= hi:
-        grid.append(f'<line class="zero" x1="{pad_l}" x2="{w - pad_r}" y1="{base_y:.1f}" y2="{base_y:.1f}"/>')
+    # ── 눈금·기산 기준선 ───────────────────────────────────────────────────
+    grid, ylabels = [], []
+    for tv in ticks:
+        y = yp(tv)
+        ylabels.append(f'<span style="top:{y:.2f}%">{tv:,.0f}</span>')
+        if abs(tv - C.NAV_INDEX_BASE) < 1e-6:
+            ylabels[-1] = f'<span class="base" style="top:{y:.2f}%">{tv:,.0f}</span>'
+            continue
+        grid.append(f'<i style="top:{y:.2f}%"></i>')
+    base_html = ""
+    if lo < C.NAV_INDEX_BASE < hi:
+        base_html = (f'<div class="chart-base" style="top:{yp(C.NAV_INDEX_BASE):.2f}%">'
+                     f'<span>기산 1,000.00</span></div>')
 
-    labels = [0, len(series) - 1] if len(series) <= 4 else [0, len(series) // 2, len(series) - 1]
-    for i in labels:
-        anchor = "start" if i == 0 else ("end" if i == len(series) - 1 else "middle")
-        grid.append(f'<text class="axis-label" x="{x(i):.1f}" y="{h - 8}" text-anchor="{anchor}">{series[i]["date"][5:]}</text>')
+    # ── 선 (면적 → 지수 → 벤치 → 포트폴리오 순으로 겹친다) ─────────────────
+    polys = []
+    for r in rows:
+        pts = [(xp(i), yp(v)) for i, v in enumerate(r["v"]) if v is not None]
+        if len(pts) < 2:
+            continue
+        polys.append(f'<polyline class="{r["cls"]}" data-series="{r["key"]}" points="'
+                     + " ".join(f"{a:.2f},{b:.2f}" for a, b in pts) + '"/>')
+    port_pts = [(xp(i), yp(v)) for i, v in enumerate(rows[0]["v"]) if v is not None]
+    area = ""
+    if len(port_pts) >= 2:
+        # 면적은 차트 바닥이 아니라 기산 1,000.00 선까지 칠한다 — 기준선 아래 여백을
+        # 칠하면 '기산 대비 초과분'이라는 의미가 흐려진다(제미나이 1회차 지적).
+        base_y = yp(C.NAV_INDEX_BASE) if lo < C.NAV_INDEX_BASE < hi else 100.0
+        area = ('<polygon class="chart-area" points="'
+                + f"{port_pts[0][0]:.2f},{base_y:.2f} "
+                + " ".join(f"{a:.2f},{b:.2f}" for a, b in port_pts)
+                + f' {port_pts[-1][0]:.2f},{base_y:.2f}"/>')
+    # ── 데이터 점 (40점 이하는 전부, 그 이상은 시작·끝만) ──────────────────
+    dot_idx = list(range(n)) if n <= 40 else [0, n - 1]
+    dots = "".join(f'<i style="left:{xp(i):.2f}%;top:{yp(rows[0]["v"][i]):.2f}%"></i>'
+                   for i in dot_idx)
 
-    def poly(key: str, pts: list[tuple[float, float]], cls: str) -> str:
-        # CSS·토글 스크립트는 소문자 키(series-kospi · off-kospi)로 맞춘다 — 대소문자가 어긋나면
-        # 선에 색이 붙지 않아 지수 비교선이 그려지지 않는다.
-        d = " ".join(f"{px:.1f},{y(py):.1f}" for px, py in pts)
-        k = key.lower()
-        return f'<polyline class="{cls} series-{k}" data-series="{k}" points="{d}"/>'
+    # ── 날짜 눈금 ──────────────────────────────────────────────────────────
+    lab = list(range(n)) if n <= 8 else sorted(
+        {0, round((n - 1) / 4), round((n - 1) / 2), round((n - 1) * 3 / 4), n - 1})
+    xlabels = []
+    for i in lab:
+        cls = "x-first" if i == 0 else ("x-last" if i == n - 1 else "")
+        xlabels.append(f'<span class="{cls}" style="left:{xp(i):.2f}%">{dates[i][5:]}</span>')
 
-    drawn = [poly(k, pts, cls) for k, pts, cls in lines]
-    drawn += [poly(k, pts, cls) for k, pts, cls in extra]
-    # 기본으로 켜 둔 선(포트폴리오·BM_A·코스피) 외에는 감춘 상태로 시작한다 — 칩 표시(aria-pressed)와
-    # 실제 화면이 어긋나면 첫 클릭이 아무 일도 하지 않는 것처럼 보인다.
-    off = " ".join(f"off-{k.lower()}" for k in comp_keys if k.lower() not in visible)
+    # ── 끝점 값 (오른쪽 여백) ──────────────────────────────────────────────
+    # 수익률 %는 위 머리글과 아래 범례에 이미 있으므로 끝점에는 지수값만 남긴다
+    # (제미나이 1회차: 동일 수치 중복 · 오른쪽 여백 잠식).
+    last_v, last_p = rows[0]["v"][-1], rows[0]["p"][-1]
+    end_html = (f'<div class="chart-end"><i style="top:{yp(last_v):.2f}%">'
+                f'<b>{last_v:,.2f}</b></i></div>')
+
+    # ── 툴팁 데이터 ────────────────────────────────────────────────────────
+    payload = {
+        "dates": dates,
+        "labels": [date_wd(dd) for dd in dates],
+        "domain": [round(lo, 4), round(hi, 4)],
+        "rows": [{
+            "key": r["key"], "label": r["label"], "sw": r["sw"],
+            "v": [None if v is None else round(v, 2) for v in r["v"]],
+            "p": [None if v is None else round(v, 4) for v in r["p"]],
+            **({"nav": r["nav"]} if r.get("nav") else {}),
+        } for r in rows],
+    }
+    payload_json = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+    # 기본으로 켜 둔 선(포트폴리오·BM_A·코스피) 외에는 감춘 상태로 시작한다 —
+    # 칩의 aria-pressed 와 실제 화면이 어긋나면 첫 클릭이 아무 일도 하지 않는 것처럼 보인다.
+    off = " ".join(f"off-{r['key']}" for r in rows[1:] if r["key"] not in ("bm", "kospi"))
     wrap_cls = f"chart-wrap {off}" if off else "chart-wrap"
-    last = series[-1]
-    return f"""<div class="{wrap_cls}">
-<svg class="chart" viewBox="0 0 {w} {h}" role="img" aria-label="누적 수익률 곡선">
-  {''.join(grid)}
-  {''.join(drawn)}
-  <circle class="dot-port" cx="{x(len(series) - 1):.1f}" cy="{y(last['nav_index']):.1f}" r="3.5"/>
-  <text class="axis-label strong" x="{w - pad_r + 6}" y="{y(last['nav_index']) + 3.5:.1f}">{fmt(last['nav_index'])}</text>
-</svg>
+    aria = (f"누적 수익률 곡선. {dates[-1]} 포트폴리오 NAV 지수 {last_v:,.2f}, "
+            f"기산 대비 {C.pct(last_p)}%.")
+    return f"""<div class="{wrap_cls}" data-chart role="img" aria-label="{esc(aria)}">
+  <div class="chart-plot">
+    <div class="chart-y">{''.join(ylabels)}</div>
+    <div class="chart-canvas">
+      <div class="chart-grid">{''.join(grid)}</div>
+      {base_html}
+      <svg class="chart-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        {area}{''.join(reversed(polys))}
+      </svg>
+      <div class="chart-dots">{dots}</div>
+      <div class="chart-focus"></div>
+      <div class="chart-cursor" hidden></div>
+      <div class="chart-tip" hidden></div>
+    </div>
+    {end_html}
+    <div class="chart-x">{''.join(xlabels)}</div>
+  </div>
+  <script type="application/json" class="chart-data">{payload_json}</script>
 </div>"""
+
+
+def pct_cls(v) -> str:
+    return "up" if (v or 0) > 0 else ("down" if (v or 0) < 0 else "flat")
 
 
 def svg_drawdown(dd: list[dict], height: int = 150) -> str:
@@ -397,6 +482,14 @@ def render_index(d: dict, base: str) -> str:
     else:
         bench_sub = f"포트 {C.pct(latest_twr)}% vs 벤치 {C.pct(bench_cum)}%"
 
+    # 현재 NAV 지수 — 기산 1,000.00 을 기준으로 한 지수값. 누적 TWR 과 같은 것을
+    # 두 가지로 표현한 수치라(지수 = 1,000 × (1 + TWR)) 히어로·KPI·차트 머리에 함께 쓴다.
+    nav_idx = d.get("nav_index") if d.get("nav_index") is not None else latest_row["nav_index"]
+    idx_delta = nav_idx - C.NAV_INDEX_BASE
+    prev_idx = perf["series"][-2]["nav_index"] if len(perf["series"]) >= 2 else None
+    idx_meta = (f"기산 대비 지수 {C.signed(idx_delta, 2)}"
+                + (f" · 전일 지수 {C.signed(nav_idx - prev_idx, 2)}" if prev_idx is not None else ""))
+
     hero = f"""
 <section class="hero">
   <div class="hero-in">
@@ -405,12 +498,20 @@ def render_index(d: dict, base: str) -> str:
         <p class="eyebrow">Public Record · {d['as_of']} 기준</p>
         <h1>{SITE_NAME}</h1>
         <div class="sub">{SITE_EN}</div>
+        <div class="hero-quote">
+          <div class="hq-k">NAV 지수 <span>Index · 기산 1,000.00</span></div>
+          <div class="hq-row">
+            <b class="hq-v">{C.num(nav_idx, 2)}</b>
+            <b class="pct {pct_cls(latest_twr)}">{C.pct(latest_twr)}%</b>
+            <span class="hq-m">{esc(idx_meta)}</span>
+          </div>
+        </div>
         <div class="doc-meta">
           <span>기준일 <b>{d['as_of']}</b></span>
           <span>가격 <b>{d['price_date']} 종가</b></span>
           <span>통화 <b>KRW</b></span>
           <span>기준 <b>순보수·세전</b></span>
-          <span>기산 <b>{d['inception']['date']} · NAV 1,000.00</b></span>
+          <span>기산 <b>{d['inception']['date']} = 1,000.00</b></span>
         </div>
       </div>
       <div class="hero-actions">
@@ -422,7 +523,7 @@ def render_index(d: dict, base: str) -> str:
       </div>
     </div>
     <div class="hero-ips">
-      <span><b>벤치마크</b> KOSPI200 50 + Nasdaq100 50 (원화) · 3년 초과 목표</span>
+      <span><b>벤치마크</b> KOSPI200 50% + Nasdaq100 50% (원화) · 3년 초과 목표</span>
       <span><b>집중</b> 단일·Top3·섹터 상한 없음 — Top3 {C.pct(con['top3_nav_pct'], signed=False)}%를 그대로 공시</span>
       <span><b>현금</b> 목표 없음 — 현재 {C.pct(con['cash_weight_pct'], signed=False)}% · 무레버리지 현물 100%</span>
     </div>
@@ -449,14 +550,14 @@ def render_index(d: dict, base: str) -> str:
       <div class="kpi-col">
         <div class="kpi-label">Cumulative TWR <span class="kr">누적 수익률</span></div>
         <div class="kpi-num">{C.pct(latest_twr)}%</div>
+        <div class="kpi-idx"><span>NAV 지수</span> <b>{C.num(nav_idx, 2)}</b></div>
         <div class="kpi-sub">{twr_sub}</div>
-        <div class="kpi-note">일별 연결 TWR · 순보수</div>
       </div>
       <div class="kpi-col">
         <div class="kpi-label">vs Benchmark <span class="kr">벤치마크 대비</span></div>
         <div class="kpi-num">{pp_span(bench_diff) if bench_diff is not None else '<span class="kpi-na">N/A</span>'}</div>
         <div class="kpi-sub">{bench_sub}</div>
-        <div class="kpi-note">KOSPI200 50 + Nasdaq100 50</div>
+        <div class="kpi-note">KOSPI200 50% + Nasdaq100 50%</div>
       </div>
     </div>
   </div>
@@ -499,25 +600,33 @@ def render_index(d: dict, base: str) -> str:
         f'<button class="chip chip-line" type="button" data-series-toggle="{i["key"].lower()}" '
         f'{"disabled" if not chips_live else ""} '
         f'aria-pressed="{"true" if i["key"] in ("KOSPI",) and chips_live else "false"}">'
-        f'<i class="lg-ref series-{i["key"].lower()}"></i>{esc(i["label"])}</button>'
+        f'<i class="lg-ref series-{i["key"].lower()}"></i>{esc(i["label"])}'
+        f'<b class="chip-v {pct_cls(i["points"][-1]["cum_pct"] if i.get("points") else None)}">'
+        f'{C.pct(i["points"][-1]["cum_pct"]) if i.get("points") else "—"}%</b></button>'
         for i in comp["items"] if i["key"] in ("KOSPI", "KOSDAQ", "SP500", "NASDAQ100"))
     idx_note = ("비교선은 첫 일별 정산(두 번째 점)부터 그려집니다. 지금은 기준값만 있으므로 토글이 잠겨 있습니다."
                 if not chips_live else
                 "해외 지수는 그날 기준환율로 원화 환산했습니다. 판정은 BM_A 하나로만 합니다.")
+    bench_last = perf['series'][-1].get('bench_cum_pct')
     chart = f"""
 <div class="card">
-  <div class="card-head">
-    <h3>누적 수익률 <span class="tiny">기산 {d['inception']['date']} = 1,000.00</span></h3>
-    <div class="aside">일별 종가 · 순보수 · 지수 비교</div>
+  <div class="card-head chart-head">
+    <h3>누적 수익률 <span class="tiny">NAV 지수 · 기산 {d['inception']['date']} = 1,000.00</span></h3>
+    <div class="chart-now">
+      <span class="k">현재 NAV 지수</span>
+      <b>{C.num(nav_idx, 2)}</b>
+      <span class="pct {pct_cls(latest_twr)}">{C.pct(latest_twr)}%</span>
+    </div>
   </div>
-  {svg_cumulative(perf['series'], comp)}
-  <div class="legend">
-    <span><i class="lg-port"></i>포트폴리오 (일별 TWR) <b class="num">{C.pct(perf['series'][-1]['twr_cum_pct'])}%</b></span>
-    <span><i class="lg-bm"></i>BM_A · KOSPI200 50 + Nasdaq100 50
-      <b class="num">{C.pct(perf['series'][-1]['bench_cum_pct']) if perf['series'][-1].get('bench_cum_pct') is not None else '—'}%</b></span>
+  {chart_cumulative(perf['series'], comp)}
+  <div class="legend legend-chart">
+    <span><i class="lg-port"></i>포트폴리오 (일별 TWR) <span class="lg-v"><b class="num">{C.num(nav_idx, 2)}</b>
+      <span class="pct {pct_cls(latest_twr)}">{C.pct(latest_twr)}%</span></span></span>
+    <span><i class="lg-bm"></i>BM_A · KOSPI200 50% + Nasdaq100 50% <span class="lg-v"><b class="num">{C.num(perf['series'][-1].get('bench_index'), 2) if perf['series'][-1].get('bench_index') is not None else '—'}</b>
+      <span class="pct {pct_cls(bench_last)}">{C.pct(bench_last) if bench_last is not None else '—'}%</span></span></span>
   </div>
   <div class="legend legend-idx">{idx_chips}</div>
-  <div class="tiny" style="margin-top:6px">회색 점선은 판정 기준(BM_A)입니다. 지수 비교선은 해석용이며 성과 판정에 쓰지 않습니다.
+  <div class="tiny chart-note">회색 점선은 판정 기준(BM_A)입니다. 지수 비교선은 해석용이며 성과 판정에 쓰지 않습니다.
   {esc(idx_note)}</div>
 </div>"""
 
