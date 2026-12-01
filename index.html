@@ -48,12 +48,20 @@
         <p class="eyebrow">Public Record · 2026-12-01 기준</p>
         <h1>이동훈 · 개인 계좌 운용 기록</h1>
         <div class="sub">Donghoon Lee — Personal Equity Record</div>
+        <div class="hero-quote">
+          <div class="hq-k">NAV 지수 <span>Index · 기산 1,000.00</span></div>
+          <div class="hq-row">
+            <b class="hq-v">1,059.35</b>
+            <b class="pct up">+5.94%</b>
+            <span class="hq-m">기산 대비 지수 +59.35 · 전일 지수 +6.97</span>
+          </div>
+        </div>
         <div class="doc-meta">
           <span>기준일 <b>2026-12-01</b></span>
           <span>가격 <b>2026-12-01 종가</b></span>
           <span>통화 <b>KRW</b></span>
           <span>기준 <b>순보수·세전</b></span>
-          <span>기산 <b>2026-11-29 · NAV 1,000.00</b></span>
+          <span>기산 <b>2026-11-29 = 1,000.00</b></span>
         </div>
       </div>
       <div class="hero-actions">
@@ -65,7 +73,7 @@
       </div>
     </div>
     <div class="hero-ips">
-      <span><b>벤치마크</b> KOSPI200 50 + Nasdaq100 50 (원화) · 3년 초과 목표</span>
+      <span><b>벤치마크</b> KOSPI200 50% + Nasdaq100 50% (원화) · 3년 초과 목표</span>
       <span><b>집중</b> 단일·Top3·섹터 상한 없음 — Top3 70.50%를 그대로 공시</span>
       <span><b>현금</b> 목표 없음 — 현재 6.18% · 무레버리지 현물 100%</span>
     </div>
@@ -92,14 +100,14 @@
       <div class="kpi-col">
         <div class="kpi-label">Cumulative TWR <span class="kr">누적 수익률</span></div>
         <div class="kpi-num">+5.94%</div>
+        <div class="kpi-idx"><span>NAV 지수</span> <b>1,059.35</b></div>
         <div class="kpi-sub">전일 +0.66% · 기록 3일</div>
-        <div class="kpi-note">일별 연결 TWR · 순보수</div>
       </div>
       <div class="kpi-col">
         <div class="kpi-label">vs Benchmark <span class="kr">벤치마크 대비</span></div>
         <div class="kpi-num"><span class="up">+1.88%p</span></div>
         <div class="kpi-sub">포트 +5.94% vs 벤치 +4.06%</div>
-        <div class="kpi-note">KOSPI200 50 + Nasdaq100 50</div>
+        <div class="kpi-note">KOSPI200 50% + Nasdaq100 50%</div>
       </div>
     </div>
   </div>
@@ -137,25 +145,41 @@
 </div>
 <div style="margin-top:30px">
 <div class="card">
-  <div class="card-head">
-    <h3>누적 수익률 <span class="tiny">기산 2026-11-29 = 1,000.00</span></h3>
-    <div class="aside">일별 종가 · 순보수 · 지수 비교</div>
+  <div class="card-head chart-head">
+    <h3>누적 수익률 <span class="tiny">NAV 지수 · 기산 2026-11-29 = 1,000.00</span></h3>
+    <div class="chart-now">
+      <span class="k">현재 NAV 지수</span>
+      <b>1,059.35</b>
+      <span class="pct up">+5.94%</span>
+    </div>
   </div>
-  <div class="chart-wrap off-kosdaq off-sp500 off-nasdaq100">
-<svg class="chart" viewBox="0 0 680 210" role="img" aria-label="누적 수익률 곡선">
-  <line class="axis" x1="46" x2="620" y1="184.0" y2="184.0"/><text class="axis-label" x="40" y="187.0" text-anchor="end">981</text><line class="axis" x1="46" x2="620" y1="128.0" y2="128.0"/><text class="axis-label" x="40" y="131.0" text-anchor="end">1,015</text><line class="axis" x1="46" x2="620" y1="72.0" y2="72.0"/><text class="axis-label" x="40" y="75.0" text-anchor="end">1,049</text><line class="axis" x1="46" x2="620" y1="16.0" y2="16.0"/><text class="axis-label" x="40" y="19.0" text-anchor="end">1,084</text><line class="zero" x1="46" x2="620" y1="152.7" y2="152.7"/><text class="axis-label" x="46.0" y="202" text-anchor="start">11-29</text><text class="axis-label" x="620.0" y="202" text-anchor="end">12-01</text>
-  <polyline class="line-port series-portfolio" data-series="portfolio" points="46.0,152.7 333.0,67.1 620.0,55.7"/><polyline class="line-bm series-bm" data-series="bm" points="46.0,152.7 333.0,105.8 620.0,86.3"/><polyline class="line-ref series-kospi" data-series="kospi" points="46.0,152.7 333.0,51.1 620.0,30.0"/><polyline class="line-ref series-kosdaq" data-series="kosdaq" points="46.0,152.7 333.0,89.1 620.0,100.3"/><polyline class="line-ref series-sp500" data-series="sp500" points="46.0,152.7 333.0,170.0 620.0,163.6"/><polyline class="line-ref series-nasdaq100" data-series="nasdaq100" points="46.0,152.7 333.0,170.0 620.0,153.5"/>
-  <circle class="dot-port" cx="620.0" cy="55.7" r="3.5"/>
-  <text class="axis-label strong" x="626" y="59.2">1,059</text>
-</svg>
+  <div class="chart-wrap off-kosdaq off-sp500 off-nasdaq100" data-chart role="img" aria-label="누적 수익률 곡선. 2026-12-01 포트폴리오 NAV 지수 1,059.35, 기산 대비 +5.94%.">
+  <div class="chart-plot">
+    <div class="chart-y"><span class="base" style="top:83.61%">1,000</span><span style="top:62.76%">1,020</span><span style="top:41.90%">1,040</span><span style="top:21.05%">1,060</span><span style="top:0.19%">1,080</span></div>
+    <div class="chart-canvas">
+      <div class="chart-grid"><i style="top:62.76%"></i><i style="top:41.90%"></i><i style="top:21.05%"></i><i style="top:0.19%"></i></div>
+      <div class="chart-base" style="top:83.61%"><span>기산 1,000.00</span></div>
+      <svg class="chart-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <polygon class="chart-area" points="0.00,83.61 0.00,83.61 50.00,28.99 100.00,21.72 100.00,83.61"/><polyline class="line-ref series-nasdaq100" data-series="nasdaq100" points="0.00,83.61 50.00,94.64 100.00,84.15"/><polyline class="line-ref series-sp500" data-series="sp500" points="0.00,83.61 50.00,94.64 100.00,90.54"/><polyline class="line-ref series-kosdaq" data-series="kosdaq" points="0.00,83.61 50.00,43.08 100.00,50.18"/><polyline class="line-ref series-kospi" data-series="kospi" points="0.00,83.61 50.00,18.81 100.00,5.36"/><polyline class="line-bm" data-series="bm" points="0.00,83.61 50.00,53.73 100.00,41.29"/><polyline class="line-port" data-series="portfolio" points="0.00,83.61 50.00,28.99 100.00,21.72"/>
+      </svg>
+      <div class="chart-dots"><i style="left:0.00%;top:83.61%"></i><i style="left:50.00%;top:28.99%"></i><i style="left:100.00%;top:21.72%"></i></div>
+      <div class="chart-focus"></div>
+      <div class="chart-cursor" hidden></div>
+      <div class="chart-tip" hidden></div>
+    </div>
+    <div class="chart-end"><i style="top:21.72%"><b>1,059.35</b></i></div>
+    <div class="chart-x"><span class="x-first" style="left:0.00%">11-29</span><span class="" style="left:50.00%">11-30</span><span class="x-last" style="left:100.00%">12-01</span></div>
+  </div>
+  <script type="application/json" class="chart-data">{"dates":["2026-11-29","2026-11-30","2026-12-01"],"labels":["11-29 (일)","11-30 (월)","12-01 (화)"],"domain":[984.287,1080.1828],"rows":[{"key":"portfolio","label":"포트폴리오","sw":"portfolio","v":[1000.0,1052.38,1059.35],"p":[0.0,5.2384,5.9355],"nav":[20436293,21506821.0,21649279.0]},{"key":"bm","label":"BM_A","sw":"bm","v":[1000.0,1028.66,1040.59],"p":[0.0,2.866,4.059]},{"key":"kospi","label":"코스피","sw":"series-kospi","v":[1000.0,1062.15,1075.05],"p":[-0.0,6.2146,7.5046]},{"key":"kosdaq","label":"코스닥","sw":"series-kosdaq","v":[1000.0,1038.87,1032.06],"p":[0.0,3.8872,3.206]},{"key":"sp500","label":"S&P500","sw":"series-sp500","v":[1000.0,989.42,993.36],"p":[-0.0,-1.0576,-0.6644]},{"key":"nasdaq100","label":"나스닥100","sw":"series-nasdaq100","v":[1000.0,989.42,999.49],"p":[0.0,-1.0576,-0.0513]}]}</script>
 </div>
-  <div class="legend">
-    <span><i class="lg-port"></i>포트폴리오 (일별 TWR) <b class="num">+5.94%</b></span>
-    <span><i class="lg-bm"></i>BM_A · KOSPI200 50 + Nasdaq100 50
-      <b class="num">+4.06%</b></span>
+  <div class="legend legend-chart">
+    <span><i class="lg-port"></i>포트폴리오 (일별 TWR) <span class="lg-v"><b class="num">1,059.35</b>
+      <span class="pct up">+5.94%</span></span></span>
+    <span><i class="lg-bm"></i>BM_A · KOSPI200 50% + Nasdaq100 50% <span class="lg-v"><b class="num">1,040.59</b>
+      <span class="pct up">+4.06%</span></span></span>
   </div>
-  <div class="legend legend-idx"><button class="chip chip-line" type="button" data-series-toggle="kospi"  aria-pressed="true"><i class="lg-ref series-kospi"></i>코스피</button><button class="chip chip-line" type="button" data-series-toggle="kosdaq"  aria-pressed="false"><i class="lg-ref series-kosdaq"></i>코스닥</button><button class="chip chip-line" type="button" data-series-toggle="sp500"  aria-pressed="false"><i class="lg-ref series-sp500"></i>S&amp;P500</button><button class="chip chip-line" type="button" data-series-toggle="nasdaq100"  aria-pressed="false"><i class="lg-ref series-nasdaq100"></i>나스닥100</button></div>
-  <div class="tiny" style="margin-top:6px">회색 점선은 판정 기준(BM_A)입니다. 지수 비교선은 해석용이며 성과 판정에 쓰지 않습니다.
+  <div class="legend legend-idx"><button class="chip chip-line" type="button" data-series-toggle="kospi"  aria-pressed="true"><i class="lg-ref series-kospi"></i>코스피<b class="chip-v up">+7.50%</b></button><button class="chip chip-line" type="button" data-series-toggle="kosdaq"  aria-pressed="false"><i class="lg-ref series-kosdaq"></i>코스닥<b class="chip-v up">+3.21%</b></button><button class="chip chip-line" type="button" data-series-toggle="sp500"  aria-pressed="false"><i class="lg-ref series-sp500"></i>S&amp;P500<b class="chip-v down">-0.66%</b></button><button class="chip chip-line" type="button" data-series-toggle="nasdaq100"  aria-pressed="false"><i class="lg-ref series-nasdaq100"></i>나스닥100<b class="chip-v down">-0.05%</b></button></div>
+  <div class="tiny chart-note">회색 점선은 판정 기준(BM_A)입니다. 지수 비교선은 해석용이며 성과 판정에 쓰지 않습니다.
   해외 지수는 그날 기준환율로 원화 환산했습니다. 판정은 BM_A 하나로만 합니다.</div>
 </div></div>
 
