@@ -11,5 +11,6 @@
   "snapshot_hash": "c9266e12cf0627e780103bee7a7f0be54430b6b4fa0b21089b18301b0985d73a",
   "prev_hash": "b8fd59153037211d8d37286d9d1748e0a11a1755ca0bcb164eff281fc6af77b9",
   "ots": "submitted",
-  "published": false
+  "published": true,
+  "publish_note": "settle 자동 배포가 git pull(--ff-only)에서 실패해 publish.py 재실행으로 반영 — main 2085ac5 · gh-pages bd3bf4c (2026-12-01 15:43 KST)"
 }
