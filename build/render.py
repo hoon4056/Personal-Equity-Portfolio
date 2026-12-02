@@ -13,7 +13,7 @@ import json
 import math
 import shutil
 import sys
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -532,7 +532,7 @@ def render_index(d: dict, base: str) -> str:
         <div class="kpi-label">Net Asset Value <span class="kr">총 운용자산</span></div>
         <div class="kpi-value">{C.num(t['nav_krw'])}<span class="unit">원</span></div>
         <div class="kpi-sub">주식 평가 {C.num(t['equity_krw'])} ({C.pct(t['equity_weight_pct'], signed=False)}%) ·
-          현금·CMA {C.num(t['cash_krw'])} ({C.pct(t['cash_weight_pct'], signed=False)}%)</div>
+          현금성 자산 {C.num(t['cash_krw'])} ({C.pct(t['cash_weight_pct'], signed=False)}%)</div>
         <div class="kpi-bar">
           <i class="eq" style="width:{t['equity_weight_pct']:.2f}%"></i>
           <i class="cash" style="width:{t['cash_weight_pct']:.2f}%"></i>
@@ -585,12 +585,14 @@ def render_index(d: dict, base: str) -> str:
   <div class="tiny" style="margin-top:6px">기여도 = 보유주식 매입원가 대비 · 비중 = NAV 대비 (분모 상이)</div>
 </div>"""
 
+    traded = sum(abs(float(x.get("net_krw", 0))) for x in d["transactions"])
+    turnover = (traded / t["nav_krw"] * 100) if t["nav_krw"] else 0.0
     stats = f"""
 <div class="stat-grid" style="margin-top:12px">
   <div class="stat"><div class="k">통합 종목</div><div class="v">{con['securities']}</div><div class="n">포지션 {con['positions']}개 · 계좌 3</div></div>
   <div class="stat"><div class="k">Top3 집중도</div><div class="v">{C.pct(con['top3_nav_pct'], signed=False)}%</div><div class="n">SK하이닉스 · 서진시스템 · 동운아나텍</div></div>
   <div class="stat"><div class="k">반도체 밸류체인</div><div class="v">{C.pct(con['semis_chain_nav_pct'], signed=False)}%</div><div class="n">메모리 {C.pct(memory['weight_nav_pct'], signed=False)} + 장비·부품 {C.pct(semis['weight_nav_pct'], signed=False)}</div></div>
-  <div class="stat"><div class="k">회전율 (개시 이후)</div><div class="v">0.0%</div><div class="n">체결 {len(d['transactions'])}건</div></div>
+  <div class="stat"><div class="k">회전율 (개시 이후)</div><div class="v">{C.pct(turnover, 2, signed=False)}%</div><div class="n">체결 {len(d['transactions'])}건 · NAV 대비 누적 체결금액</div></div>
 </div>"""
 
     comp = d.get("comparison") or {"items": []}
@@ -844,25 +846,30 @@ def render_index(d: dict, base: str) -> str:
 </div>"""
 
     cur_rows = "\n".join(
-        f"""<tr><td class="name">{esc(c['name'])}<span class="tk">{c['ticker']} · {c['qty']}주</span></td>
+        f"""<tr><td class="name">{esc(c['name'])}<span class="tk">{c['ticker']} · {c['qty']}주{(' · ' + esc(c['trade_date'])) if c.get('trade_date') else ''}</span></td>
         <td class="num">{C.pct(c['return_local_pct'])}%</td>
         <td class="num">{signed_money_span(c['price_effect_krw'])}</td>
         <td class="num">{signed_money_span(c['fx_effect_krw'])}</td>
         <td class="num">{signed_money_span(c['total_effect_krw'])}</td>
         <td class="num">{C.pct(c['return_krw_pct'])}%</td></tr>"""
         for c in d["currency_decomposition"])
+    cur_lots = [c for c in d["currency_decomposition"] if c["ticker"] == "GOOGL"] or d["currency_decomposition"]
+    cur_last = cur_lots[0]["last_price_usd"] if cur_lots else 0.0
+    lot_txt = " · ".join(f"{c['qty']}주 평균 ${C.num(c['avg_price_usd'], 4)} (매입환율 {C.num(c['fx_buy'], 2)})"
+                        for c in cur_lots)
+    fx_txt = " · ".join(f"{c['qty']}주 {C.signed(c['fx_effect_krw'])}원" for c in cur_lots)
     cur_tbl = f"""
 <div class="tbl-wrap">
 <table class="tbl">
-  <caption>통화 분해 — 알파벳 A. 단위 원. 브로커가 보여주는 -4.29%는 주가(USD) 수익률이고, 실제 원화 수익은 환율효과를 포함합니다.</caption>
+  <caption>통화 분해 — 알파벳 A. 단위 원. 증권사 앱의 수익률은 주가(USD) 기준이고, 실제 원화 수익은 환율효과를 포함합니다.</caption>
   <thead><tr><th>종목</th><th class="num">주가수익률(USD)</th><th class="num">주가효과</th>
   <th class="num">환율효과</th><th class="num">합계</th><th class="num">원화수익률</th></tr></thead>
   <tbody>{cur_rows}</tbody>
 </table>
 </div>
 <ul class="notes">
-  <li><span class="n">1</span><span>평균단가 $287.2960 → 현재가 $274.9600, 매입환율 1,338.62 → 기준환율 1,342.70.</span></li>
-  <li><span class="n">2</span><span>브로커의 원화매입금액 1,928,762원은 기준환율로 재환산한 값입니다. 실제 지출 1,922,901원과의 차이 5,861원이 환율효과입니다.</span></li>
+  <li><span class="n">1</span><span>{esc(lot_txt)} → 현재가 ${C.num(cur_last, 4)}, 기준환율 {C.num(d["fx"]["rate"], 2)}원.</span></li>
+  <li><span class="n">2</span><span>주가효과는 기준환율로 환산한 매입가 대비, 환율효과는 매입환율과 기준환율의 차이입니다. 이번 기간 환율효과 {esc(fx_txt)}.</span></li>
   <li><span class="n">3</span><span>환율 {C.num(d["fx"]["rate"], 2)}원은 {esc(d["fx"].get("source") or "기준환율")} 값입니다. 해외 종목은 이 환율로 원화 환산하며, 환율 기준일과 주가 기준일이 다를 수 있습니다.</span></li>
 </ul>"""
 
@@ -889,7 +896,7 @@ def render_index(d: dict, base: str) -> str:
     <span class="op">+</span>
     <span class="r">평가손익 <b>{C.signed(t['pnl_krw'])}</b></span>
     <span class="op">+</span>
-    <span class="r">현금·CMA <b>{C.num(t['cash_krw'])}</b></span>
+    <span class="r">현금성 자산 <b>{C.num(t['cash_krw'])}</b></span>
     <span class="op">=</span>
     <span class="r strong">총 운용자산 <b>{C.num(t['nav_krw'])}</b> <span class="tiny">NAV</span></span>
   </div>
@@ -945,12 +952,12 @@ def render_holdings(d: dict, base: str) -> str:
     <span class="hc-day">당일 {pct_cell(s.get('day_change_pct'))}</span></div>
 </a>""")
     rows.append(f"""<tr data-weight="{con['cash_weight_pct']:.4f}" data-contrib="0" data-ret="0">
-  <td class="name">현금·CMA<span class="tk">예수금 · 주문가능금액</span></td>
+  <td class="name">현금성 자산<span class="tk">종합·ISA 예수금</span></td>
   <td class="num">{C.pct(con['cash_weight_pct'], signed=False)}%</td>
   <td class="num h-sm">—</td><td class="num h-sm">—</td><td class="num h-sm">—</td>
   <td class="num">—</td><td class="num">—</td><td class="num">0.00%p</td><td class="h-sm"><span class="tag-k">CMA · 종합 · ISA</span></td></tr>""")
     cards.append(f"""<div class="hold-card">
-  <div class="hc-top"><b>현금·CMA</b><span class="hc-w">{C.pct(con['cash_weight_pct'], signed=False)}%</span></div>
+  <div class="hc-top"><b>현금성 자산</b><span class="hc-w">{C.pct(con['cash_weight_pct'], signed=False)}%</span></div>
   <div class="hc-sub">예수금 · 주문가능금액 · CMA · 종합 · ISA</div>
   <div class="hc-nums"><span>{C.num(t['cash_krw'])}원</span><span>수익률 없음</span></div>
 </div>""")
@@ -963,7 +970,7 @@ def render_holdings(d: dict, base: str) -> str:
     legend = "".join(
         f'<span><i style="background:{BUCKET_COLORS[b["key"]]}"></i>{esc(b["label"])} '
         f'{C.pct(b["weight_nav_pct"], signed=False)}%</span>' for b in d["buckets"])
-    legend += (f'<span><i style="background:{BUCKET_COLORS["cash"]}"></i>현금·CMA '
+    legend += (f'<span><i style="background:{BUCKET_COLORS["cash"]}"></i>현금성 자산 '
                f'{C.pct(d["cash_bucket"]["weight_nav_pct"], signed=False)}%</span>')
 
     # 계좌 표
@@ -1208,7 +1215,7 @@ def render_journal(d: dict, base: str) -> str:
 
     tl = []
     for ev in j["events"]:
-        kind = {"seal": "봉인", "inception": "리밸런싱", "ips": "봉인"}.get(ev["type"], "기타")
+        kind = {"seal": "봉인", "inception": "리밸런싱", "ips": "봉인", "trade": "체결"}.get(ev["type"], "기타")
         sealed = " sealed" if ev["type"] in ("seal", "ips") else ""
         tl.append(f"""<li class="{sealed.strip()}" data-kind="{kind}">
   <div class="when">{esc(ev['date'])}</div>
@@ -1217,12 +1224,15 @@ def render_journal(d: dict, base: str) -> str:
 </li>""")
     tx_rows = "".join(
         f"""<tr><td>{esc(t['trade_date'])}</td><td>{esc(t['account'])}</td><td>{esc(t['ticker'])}</td>
-        <td>{esc(t['side'])}</td><td class="num">{t['qty']}</td><td class="num">{C.num(t['price_local'])}</td>
+        <td>{esc(t['side'])}</td><td class="num">{t['qty']}</td><td class="num">{C.num(t['price_local'], 2)}</td>
         <td class="num">{C.num(t['net_krw'])}</td><td>{esc((t.get('note') or '')[:40])}</td></tr>"""
         for t in d["transactions"])
     no_tx = not d["transactions"]
     if no_tx:
         tx_rows = ('<tr><td colspan="8" class="muted">체결 기록 없음 — 기산일 이후 매매 0건. 표가 빈 것은 기록이 없기 때문이며, 채우지 않습니다.</td></tr>')
+    tx_note = (f"<b>개시 이후 체결 {len(d['transactions'])}건.</b> {d['inception']['date']} 기산 이후 매매가 없는 상태입니다. 표가 비어 있는 것은 기록이 없기 때문이며, 채우지 않습니다."
+               if no_tx else
+               f"<b>개시 이후 체결 {len(d['transactions'])}건.</b> 원장(ledger/transactions.jsonl)에 기록된 그대로입니다. 체결일과 원장 기록일이 다르면 아래 ‘봉인 지연’ 표에 그대로 적습니다.")
 
     body = f"""
 <div class="doc-head">
@@ -1255,7 +1265,7 @@ def render_journal(d: dict, base: str) -> str:
 </table>
 </div>
 <div class="callout" id="filter-empty" hidden style="margin-top:10px">
-  <b>개시 이후 체결 {len(d['transactions'])}건.</b> {d['inception']['date']} 기산 이후 매매가 없는 상태입니다. 표가 비어 있는 것은 기록이 없기 때문이며, 채우지 않습니다.
+  {tx_note}
 </div>
 
 {section("타임라인", "결정 → 봉인", f'<ol class="timeline">{"" .join(tl)}</ol>', "timeline")}
@@ -1356,6 +1366,10 @@ def render_ips(d: dict, base: str) -> str:
 
     revision_block = ""
     if rev_rec:
+        rev_versions = rev_rec.get("versions") or []
+        n_ver = len(rev_versions) or 2
+        v_chain = " → ".join(v["version"] for v in rev_versions) or "v1 → v2"
+        v_last = rev_rec.get("current") or {}
         rev_rows = "".join(
             f'<tr><td>{esc(r["name"])}<span class="tk">{esc(r["ticker"])} · {r["qty"]}주</span></td>'
             f'<td class="num">{C.num(r["v1_close"], 2) if r["v1_close"] < 1000 else C.num(r["v1_close"])}</td>'
@@ -1368,8 +1382,11 @@ def render_ips(d: dict, base: str) -> str:
             f'{C.num(rev_rec["v1"]["nav_krw"])} · {C.num(rev_rec["v2"]["nav_krw"])}</td>'
             f'<td class="num">{C.signed(rev_rec["delta"]["nav_krw"])}</td>'
             f'<td class="small">{C.pct(rev_rec["delta"]["nav_pct"])}%</td></tr></tfoot>')
+        last_note = (f'<li><span class="n">4</span><span>{esc(v_last.get("reason") or "")} '
+                     f'현재 버전 {esc(v_last.get("version") or "")}의 prev_hash는 직전 버전 객체 해시입니다.</span></li>'
+                     if v_last else "")
         rev_inner = (
-            '<div class="callout warn"><b>기산 스냅샷은 두 번 봉인되었습니다.</b> '
+            f'<div class="callout warn"><b>기산 스냅샷은 {n_ver}번 봉인되었습니다.</b> '
             f'{esc(rev_rec.get("reason", ""))}'
             f'<div class="tiny" style="margin-top:8px">결정: {esc(rev_rec.get("decided_by", ""))}</div></div>'
             '<div class="tbl-wrap"><table class="tbl">'
@@ -1380,10 +1397,11 @@ def render_ips(d: dict, base: str) -> str:
             '<li><span class="n">1</span><span>v1 스냅샷과 증명: <span class="mono">'
             f'{esc(rev_rec["v1"]["snapshot_object_hash"][:16])}…</span> · 블록 #{esc(rev_rec["v1"].get("bitcoin_block") or "—")} '
             '— <span class="mono">superseded/</span>에 보존.</span></li>'
-            '<li><span class="n">2</span><span>v2 스냅샷의 prev_hash가 v1 객체 해시를 가리킵니다(해시 체인). '
-            '같은 시점의 정정이므로 NAV 지수는 기산값 1,000.00 그대로입니다.</span></li>'
-            f'<li><span class="n">3</span><span>{esc(" · ".join(rev_rec.get("notes", [])))}</span></li></ul>')
-        revision_block = section("기산 스냅샷 정정", "v1 → v2 · 삭제 없음", rev_inner, "revision")
+            f'<li><span class="n">2</span><span>해시 체인: {esc(v_chain)}. 각 버전의 prev_hash가 직전 버전 객체 해시를 가리킵니다. '
+            '같은 시점의 봉인이므로 NAV 지수는 기산값 1,000.00 그대로입니다.</span></li>'
+            f'<li><span class="n">3</span><span>{esc(" · ".join(rev_rec.get("notes", [])))}</span></li>'
+            f'{last_note}</ul>')
+        revision_block = section("기산 스냅샷 정정", f"{v_chain} · 삭제 없음", rev_inner, "revision")
 
     ots_atts = "".join(
         f"<tr><td class=\"mono wrap\">{esc(a.get('calendar', a.get('kind'))) }</td>"
@@ -1403,8 +1421,15 @@ def render_ips(d: dict, base: str) -> str:
     sup_rows = []
     for x in sup:
         chg = x.get("change") or {}
-        delta_txt = (f'NAV {C.signed(chg.get("nav_krw"))}원 ({C.pct(chg.get("nav_pct"))}%)'
-                     if chg.get("nav_krw") is not None else "숫자 변경 없음")
+        if chg.get("nav_krw"):
+            delta_txt = f'NAV {C.signed(chg.get("nav_krw"))}원 ({C.pct(chg.get("nav_pct"))}%)'
+        elif chg.get("equity_krw") or chg.get("cash_krw"):
+            delta_txt = (f'NAV {C.signed(chg.get("nav_krw"))}원 · 주식 {C.signed(chg.get("equity_krw"))}'
+                         f' · 현금 {C.signed(chg.get("cash_krw"))}')
+        elif chg.get("nav_krw") is not None:
+            delta_txt = "숫자 변경 없음"
+        else:
+            delta_txt = "숫자 변경 없음"
         badge = ('<span class="badge warn">숫자 변경</span>' if x.get("numbers_changed")
                  else '<span class="badge">표기만 변경</span>')
         sup_rows.append(
@@ -1422,6 +1447,20 @@ def render_ips(d: dict, base: str) -> str:
             '새 봉인의 prev_hash가 이전 해시를 잇습니다.</caption>'
             '<thead><tr><th>대상</th><th class="h-sm">sha256</th><th>제출 (KST)</th><th>변경</th><th>사유</th></tr></thead>'
             f'<tbody>{"".join(sup_rows)}</tbody></table></div>')
+
+    # 체결 → 원장 기록 지연 (가장 최근 체결 기준)
+    last_tx = max(d["transactions"], key=lambda x: (x.get("trade_date") or "", x.get("trade_id") or ""), default=None)
+    tx_lag_txt = "—"
+    if last_tx and last_tx.get("recorded_at") and last_tx.get("trade_date"):
+        try:
+            d0 = datetime.fromisoformat(last_tx["trade_date"])
+            d1 = datetime.fromisoformat(last_tx["recorded_at"])
+            if d1.tzinfo is not None:
+                d1 = d1.replace(tzinfo=None)
+            hrs = (d1 - d0).total_seconds() / 3600
+            tx_lag_txt = f"{hrs / 24:.1f}일" if hrs >= 24 else f"{hrs:.1f}시간"
+        except ValueError:
+            tx_lag_txt = "—"
 
     body = f"""
 <div class="doc-head">
@@ -1502,8 +1541,9 @@ def render_ips(d: dict, base: str) -> str:
     <tr><td>스냅샷 계산·해시·제출</td><td class="mono">{esc(kst(seal.get('submitted_at')))}</td>
       <td class="num">{seal.get('seal_lag_minutes') if seal.get('seal_lag_minutes') is not None else '—'}분</td>
       <td class="muted small">compute.py --seal → OTS 3 캘린더</td></tr>
-    <tr><td>체결 기록</td><td>—</td><td class="num">—</td>
-      <td class="muted small">개시 이후 {len(d['transactions'])}건</td></tr>
+    <tr><td>체결 기록 — {esc(last_tx['trade_date'] if last_tx else '—')} 체결</td><td class="mono">{esc(kst((last_tx or {}).get('recorded_at')))}</td>
+      <td class="num">{tx_lag_txt}</td>
+      <td class="muted small">체결일 → 원장 기록일 · 개시 이후 {len(d['transactions'])}건</td></tr>
   </tbody>
 </table></div>
 <div class="subhead"><b>검증 방법</b><span>누구나, 로컬에서</span></div>
@@ -1517,7 +1557,7 @@ python3 tools/verify_baseline.py   # 브로커 화면 캡처와 1원 대조</pre
 <ul class="notes">
   <li><span class="n">1</span><span>HTML은 해시하지 않습니다. 화면은 언제든 다시 그릴 수 있고, 증거는 원장과 스냅샷뿐입니다.</span></li>
   <li><span class="n">2</span><span>증빙 스크린샷은 계좌 헤더에 개인정보가 있어 원본을 공개하지 않고 sha256만 공개합니다(meta/evidence.json).</span></li>
-  <li><span class="n">3</span><span>봉인 지연: 체결 → 원장 기록 → 제출까지의 시간을 표로 남깁니다. 기산 시점에는 체결 0건입니다.</span></li>
+  <li><span class="n">3</span><span>봉인 지연: 체결 → 원장 기록 → 제출까지의 시간을 표로 남깁니다.</span></li>
 </ul>
 ''', "ots")}
 

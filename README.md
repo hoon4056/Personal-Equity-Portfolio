@@ -18,12 +18,11 @@ OpenTimestamps로 시점이 기록됩니다. 계산 전 과정은 `verify.py` �
 
 ```bash
 python3 build/settle.py --date 2026-11-30        # 시세 수집 → 정산 → 검증 → 해시 체인 → OTS → (--publish)
-python3 verify.py --as-of 2026-11-30 --require-seal   # 원장 → 스냅샷 → 파생 → 화면 → OTS (738건)
+python3 verify.py --as-of 2026-12-01 --require-seal   # 원장 → 스냅샷 → 파생 → 화면 → OTS (768건)
 python3 tools/verify_baseline.py                 # 증권사 화면 캡처와 1원 대조 + v1/v2 차이 (126건)
 python3 tools/test_engine.py                     # 가상 날짜로 TWR·벤치마크·당일변동 단위 테스트 (35건)
 python3 tools/timestamp.py verify snapshots/2026-11-29.json --ots audit/ots/2026-11-29.json.ots
 ```
-
 일별 정산은 손으로 숫자를 넣지 않는다. `tools/prices.py`가 그날 종가·환율·지수를 2개 이상 소스로
 교차검증해 `ledger/prices/{날짜}.jsonl`에 남기고, `compute.py`가 보유·예수금을 원장에서 재구성해
 TWR·NAV·기여도·당일 변동을 만든다. 확정되지 않은 시세(괴리 0.3% 초과·미확정)면 그날 정산을 보류하고,
@@ -38,6 +37,26 @@ v1 파일과 그 OTS 증명(비트코인 블록 #978059)은 지우지 않고 `sn
 보존했으며, v2의 `prev_hash`가 v1 객체 해시를 잇는다. 종목별 차이는 `data/snapshot_revisions/2026-11-29.json`과
 사이트 `/ips`의 '기산 스냅샷 정정' 블록에 있다.
 
+## 체결 소급 반영과 사슬 재봉인 (2026-12-02)
+
+2026-11-30 프리마켓의 알파벳 A 3주 매수(`tx_20261130_001`)와 그 대금이 된 CMA→종합 계좌 내부 이체
+(`cf_20261130_001`·`002`)를 2026-12-02 운용자 신고로 원장에 넣었다. 그 원장을 쓰지 않았던 세 날짜를
+**순서대로 다시 계산해 재봉인**했다.
+
+| 날짜 | 이전 봉인 | 새 봉인 | NAV |
+| --- | --- | --- | --- |
+| 2026-11-29 | v2 (블록 #978159) | **v3** | 20,436,293 (불변 — 원장 파일 확장만 반영) |
+| 2026-11-30 | v1 (블록 #978172) | **v2** | 21,506,821 (불변, 주식 +1,123,063 · 현금 −1,123,063) |
+| 2026-12-01 | v1 (블록 #978298) | **v2** | 21,699,654 (+50,375) |
+
+- 이전 스냅샷과 `.ots`는 `snapshots/superseded/`·`audit/ots/superseded/`에 그대로 보존했고, manifest의
+  `superseded`에 해시·비트코인 블록·사유·차이를 남겼다. `data/snapshot_revisions/{날짜}.json`에 버전 이력을 적는다.
+- 새 사슬: 11-29 v3의 `prev_hash` = 11-29 v2 객체 해시 → 11-30 v2 = 11-29 v3 해시 → 12-01 v2 = 11-30 v2 해시.
+- 내부 이체는 `cash_flows.jsonl`에 `kind: transfer` 두 줄(출금측·입금측)로 적고 `counter_account`로 짝을 맺는다.
+  외부 현금흐름(CF)이 아니므로 TWR은 왜곡되지 않는다(11-30 `cash_flow_krw` = 0).
+- 11-30은 미국 정규장 종가가 아직 없어(가격 기준일 11-27) 당일 체결분을 체결가로 평가하는 규칙을 쓴다.
+  그래서 11-30의 NAV는 매매 전후 그대로이고, 12-01에 8주 전량을 11-30 미국 종가(295.16달러)로 평가한다.
+
 `verify.py`는 화면(HTML)까지 대조하므로 `site/`가 필요하다. `main`에는 `site/`를 넣지 않으므로,
 clone한 직후에는 `python3 build/build.py`로 한 번 빌드하거나(Chromium 필요), 숫자만 대조하려면
 `python3 build/compute.py --seal`로 원장 → 스냅샷 해시를 확인한다(이 경로는 원장·규칙만 있으면 된다).
@@ -51,8 +70,8 @@ clone한 직후에는 `python3 build/build.py`로 한 번 빌드하거나(Chromi
 ```
 ledger/            체결·기산 보유·가격·환율 (append-only)
   holdings_inception.jsonl   기산 전 보유 6개 lot (체결일 미기록 — 소급하지 않음)
-  transactions.jsonl         기산 이후 체결 (현재 0행)
-  cash_flows.jsonl           입출금·배당·이자 (현재 0행)
+  transactions.jsonl         기산 이후 체결 (현재 1행 — 11-30 알파벳 A 3주 매수)
+  cash_flows.jsonl           외부 입출금·배당·이자 + 계좌 간 내부 이체 (현재 2행 — CMA→종합 이체)
   prices/{날짜}.jsonl        종가 4종 + GOOGL + USD/KRW (+ 직전 거래일 종가 = 당일 변동 기준)
   benchmarks/{날짜}.jsonl    KOSPI200 · NASDAQ100 · KOSPI · KOSDAQ · S&P500
 meta/              규칙(IPS v1.0)·벤치마크·계좌·thesis·회고·공시 문구·증빙 해시
@@ -166,6 +185,8 @@ A4 1장. 국내외 운용사 팩트시트(iShares·BlackRock·미래에셋)의 �
 ## 아직 남은 일
 
 1. 종목별 투자 논리 3축 작성 — 기산 전 보유분이라 소급 작성하지 않음(개시 이후 매수부터 사전 박제).
+   2026-11-30 알파벳 A 3주 매수는 앱에서 체결된 뒤 2026-12-02에 신고되어 원장에 들어왔고, 매수 전 thesis 가 없다.
+   사후에 thesis 를 소급 작성하지 않고 IPS-5·IPS-8 점검표에 `확인 필요`(warn)로 그대로 공시한다.
 2. 첫 거래일(2026-11-30) 종가부터 벤치마크 시계열 수집(`ledger/prices/`, 벤치마크 종가 소스).
 3. 월말 잔고증명서 sha256 공개(월말+1일).
 4. OTS 비트코인 블록 승격 확인(`python3 build/seal.py --upgrade`).

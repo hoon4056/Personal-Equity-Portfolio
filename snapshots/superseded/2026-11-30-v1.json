@@ -1,0 +1,172 @@
+{
+  "snapshot_id": "snap_2026-11-30",
+  "as_of": "2026-11-30",
+  "version": "v1",
+  "valuation": {
+    "price_date": "2026-11-30",
+    "basis": "KRX 정규장 확정 종가 · 정규장 종가(해외) · 매매기준율(환율)",
+    "market_note": "",
+    "fx": {
+      "pair": "USDKRW",
+      "rate": 1328.5,
+      "source": "naver 고시(하나은행)"
+    }
+  },
+  "inception": {
+    "date": "2026-11-29",
+    "nav_index_base": 1000.0
+  },
+  "nav": {
+    "equity_krw": 20167822.0,
+    "cash_krw": 1338999,
+    "nav_krw": 21506821.0,
+    "nav_index": 1052.3836686036946,
+    "cost_krw": 18465412,
+    "pnl_krw": 1702410.0,
+    "return_pct_preinception": 9.219453105081001
+  },
+  "settlement": {
+    "cash_flow_krw": 0,
+    "daily_return_pct": 5.238366860369448,
+    "prev_nav_krw": 20436293,
+    "trade_count": 0
+  },
+  "accounts": [
+    {
+      "id": "ACCT_MAIN",
+      "label": "종합",
+      "display_no": "종합 *-0",
+      "equity_krw": 17693822.0,
+      "cash_krw": 241631,
+      "total_krw": 17935453.0,
+      "cost_krw": 15465412,
+      "pnl_krw": 2228410.0,
+      "return_pct": 14.408992143241964
+    },
+    {
+      "id": "ACCT_CMA",
+      "label": "CMA",
+      "display_no": "CMA *-1",
+      "equity_krw": 0,
+      "cash_krw": 1000955,
+      "total_krw": 1000955,
+      "cost_krw": 0,
+      "pnl_krw": 0,
+      "return_pct": null
+    },
+    {
+      "id": "ACCT_ISA",
+      "label": "ISA(중개형)",
+      "display_no": "ISA *-2",
+      "equity_krw": 2474000.0,
+      "cash_krw": 96413,
+      "total_krw": 2570413.0,
+      "cost_krw": 3000000,
+      "pnl_krw": -526000.0,
+      "return_pct": -17.533333333333335
+    },
+    {
+      "id": "ACCT_GOLD",
+      "label": "금현물",
+      "display_no": "금현물 *-3",
+      "equity_krw": 0,
+      "cash_krw": 0,
+      "total_krw": 0,
+      "cost_krw": 0,
+      "pnl_krw": 0,
+      "return_pct": null
+    }
+  ],
+  "positions": [
+    {
+      "lot_id": "L1",
+      "account": "ACCT_MAIN",
+      "ticker": "000660",
+      "qty": 3,
+      "avg_price_local": 927333,
+      "currency": "KRW",
+      "cost_krw": 2782000,
+      "price_local": 1237000.0,
+      "value_krw": 3711000.0,
+      "pnl_krw": 929000.0,
+      "return_pct": 33.39324227174694
+    },
+    {
+      "lot_id": "L2",
+      "account": "ACCT_MAIN",
+      "ticker": "005930",
+      "qty": 16,
+      "avg_price_local": 164431,
+      "currency": "KRW",
+      "cost_krw": 2630900,
+      "price_local": 191700.0,
+      "value_krw": 3067200.0,
+      "pnl_krw": 436300.0,
+      "return_pct": 16.58367858907598
+    },
+    {
+      "lot_id": "L3",
+      "account": "ACCT_MAIN",
+      "ticker": "094170",
+      "qty": 203,
+      "avg_price_local": 23599,
+      "currency": "KRW",
+      "cost_krw": 4790650,
+      "price_local": 20850.0,
+      "value_krw": 4232550.0,
+      "pnl_krw": -558100.0,
+      "return_pct": -11.649776126412908
+    },
+    {
+      "lot_id": "L4",
+      "account": "ACCT_MAIN",
+      "ticker": "178320",
+      "qty": 137,
+      "avg_price_local": 24329,
+      "currency": "KRW",
+      "cost_krw": 3333100,
+      "price_local": 35450.0,
+      "value_krw": 4856650.0,
+      "pnl_krw": 1523550.0,
+      "return_pct": 45.70969967897753
+    },
+    {
+      "lot_id": "L5",
+      "account": "ACCT_MAIN",
+      "ticker": "GOOGL",
+      "qty": 5,
+      "avg_price_local": 287.296,
+      "currency": "USD",
+      "cost_krw": 1928762,
+      "price_local": 274.96,
+      "value_krw": 1826422,
+      "pnl_krw": -102340,
+      "return_pct": -5.305994207683478
+    },
+    {
+      "lot_id": "L6",
+      "account": "ACCT_ISA",
+      "ticker": "000660",
+      "qty": 2,
+      "avg_price_local": 1500000,
+      "currency": "KRW",
+      "cost_krw": 3000000,
+      "price_local": 1237000.0,
+      "value_krw": 2474000.0,
+      "pnl_krw": -526000.0,
+      "return_pct": -17.533333333333335
+    }
+  ],
+  "ledger_hashes": {
+    "ledger/benchmarks/2026-11-29.jsonl": "5ee19b323e8522e2e95d1b9b80f62c371d7c047875175452188b6e4cfb6ebe3d",
+    "ledger/benchmarks/2026-11-30.jsonl": "64c9f92f8b46413d3a9da36b4b1492eb654995108f3955f53a21797850304c45",
+    "ledger/cash_flows.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ledger/holdings_inception.jsonl": "42d4754e2460ee4630b49ca9fb6bb19c61dbc0c886f3c9bca8fd9eea4a135d5b",
+    "ledger/prices/2026-11-29.jsonl": "e4ae4d3e0020ad8587d183f7a3d719d37d4df9d614889d698c84368e2364e174",
+    "ledger/prices/2026-11-30.jsonl": "c743f158f652b358c4d89c4d144993616fb6838491a6cc0d8e42e21302f422c2",
+    "ledger/transactions.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "prev_snapshot": "2026-11-29",
+  "prev_hash": "e732d8905be0e68aea46f71bc2cdf1b79e56eda916afac2a60fdf13f341887dd",
+  "hash": "b8fd59153037211d8d37286d9d1748e0a11a1755ca0bcb164eff281fc6af77b9"
+}

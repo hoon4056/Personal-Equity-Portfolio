@@ -194,8 +194,15 @@ def value_positions(inp: dict, state: dict) -> list[dict]:
             priced = True
         pnl = value - lot["cost_krw"]
         prev = price.get("prev_close")
-        if prev:
-            day_pnl = lot["qty"] * (price["close"] - prev) * (1 if lot["currency"] == "KRW" else fx)
+        prev_date = price.get("prev_close_date")
+        traded_later = bool(lot.get("trade_date") and prev_date and lot["trade_date"] > prev_date)
+        if not priced:
+            # 당일 체결분을 체결가로 평가한 날 — 평가액이 움직이지 않았으므로 당일 변동 0.
+            day_pnl = 0
+        elif prev:
+            # 전일 종가 기준일 이후에 산 lot 은 매수 전 가격이 내 것이 아니다 — 매수가 대비 변동으로 계산한다.
+            base = lot["avg_price_local"] if traded_later else prev
+            day_pnl = lot["qty"] * (price["close"] - base) * (1 if lot["currency"] == "KRW" else fx)
         else:
             day_pnl = None
         rows.append({
@@ -308,7 +315,7 @@ def aggregate(positions: list[dict], accounts: list[dict], fx_rate: float) -> di
             "contribution_pct": (b_value - b_cost) / cost * 100 if cost else None,
             "tickers": [p["ticker"] for p in grp],
         })
-    cash_bucket = {"key": "cash", "label": "현금·CMA", "desc": "예수금·CMA", "order": 4,
+    cash_bucket = {"key": "cash", "label": "현금성 자산", "desc": "종합·ISA 예수금", "order": 4,
                    "value_krw": cash, "cost_krw": cash, "pnl_krw": 0, "return_pct": None,
                    "weight_nav_pct": cash / nav * 100 if nav else None, "weight_equity_pct": None,
                    "contribution_pct": 0.0, "tickers": []}
@@ -372,18 +379,35 @@ def currency_decomposition(positions: list[dict], total_cost: float, inp: dict) 
         if p["currency"] == "KRW":
             continue
         lot = lots.get(p["lot_id"])
-        if lot is None:  # 개시 이후 매수분은 매입환율이 곧 실제 지출이다
+        if lot is None:  # 개시 이후 매수분: 매입환율이 실제 지출이다
+            tx = next((t for t in inp["transactions"] if t.get("lot_id") == p["lot_id"]), {})
+            fx_buy = tx.get("fx_rate") or inp["fx"]["rate"]
+            avg, qty = p["avg_price_local"], p["qty"]
+            cost_usd = round(qty * avg, 2)
+            # 기산 lot 과 같은 분해: 주가효과는 기준환율로 환산한 매입가 대비, 환율효과는 매입환율과 기준환율의 차이.
+            broker = round(cost_usd * inp["fx"]["rate"])
+            actual = p["cost_krw"]
+            if p.get("valued_at_cost"):
+                # 당일 체결분을 체결가로 평가한 날 — 아직 평가손익이 없다(모든 효과 0).
+                broker, price_effect, fx_effect, total = actual, 0, 0, 0
+            else:
+                price_effect = p["value_krw"] - broker
+                fx_effect = broker - actual
+                total = p["value_krw"] - actual
             rows.append({
-                "ticker": p["ticker"], "name": p["name"], "lot_id": p["lot_id"], "qty": p["qty"],
-                "avg_price_usd": p["avg_price_local"], "last_price_usd": p["price_local"],
-                "fx_buy": None, "fx_base": inp["fx"]["rate"],
-                "cost_usd": p["value_usd"], "value_usd": p["value_usd"],
-                "cost_krw_broker": p["cost_krw"], "cost_krw_actual": p["cost_krw"],
-                "value_krw": p["value_krw"], "price_effect_krw": p["value_krw"] - p["cost_krw"],
-                "fx_effect_krw": 0, "total_effect_krw": p["value_krw"] - p["cost_krw"],
-                "return_local_pct": 0.0, "return_fx_pct": 0.0, "return_krw_pct": 0.0,
-                "contribution_pct": (p["value_krw"] - p["cost_krw"]) / total_cost * 100,
-                "note": "개시 이후 매수분 — 매입환율이 실제 지출이므로 환율효과 0",
+                "ticker": p["ticker"], "name": p["name"], "lot_id": p["lot_id"], "qty": qty,
+                "avg_price_usd": avg, "last_price_usd": p["price_local"],
+                "fx_buy": fx_buy, "fx_base": inp["fx"]["rate"],
+                "cost_usd": cost_usd, "value_usd": p["value_usd"],
+                "cost_krw_broker": broker, "cost_krw_actual": actual,
+                "value_krw": p["value_krw"], "price_effect_krw": price_effect,
+                "fx_effect_krw": fx_effect, "total_effect_krw": total,
+                "return_local_pct": ((p["price_local"] / avg - 1) * 100 if avg else 0.0) if not p.get("valued_at_cost") else 0.0,
+                "return_fx_pct": ((inp["fx"]["rate"] / fx_buy - 1) * 100 if fx_buy else 0.0) if not p.get("valued_at_cost") else 0.0,
+                "return_krw_pct": (total / actual * 100 if actual else 0.0),
+                "contribution_pct": total / total_cost * 100,
+                "trade_date": p.get("trade_date"),
+                "note": "개시 이후 매수분 — 매입환율이 실제 지출이므로 환율효과는 매입환율↔기준환율 차이",
             })
             continue
         actual_cost = lot.get("cost_krw_actual", p["cost_krw"])
@@ -732,7 +756,9 @@ MARKET_OK = {"KOSPI", "KOSDAQ", "NASDAQ", "NYSE"}
 
 def signals(inp: dict, agg: dict) -> dict:
     """규칙 점검에 쓰는 원장 사실. 판정이 아니라 사실만 모은다."""
-    lots, tx = inp["lots"], inp["transactions"]
+    lots = inp["lots"]
+    # 그 날짜까지의 체결만 센다 — 미래 날짜 체결이 과거 스냅샷 점검에 섞이지 않게.
+    tx = [t for t in inp["transactions"] if (t.get("trade_date") or "") <= inp["as_of"]]
     memos = inp["journal"]["postmortems"]
 
     universe_out = [l["lot_id"] for l in lots if l.get("market") not in MARKET_OK]
@@ -859,7 +885,7 @@ def monitoring(agg: dict) -> list[dict]:
          "note": "상한 없음"},
         {"key": "semis", "label": "반도체·AI 하드웨어", "value": con["semis_chain_nav_pct"],
          "unit": "%", "note": "메모리 + 장비·부품 · 상한 없음"},
-        {"key": "cash", "label": "현금·CMA", "value": con["cash_weight_pct"],
+        {"key": "cash", "label": "현금성 자산", "value": con["cash_weight_pct"],
          "unit": "%", "note": "목표·범위 없음"},
     ]
 
@@ -928,7 +954,8 @@ def write_snapshot(inp: dict, agg: dict, revision: dict | None = None) -> tuple[
         prior = prior[:-1]
     prev = prior[-1] if prior else None
     prev_hash = None
-    if revision:  # 같은 시점의 정정 — 지수는 기산 기준값 그대로, 체인만 v1 해시를 잇는다
+    if revision and not revision.get("resupersede"):
+        # 같은 시점의 정정(기산 스냅샷) — 지수는 기산 기준값 그대로, 체인만 이전 버전 해시를 잇는다.
         nav_index = C.NAV_INDEX_BASE
         prev_hash = revision.get("supersedes_hash")
         prev = None
@@ -955,7 +982,9 @@ def revision_for(as_of: str) -> dict | None:
     if not path.exists():
         return None
     rev = C.read_json(path)
-    return rev.get("v2", {}).get("snapshot_fields") or None
+    # 정정이 여러 번 이어지면 current 가 현재 봉인의 필드를 갖는다(v2 는 초기 정정 기록).
+    return (rev.get("current", {}).get("snapshot_fields")
+            or rev.get("v2", {}).get("snapshot_fields") or None)
 
 
 # --------------------------------------------------------------------------- #

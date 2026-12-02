@@ -7,8 +7,9 @@
 ## 규칙
 
 1. **append-only.** 기존 행을 고치지 않습니다. 정정은 `correction_of` 필드를 가진 새 행을 추가합니다.
-2. **증빙 필수.** 체결 행에는 `evidence_ref`(증빙 번호)를 붙입니다. 원본은 공개하지 않고
+2. **증빙 필수.** 체결 행에는 `evidence`(증빙 번호, 예: `B-1`)를 붙입니다. 원본은 공개하지 않고
    `meta/evidence.json`에 sha256만 남깁니다. 증빙이 없으면 `null`로 두고 화면에 `증빙 미첨부`로 표시합니다.
+   증빙 번호를 적었다면 `meta/evidence.json`에 그 항목이 있어야 하며 `verify.py`가 확인합니다.
 3. **단가보다 매입금액이 권위 값.** 평단은 원 단위 반올림 표시값입니다.
 4. **현금은 선택 항목이 아니다.** 예수금이 비면 TWR이 왜곡되므로 기산·일별 스냅샷에 반드시 넣습니다.
 
@@ -31,21 +32,32 @@
 ### `transactions.jsonl` — 체결
 
 ```json
-{"id":"tx_20261201_001","ts_kst":"2026-12-01T12:10:00+09:00","trade_date":"2026-12-01",
- "account":"ACCT_MAIN","ticker":"005930","side":"BUY","qty":2,"price_local":180000,
- "currency":"KRW","fx_rate":null,"gross_krw":360000,"fee_krw":54,"tax_krw":0,"net_krw":360054,
- "thesis_ref":"th_005930_v1","note":"…","evidence_ref":"증빙 B-1",
- "prev_hash":"…","hash":"…"}
+{"trade_id":"tx_20261201_001","trade_date":"2026-12-01","ts_kst":"2026-12-01T12:10:00+09:00",
+ "account":"ACCT_MAIN","ticker":"005930","name":"삼성전자","market":"KOSPI","bucket":"memory_semis",
+ "side":"buy","qty":2,"price_local":180000,"currency":"KRW","fx_rate":null,
+ "gross_krw":360000,"fee_krw":54,"tax_krw":0,"net_krw":360054,"lot_id":"T1",
+ "thesis_ref":"th_005930_v1","recorded_at":"2026-12-01T20:05:00+09:00",
+ "evidence":"B-1","note":"…"}
 ```
 
-### `cash_flows.jsonl` — 입출금·배당·이자
+- `side`는 소문자 `buy` · `sell`. `net_krw`가 현금에서 빠지는(또는 들어오는) 권위 값이다.
+- `recorded_at`은 원장에 적은 시각이다. 체결일과의 차이가 24시간을 넘으면 IPS-8 점검이 `확인 필요`로 표시한다.
+- `thesis_ref`가 없는 매수는 IPS-5 점검에 그대로 드러난다 — 사후에 소급 작성하지 않는다.
+- 해외 체결은 `fx_rate`(매입환율)을 적는다. 브로커가 환율을 표기하지 않으면 원화금액÷외화금액으로 역산하고 `note`에 적는다.
+
+### `cash_flows.jsonl` — 입출금·배당·이자·내부 이체
 
 ```json
-{"id":"cf_20261201_001","date":"2026-12-01","account":"ACCT_MAIN","kind":"DEPOSIT",
- "amount_krw":500000,"note":"…","evidence_ref":"증빙 B-2"}
+{"id":"cf_20261201_001","date":"2026-12-01","account":"ACCT_MAIN","kind":"deposit",
+ "amount_krw":500000,"note":"…","evidence_ref":"B-2"}
 ```
 
-`kind`: `DEPOSIT` · `WITHDRAWAL` · `DIVIDEND` · `INTEREST` · `FEE` · `TAX`
+`kind`: `deposit` · `withdraw` · `dividend` · `interest` · `fee` · `tax` · `transfer`
+
+- `deposit`·`withdraw`만 **외부 현금흐름(CF)** 이며 TWR에서 뺀다. 배당·이자는 수익으로 본다.
+- **계좌 간 내부 이체**는 `transfer` 두 줄로 적는다. 한 줄은 보내는 계좌에 음수, 다른 한 줄은 받는 계좌에 양수이고,
+  두 줄을 `transfer_id`·`counter_account`로 짝짓는다. 외부 입출금이 아니므로 TWR에서 빠지며(CF 0),
+  11-30 CMA→종합 이체가 그 예다(1,000,955원 두 줄).
 
 ### `prices/YYYY-MM-DD.jsonl` — 종가·환율
 

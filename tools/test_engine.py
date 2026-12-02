@@ -147,6 +147,9 @@ def main() -> int:
         for p in sorted((repo / "build" / "derived").glob("*.json")):
             if p.stem != inception:
                 p.unlink()
+        # 실제 원장의 체결·현금흐름은 이 테스트의 손 계산(기산 포트폴리오만)과 섞이지 않도록 비운다.
+        (repo / "ledger" / "transactions.jsonl").write_text("", encoding="utf-8")
+        (repo / "ledger" / "cash_flows.jsonl").write_text("", encoding="utf-8")
         snaps = sorted(p.stem for p in (repo / "snapshots").glob("*.json"))
         t.eq(len(snaps), 1, "복사본 기산 스냅샷 1건")
         snap0 = json.loads((repo / "snapshots" / "2026-11-29.json").read_text(encoding="utf-8"))
@@ -207,9 +210,10 @@ def main() -> int:
         t.eq(s2["prev_hash"], s1["hash"], "12-01 prev_hash = 11-30 스냅샷 해시")
         d2 = json.loads((repo / "build" / "derived" / "2026-12-01.json").read_text(encoding="utf-8"))
         t.eq(d2["twr_cum_pct"], ((1 + r1 / 100) * (1 + r2) - 1) * 100, "파생 누적 TWR = Π(1+r) − 1", tol=1e-6)
-        # 당일 변동: 12-01 종가 vs 11-30 종가(테스트 가상값) — 수량·수익률 손 계산
+        # 당일 변동: 12-01 종가 vs 11-30 종가(테스트 가상값) — 수량·수익률 손 계산.
+        # 당일(12-01) 매수한 2주는 매수가(34,900)가 기준이므로 당일 변동에 0을 더한다.
         day_exp = (3 * (c2["000660"] - c1["000660"]) + 16 * (c2["005930"] - c1["005930"])
-                   + 203 * (c2["094170"] - c1["094170"]) + 139 * (c2["178320"] - c1["178320"])
+                   + 203 * (c2["094170"] - c1["094170"]) + 137 * (c2["178320"] - c1["178320"])
                    + 2 * (c2["000660"] - c1["000660"])
                    + round(5 * (c2["GOOGL"] - c1["GOOGL"]) * fx2))
         t.eq(d2["day"]["pnl_krw"], day_exp, "12-01 당일 변동(손 계산)", tol=2)

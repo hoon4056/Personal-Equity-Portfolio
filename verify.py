@@ -103,9 +103,18 @@ def load_ledger(v: V, as_of: str) -> dict:
             v.ok(bool(t.get("thesis_ref")) or t.get("thesis_ref") is None,
                  f"{t.get('trade_id')} thesis 참조 형식")
     for f in flows:
-        v.ok(f.get("kind") in ("deposit", "withdraw", "dividend", "interest", "fee", "tax"),
+        v.ok(f.get("kind") in ("deposit", "withdraw", "dividend", "interest", "fee", "tax", "transfer"),
              f"현금흐름 kind 값 이상 {f.get('kind')}")
         v.ok(f.get("account") in acct_ids, f"현금흐름 계좌 미정의 {f.get('account')}")
+        # 내부 이체는 반대편 계좌가 함께 적혀야 한다(외부 입출금 아님).
+        if f.get("kind") == "transfer":
+            v.ok(f.get("counter_account") in acct_ids, f"내부 이체 상대 계좌 이상 {f.get('id')}")
+            v.ok(float(f.get("amount_krw", 0)) != 0, f"내부 이체 금액 0 {f.get('id')}")
+    for t in tx:
+        # 증빙은 필수지만 null 은 허용한다(원장 규칙: 증빙이 없으면 null). 참조가 적혀 있으면 존재해야 한다.
+        if t.get("evidence"):
+            ref = str(t["evidence"]).replace("증빙", "").strip()
+            v.ok(ref in evidence, f"체결 {t.get('trade_id')} 증빙 참조 {ref} 가 evidence.json 에 없음")
     return {"lots": lots, "tx": tx, "flows": flows, "prices": prices, "fx": fx,
             "price_rows": price_rows, "accounts": accounts, "evidence": evidence}
 
@@ -133,7 +142,8 @@ def holdings_asof(L: dict, as_of: str) -> tuple[list[dict], dict]:
                          "cost_usd": round(float(t.get("gross_krw", t["net_krw"])) / t["fx_rate"], 2)
                          if t.get("currency", "KRW") != "KRW" else None,
                          "fx_buy": t.get("fx_rate"), "fx_base": None,
-                         "opened_before_inception": False, "evidence_ref": t.get("evidence") or ""})
+                         "opened_before_inception": False, "evidence_ref": t.get("evidence") or "",
+                         "trade_date": t.get("trade_date")})
             cash[acct] -= float(t["net_krw"])
         elif t["side"] == "sell":
             left = int(t["qty"])
@@ -361,7 +371,8 @@ def check_derived(v: V, R: dict, d: dict, snap: dict) -> None:
     buys = [t for t in tx_asof if t.get("side") == "buy"]
     v.eq(comp["IPS-5"]["actual"], len([t for t in buys if not t.get("thesis_ref")]),
          "사전 thesis 없는 매수")
-    v.eq(comp["IPS-5"]["status"], "ok" if buys else "none", "thesis 점검 상태")
+    v.eq(comp["IPS-5"]["status"], "none" if not buys else
+         ("ok" if not comp["IPS-5"]["actual"] else "warn"), "thesis 점검 상태")
     hit = [p for p in R["pos"] if p["ret"] is not None and p["ret"] <= -25]
     v.eq(comp["IPS-6"]["actual"], len(hit), "−25% 도달 lot 수")
     memos = C.read_json(C.META / "journal.json")["postmortems"]
@@ -539,10 +550,19 @@ def check_day_change(v: V, d: dict, R: dict, as_of: str) -> None:
     for p in d["positions"]:
         row = prices.get(p["ticker"], {})
         close, prev = row.get("close"), row.get("prev_close")
+        prev_date = row.get("prev_close_date")
         mine = next(x for x in R["pos"] if x["lot_id"] == p["lot_id"])
-        if close and prev:
+        traded_later = bool(mine.get("trade_date") and prev_date and mine["trade_date"] > prev_date)
+        if close and p.get("valued_at_cost"):
+            # 당일 체결분을 체결가로 평가한 날은 평가액이 움직이지 않았다.
+            expect_pct = row.get("change_pct")
+            expect_pnl = 0
+            total += expect_pnl
+            counted += 1
+        elif close and prev:
             expect_pct = (close / prev - 1) * 100
-            expect_pnl = round(p["qty"] * (close - prev) * (1 if p["currency"] == "KRW" else fx))
+            base = mine["avg_price_local"] if traded_later else prev
+            expect_pnl = round(p["qty"] * (close - base) * (1 if p["currency"] == "KRW" else fx))
             total += expect_pnl
             counted += 1
         else:
@@ -605,7 +625,11 @@ def check_day_change(v: V, d: dict, R: dict, as_of: str) -> None:
 
 
 def check_revision(v: V, as_of: str) -> None:
-    """기산 스냅샷 정정(v1→v2): 보존본·해시 체인·정정 기록의 숫자."""
+    """기산 스냅샷 정정(v1→v2→v3): 보존본·해시 체인·정정 기록의 숫자.
+
+    같은 시점의 봉인이 여러 번 교체될 수 있다(평가 기준 정정, 원장 확장). 지우지 않고
+    버전마다 파일·해시·사유를 남기며, 현재 스냅샷의 prev_hash 는 직전 버전의 객체 해시다.
+    """
     if as_of != C.INCEPTION_DATE:
         return
     rev_path = C.ROOT / "data" / "snapshot_revisions" / f"{as_of}.json"
@@ -625,27 +649,59 @@ def check_revision(v: V, as_of: str) -> None:
         v.eq(v1["nav"]["nav_krw"], rec["v1"]["nav_krw"], "v1 보존본 NAV")
         v.eq(v1["nav"]["equity_krw"], rec["v1"]["equity_krw"], "v1 보존본 주식 평가")
         v.ok(v1.get("version", "v1") == "v1", "v1 보존본 버전 표기")
-    v.eq(snap.get("version"), "v2", "현재 스냅샷 버전 v2")
-    v.eq(snap["prev_hash"], rec["v1"]["snapshot_object_hash"], "v2 prev_hash = v1 객체 해시")
+
+    # 버전 체인 — 보존본이든 현재 파일이든 기록된 해시와 실제 파일이 같아야 하고,
+    # 각 버전의 prev_hash 는 직전 버전의 객체 해시를 가리켜야 한다.
+    versions = rec.get("versions") or []
+    v.ok(len(versions) >= 2, "정정 기록에 버전 이력 없음")
+    prev_obj = None
+    for i, item in enumerate(versions):
+        path = C.ROOT / item["snapshot_file"]
+        v.ok(path.exists(), f"{item['version']} 스냅샷 파일 없음 {item['snapshot_file']}")
+        if not path.exists():
+            continue
+        obj = json.loads(path.read_text(encoding="utf-8"))
+        v.eq(obj.get("version", "v1"), item["version"], f"{item['version']} 파일 버전 표기")
+        v.eq(obj["hash"], item["snapshot_object_hash"], f"{item['version']} 객체 해시")
+        if item.get("snapshot_file_sha256"):
+            v.eq(C.sha256_file(path), item["snapshot_file_sha256"], f"{item['version']} 파일 해시")
+        v.eq(obj["nav"]["nav_krw"], item["nav_krw"], f"{item['version']} NAV")
+        v.eq(obj["nav"]["equity_krw"], item["equity_krw"], f"{item['version']} 주식 평가")
+        if i == 0:
+            v.ok(obj["prev_hash"] is None, f"{item['version']} prev_hash 는 null")
+        else:
+            v.eq(obj["prev_hash"], prev_obj, f"{item['version']} prev_hash = 직전 버전 객체 해시")
+        prev_obj = obj["hash"]
+    if versions:
+        cur = versions[-1]
+        v.eq(snap.get("version"), cur["version"], "현재 스냅샷 = 마지막 버전")
+        v.eq(snap["hash"], cur["snapshot_object_hash"], "현재 스냅샷 객체 해시 = 기록")
+        v.eq(snap["nav"]["nav_krw"], cur["nav_krw"], "현재 스냅샷 NAV = 기록")
+        v.eq(snap["nav"]["equity_krw"], cur["equity_krw"], "현재 스냅샷 주식 = 기록")
     v.eq(snap["nav"]["nav_krw"], rec["v2"]["nav_krw"], "정정 기록 v2 NAV = 실제 스냅샷")
     v.eq(snap["nav"]["equity_krw"], rec["v2"]["equity_krw"], "정정 기록 v2 주식 = 실제 스냅샷")
+    v.eq(snap["nav"]["nav_index"], C.NAV_INDEX_BASE, "기산 스냅샷 지수 = 1,000")
     # 종목별 차이의 합 = NAV 차이
     dsum = sum(r["delta_krw"] for r in rec["per_ticker"])
     v.eq(dsum, rec["delta"]["nav_krw"], "종목별 평가 차 합 = NAV 차이")
     for r in rec["per_ticker"]:
         v.eq(r["v2_value_krw"] - r["v1_value_krw"], r["delta_krw"], f"{r['ticker']} 차이식")
-    # 대체된 봉인이 manifest 에 남아 있는지
+    # 대체된 봉인이 manifest 에 남아 있는지 — 숫자가 바뀐 v1 과, 표기만 바뀐 이후 버전 모두
     man = C.manifest()
-    sup = [x for x in man.get("superseded", []) if x.get("numbers_changed")]
+    sup = man.get("superseded", [])
     v.ok(any(rec["v1"]["snapshot_object_hash"] == x.get("snapshot_object_hash") for x in sup),
          "manifest superseded 에 v1 봉인이 남아 있음")
+    for item in (versions[:-1] if versions else []):
+        v.ok(any(item["snapshot_object_hash"] == x.get("snapshot_object_hash") for x in sup),
+             f"manifest superseded 에 {item['version']} 봉인이 남아 있음")
     item = next((x for x in sup if x.get("snapshot_object_hash") == rec["v1"]["snapshot_object_hash"]), {})
     if item:
         v.eq(item.get("bitcoin_block"), rec["v1"]["bitcoin_block"], "v1 비트코인 블록 번호 보존")
         v.eq(item.get("digest"), rec["v1"]["snapshot_file_sha256"], "v1 파일 다이제스트 보존")
         v.eq(item.get("change", {}).get("nav_krw"), rec["delta"]["nav_krw"], "manifest 변경 폭")
         v.ok(bool(item.get("reason")), "manifest 에 정정 사유")
-    v.ok((man.get("revision") or {}).get("snapshot") == "v2", "manifest revision 표시 v2")
+    v.ok((man.get("revision") or {}).get("snapshot") == (versions[-1]["version"] if versions else ""),
+         "manifest revision 표시 = 현재 버전")
     # 화면 공시
     ips_html = (C.SITE / "ips/index.html").read_text(encoding="utf-8")
     v.ok("기산 스냅샷 정정" in ips_html, "IPS 페이지에 정정 기록 블록")

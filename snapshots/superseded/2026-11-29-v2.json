@@ -1,0 +1,178 @@
+{
+  "snapshot_id": "snap_2026-11-29",
+  "as_of": "2026-11-29",
+  "version": "v2",
+  "valuation": {
+    "price_date": "2026-11-27",
+    "basis": "KRX 정규장 확정 종가 (국내 4종목) · 정규장 종가 (해외) · 브로커 기준환율 (환율)",
+    "market_note": "2026-11-29은 일요일 휴장 — 직전 거래일(11-27) KRX 정규장 확정 종가로 평가.",
+    "fx": {
+      "pair": "USDKRW",
+      "rate": 1342.7,
+      "source": "broker_screen_base_rate"
+    }
+  },
+  "inception": {
+    "date": "2026-11-29",
+    "nav_index_base": 1000.0
+  },
+  "nav": {
+    "equity_krw": 19097294,
+    "cash_krw": 1338999,
+    "nav_krw": 20436293,
+    "nav_index": 1000.0,
+    "cost_krw": 18465412,
+    "pnl_krw": 631882,
+    "return_pct_preinception": 3.4219761790313696
+  },
+  "settlement": {
+    "cash_flow_krw": 0,
+    "daily_return_pct": null,
+    "prev_nav_krw": null,
+    "trade_count": 0
+  },
+  "accounts": [
+    {
+      "id": "ACCT_MAIN",
+      "label": "종합",
+      "display_no": "종합 *-0",
+      "equity_krw": 16877294,
+      "cash_krw": 241631,
+      "total_krw": 17118925,
+      "cost_krw": 15465412,
+      "pnl_krw": 1411882,
+      "return_pct": 9.129287987930745
+    },
+    {
+      "id": "ACCT_CMA",
+      "label": "CMA",
+      "display_no": "CMA *-1",
+      "equity_krw": 0,
+      "cash_krw": 1000955,
+      "total_krw": 1000955,
+      "cost_krw": 0,
+      "pnl_krw": 0,
+      "return_pct": null
+    },
+    {
+      "id": "ACCT_ISA",
+      "label": "ISA(중개형)",
+      "display_no": "ISA *-2",
+      "equity_krw": 2220000,
+      "cash_krw": 96413,
+      "total_krw": 2316413,
+      "cost_krw": 3000000,
+      "pnl_krw": -780000,
+      "return_pct": -26.0
+    },
+    {
+      "id": "ACCT_GOLD",
+      "label": "금현물",
+      "display_no": "금현물 *-3",
+      "equity_krw": 0,
+      "cash_krw": 0,
+      "total_krw": 0,
+      "cost_krw": 0,
+      "pnl_krw": 0,
+      "return_pct": null
+    }
+  ],
+  "positions": [
+    {
+      "lot_id": "L1",
+      "account": "ACCT_MAIN",
+      "ticker": "000660",
+      "qty": 3,
+      "avg_price_local": 927333,
+      "currency": "KRW",
+      "cost_krw": 2782000,
+      "price_local": 1110000,
+      "value_krw": 3330000,
+      "pnl_krw": 548000,
+      "return_pct": 19.6980589503954
+    },
+    {
+      "lot_id": "L2",
+      "account": "ACCT_MAIN",
+      "ticker": "005930",
+      "qty": 16,
+      "avg_price_local": 164431,
+      "currency": "KRW",
+      "cost_krw": 2630900,
+      "price_local": 179100,
+      "value_krw": 2865600,
+      "pnl_krw": 234700,
+      "return_pct": 8.920901592610894
+    },
+    {
+      "lot_id": "L3",
+      "account": "ACCT_MAIN",
+      "ticker": "094170",
+      "qty": 203,
+      "avg_price_local": 23599,
+      "currency": "KRW",
+      "cost_krw": 4790650,
+      "price_local": 20850,
+      "value_krw": 4232550,
+      "pnl_krw": -558100,
+      "return_pct": -11.649776126412908
+    },
+    {
+      "lot_id": "L4",
+      "account": "ACCT_MAIN",
+      "ticker": "178320",
+      "qty": 137,
+      "avg_price_local": 24329,
+      "currency": "KRW",
+      "cost_krw": 3333100,
+      "price_local": 33600,
+      "value_krw": 4603200,
+      "pnl_krw": 1270100,
+      "return_pct": 38.10566739671777
+    },
+    {
+      "lot_id": "L5",
+      "account": "ACCT_MAIN",
+      "ticker": "GOOGL",
+      "qty": 5,
+      "avg_price_local": 287.296,
+      "currency": "USD",
+      "cost_krw": 1928762,
+      "price_local": 274.96,
+      "value_krw": 1845944,
+      "pnl_krw": -82818,
+      "return_pct": -4.29384237142789
+    },
+    {
+      "lot_id": "L6",
+      "account": "ACCT_ISA",
+      "ticker": "000660",
+      "qty": 2,
+      "avg_price_local": 1500000,
+      "currency": "KRW",
+      "cost_krw": 3000000,
+      "price_local": 1110000,
+      "value_krw": 2220000,
+      "pnl_krw": -780000,
+      "return_pct": -26.0
+    }
+  ],
+  "ledger_hashes": {
+    "ledger/benchmarks/2026-11-29.jsonl": "5ee19b323e8522e2e95d1b9b80f62c371d7c047875175452188b6e4cfb6ebe3d",
+    "ledger/cash_flows.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ledger/holdings_inception.jsonl": "42d4754e2460ee4630b49ca9fb6bb19c61dbc0c886f3c9bca8fd9eea4a135d5b",
+    "ledger/prices/2026-11-29.jsonl": "e4ae4d3e0020ad8587d183f7a3d719d37d4df9d614889d698c84368e2364e174",
+    "ledger/transactions.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "prev_snapshot": null,
+  "prev_hash": "27ce3332f82a14458498482fa5e2fe518067fe3bb7e4947e0dee3abecb81cb8f",
+  "revision": {
+    "version": "v2",
+    "basis": "KRX 정규장 확정 종가 (국내 4종목) · 정규장 종가 (해외) · 브로커 기준환율 (환율)",
+    "market_note": "2026-11-29은 일요일 휴장 — 직전 거래일(11-27) KRX 정규장 확정 종가로 평가.",
+    "supersedes": "snapshots/superseded/2026-11-29-v1.json",
+    "supersedes_hash": "27ce3332f82a14458498482fa5e2fe518067fe3bb7e4947e0dee3abecb81cb8f",
+    "reason": "KRX 정규장 확정 종가로 평가 기준을 통일 (NXT 시간외 혼입 해소). 자세한 항목별 차이는 data/snapshot_revisions/2026-11-29.json."
+  },
+  "hash": "e732d8905be0e68aea46f71bc2cdf1b79e56eda916afac2a60fdf13f341887dd"
+}

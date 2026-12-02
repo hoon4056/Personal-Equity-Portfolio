@@ -1,6 +1,6 @@
 {
   "as_of": "2026-11-29",
-  "generated_at": "2026-11-30T14:43:24+09:00",
+  "generated_at": "2026-12-02T13:55:28+09:00",
   "inception": {
     "date": "2026-11-29",
     "nav_index_base": 1000.0
@@ -636,7 +636,7 @@
         "twr_pct": 0.0,
         "bench_pct": 0.0,
         "excess_pp": 0.0,
-        "trades": 0,
+        "trades": 1,
         "partial": true,
         "days": 1,
         "ret_product": 1.0
@@ -1109,8 +1109,60 @@
       "basis": "정규장 종가 (v1=v2)"
     }
   },
-  "transactions": [],
-  "cash_flows": [],
+  "transactions": [
+    {
+      "trade_id": "tx_20261130_001",
+      "trade_date": "2026-11-30",
+      "ts_kst": null,
+      "session": "premarket",
+      "account": "ACCT_MAIN",
+      "ticker": "GOOGL",
+      "name": "알파벳 A",
+      "market": "NASDAQ",
+      "currency": "USD",
+      "bucket": "us_platform",
+      "side": "buy",
+      "qty": 3,
+      "price_local": 279.14,
+      "fx_rate": 1341.1,
+      "gross_krw": 1123063,
+      "fee_krw": 0,
+      "tax_krw": 0,
+      "net_krw": 1123063,
+      "lot_id": "T1",
+      "thesis_ref": null,
+      "recorded_at": "2026-12-02T13:50:00+09:00",
+      "source": "broker_screen",
+      "evidence": "B-1",
+      "note": "2026-11-30 프리마켓 체결. 평균단가 279.1400달러·매수금액 837.42달러는 매매비용 포함(브로커 표기). 원화매수금액 1,123,063원, 체결 후 잔고 8주. 2026-12-02 운용자 신고로 원장에 반영 — 매수 전 thesis 기록 없음."
+    }
+  ],
+  "cash_flows": [
+    {
+      "id": "cf_20261130_001",
+      "date": "2026-11-30",
+      "account": "ACCT_CMA",
+      "kind": "transfer",
+      "amount_krw": -1000955,
+      "counter_account": "ACCT_MAIN",
+      "transfer_id": "tr_20261130_001",
+      "recorded_at": "2026-12-02T13:50:00+09:00",
+      "evidence_ref": null,
+      "note": "내부 이체(출금측) — CMA 예수금 전액을 종합 계좌로 옮겼다. 외부 입출금이 아니므로 수익률의 현금흐름(CF)에서 제외한다. 증빙 캡처 없음(2026-12-02 운용자 확인)."
+    },
+    {
+      "id": "cf_20261130_002",
+      "date": "2026-11-30",
+      "account": "ACCT_MAIN",
+      "kind": "transfer",
+      "amount_krw": 1000955,
+      "counter_account": "ACCT_CMA",
+      "transfer_id": "tr_20261130_001",
+      "recorded_at": "2026-12-02T13:50:00+09:00",
+      "evidence_ref": null,
+      "note": "내부 이체(입금측) — 같은 날 알파벳 A 3주 매수 대금의 일부. 외부 입출금 아님(CF 제외)."
+    }
+  ],
   "journal": {
     "_doc": "매매일지·회고. 체결은 ledger/transactions.jsonl이 원장이고, 이 파일은 그 위의 서사(회고·사건)만 담는다. 회고는 3단(진입 가설 → 무엇이 틀렸나 → 바꾼 규칙) 고정 구조이며, 규칙 개정으로 이어지지 않은 회고는 쓰지 않는다.",
     "postmortems": [
@@ -1182,6 +1234,18 @@
         "type": "engine",
         "title": "일별 정산 엔진 · settle.py",
         "text": "compute·verify·render·seal 이 기준일을 인자로 받도록 개조했다. tools/prices.py 로 그날 종가·환율·벤치마크를 수집·교차검증하고, build/settle.py 한 번으로 원장 갱신 → TWR·NAV 산출 → verify → 스냅샷 해시 체인 → OTS 제출까지 돈다. 휴장일은 직전 영업일 종가로 넘기거나 skip 한다."
+      },
+      {
+        "date": "2026-11-30",
+        "type": "trade",
+        "title": "알파벳 A 3주 매수 (프리마켓)",
+        "text": "프리마켓에서 알파벳 A 3주를 평단 279.14달러(매매비용 포함, 총 837.42달러 · 원화 1,123,063원)에 샀다. 대금은 CMA 예수금 전액 1,000,955원을 종합 계좌로 옮기고, 종합 계좌 예수금에서 나머지를 채웠다. 체결 후 알파벳 A 보유는 8주(기산 전 5주 + 3주). 이 체결은 2026-12-02 운용자 신고로 원장에 반영했으며, 매수 전 thesis 기록은 남아 있지 않다."
+      },
+      {
+        "date": "2026-12-02",
+        "type": "revision",
+        "title": "11-30 체결 소급 반영 · 11-29·11-30·12-01 스냅샷 재봉인",
+        "text": "11-30 프리마켓 매수와 CMA→종합 계좌 내부 이체를 원장에 추가하고, 그 원장을 쓰지 않았던 11-29·11-30·12-01 스냅샷을 순서대로 다시 계산해 재봉인했다. 이전 스냅샷과 .ots 증명은 지우지 않고 superseded/에 보존했으며, 새 스냅샷의 prev_hash가 이전 버전 해시를 잇는다. 11-30·12-01의 NAV·TWR은 이 체결을 반영해 바뀌었고, 같은 날짜의 이전 봉인(11-30 v1·12-01 v1)은 사유와 함께 교체 기록에 남겼다."
       }
     ],
     "filters": [
@@ -1517,7 +1581,7 @@
   "evidence": {
     "_doc": "원장 각 행의 증빙. 원본 스크린샷은 계좌 헤더에 휴대폰 번호가 찍혀 있어 공개하지 않고 sha256만 공개한다. 증명하려는 사람은 원본을 받아 해시를 대조할 수 있다.",
     "privacy": "원본 비공개 · sha256 공개 · 요청 시 대조 가능",
-    "as_of": "2026-11-29",
+    "as_of": "2026-12-02",
     "items": [
       {
         "ref": "A-1",
@@ -1601,6 +1665,20 @@
         "notes": [],
         "contains": "none",
         "public": false
+      },
+      {
+        "ref": "B-1",
+        "desc": "해외주식매매일지 상세 — 알파벳 A 3주 매수",
+        "file_name": "1000022125-3fcfef9b14464b25b7bbcc85e77a46f1.jpg",
+        "sha256": "955d7a89f2f3e47998e7a4f74862e5e4437dbd3f34bf2531ed79b7ad71a96b1c",
+        "bytes": 128800,
+        "content": "알파벳 A(GOOGL) 매수 3주 · 평균단가 279.1400 · 매수금액 837.42 · 원화매수금액 1,123,063 · 매도 0 · 잔고수량 8 (평균단가 매매비용 포함)",
+        "notes": [
+          "숫자 확인 — 원장 tx_20261130_001 과 1:1"
+        ],
+        "contains": "phone_number_in_account_header",
+        "public": false,
+        "registered_at": "2026-12-02"
       }
     ]
   },
@@ -1663,9 +1741,9 @@
   "revision_record": {
     "as_of": "2026-11-29",
     "title": "기산 스냅샷 v1 → v2 재봉인 (가격 기준: 브로커 화면값 → KRX 정규장 확정 종가)",
-    "recorded_at": "2026-11-30T14:05:06+09:00",
+    "recorded_at": "2026-12-02T13:49:52+09:00",
     "decided_by": "이동훈 · 2026-11-30 기산 스냅샷 가격 기준 선택 카드에서 'KRX 정규장 종가로 기산 스냅샷(v2) 재봉인 + 일별 KRX 통일(추천)' 선택",
-    "reason": "기산 스냅샷 v1 은 증권사 앱 MY자산 화면값으로 평가됐고, 국내 4종목 중 3종목이 공개 소스의 KRX 정규장 확정 종가와 달랐다. 화면값에는 대체거래소(NXT) 시간외 체결가가 섞여 있어 재현·검증이 되지 않는다. 일별 정산을 KRX 종가 단일 기준으로 통일하면 첫날 수익률에 화면값→KRX 사이의 인위적 점프가 섞이므로, 같은 시점의 평가를 KRX 확정 종가로 다시 봉인하고 이후 일별 정산도 같은 기준을 쓴다.",
+    "reason": "원장 확장 — 11-30 알파벳 A 3주 매수와 CMA→종합 계좌 내부 이체 행이 transactions.jsonl·cash_flows.jsonl 에 추가되어, 기산 스냅샷이 봉인한 원장 파일 해시가 더 이상 현재 파일과 같지 않다. 평가 숫자는 그대로이고 원장 파일만 확장됐으므로 새 원장 해시로 다시 봉인했다. 이전 v2 봉인과 비트코인 블록은 보존한다.",
     "v1": {
       "snapshot_file": "snapshots/superseded/2026-11-29-v1.json",
       "snapshot_object_hash": "27ce3332f82a14458498482fa5e2fe518067fe3bb7e4947e0dee3abecb81cb8f",
@@ -1729,7 +1807,7 @@
       }
     },
     "v2": {
-      "snapshot_file": "snapshots/2026-11-29.json",
+      "snapshot_file": "snapshots/superseded/2026-11-29-v2.json",
       "price_basis": "KRX 정규장 확정 종가 (국내 4종목) · 정규장 종가 (해외) · 브로커 기준환율 (환율)",
       "price_date": "2026-11-27",
       "equity_krw": 19097294,
@@ -1838,7 +1916,12 @@
         "supersedes": "snapshots/superseded/2026-11-29-v1.json",
         "supersedes_hash": "27ce3332f82a14458498482fa5e2fe518067fe3bb7e4947e0dee3abecb81cb8f",
         "reason": "KRX 정규장 확정 종가로 평가 기준을 통일 (NXT 시간외 혼입 해소). 자세한 항목별 차이는 data/snapshot_revisions/2026-11-29.json."
-      }
+      },
+      "snapshot_file_sha256": "ee6eedd9c8fc6b1e28d3fdbe475d2a1a9394870f91fa00df98f7110cf7fccae5",
+      "ots": "audit/ots/superseded/2026-11-29-v2.ots",
+      "bitcoin_block": 978159,
+      "submitted_at": "2026-11-30T14:25:28+09:00",
+      "snapshot_object_hash": "e732d8905be0e68aea46f71bc2cdf1b79e56eda916afac2a60fdf13f341887dd"
     },
     "delta": {
       "equity_krw": 20900,
@@ -1983,35 +2066,129 @@
       "submitted_at": "2026-11-30T14:05:28+09:00",
       "reason": "같은 평가액(v2)으로 제출했으나, 그 뒤 종목별 '당일 변동'(전일 종가) 필드를 가격 원장에 추가하면서 원장 해시가 바뀌었다. 평가 숫자는 그대로이고 원장 파일만 확장됐으므로, 새 원장 해시로 다시 봉인했다.",
       "numbers_changed": false
+    },
+    "versions": [
+      {
+        "version": "v1",
+        "snapshot_file": "snapshots/superseded/2026-11-29-v1.json",
+        "snapshot_object_hash": "27ce3332f82a14458498482fa5e2fe518067fe3bb7e4947e0dee3abecb81cb8f",
+        "snapshot_file_sha256": "c31eb2368a33252e8a4554805b8c2d72719e0202d5d4246e7618a2ba7a2660dc",
+        "ots": "audit/ots/superseded/2026-11-29-v1.ots",
+        "bitcoin_block": 978059,
+        "submitted_at": "2026-11-29T19:21:26+09:00",
+        "nav_krw": 20415393,
+        "equity_krw": 19076394,
+        "cash_krw": 1338999,
+        "numbers_changed": true,
+        "change": {
+          "nav_krw": 20900,
+          "nav_pct": 0.10237373338833106,
+          "equity_krw": 20900,
+          "cash_krw": 0
+        },
+        "reason": "증권사 앱 화면값(NXT 시간외 혼입)으로 평가 — KRX 정규장 확정 종가로 정정."
+      },
+      {
+        "version": "v2",
+        "snapshot_file": "snapshots/superseded/2026-11-29-v2.json",
+        "snapshot_object_hash": "e732d8905be0e68aea46f71bc2cdf1b79e56eda916afac2a60fdf13f341887dd",
+        "snapshot_file_sha256": "ee6eedd9c8fc6b1e28d3fdbe475d2a1a9394870f91fa00df98f7110cf7fccae5",
+        "ots": "audit/ots/superseded/2026-11-29-v2.ots",
+        "bitcoin_block": 978159,
+        "submitted_at": "2026-11-30T14:25:28+09:00",
+        "nav_krw": 20436293,
+        "equity_krw": 19097294,
+        "cash_krw": 1338999,
+        "numbers_changed": false,
+        "change": {
+          "nav_krw": 0,
+          "nav_pct": 0.0,
+          "equity_krw": 0,
+          "cash_krw": 0
+        },
+        "reason": "원장 확장 — 11-30 알파벳 A 3주 매수와 내부 이체 행이 원장 파일에 추가되어 기산 스냅샷의 원장 해시가 현재 파일과 달라졌다. 평가 숫자는 그대로이고 원장 파일만 확장됐으므로 새 원장 해시로 다시 봉인."
+      },
+      {
+        "version": "v3",
+        "snapshot_file": "snapshots/2026-11-29.json",
+        "snapshot_object_hash": "7366aff8470b4ff47f0f74ae1951caaff7909e53e89fcc8ac2c6599db8652206",
+        "snapshot_file_sha256": "f6d0f36d4c5dd2923cb58ea3d40a82fcaf3f7e78fb4bc8d91494714c67ece413",
+        "ots": "audit/ots/2026-11-29.json.ots",
+        "bitcoin_block": null,
+        "submitted_at": null,
+        "nav_krw": 20436293,
+        "equity_krw": 19097294,
+        "cash_krw": 1338999,
+        "numbers_changed": false,
+        "change": {
+          "nav_krw": 0,
+          "nav_pct": 0.0,
+          "equity_krw": 0,
+          "cash_krw": 0
+        },
+        "reason": "원장 확장 — 11-30 알파벳 A 3주 매수와 내부 이체 행이 원장 파일에 추가되어 기산 스냅샷의 원장 해시가 현재 파일과 달라졌다. 평가 숫자는 그대로이고 원장 파일만 확장됐으므로 새 원장 해시로 다시 봉인."
+      }
+    ],
+    "current": {
+      "version": "v3",
+      "snapshot_file": "snapshots/2026-11-29.json",
+      "supersedes": "snapshots/superseded/2026-11-29-v2.json",
+      "supersedes_hash": "e732d8905be0e68aea46f71bc2cdf1b79e56eda916afac2a60fdf13f341887dd",
+      "prev_hash": "e732d8905be0e68aea46f71bc2cdf1b79e56eda916afac2a60fdf13f341887dd",
+      "snapshot_object_hash": "7366aff8470b4ff47f0f74ae1951caaff7909e53e89fcc8ac2c6599db8652206",
+      "snapshot_file_sha256": "f6d0f36d4c5dd2923cb58ea3d40a82fcaf3f7e78fb4bc8d91494714c67ece413",
+      "nav_krw": 20436293,
+      "equity_krw": 19097294,
+      "cash_krw": 1338999,
+      "numbers_changed": false,
+      "change": {
+        "nav_krw": 0,
+        "nav_pct": 0.0,
+        "equity_krw": 0,
+        "cash_krw": 0
+      },
+      "ots": "audit/ots/2026-11-29.json.ots",
+      "digest": "f6d0f36d4c5dd2923cb58ea3d40a82fcaf3f7e78fb4bc8d91494714c67ece413",
+      "bitcoin_block": null,
+      "submitted_at": null,
+      "reason": "원장 확장 — 11-30 알파벳 A 3주 매수와 CMA→종합 계좌 내부 이체 행이 transactions.jsonl·cash_flows.jsonl 에 추가되어, 기산 스냅샷이 봉인한 원장 파일 해시가 더 이상 현재 파일과 같지 않다. 평가 숫자는 그대로이고 원장 파일만 확장됐으므로 새 원장 해시로 다시 봉인했다. 이전 v2 봉인과 비트코인 블록은 보존한다.",
+      "snapshot_fields": {
+        "version": "v3",
+        "supersedes": "snapshots/superseded/2026-11-29-v2.json",
+        "supersedes_hash": "e732d8905be0e68aea46f71bc2cdf1b79e56eda916afac2a60fdf13f341887dd",
+        "reason": "원장 확장 — 11-30 알파벳 A 3주 매수와 CMA→종합 계좌 내부 이체 행이 transactions.jsonl·cash_flows.jsonl 에 추가되어, 기산 스냅샷이 봉인한 원장 파일 해시가 더 이상 현재 파일과 같지 않다. 평가 숫자는 그대로이고 원장 파일만 확장됐으므로 새 원장 해시로 다시 봉인했다. 이전 v2 봉인과 비트코인 블록은 보존한다.",
+        "market_note": "2026-11-29 휴장 — 직전 거래일(11-27) KRX 정규장 확정 종가로 평가. 원장 확장 — 11-30 알파벳 A 3주 매수와 CMA→종합 계좌 내부 이체 행이 transactions.jsonl·cash_flows.jsonl 에 추가되어, 기산 스냅샷이 봉인한 원장 파일 해시가 더 이상 현재 파일과 같지 않다. 평가 숫자는 그대로이고 원장 파일만 확장됐으므로 새 원장 해시로 다시 봉인했다. 이전 v2 봉인과 비트코인 블록은 보존한다.",
+        "basis": "KRX 정규장 확정 종가 (국내 4종목) · 정규장 종가 (해외) · 브로커 기준환율 (환율)"
+      }
     }
   },
   "change": null,
   "seal": {
     "snapshot_path": "snapshots/2026-11-29.json",
-    "snapshot_hash": "ee6eedd9c8fc6b1e28d3fdbe475d2a1a9394870f91fa00df98f7110cf7fccae5",
+    "snapshot_hash": "f6d0f36d4c5dd2923cb58ea3d40a82fcaf3f7e78fb4bc8d91494714c67ece413",
     "ots_file": "audit/ots/2026-11-29.json.ots",
     "ots_status": "pending",
     "attestations": [
       {
         "kind": "pending",
-        "calendar": "https://bob.btc.calendar.opentimestamps.org",
-        "commitment": "6b0d08c7a0b3e2c2e77d7fa95141ec514a33fdb6e3d3f53e2b81c419321b0679eb3322819539e7367bdccaf8"
+        "calendar": "https://btc.calendar.catallaxy.com",
+        "commitment": "6b0fa339426b0660094da0890b6749fbb6d5c1434fdb3f35f2d92d5635c8a384952e5a90fe2159c3b6496562"
       },
       {
         "kind": "pending",
-        "calendar": "https://btc.calendar.catallaxy.com",
-        "commitment": "6b0d08c809c5ae4d81573164889c39e2ea743291739f71677e0c46c1e2458d5ec3ff66c0d118356fa8b01661"
+        "calendar": "https://bob.btc.calendar.opentimestamps.org",
+        "commitment": "6b0fa338129edf2aeb3e5caa9f487641b7e99df708f73277408304be9d7b740dd6ebd78fdd6b64db1ca7a268"
       },
       {
         "kind": "pending",
         "calendar": "https://alice.btc.calendar.opentimestamps.org",
-        "commitment": "6b0d08c5070242230f9f0066f412947c11f213d1aab533ec9e75b61957825a26bd1a24ef51abc4e567efae70"
+        "commitment": "6b0fa336150e82c6c21fb34e600d4d2ff11ca33d8a8c459541dc75ce21d4f94d98d04fd0e2951b5e3ba90ba1"
       }
     ],
-    "submitted_at": "2026-11-30T14:25:28+09:00",
+    "submitted_at": "2026-12-02T13:48:57+09:00",
     "bitcoin_block": null,
-    "digest": "ee6eedd9c8fc6b1e28d3fdbe475d2a1a9394870f91fa00df98f7110cf7fccae5",
-    "ledger_change_note": "수량·매입·현금 변경 0건 — 가격 기준만 브로커 화면값에서 KRX 정규장 확정 종가로 정정(v1→v2).",
+    "digest": "f6d0f36d4c5dd2923cb58ea3d40a82fcaf3f7e78fb4bc8d91494714c67ece413",
+    "ledger_change_note": "2026-11-30 알파벳 A 3주 매수(tx_20261130_001)와 CMA→종합 계좌 내부 이체(cf_20261130_001·002)를 원장에 추가했다. 같은 원장을 쓰지 않았던 11-29·11-30·12-01 스냅샷을 다시 봉인했다.",
     "superseded": [
       {
         "digest": "a8b4a58106f4b2881e61dcb7cd9322ecf9b9955e70717c62e6b9e132c9a373b2",
@@ -2066,9 +2243,10 @@
         "reason": "기산 스냅샷 v1 은 증권사 앱 MY자산 화면값으로 평가됐고, 국내 4종목 중 3종목이 공개 소스의 KRX 정규장 확정 종가와 달랐다. 화면값에는 대체거래소(NXT) 시간외 체결가가 섞여 있어 재현·검증이 되지 않는다. 일별 정산을 KRX 종가 단일 기준으로 통일하면 첫날 수익률에 화면값→KRX 사이의 인위적 점프가 섞이므로, 같은 시점의 평가를 KRX 확정 종가로 다시 봉인하고 이후 일별 정산도 같은 기준을 쓴다.",
         "numbers_changed": true,
         "change": {
-          "equity_krw": 20900,
           "nav_krw": 20900,
-          "nav_pct": 0.10237373338833106
+          "nav_pct": 0.10237373338833106,
+          "equity_krw": 20900,
+          "cash_krw": 0
         },
         "record": "data/snapshot_revisions/2026-11-29.json"
       },
@@ -2108,15 +2286,183 @@
           "nav_pct": 0.0
         },
         "record": "data/snapshot_revisions/2026-11-29.json"
+      },
+      {
+        "name": "snapshot 2026-11-29 v2",
+        "digest": "ee6eedd9c8fc6b1e28d3fdbe475d2a1a9394870f91fa00df98f7110cf7fccae5",
+        "snapshot_object_hash": "e732d8905be0e68aea46f71bc2cdf1b79e56eda916afac2a60fdf13f341887dd",
+        "bitcoin_block": 978159,
+        "submitted_at": "2026-11-30T14:25:28+09:00",
+        "attestations": [
+          {
+            "kind": "pending",
+            "calendar": "https://bob.btc.calendar.opentimestamps.org",
+            "commitment": "6b0d08c7a0b3e2c2e77d7fa95141ec514a33fdb6e3d3f53e2b81c419321b0679eb3322819539e7367bdccaf8"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978159,
+            "commitment": "82da4406a4436591db10bc4bf16f3973ceddbce38367a94f84b52060424d7ee0"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://btc.calendar.catallaxy.com",
+            "commitment": "6b0d08c809c5ae4d81573164889c39e2ea743291739f71677e0c46c1e2458d5ec3ff66c0d118356fa8b01661"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978174,
+            "commitment": "b6b5708fb005ce4aaa1293d376402de61560f05a1e14c39f7d98889c32d9727d"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://alice.btc.calendar.opentimestamps.org",
+            "commitment": "6b0d08c5070242230f9f0066f412947c11f213d1aab533ec9e75b61957825a26bd1a24ef51abc4e567efae70"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978159,
+            "commitment": "82da4406a4436591db10bc4bf16f3973ceddbce38367a94f84b52060424d7ee0"
+          }
+        ],
+        "files": [
+          "snapshots/superseded/2026-11-29-v2.json",
+          "audit/ots/superseded/2026-11-29-v2.ots"
+        ],
+        "superseded_at": "2026-12-02T13:48:42+09:00",
+        "reason": "원장 확장 — 11-30 알파벳 A 3주 매수와 CMA→종합 계좌 내부 이체 행이 transactions.jsonl·cash_flows.jsonl 에 추가되어, 기산 스냅샷이 봉인한 원장 파일 해시가 더 이상 현재 파일과 같지 않다. 평가 숫자는 그대로이고 원장 파일만 확장됐으므로 새 원장 해시로 다시 봉인했다. 이전 v2 봉인과 비트코인 블록은 보존한다.",
+        "numbers_changed": false,
+        "record": "data/snapshot_revisions/2026-11-29.json",
+        "change": {
+          "nav_krw": 0,
+          "nav_pct": 0.0,
+          "equity_krw": 0,
+          "cash_krw": 0
+        }
+      },
+      {
+        "name": "snapshot 2026-11-30 v1",
+        "digest": "54bbdba883df21258559e8779e9c92fee0892f8d3bd84295c3b42d7709bc34ea",
+        "snapshot_object_hash": "b8fd59153037211d8d37286d9d1748e0a11a1755ca0bcb164eff281fc6af77b9",
+        "bitcoin_block": 978172,
+        "submitted_at": "2026-11-30T15:55:07+09:00",
+        "attestations": [
+          {
+            "kind": "pending",
+            "calendar": "https://bob.btc.calendar.opentimestamps.org",
+            "commitment": "6b0d1dc92edd052009233769254b3e571db78dca65d95f0bea57b2b0891f5cc84a54b35ec519c01d2871e43e"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978172,
+            "commitment": "a545e51ab7305f780fdefdd0b6ccaeab27d014fadecae424bfcaf84fccde02eb"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://btc.calendar.catallaxy.com",
+            "commitment": "6b0d1dcb2477f25be976e65216e293ada1b0d3eb70aef6a3062352a29c5c0d7a0eb3beef2d0845938b1b16e9"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978174,
+            "commitment": "b6b5708fb005ce4aaa1293d376402de61560f05a1e14c39f7d98889c32d9727d"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://alice.btc.calendar.opentimestamps.org",
+            "commitment": "6b0d1dc8fac22c010e1efae19466fe9a5199fc9e7e8dd88d21e9e313b0540a5c3dabedc5f57641a329822f8b"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978171,
+            "commitment": "9866d0984dc720b345c98fbc519e17fa42f56abb7f65e058040432a994af282d"
+          }
+        ],
+        "files": [
+          "snapshots/superseded/2026-11-30-v1.json",
+          "audit/ots/superseded/2026-11-30-v1.ots"
+        ],
+        "superseded_at": "2026-12-02T13:48:46+09:00",
+        "reason": "11-30 프리마켓 알파벳 A 3주 매수(tx_20261130_001)와 CMA→종합 계좌 내부 이체(cf_20261130_001·002)를 원장에 반영해 NAV·현금·포지션이 바뀌었다. 그 원장으로 다시 계산해 재봉인하며, 이전 v1 봉인과 증명은 superseded 에 보존한다.",
+        "numbers_changed": true,
+        "record": "data/snapshot_revisions/2026-11-30.json",
+        "change": {
+          "nav_krw": 0.0,
+          "nav_pct": 0.0,
+          "equity_krw": 1123063.0,
+          "cash_krw": -1123063
+        }
+      },
+      {
+        "name": "snapshot 2026-12-01 v1",
+        "digest": "a6eb050bd5578a46482a984682a113c59c616bde54f221a3a91d42362417b973",
+        "snapshot_object_hash": "c9266e12cf0627e780103bee7a7f0be54430b6b4fa0b21089b18301b0985d73a",
+        "bitcoin_block": 978298,
+        "submitted_at": "2026-12-01T15:41:26+09:00",
+        "attestations": [
+          {
+            "kind": "pending",
+            "calendar": "https://alice.btc.calendar.opentimestamps.org",
+            "commitment": "6b0e6c148e3062fb8f6e34874399570b0abadd10ab61c421bc6c0b2a4bb7b4e1c23e4f9f34c67523cf269800"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978298,
+            "commitment": "d21acb956d4026c704c2c5bfeb2e8db0d69042d52c9099e976ed3a069f5eae9d"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://bob.btc.calendar.opentimestamps.org",
+            "commitment": "6b0e6c15ed92ce691d641cbc346594cdccc62b8c7dac8b2fce1b3f30ea2e7a00891cb8dbd071664b9a2db06b"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978298,
+            "commitment": "d21acb956d4026c704c2c5bfeb2e8db0d69042d52c9099e976ed3a069f5eae9d"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://btc.calendar.catallaxy.com",
+            "commitment": "6b0e6c168ccbea2751e40bb3f898f67bfc915998944130952031bc274e95f4b97cc0076c56ea7425348b5a25"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978307,
+            "commitment": "52770916dc29a9ff7fa8c55f157d16671943c692df96e4f5c4ce3bdd5f8ea8d3"
+          }
+        ],
+        "files": [
+          "snapshots/superseded/2026-12-01-v1.json",
+          "audit/ots/superseded/2026-12-01-v1.ots"
+        ],
+        "superseded_at": "2026-12-02T13:48:48+09:00",
+        "reason": "11-30 체결·내부 이체를 반영한 새 11-30 스냅샷으로 해시 체인을 다시 잇기 위해 재계산·재봉인했다. 알파벳 A 8주 평가와 일별 TWR이 바뀌며, 이전 v1 봉인과 증명은 superseded 에 보존한다.",
+        "numbers_changed": true,
+        "record": "data/snapshot_revisions/2026-12-01.json",
+        "change": {
+          "nav_krw": 50375.0,
+          "nav_pct": 0.23268673289304462,
+          "equity_krw": 1173438.0,
+          "cash_krw": -1123063
+        }
       }
     ],
     "revision": {
-      "version": "v2",
-      "basis": "KRX 정규장 확정 종가 (국내 4종목) · 정규장 종가 (해외) · 브로커 기준환율 (환율)",
-      "market_note": "2026-11-29은 일요일 휴장 — 직전 거래일(11-27) KRX 정규장 확정 종가로 평가.",
-      "supersedes": "snapshots/superseded/2026-11-29-v1.json",
-      "supersedes_hash": "27ce3332f82a14458498482fa5e2fe518067fe3bb7e4947e0dee3abecb81cb8f",
-      "reason": "KRX 정규장 확정 종가로 평가 기준을 통일 (NXT 시간외 혼입 해소). 자세한 항목별 차이는 data/snapshot_revisions/2026-11-29.json."
+      "version": "v3",
+      "supersedes": "snapshots/superseded/2026-11-29-v2.json",
+      "supersedes_hash": "e732d8905be0e68aea46f71bc2cdf1b79e56eda916afac2a60fdf13f341887dd",
+      "reason": "원장 확장 — 11-30 알파벳 A 3주 매수와 CMA→종합 계좌 내부 이체 행이 transactions.jsonl·cash_flows.jsonl 에 추가되어, 기산 스냅샷이 봉인한 원장 파일 해시가 더 이상 현재 파일과 같지 않다. 평가 숫자는 그대로이고 원장 파일만 확장됐으므로 새 원장 해시로 다시 봉인했다. 이전 v2 봉인과 비트코인 블록은 보존한다.",
+      "market_note": "2026-11-29 휴장 — 직전 거래일(11-27) KRX 정규장 확정 종가로 평가. 원장 확장 — 11-30 알파벳 A 3주 매수와 CMA→종합 계좌 내부 이체 행이 transactions.jsonl·cash_flows.jsonl 에 추가되어, 기산 스냅샷이 봉인한 원장 파일 해시가 더 이상 현재 파일과 같지 않다. 평가 숫자는 그대로이고 원장 파일만 확장됐으므로 새 원장 해시로 다시 봉인했다. 이전 v2 봉인과 비트코인 블록은 보존한다.",
+      "basis": "KRX 정규장 확정 종가 (국내 4종목) · 정규장 종가 (해외) · 브로커 기준환율 (환율)"
     },
     "ips_items": [
       {
@@ -2125,7 +2471,7 @@
         "ots": "audit/ots/ips-v1.0.json.ots",
         "digest": "5eb3e1bd2df4dca932156237e64d473f5677f69807bd6f220d24354ea0de828d",
         "status": "bitcoin",
-        "bitcoin_block": 978062,
+        "bitcoin_block": 978094,
         "calendars": [
           "https://alice.btc.calendar.opentimestamps.org",
           "https://bob.btc.calendar.opentimestamps.org",
@@ -2136,6 +2482,12 @@
             "kind": "pending",
             "calendar": "https://btc.calendar.catallaxy.com",
             "commitment": "6b0bff17d275248860f19c8cb6a9540e6869ddaa9c625eebb70d494f3b210baf82a5f1560e2f79567198a006"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978094,
+            "commitment": "b94edd0579f9bb35365f3cf37653d60c62ef53a32c183f45cec7e87af9f600fc"
           },
           {
             "kind": "pending",
@@ -2201,6 +2553,12 @@
             "kind": "pending",
             "calendar": "https://btc.calendar.catallaxy.com",
             "commitment": "6b0bfca930b4a746788483de2ac2805656063f81b7019029b15edb40d31b2fdd84d9bbe4821900549aa4dfbb"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978094,
+            "commitment": "b94edd0579f9bb35365f3cf37653d60c62ef53a32c183f45cec7e87af9f600fc"
           }
         ],
         "submitted_at": "2026-11-29T19:21:29+09:00",
@@ -2209,10 +2567,10 @@
     ],
     "snapshot_items": [
       {
-        "name": "snapshot:2026-11-29",
-        "file": "snapshots/2026-11-29.json",
-        "ots": "audit/ots/2026-11-29.json.ots",
-        "digest": "ee6eedd9c8fc6b1e28d3fdbe475d2a1a9394870f91fa00df98f7110cf7fccae5",
+        "name": "snapshot:2026-12-01",
+        "file": "snapshots/2026-12-01.json",
+        "ots": "audit/ots/2026-12-01.json.ots",
+        "digest": "c5eb57ada2a8734c9a3afb672c14ae4451bb1dcffb27dd6cbdc2a6d066449919",
         "status": "pending",
         "bitcoin_block": null,
         "calendars": [
@@ -2224,35 +2582,101 @@
           {
             "kind": "pending",
             "calendar": "https://bob.btc.calendar.opentimestamps.org",
-            "commitment": "6b0d08c7a0b3e2c2e77d7fa95141ec514a33fdb6e3d3f53e2b81c419321b0679eb3322819539e7367bdccaf8"
+            "commitment": "6b0fa341c569d0f4c17e28c69046b71772a6534c90172b9577eb6dac9271a2fdd5ec28bee5072f9d931cd791"
           },
           {
             "kind": "pending",
             "calendar": "https://btc.calendar.catallaxy.com",
-            "commitment": "6b0d08c809c5ae4d81573164889c39e2ea743291739f71677e0c46c1e2458d5ec3ff66c0d118356fa8b01661"
+            "commitment": "6b0fa3420ad71b5c225f82bfeb0058bd4672bdc1f3e7fb340a41353390d69537cbe09dbb77e5e53bf53b95e9"
           },
           {
             "kind": "pending",
             "calendar": "https://alice.btc.calendar.opentimestamps.org",
-            "commitment": "6b0d08c5070242230f9f0066f412947c11f213d1aab533ec9e75b61957825a26bd1a24ef51abc4e567efae70"
+            "commitment": "6b0fa34044edcb34373b073de21241ac8e91ef5195d9a4c7ed223152e1d0e8bed3f8094294232445ce735c80"
           }
         ],
-        "submitted_at": "2026-11-30T14:25:28+09:00"
+        "submitted_at": "2026-12-02T13:49:06+09:00"
+      },
+      {
+        "name": "snapshot:2026-11-30",
+        "file": "snapshots/2026-11-30.json",
+        "ots": "audit/ots/2026-11-30.json.ots",
+        "digest": "f090797ceffebac60abf47fe1245c7bf49fcca3724561f51dd53f6b589733831",
+        "status": "pending",
+        "bitcoin_block": null,
+        "calendars": [
+          "https://alice.btc.calendar.opentimestamps.org",
+          "https://bob.btc.calendar.opentimestamps.org",
+          "https://btc.calendar.catallaxy.com"
+        ],
+        "attestations": [
+          {
+            "kind": "pending",
+            "calendar": "https://bob.btc.calendar.opentimestamps.org",
+            "commitment": "6b0fa33d7517f70a2549b79328e890d0a14006b03d5d598c82b10a33212db70a8df59230116d9a5fc8b7e155"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://alice.btc.calendar.opentimestamps.org",
+            "commitment": "6b0fa33cc89373aa2696718f51cf467ac4b353ca1f591792371140be518a58c18bcc9c12db456f6dc127f442"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://btc.calendar.catallaxy.com",
+            "commitment": "6b0fa33fa05f71ca4da563ab9d392c8c68b3b60e580bc0a4a2394363feb9a85c25749018b3464258c709a561"
+          }
+        ],
+        "submitted_at": "2026-12-02T13:49:03+09:00"
+      },
+      {
+        "name": "snapshot:2026-11-29",
+        "file": "snapshots/2026-11-29.json",
+        "ots": "audit/ots/2026-11-29.json.ots",
+        "digest": "f6d0f36d4c5dd2923cb58ea3d40a82fcaf3f7e78fb4bc8d91494714c67ece413",
+        "status": "pending",
+        "bitcoin_block": null,
+        "calendars": [
+          "https://alice.btc.calendar.opentimestamps.org",
+          "https://bob.btc.calendar.opentimestamps.org",
+          "https://btc.calendar.catallaxy.com"
+        ],
+        "attestations": [
+          {
+            "kind": "pending",
+            "calendar": "https://btc.calendar.catallaxy.com",
+            "commitment": "6b0fa339426b0660094da0890b6749fbb6d5c1434fdb3f35f2d92d5635c8a384952e5a90fe2159c3b6496562"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://bob.btc.calendar.opentimestamps.org",
+            "commitment": "6b0fa338129edf2aeb3e5caa9f487641b7e99df708f73277408304be9d7b740dd6ebd78fdd6b64db1ca7a268"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://alice.btc.calendar.opentimestamps.org",
+            "commitment": "6b0fa336150e82c6c21fb34e600d4d2ff11ca33d8a8c459541dc75ce21d4f94d98d04fd0e2951b5e3ba90ba1"
+          }
+        ],
+        "submitted_at": "2026-12-02T13:48:57+09:00"
       }
     ],
-    "snapshot_object_hash": "e732d8905be0e68aea46f71bc2cdf1b79e56eda916afac2a60fdf13f341887dd",
-    "prev_hash": "27ce3332f82a14458498482fa5e2fe518067fe3bb7e4947e0dee3abecb81cb8f",
+    "snapshot_object_hash": "7366aff8470b4ff47f0f74ae1951caaff7909e53e89fcc8ac2c6599db8652206",
+    "prev_hash": "e732d8905be0e68aea46f71bc2cdf1b79e56eda916afac2a60fdf13f341887dd",
     "prev_snapshot": null,
     "ledger_hashes": {
       "ledger/benchmarks/2026-11-29.jsonl": "5ee19b323e8522e2e95d1b9b80f62c371d7c047875175452188b6e4cfb6ebe3d",
-      "ledger/cash_flows.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ledger/benchmarks/2026-11-30.jsonl": "64c9f92f8b46413d3a9da36b4b1492eb654995108f3955f53a21797850304c45",
+      "ledger/benchmarks/2026-12-01.jsonl": "1b933906d5d7ca7664724f59a023e538eb9e35618371374ff93e123a3ebff018",
+      "ledger/cash_flows.jsonl": "4caf6382be844635f94b74ab2995884143534aba98282c9942511827e5bfa002",
       "ledger/holdings_inception.jsonl": "42d4754e2460ee4630b49ca9fb6bb19c61dbc0c886f3c9bca8fd9eea4a135d5b",
       "ledger/prices/2026-11-29.jsonl": "e4ae4d3e0020ad8587d183f7a3d719d37d4df9d614889d698c84368e2364e174",
-      "ledger/transactions.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "ledger/prices/2026-11-30.jsonl": "c743f158f652b358c4d89c4d144993616fb6838491a6cc0d8e42e21302f422c2",
+      "ledger/prices/2026-12-01.jsonl": "8c3932e08393a290405c5ec9b1cecc6c74a087f9046dd8224322f87a9d03436b",
+      "ledger/transactions.jsonl": "673d70d3f53b853ca1c135603f082705b8ebc7cc3c6674dad02480db913fcd61"
     },
-    "snapshot_version": "v2",
+    "snapshot_version": "v3",
     "valuation_captured_at": "2026-11-29T18:29:00+09:00",
-    "seal_lag_minutes": 1196
+    "seal_lag_minutes": 4040
   },
   "valuation_captured_at": "2026-11-29T18:29:00+09:00"
 }

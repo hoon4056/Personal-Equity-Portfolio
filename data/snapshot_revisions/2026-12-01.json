@@ -1,0 +1,79 @@
+{
+  "as_of": "2026-12-01",
+  "title": "2026-12-01 스냅샷 재봉인",
+  "recorded_at": "2026-12-02T13:49:52+09:00",
+  "reason": "11-30 체결·내부 이체를 반영한 새 11-30 스냅샷으로 해시 체인을 다시 잇기 위해 재계산·재봉인했다. 알파벳 A 8주 평가와 일별 TWR이 바뀌며, 이전 v1 봉인과 증명은 superseded 에 보존한다.",
+  "versions": [
+    {
+      "version": "v1",
+      "snapshot_file": "snapshots/superseded/2026-12-01-v1.json",
+      "snapshot_object_hash": "c9266e12cf0627e780103bee7a7f0be54430b6b4fa0b21089b18301b0985d73a",
+      "snapshot_file_sha256": "a6eb050bd5578a46482a984682a113c59c616bde54f221a3a91d42362417b973",
+      "ots": "audit/ots/superseded/2026-12-01-v1.ots",
+      "bitcoin_block": 978298,
+      "submitted_at": "2026-12-01T15:41:26+09:00",
+      "nav_krw": 21649279.0,
+      "equity_krw": 20310280.0,
+      "cash_krw": 1338999,
+      "numbers_changed": true,
+      "change": {
+        "nav_krw": 50375.0,
+        "nav_pct": 0.23268673289304462,
+        "equity_krw": 1173438.0,
+        "cash_krw": -1123063
+      },
+      "reason": "새 11-30 스냅샷으로 해시 체인을 다시 잇고, 알파벳 A 8주 평가·일별 TWR을 반영해 재봉인."
+    },
+    {
+      "version": "v2",
+      "snapshot_file": "snapshots/2026-12-01.json",
+      "snapshot_object_hash": "3360e7fe94e8b2499afecbf6bd29596c6993ca9b820e5c361609dd4200bb7336",
+      "snapshot_file_sha256": "c5eb57ada2a8734c9a3afb672c14ae4451bb1dcffb27dd6cbdc2a6d066449919",
+      "ots": "audit/ots/2026-12-01.json.ots",
+      "bitcoin_block": null,
+      "submitted_at": null,
+      "nav_krw": 21699654.0,
+      "equity_krw": 21483718.0,
+      "cash_krw": 215936,
+      "numbers_changed": true,
+      "change": {
+        "nav_krw": 50375.0,
+        "nav_pct": 0.23268673289304462,
+        "equity_krw": 1173438.0,
+        "cash_krw": -1123063
+      },
+      "reason": "새 11-30 스냅샷으로 해시 체인을 다시 잇고, 알파벳 A 8주 평가·일별 TWR을 반영해 재봉인."
+    }
+  ],
+  "current": {
+    "version": "v2",
+    "snapshot_file": "snapshots/2026-12-01.json",
+    "supersedes": "snapshots/superseded/2026-12-01-v1.json",
+    "supersedes_hash": "c9266e12cf0627e780103bee7a7f0be54430b6b4fa0b21089b18301b0985d73a",
+    "prev_hash": "3360e7fe94e8b2499afecbf6bd29596c6993ca9b820e5c361609dd4200bb7336",
+    "snapshot_object_hash": "3360e7fe94e8b2499afecbf6bd29596c6993ca9b820e5c361609dd4200bb7336",
+    "snapshot_file_sha256": "c5eb57ada2a8734c9a3afb672c14ae4451bb1dcffb27dd6cbdc2a6d066449919",
+    "nav_krw": 21699654.0,
+    "equity_krw": 21483718.0,
+    "cash_krw": 215936,
+    "numbers_changed": true,
+    "change": {
+      "nav_krw": 50375.0,
+      "nav_pct": 0.23268673289304462,
+      "equity_krw": 1173438.0,
+      "cash_krw": -1123063
+    },
+    "ots": "audit/ots/2026-12-01.json.ots",
+    "digest": "c5eb57ada2a8734c9a3afb672c14ae4451bb1dcffb27dd6cbdc2a6d066449919",
+    "bitcoin_block": null,
+    "submitted_at": null,
+    "reason": "11-30 체결·내부 이체를 반영한 새 11-30 스냅샷으로 해시 체인을 다시 잇기 위해 재계산·재봉인했다. 알파벳 A 8주 평가와 일별 TWR이 바뀌며, 이전 v1 봉인과 증명은 superseded 에 보존한다.",
+    "snapshot_fields": {
+      "version": "v2",
+      "resupersede": true,
+      "supersedes": "snapshots/superseded/2026-12-01-v1.json",
+      "supersedes_hash": "c9266e12cf0627e780103bee7a7f0be54430b6b4fa0b21089b18301b0985d73a",
+      "reason": "11-30 체결·내부 이체를 반영한 새 11-30 스냅샷으로 해시 체인을 다시 잇기 위해 재계산·재봉인했다. 알파벳 A 8주 평가와 일별 TWR이 바뀌며, 이전 v1 봉인과 증명은 superseded 에 보존한다."
+    }
+  }
+}

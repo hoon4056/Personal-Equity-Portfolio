@@ -1,11 +1,11 @@
 {
   "snapshot_id": "snap_2026-11-29",
   "as_of": "2026-11-29",
-  "version": "v2",
+  "version": "v3",
   "valuation": {
     "price_date": "2026-11-27",
     "basis": "KRX 정규장 확정 종가 (국내 4종목) · 정규장 종가 (해외) · 브로커 기준환율 (환율)",
-    "market_note": "2026-11-29은 일요일 휴장 — 직전 거래일(11-27) KRX 정규장 확정 종가로 평가.",
+    "market_note": "2026-11-29 휴장 — 직전 거래일(11-27) KRX 정규장 확정 종가로 평가. 원장 확장 — 11-30 알파벳 A 3주 매수와 CMA→종합 계좌 내부 이체 행이 transactions.jsonl·cash_flows.jsonl 에 추가되어, 기산 스냅샷이 봉인한 원장 파일 해시가 더 이상 현재 파일과 같지 않다. 평가 숫자는 그대로이고 원장 파일만 확장됐으므로 새 원장 해시로 다시 봉인했다. 이전 v2 봉인과 비트코인 블록은 보존한다.",
     "fx": {
       "pair": "USDKRW",
       "rate": 1342.7,
@@ -159,20 +159,24 @@
   ],
   "ledger_hashes": {
     "ledger/benchmarks/2026-11-29.jsonl": "5ee19b323e8522e2e95d1b9b80f62c371d7c047875175452188b6e4cfb6ebe3d",
-    "ledger/cash_flows.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ledger/benchmarks/2026-11-30.jsonl": "64c9f92f8b46413d3a9da36b4b1492eb654995108f3955f53a21797850304c45",
+    "ledger/benchmarks/2026-12-01.jsonl": "1b933906d5d7ca7664724f59a023e538eb9e35618371374ff93e123a3ebff018",
+    "ledger/cash_flows.jsonl": "4caf6382be844635f94b74ab2995884143534aba98282c9942511827e5bfa002",
     "ledger/holdings_inception.jsonl": "42d4754e2460ee4630b49ca9fb6bb19c61dbc0c886f3c9bca8fd9eea4a135d5b",
     "ledger/prices/2026-11-29.jsonl": "e4ae4d3e0020ad8587d183f7a3d719d37d4df9d614889d698c84368e2364e174",
-    "ledger/transactions.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    "ledger/prices/2026-11-30.jsonl": "c743f158f652b358c4d89c4d144993616fb6838491a6cc0d8e42e21302f422c2",
+    "ledger/prices/2026-12-01.jsonl": "8c3932e08393a290405c5ec9b1cecc6c74a087f9046dd8224322f87a9d03436b",
+    "ledger/transactions.jsonl": "673d70d3f53b853ca1c135603f082705b8ebc7cc3c6674dad02480db913fcd61"
   },
   "prev_snapshot": null,
-  "prev_hash": "27ce3332f82a14458498482fa5e2fe518067fe3bb7e4947e0dee3abecb81cb8f",
+  "prev_hash": "e732d8905be0e68aea46f71bc2cdf1b79e56eda916afac2a60fdf13f341887dd",
   "revision": {
-    "version": "v2",
-    "basis": "KRX 정규장 확정 종가 (국내 4종목) · 정규장 종가 (해외) · 브로커 기준환율 (환율)",
-    "market_note": "2026-11-29은 일요일 휴장 — 직전 거래일(11-27) KRX 정규장 확정 종가로 평가.",
-    "supersedes": "snapshots/superseded/2026-11-29-v1.json",
-    "supersedes_hash": "27ce3332f82a14458498482fa5e2fe518067fe3bb7e4947e0dee3abecb81cb8f",
-    "reason": "KRX 정규장 확정 종가로 평가 기준을 통일 (NXT 시간외 혼입 해소). 자세한 항목별 차이는 data/snapshot_revisions/2026-11-29.json."
+    "version": "v3",
+    "supersedes": "snapshots/superseded/2026-11-29-v2.json",
+    "supersedes_hash": "e732d8905be0e68aea46f71bc2cdf1b79e56eda916afac2a60fdf13f341887dd",
+    "reason": "원장 확장 — 11-30 알파벳 A 3주 매수와 CMA→종합 계좌 내부 이체 행이 transactions.jsonl·cash_flows.jsonl 에 추가되어, 기산 스냅샷이 봉인한 원장 파일 해시가 더 이상 현재 파일과 같지 않다. 평가 숫자는 그대로이고 원장 파일만 확장됐으므로 새 원장 해시로 다시 봉인했다. 이전 v2 봉인과 비트코인 블록은 보존한다.",
+    "market_note": "2026-11-29 휴장 — 직전 거래일(11-27) KRX 정규장 확정 종가로 평가. 원장 확장 — 11-30 알파벳 A 3주 매수와 CMA→종합 계좌 내부 이체 행이 transactions.jsonl·cash_flows.jsonl 에 추가되어, 기산 스냅샷이 봉인한 원장 파일 해시가 더 이상 현재 파일과 같지 않다. 평가 숫자는 그대로이고 원장 파일만 확장됐으므로 새 원장 해시로 다시 봉인했다. 이전 v2 봉인과 비트코인 블록은 보존한다.",
+    "basis": "KRX 정규장 확정 종가 (국내 4종목) · 정규장 종가 (해외) · 브로커 기준환율 (환율)"
   },
-  "hash": "e732d8905be0e68aea46f71bc2cdf1b79e56eda916afac2a60fdf13f341887dd"
+  "hash": "7366aff8470b4ff47f0f74ae1951caaff7909e53e89fcc8ac2c6599db8652206"
 }

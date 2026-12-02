@@ -38,8 +38,12 @@ def render(d: dict, base: str = "") -> str:
 
     tx = d.get("transactions", [])
     n_tx = len(tx)
-    n_cf = len(d.get("cash_flows", []))
+    flows = d.get("cash_flows", [])
+    n_cf = len([f for f in flows if f.get("kind") in ("deposit", "withdraw", "dividend", "interest")])
+    n_tr = len([f for f in flows if f.get("kind") == "transfer"]) // 2
     fees = sum((x.get("fee_krw") or 0) + (x.get("tax_krw") or 0) for x in tx)
+    traded = sum(abs(float(x.get("net_krw", 0))) for x in tx)
+    turnover = traded / t["nav_krw"] * 100 if t["nav_krw"] else 0.0
     twr = next((x["port_pct"] for x in perf["periods"] if x["label"] == "개시 이후"), None)
     latest_row = perf["series"][-1]
     bench_cum = latest_row.get("bench_cum_pct")
@@ -57,14 +61,14 @@ def render(d: dict, base: str = "") -> str:
 
     # ── 핵심 지표 ──────────────────────────────────────────────────────────
     nav_rows = [
-        ("주식 / 현금·CMA", f"{C.num(t['equity_krw'])} / {C.num(t['cash_krw'])}"),
+        ("주식 / 현금성 자산", f"{C.num(t['equity_krw'])} / {C.num(t['cash_krw'])}"),
         ("주식 매입원가 / 평가손익", f"{C.num(t['cost_krw'])} / {C.signed(t['pnl_krw'])}"),
         ("보유분 수익률 (평단)", f"{C.pct(t['return_pct'])}%"),
         ("누적 TWR (개시 이후)", f"{C.pct(twr)}%" if twr is not None else "—"),
         ("벤치마크 대비", (f"{C.pct(bench_diff)}%p" if bench_diff is not None else "—")),
         ("Top1 / Top3", f"{C.pct(con['top1_nav_pct'], 2, False)}% / {C.pct(con['top3_nav_pct'], 2, False)}%"),
         ("반도체·AI 하드웨어", f"{C.pct(con['semis_chain_nav_pct'], 2, False)}%"),
-        ("회전율 (개시 이후)", "0.0% · 체결 0건" if n_tx == 0 else f"체결 {n_tx}건"),
+        ("회전율 (개시 이후)", f"{C.pct(turnover, 2, False)}% · 체결 {n_tx}건"),
     ]
     nav_kv = "".join(
         f'<tr><td class="k">{esc(k)}</td><td class="n">{v}</td></tr>' for k, v in nav_rows)
@@ -99,12 +103,14 @@ def render(d: dict, base: str = "") -> str:
     hold_rows = "".join(
         f'<tr><td>{esc(s["name"])}<span class="tk">{esc(s["ticker"])}</span></td>'
         f'<td class="n">{C.pct(s["weight_nav_pct"], 2, False)}%</td>'
-        f'<td class="n {cls_of(s["return_pct"])}">{C.pct(s["return_pct"], 2)}%'
-        + ('<span class="cur">USD</span>' if s["currency"] == "USD" else '') + '</td>'
-        f'<td class="n {cls_of(s["contribution_pct"])}">{C.pct(s["contribution_pct"], 2)}%p</td>'
+        + ((f'<td class="n {cls_of(s["return_pct"])}">'
+            f'{C.pct((s["price_local"] / s["avg_price_local"] - 1) * 100, 2)}%<span class="cur">USD</span>'
+            f' · {C.pct(s["return_pct"], 2)}%<span class="cur">KRW</span></td>') if s["currency"] == "USD" else
+           (f'<td class="n {cls_of(s["return_pct"])}">{C.pct(s["return_pct"], 2)}%<span class="cur">KRW</span></td>'))
+        + f'<td class="n {cls_of(s["contribution_pct"])}">{C.pct(s["contribution_pct"], 2)}%p</td>'
         f'</tr>' for s in d["securities"])
     hold_rows += (
-        f'<tr><td>현금·CMA<span class="tk">예수금</span></td>'
+        f'<tr><td>현금성 자산<span class="tk">종합·ISA 예수금</span></td>'
         f'<td class="n">{C.pct(con["cash_weight_pct"], 2, False)}%</td>'
         f'<td class="n muted">—</td><td class="n">0.00%p</td></tr>')
     hold_rows += (
@@ -134,6 +140,20 @@ def render(d: dict, base: str = "") -> str:
     # ── 원칙·검증 ───────────────────────────────────────────────────────────
     ips_version = esc(d["ips"]["version"])
     cur = d["currency_decomposition"][0]
+    # 알파벳 A lot 별 주가·원화 수익률(기산 전 5주 · 11-30 매수 3주)
+    googl_sec = next((x for x in d["securities"] if x["ticker"] == "GOOGL"), {"cost_krw": 0, "pnl_krw": 0})
+    sec_cost = googl_sec["cost_krw"]
+    sec_pnl = googl_sec["pnl_krw"]
+    act_total = sum(x["total_effect_krw"] for x in d["currency_decomposition"])
+    cur_split = " · ".join(
+        f"{x['qty']}주({'11-30' if x.get('trade_date') else '기산 전'}): 주가 {C.signed(x['price_effect_krw'])}"
+        f" · 환율 {C.signed(x['fx_effect_krw'])} = {C.signed(x['total_effect_krw'])}원(원화 {C.pct(x['return_krw_pct'], 2)}%)"
+        for x in d["currency_decomposition"]) or "—"
+    cur_mix = "알파벳 A " + " · ".join(
+        f"{x['qty']}주({'11-30 매수' if x.get('trade_date') else '기산 전'}): USD {C.pct(x['return_local_pct'], 2)}%, 원화 {C.pct(x['return_krw_pct'], 2)}%"
+        for x in d["currency_decomposition"]) + "."
+    cur_fx_txt = " · ".join(
+        f"{x['qty']}주 {C.num(x['fx_buy'], 2)}원" for x in d["currency_decomposition"]) or "—"
     best = max(d["securities"], key=lambda x: x["contribution_pct"])
     worst = min(d["securities"], key=lambda x: x["contribution_pct"])
     isa_lot = next(p for p in d["positions"] if p["account"] == "ACCT_ISA" and p["ticker"] == "000660")
@@ -166,7 +186,7 @@ def render(d: dict, base: str = "") -> str:
       <div class="en">Donghoon Lee — Personal Equity Record · 개인 계좌 · 투자 권유 아님</div>
     </div>
     <div class="fs-date">
-      <span class="tag">2026년 11월</span>
+      <span class="tag">{d['as_of'][:4]}년 {int(d['as_of'][5:7])}월</span>
       <div class="asof">As of {d['as_of']} (KST)</div>
     </div>
   </header>
@@ -221,7 +241,7 @@ def render(d: dict, base: str = "") -> str:
       <section class="fs-sec">
         <h2>보유 종목 <span class="as">Holdings · 비중 = NAV 대비</span></h2>
         <table class="fs-tbl compact">
-          <thead><tr><th>종목</th><th class="n">비중</th><th class="n">수익률 (현지통화)</th><th class="n">기여도</th></tr></thead>
+          <thead><tr><th>종목</th><th class="n">비중</th><th class="n">수익률</th><th class="n">기여도</th></tr></thead>
           <tbody>{hold_rows}</tbody>
         </table>
       </section>
@@ -229,7 +249,7 @@ def render(d: dict, base: str = "") -> str:
       <section class="fs-sec">
         <h2>운용 기록 <span class="as">Commentary · {d['as_of']}</span></h2>
         <table class="fs-policy">
-          <tr><td class="k">기산</td><td class="v">기산 전 보유 {con['positions']}포지션·{con['securities']}종목 · 이후 체결 {n_tx}건 · 현금흐름 {n_cf}건</td></tr>
+          <tr><td class="k">기산</td><td class="v">기산 전 보유 {con['positions']}포지션·{con['securities']}종목 · 이후 체결 {n_tx}건 · 외부 현금흐름 {n_cf}건{(' · 계좌 간 내부 이체 ' + str(n_tr) + '건(CF 제외)') if n_tr else ''}</td></tr>
           <tr><td class="k">기여</td><td class="v">최대 기여 {esc(best["name"])} {C.pct(best["contribution_pct"], 2)}%p, 최대 차감 {esc(worst["name"])} {C.pct(worst["contribution_pct"], 2)}%p (총 {C.pct(t["return_pct"], 2)}%p)</td></tr>
           <tr><td class="k">회고</td><td class="v">ISA SK하이닉스 {isa_lot["qty"]}주 {C.pct(isa_lot["return_pct"], 2)}% — 계좌 분산 보유로 통합 노출 {C.pct(isa_sec["weight_nav_pct"], 2, False)}% 확대(IPS-3)</td></tr>
         </table>
@@ -239,7 +259,7 @@ def render(d: dict, base: str = "") -> str:
         <h2>비용·세제 <span class="as">Fees · Tax</span></h2>
         <table class="fs-policy">
           <tr><td class="k">수익률 기준</td><td class="v">순보수(Net of Fees)·세전. 기산 체결 수수료 미기록. ISA 중개형 — 세후 관점은 실현 시점 과세</td></tr>
-          <tr><td class="k">거래·환율</td><td class="v">기산 이후 체결 {n_tx}건, 수수료·세금 {C.num(fees)}원 · 매매기준율 {d['fx']['rate']:,.2f}원 · 알파벳 A 매입 {cur['fx_buy']:,.2f}원. 해외 양도세는 확정 전 추정하지 않음</td></tr>
+          <tr><td class="k">거래·환율</td><td class="v">기산 이후 체결 {n_tx}건, 수수료·세금 {C.num(fees)}원 · 매매기준율 {d['fx']['rate']:,.2f}원 · 알파벳 A 매입환율 {esc(cur_fx_txt)}. 해외 양도세는 확정 전 추정하지 않음</td></tr>
         </table>
       </section>
 
@@ -256,7 +276,7 @@ def render(d: dict, base: str = "") -> str:
             <i style="width:{t['equity_weight_pct']:.2f}%;background:#2f5d7c"></i>
             <i style="width:{t['cash_weight_pct']:.2f}%;background:#b9b6ab"></i>
           </div>
-          <div class="sub">주식 {C.num(t['equity_krw'])} ({C.pct(t['equity_weight_pct'], 2, False)}%) · 현금·CMA {C.num(t['cash_krw'])} ({C.pct(t['cash_weight_pct'], 2, False)}%)</div>
+          <div class="sub">주식 {C.num(t['equity_krw'])} ({C.pct(t['equity_weight_pct'], 2, False)}%) · 현금성 자산 {C.num(t['cash_krw'])} ({C.pct(t['cash_weight_pct'], 2, False)}%)</div>
         </div>
         <table class="fs-kv">{nav_kv}</table>
       </section>
@@ -284,7 +304,7 @@ def render(d: dict, base: str = "") -> str:
       <section class="fs-sec">
         <h2>통화 노출 <span class="as">Currency · 환헤지 미실시</span></h2>
         <table class="fs-alloc">
-          <tr><td class="lab">KRW (국내 4종목 + CMA)</td>
+          <tr><td class="lab">KRW (국내 4종목 + 예수금)</td>
             <td class="bar"><span class="fs-bar"><i style="width:{krw_w:.2f}%;background:#2f5d7c"></i></span></td>
             <td class="val">{C.pct(krw_w, 2, False)}</td></tr>
           <tr><td class="lab">USD (알파벳 A)</td>
@@ -311,10 +331,10 @@ def render(d: dict, base: str = "") -> str:
     <div class="fs-notes">
       <p><span class="h">산출 기준</span>
       <b>1)</b> 수익률: 일별 연결 TWR(r = (NAV − CF) ÷ 전일NAV − 1). 12개월 미만 연율화 없음.
-      <b>2)</b> 비중: 총 운용자산(현금 포함) 대비. 기여도: 보유주식 매입원가 대비. 분모 상이.
-      <b>3)</b> 가격: KRX·미국 정규장 종가 {d['price_date']}. 환율: 브로커 매매기준율 {d['fx']['rate']:,.2f}원. 소스 불일치 시 '교차검증 대기'.
-      <b>4)</b> 통화: (1+r_KRW) = (1+r_local) × (1+r_fx). 알파벳 A는 표에 USD 수익률({C.pct(cur['return_local_pct'], 2)}%), 원화 환산 {C.pct(cur['return_krw_pct'], 2)}%. 주가효과 = (현재가−평단)×수량×기준환율, 환율효과 = 평단×수량×(기준환율−매입환율). 기여도는 원장의 원화 평가손익 기준(합계 = 보유분 수익률) — 주가 {C.signed(cur['price_effect_krw'])}원(기여 {C.pct(cur['price_effect_krw']/t['cost_krw']*100, 2)}%p) · 환율 {C.signed(cur['fx_effect_krw'])}원 · 실제 원화손익 {C.signed(cur['total_effect_krw'])}원.
-      <b>5)</b> 한계: 기산일부터 1일 기록, 기산 전 체결일 미기록, 해외 매입금액의 기준환율 재환산.
+      <b>2)</b> 비중: 총 운용자산(현금 포함) 대비. 기여도·평가손익: 보유주식 매입원가 대비. 분모 상이. 수익률 열은 국내 KRW, 해외는 현지통화(USD)·원화 병기.
+      <b>3)</b> 가격: KRX·미국 정규장 종가 {d['price_date']}. 환율: {esc(d['fx'].get('source') or '기준환율')} {d['fx']['rate']:,.2f}원. 소스 불일치 시 '교차검증 대기'. 미국 정규장이 아직 마감 전인 날의 해외 보유분은 직전 정규장 종가로, 같은 날 체결분은 체결가로 평가한다(11-30 알파벳 5주·3주).
+      <b>4)</b> 통화: (1+r_KRW) = (1+r_local) × (1+r_fx). {esc(cur_mix)} 주가효과 = (현재가−평단)×수량×기준환율, 환율효과 = 평단×수량×(기준환율−매입환율). 분해 — {esc(cur_split)}. 계좌 간 내부 이체는 외부 현금흐름(CF)에서 제외. 기여도·평가손익은 통합 종목 매입원가 {C.num(sec_cost)}원(5주 브로커 재환산 1,928,762 + 3주 실제 1,123,063) 기준이라 알파벳 평가손익 {C.signed(sec_pnl)}원(기여 {C.pct(sec_pnl / t['cost_krw'] * 100, 2)}%p)이고, 실제 매입환율 기준 {C.signed(act_total)}원과의 차이 {C.signed(sec_pnl - act_total)}원은 5주 매입환율(1,338.62원)과 기산 기준환율 차이다. 수익률 열: 국내 KRW, 해외 현지통화·원화 병기.
+      <b>5)</b> 한계: 기록 {perf['sample']['days']}일(기산일 이후), 기산 전 체결일 미기록, 해외 매입금액의 기준환율 재환산.
       <b>6)</b> 봉인: 원장·스냅샷 sha256을 OpenTimestamps {len(seal.get('attestations', []))}개 캘린더에 제출(HTML 제외). 계좌번호 끝자리만 표기, 명세서 원본 비공개(sha256).
       <b>7)</b> 배당은 수령일 현금흐름으로 TWR 반영(재투자 가정 없음, 기산 이후 0건). 환헤지 미실시(환노출 100%). 11월은 부분 월(1일).
       </p>

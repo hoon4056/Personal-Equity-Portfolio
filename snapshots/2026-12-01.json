@@ -1,7 +1,7 @@
 {
   "snapshot_id": "snap_2026-12-01",
   "as_of": "2026-12-01",
-  "version": "v1",
+  "version": "v2",
   "valuation": {
     "price_date": "2026-12-01",
     "basis": "KRX 정규장 확정 종가 · 정규장 종가(해외) · 매매기준율(환율)",
@@ -17,17 +17,17 @@
     "nav_index_base": 1000.0
   },
   "nav": {
-    "equity_krw": 20310280.0,
-    "cash_krw": 1338999,
-    "nav_krw": 21649279.0,
-    "nav_index": 1059.3545023062647,
-    "cost_krw": 18465412,
-    "pnl_krw": 1844868.0,
-    "return_pct_preinception": 9.990938734537847
+    "equity_krw": 21483718.0,
+    "cash_krw": 215936,
+    "nav_krw": 21699654.0,
+    "nav_index": 1061.8194796874366,
+    "cost_krw": 19588475,
+    "pnl_krw": 1895243.0,
+    "return_pct_preinception": 9.675296315818358
   },
   "settlement": {
     "cash_flow_krw": 0,
-    "daily_return_pct": 0.6623852032803912,
+    "daily_return_pct": 0.8966132186621234,
     "prev_nav_krw": 21506821.0,
     "trade_count": 0
   },
@@ -36,20 +36,20 @@
       "id": "ACCT_MAIN",
       "label": "종합",
       "display_no": "종합 *-0",
-      "equity_krw": 17790280.0,
-      "cash_krw": 241631,
-      "total_krw": 18031911.0,
-      "cost_krw": 15465412,
-      "pnl_krw": 2324868.0,
-      "return_pct": 15.032693600403274
+      "equity_krw": 18963718.0,
+      "cash_krw": 119523,
+      "total_krw": 19083241.0,
+      "cost_krw": 16588475,
+      "pnl_krw": 2375243.0,
+      "return_pct": 14.31863387080488
     },
     {
       "id": "ACCT_CMA",
       "label": "CMA",
       "display_no": "CMA *-1",
       "equity_krw": 0,
-      "cash_krw": 1000955,
-      "total_krw": 1000955,
+      "cash_krw": 0,
+      "total_krw": 0,
       "cost_krw": 0,
       "pnl_krw": 0,
       "return_pct": null
@@ -155,20 +155,40 @@
       "value_krw": 2520000.0,
       "pnl_krw": -480000.0,
       "return_pct": -16.0
+    },
+    {
+      "lot_id": "T1",
+      "account": "ACCT_MAIN",
+      "ticker": "GOOGL",
+      "qty": 3,
+      "avg_price_local": 279.14,
+      "currency": "USD",
+      "cost_krw": 1123063,
+      "price_local": 295.16,
+      "value_krw": 1173438,
+      "pnl_krw": 50375,
+      "return_pct": 4.485500813400495
     }
   ],
   "ledger_hashes": {
     "ledger/benchmarks/2026-11-29.jsonl": "5ee19b323e8522e2e95d1b9b80f62c371d7c047875175452188b6e4cfb6ebe3d",
     "ledger/benchmarks/2026-11-30.jsonl": "64c9f92f8b46413d3a9da36b4b1492eb654995108f3955f53a21797850304c45",
     "ledger/benchmarks/2026-12-01.jsonl": "1b933906d5d7ca7664724f59a023e538eb9e35618371374ff93e123a3ebff018",
-    "ledger/cash_flows.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ledger/cash_flows.jsonl": "4caf6382be844635f94b74ab2995884143534aba98282c9942511827e5bfa002",
     "ledger/holdings_inception.jsonl": "42d4754e2460ee4630b49ca9fb6bb19c61dbc0c886f3c9bca8fd9eea4a135d5b",
     "ledger/prices/2026-11-29.jsonl": "e4ae4d3e0020ad8587d183f7a3d719d37d4df9d614889d698c84368e2364e174",
     "ledger/prices/2026-11-30.jsonl": "c743f158f652b358c4d89c4d144993616fb6838491a6cc0d8e42e21302f422c2",
     "ledger/prices/2026-12-01.jsonl": "8c3932e08393a290405c5ec9b1cecc6c74a087f9046dd8224322f87a9d03436b",
-    "ledger/transactions.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    "ledger/transactions.jsonl": "673d70d3f53b853ca1c135603f082705b8ebc7cc3c6674dad02480db913fcd61"
   },
   "prev_snapshot": "2026-11-30",
-  "prev_hash": "b8fd59153037211d8d37286d9d1748e0a11a1755ca0bcb164eff281fc6af77b9",
-  "hash": "c9266e12cf0627e780103bee7a7f0be54430b6b4fa0b21089b18301b0985d73a"
+  "prev_hash": "e1a5d61e26a9e7bc7530f904cf8e6f084f3b3b1c4b2de971748f72c3b8032e35",
+  "revision": {
+    "version": "v2",
+    "resupersede": true,
+    "supersedes": "snapshots/superseded/2026-12-01-v1.json",
+    "supersedes_hash": "c9266e12cf0627e780103bee7a7f0be54430b6b4fa0b21089b18301b0985d73a",
+    "reason": "11-30 체결·내부 이체를 반영한 새 11-30 스냅샷으로 해시 체인을 다시 잇기 위해 재계산·재봉인했다. 알파벳 A 8주 평가와 일별 TWR이 바뀌며, 이전 v1 봉인과 증명은 superseded 에 보존한다."
+  },
+  "hash": "3360e7fe94e8b2499afecbf6bd29596c6993ca9b820e5c361609dd4200bb7336"
 }

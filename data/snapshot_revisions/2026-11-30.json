@@ -1,0 +1,79 @@
+{
+  "as_of": "2026-11-30",
+  "title": "2026-11-30 스냅샷 재봉인",
+  "recorded_at": "2026-12-02T13:49:52+09:00",
+  "reason": "11-30 프리마켓 알파벳 A 3주 매수(tx_20261130_001)와 CMA→종합 계좌 내부 이체(cf_20261130_001·002)를 원장에 반영해 NAV·현금·포지션이 바뀌었다. 그 원장으로 다시 계산해 재봉인하며, 이전 v1 봉인과 증명은 superseded 에 보존한다.",
+  "versions": [
+    {
+      "version": "v1",
+      "snapshot_file": "snapshots/superseded/2026-11-30-v1.json",
+      "snapshot_object_hash": "b8fd59153037211d8d37286d9d1748e0a11a1755ca0bcb164eff281fc6af77b9",
+      "snapshot_file_sha256": "54bbdba883df21258559e8779e9c92fee0892f8d3bd84295c3b42d7709bc34ea",
+      "ots": "audit/ots/superseded/2026-11-30-v1.ots",
+      "bitcoin_block": 978172,
+      "submitted_at": "2026-11-30T15:55:07+09:00",
+      "nav_krw": 21506821.0,
+      "equity_krw": 20167822.0,
+      "cash_krw": 1338999,
+      "numbers_changed": true,
+      "change": {
+        "nav_krw": 0.0,
+        "nav_pct": 0.0,
+        "equity_krw": 1123063.0,
+        "cash_krw": -1123063
+      },
+      "reason": "11-30 프리마켓 알파벳 A 3주 매수와 CMA→종합 계좌 내부 이체를 원장에 반영해 구성이 바뀌었다. 그 원장으로 다시 계산해 재봉인."
+    },
+    {
+      "version": "v2",
+      "snapshot_file": "snapshots/2026-11-30.json",
+      "snapshot_object_hash": "e1a5d61e26a9e7bc7530f904cf8e6f084f3b3b1c4b2de971748f72c3b8032e35",
+      "snapshot_file_sha256": "f090797ceffebac60abf47fe1245c7bf49fcca3724561f51dd53f6b589733831",
+      "ots": "audit/ots/2026-11-30.json.ots",
+      "bitcoin_block": null,
+      "submitted_at": null,
+      "nav_krw": 21506821.0,
+      "equity_krw": 21290885.0,
+      "cash_krw": 215936,
+      "numbers_changed": true,
+      "change": {
+        "nav_krw": 0.0,
+        "nav_pct": 0.0,
+        "equity_krw": 1123063.0,
+        "cash_krw": -1123063
+      },
+      "reason": "11-30 프리마켓 알파벳 A 3주 매수와 CMA→종합 계좌 내부 이체를 원장에 반영해 구성이 바뀌었다. 그 원장으로 다시 계산해 재봉인."
+    }
+  ],
+  "current": {
+    "version": "v2",
+    "snapshot_file": "snapshots/2026-11-30.json",
+    "supersedes": "snapshots/superseded/2026-11-30-v1.json",
+    "supersedes_hash": "b8fd59153037211d8d37286d9d1748e0a11a1755ca0bcb164eff281fc6af77b9",
+    "prev_hash": "e1a5d61e26a9e7bc7530f904cf8e6f084f3b3b1c4b2de971748f72c3b8032e35",
+    "snapshot_object_hash": "e1a5d61e26a9e7bc7530f904cf8e6f084f3b3b1c4b2de971748f72c3b8032e35",
+    "snapshot_file_sha256": "f090797ceffebac60abf47fe1245c7bf49fcca3724561f51dd53f6b589733831",
+    "nav_krw": 21506821.0,
+    "equity_krw": 21290885.0,
+    "cash_krw": 215936,
+    "numbers_changed": true,
+    "change": {
+      "nav_krw": 0.0,
+      "nav_pct": 0.0,
+      "equity_krw": 1123063.0,
+      "cash_krw": -1123063
+    },
+    "ots": "audit/ots/2026-11-30.json.ots",
+    "digest": "f090797ceffebac60abf47fe1245c7bf49fcca3724561f51dd53f6b589733831",
+    "bitcoin_block": null,
+    "submitted_at": null,
+    "reason": "11-30 프리마켓 알파벳 A 3주 매수(tx_20261130_001)와 CMA→종합 계좌 내부 이체(cf_20261130_001·002)를 원장에 반영해 NAV·현금·포지션이 바뀌었다. 그 원장으로 다시 계산해 재봉인하며, 이전 v1 봉인과 증명은 superseded 에 보존한다.",
+    "snapshot_fields": {
+      "version": "v2",
+      "resupersede": true,
+      "supersedes": "snapshots/superseded/2026-11-30-v1.json",
+      "supersedes_hash": "b8fd59153037211d8d37286d9d1748e0a11a1755ca0bcb164eff281fc6af77b9",
+      "reason": "11-30 프리마켓 알파벳 A 3주 매수(tx_20261130_001)와 CMA→종합 계좌 내부 이체(cf_20261130_001·002)를 원장에 반영해 NAV·현금·포지션이 바뀌었다. 그 원장으로 다시 계산해 재봉인하며, 이전 v1 봉인과 증명은 superseded 에 보존한다."
+    }
+  }
+}
