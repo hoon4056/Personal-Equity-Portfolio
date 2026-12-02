@@ -15,7 +15,7 @@
 <header class="topbar">
   <div class="utilbar">
     <div class="utilbar-in">
-      <span class="seal-state">Independent Audit<i class="dot"></i><b>비트코인 봉인</b></span>
+      <span class="seal-state">Independent Audit<i class="dot"></i><b>OTS 접수</b></span>
       <div class="utilbar-right">
         <span><span class="k">기준일</span><span class="v">2026-12-01</span></span>
         <span><span class="k">통화</span><span class="v">KRW</span></span>
@@ -49,7 +49,7 @@
     <p class="eyebrow">Journal · 결정과 결과</p>
     <h1>매매일지 · 회고</h1>
     <div class="sub">결정과 결과를 같은 자리에. 회고는 규칙 개정으로 이어질 때만 기록.</div>
-    <div class="doc-meta"><span>기록 <b>0건</b></span><span>회고 <b>1편</b></span>
+    <div class="doc-meta"><span>기록 <b>1건</b></span><span>회고 <b>1편</b></span>
     <span>기산 <b>2026-11-29</b></span></div>
   </div>
 </div>
@@ -87,11 +87,13 @@
   <caption>원장(ledger/transactions.jsonl)에서 그대로 읽은 행입니다. append-only이며 수정은 정정 행 추가로만 합니다.</caption>
   <thead><tr><th>날짜</th><th>계좌</th><th>종목</th><th>구분</th><th class="num">수량</th>
   <th class="num">단가</th><th class="num">금액</th><th>근거</th></tr></thead>
-  <tbody><tr><td colspan="8" class="muted">체결 기록 없음 — 기산일 이후 매매 0건. 표가 빈 것은 기록이 없기 때문이며, 채우지 않습니다.</td></tr></tbody>
+  <tbody><tr><td>2026-11-30</td><td>ACCT_MAIN</td><td>GOOGL</td>
+        <td>buy</td><td class="num">3</td><td class="num">279.14</td>
+        <td class="num">1,123,063</td><td>2026-11-30 프리마켓 체결. 평균단가 279.1400달러·매수금액</td></tr></tbody>
 </table>
 </div>
 <div class="callout" id="filter-empty" hidden style="margin-top:10px">
-  <b>개시 이후 체결 0건.</b> 2026-11-29 기산 이후 매매가 없는 상태입니다. 표가 비어 있는 것은 기록이 없기 때문이며, 채우지 않습니다.
+  <b>개시 이후 체결 1건.</b> 원장(ledger/transactions.jsonl)에 기록된 그대로입니다. 체결일과 원장 기록일이 다르면 아래 ‘봉인 지연’ 표에 그대로 적습니다.
 </div>
 
 <section class="section" id="timeline">
@@ -121,6 +123,14 @@
   <div class="when">2026-11-30</div>
   <h3>일별 정산 엔진 · settle.py</h3>
   <p>compute·verify·render·seal 이 기준일을 인자로 받도록 개조했다. tools/prices.py 로 그날 종가·환율·벤치마크를 수집·교차검증하고, build/settle.py 한 번으로 원장 갱신 → TWR·NAV 산출 → verify → 스냅샷 해시 체인 → OTS 제출까지 돈다. 휴장일은 직전 영업일 종가로 넘기거나 skip 한다.</p>
+</li><li class="" data-kind="체결">
+  <div class="when">2026-11-30</div>
+  <h3>알파벳 A 3주 매수 (프리마켓)</h3>
+  <p>프리마켓에서 알파벳 A 3주를 평단 279.14달러(매매비용 포함, 총 837.42달러 · 원화 1,123,063원)에 샀다. 대금은 CMA 예수금 전액 1,000,955원을 종합 계좌로 옮기고, 종합 계좌 예수금에서 나머지를 채웠다. 체결 후 알파벳 A 보유는 8주(기산 전 5주 + 3주). 이 체결은 2026-12-02 운용자 신고로 원장에 반영했으며, 매수 전 thesis 기록은 남아 있지 않다.</p>
+</li><li class="" data-kind="기타">
+  <div class="when">2026-12-02</div>
+  <h3>11-30 체결 소급 반영 · 11-29·11-30·12-01 스냅샷 재봉인</h3>
+  <p>11-30 프리마켓 매수와 CMA→종합 계좌 내부 이체를 원장에 추가하고, 그 원장을 쓰지 않았던 11-29·11-30·12-01 스냅샷을 순서대로 다시 계산해 재봉인했다. 이전 스냅샷과 .ots 증명은 지우지 않고 superseded/에 보존했으며, 새 스냅샷의 prev_hash가 이전 버전 해시를 잇는다. 11-30·12-01의 NAV·TWR은 이 체결을 반영해 바뀌었고, 같은 날짜의 이전 봉인(11-30 v1·12-01 v1)은 사유와 함께 교체 기록에 남겼다.</p>
 </li></ol>
   </div>
 </section>
