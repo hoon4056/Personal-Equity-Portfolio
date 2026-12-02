@@ -99,6 +99,21 @@
       "contains": "phone_number_in_account_header",
       "public": false,
       "registered_at": "2026-12-02"
+    },
+    {
+      "ref": "B-2",
+      "desc": "종합 계좌 평가 금액 상세 (KRX 시세) — 2026-12-02 14:34 화면",
+      "file_name": "1000022127-9818a635e3064a7bb577dcbd92cab8d0.jpg",
+      "sha256": "71d3476b09eb2667451556b650007c7a2b2af0f60743c5bbcc43e5f36100f9ef",
+      "bytes": 111088,
+      "content": "출금가능금액·주문가능금액 124,370 / 순자산총액 19,347,785 / 총매입금액 16,548,885 / 총평가금액 19,223,415 / 총평가손익 2,674,530 / 총평가수익률 16.16%",
+      "notes": [
+        "원장 현금 계산 119,523원(241,631 + 1,000,955 − 1,123,063)과 +4,847원 차이 → cf_20261202_001(adjustment)로 기록",
+        "화면 시각 14:34 KST — 장중 평가액이라 종가 기준 검증 대상이 아니다(현금 항목만 대조)"
+      ],
+      "contains": "phone_number_in_account_header",
+      "public": false,
+      "registered_at": "2026-12-02"
     }
   ]
 }

@@ -103,8 +103,12 @@ def load_ledger(v: V, as_of: str) -> dict:
             v.ok(bool(t.get("thesis_ref")) or t.get("thesis_ref") is None,
                  f"{t.get('trade_id')} thesis 참조 형식")
     for f in flows:
-        v.ok(f.get("kind") in ("deposit", "withdraw", "dividend", "interest", "fee", "tax", "transfer"),
+        v.ok(f.get("kind") in ("deposit", "withdraw", "dividend", "interest", "fee", "tax",
+                                "transfer", "adjustment"),
              f"현금흐름 kind 값 이상 {f.get('kind')}")
+        if f.get("evidence_ref"):
+            ref = str(f["evidence_ref"]).replace("증빙", "").strip()
+            v.ok(ref in evidence, f"현금흐름 {f.get('id')} 증빙 참조 {ref} 가 evidence.json 에 없음")
         v.ok(f.get("account") in acct_ids, f"현금흐름 계좌 미정의 {f.get('account')}")
         # 내부 이체는 반대편 계좌가 함께 적혀야 한다(외부 입출금 아님).
         if f.get("kind") == "transfer":

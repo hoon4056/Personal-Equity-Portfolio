@@ -41,6 +41,10 @@ def render(d: dict, base: str = "") -> str:
     flows = d.get("cash_flows", [])
     n_cf = len([f for f in flows if f.get("kind") in ("deposit", "withdraw", "dividend", "interest")])
     n_tr = len([f for f in flows if f.get("kind") == "transfer"]) // 2
+    adjs = [f for f in flows if f.get("kind") == "adjustment" and (f.get("date") or "") <= d["as_of"]]
+    adj_txt = (" 원인 미확정 정산 차액 "
+               + ", ".join(f"{a['date'][5:]} {C.signed(float(a['amount_krw']))}원" for a in adjs)
+               + "은 수익으로 반영.") if adjs else ""
     fees = sum((x.get("fee_krw") or 0) + (x.get("tax_krw") or 0) for x in tx)
     traded = sum(abs(float(x.get("net_krw", 0))) for x in tx)
     turnover = traded / t["nav_krw"] * 100 if t["nav_krw"] else 0.0
@@ -336,7 +340,7 @@ def render(d: dict, base: str = "") -> str:
       <b>4)</b> 통화: (1+r_KRW) = (1+r_local) × (1+r_fx). {esc(cur_mix)} 주가효과 = (현재가−평단)×수량×기준환율, 환율효과 = 평단×수량×(기준환율−매입환율). 분해 — {esc(cur_split)}. 계좌 간 내부 이체는 외부 현금흐름(CF)에서 제외. 기여도·평가손익은 통합 종목 매입원가 {C.num(sec_cost)}원(5주 브로커 재환산 1,928,762 + 3주 실제 1,123,063) 기준이라 알파벳 평가손익 {C.signed(sec_pnl)}원(기여 {C.pct(sec_pnl / t['cost_krw'] * 100, 2)}%p)이고, 실제 매입환율 기준 {C.signed(act_total)}원과의 차이 {C.signed(sec_pnl - act_total)}원은 5주 매입환율(1,338.62원)과 기산 기준환율 차이다. 수익률 열: 국내 KRW, 해외 현지통화·원화 병기.
       <b>5)</b> 한계: 기록 {perf['sample']['days']}일(기산일 이후), 기산 전 체결일 미기록, 해외 매입금액의 기준환율 재환산.
       <b>6)</b> 봉인: 원장·스냅샷 sha256을 OpenTimestamps {len(seal.get('attestations', []))}개 캘린더에 제출(HTML 제외). 계좌번호 끝자리만 표기, 명세서 원본 비공개(sha256).
-      <b>7)</b> 배당은 수령일 현금흐름으로 TWR 반영(재투자 가정 없음, 기산 이후 0건). 환헤지 미실시(환노출 100%). 11월은 부분 월(1일).
+      <b>7)</b> 배당은 수령일 현금흐름으로 TWR 반영(재투자 가정 없음, 기산 이후 0건).{esc(adj_txt)} 환헤지 미실시(환노출 100%). 11월은 부분 월(1일).
       </p>
       <p><span class="h">유의사항</span>
       본 자료는 개인 계좌의 운용 기록. 투자 권유 아님. 수익률은 일별 종가 기준 시간가중수익률(TWR), 순보수·세전.

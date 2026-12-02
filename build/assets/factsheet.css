@@ -60,8 +60,8 @@ body.fs {
 .fs-col + .fs-col { border-left: 0.5pt solid #e2e0d8; padding-left: 6mm; }
 .fs-col { min-width: 0; }
 
-.fs-sec { margin-top: 2.0mm; }
-.fs-sec:first-child { margin-top: 2.6mm; }
+.fs-sec { margin-top: 1.8mm; }
+.fs-sec:first-child { margin-top: 2.4mm; }
 .fs-sec > h2 {
   display: flex; justify-content: space-between; align-items: baseline;
   font-size: 7pt; font-weight: 700; letter-spacing: 0.04em; color: #16181b;
@@ -86,7 +86,7 @@ body.fs {
   font-size: 6.1pt; font-weight: 600; color: #5c6169; letter-spacing: 0;
   text-align: left; padding: 0 0.8mm 0.9mm; border-bottom: 0.5pt solid #9a978d; white-space: nowrap;
 }
-.fs-tbl td { padding: 0.74mm 0.8mm; font-variant-numeric: tabular-nums; border-bottom: 0.4pt solid #e2e0d8; vertical-align: baseline; }
+.fs-tbl td { padding: 0.72mm 0.8mm; font-variant-numeric: tabular-nums; border-bottom: 0.4pt solid #e2e0d8; vertical-align: baseline; }
 .fs-tbl th:first-child, .fs-tbl td:first-child { padding-left: 0; }
 .fs-tbl .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .fs-tbl tr.sum td { border-top: 0.8pt solid #16181b; border-bottom: none; font-weight: 600; }
@@ -94,7 +94,7 @@ body.fs {
 .fs-tbl .muted { color: #8b8f97; }
 .fs-tbl .cur { font-size: 5.4pt; color: #7a7f87; margin-left: 0.7mm; letter-spacing: 0; }
 .fs-tbl.dense td { padding: 0.7mm 0.7mm; }
-.fs-tbl.compact td { padding: 0.55mm 0.8mm; }
+.fs-tbl.compact td { padding: 0.52mm 0.8mm; }
 .fs-tbl.acct { font-size: 7pt; }
 .fs-tbl.acct .tk { display: block; margin-left: 0; font-size: 5.8pt; color: #7a7f87; }
 .fs-tbl.acct th { font-size: 5.9pt; }
@@ -103,7 +103,7 @@ body.fs {
 
 /* 운용 방침 — 라벨/값 2열 */
 .fs-policy { width: 100%; border-collapse: collapse; font-size: 7.2pt; }
-.fs-policy td { padding: 0.58mm 0; border-bottom: 0.4pt solid #e2e0d8; vertical-align: top; }
+.fs-policy td { padding: 0.56mm 0; border-bottom: 0.4pt solid #e2e0d8; vertical-align: top; }
 .fs-policy tr:last-child td { border-bottom: none; }
 .fs-policy td.k { width: 21mm; color: #5c6169; font-size: 6.6pt; padding-right: 2mm; }
 .fs-policy td.v { color: #26292d; }
@@ -111,13 +111,13 @@ body.fs {
 /* 핵심 지표 */
 .fs-nav { padding-bottom: 1.6mm; border-bottom: 0.4pt solid #e2e0d8; }
 .fs-nav .lab { font-size: 6.4pt; color: #5c6169; letter-spacing: 0.02em; }
-.fs-nav .val { font-size: 15pt; font-weight: 700; letter-spacing: -0.035em; line-height: 1.16; }
+.fs-nav .val { font-size: 14.8pt; font-weight: 700; letter-spacing: -0.035em; line-height: 1.16; }
 .fs-nav .val .u { font-size: 9pt; font-weight: 500; letter-spacing: 0; margin-left: 0.8mm; color: #4a4f57; }
 .fs-nav .sub { font-size: 6.5pt; color: #4a4f57; }
 .fs-split { display: flex; height: 1.7mm; margin: 1.5mm 0 1mm; }
 .fs-split i { display: block; height: 100%; }
 .fs-kv { width: 100%; border-collapse: collapse; font-size: 7.4pt; }
-.fs-kv td { padding: 0.58mm 0; border-bottom: 0.4pt solid #e2e0d8; }
+.fs-kv td { padding: 0.55mm 0; border-bottom: 0.4pt solid #e2e0d8; }
 .fs-kv tr:last-child td { border-bottom: none; }
 .fs-kv td.k { color: #4a4f57; font-size: 6.9pt; }
 .fs-kv td.n { text-align: right; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -125,7 +125,7 @@ body.fs {
 
 /* 섹터 배분 — 라벨 · 막대 · % */
 .fs-alloc { width: 100%; border-collapse: collapse; font-size: 7.3pt; }
-.fs-alloc td { padding: 0.62mm 0; vertical-align: middle; }
+.fs-alloc td { padding: 0.6mm 0; vertical-align: middle; }
 .fs-alloc td.lab { width: 31mm; color: #26292d; }
 .fs-alloc td.bar { padding: 0 1.6mm; }
 .fs-alloc td.val { width: 13mm; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -138,23 +138,25 @@ body.fs {
 .fs-heat th { font-size: 5.8pt; font-weight: 500; color: #7a7f87; letter-spacing: 0; padding-bottom: 0.4mm; text-align: center; }
 .fs-heat th.y { text-align: left; width: 9mm; }
 .fs-heat td {
-  text-align: center; font-size: 6.3pt; padding: 1.1mm 0; background: #f4f2ec; color: #9a9ea6;
+  text-align: center; font-size: 6.3pt; padding: 1.05mm 0; background: #f4f2ec; color: #9a9ea6;
 }
 .fs-heat td.y { background: transparent; color: #4a4f57; text-align: left; font-size: 6.4pt; }
 .fs-heat td.on { background: #e6eae4; color: #16181b; font-weight: 600; }
 
 /* 각주·유의사항 */
-.fs-foot { flex: 0 0 auto; margin-top: 2.6mm; border-top: 1pt solid #16181b; padding-top: 1.8mm; }
+.fs-foot { flex: 0 0 auto; margin-top: 2.2mm; border-top: 1pt solid #16181b; padding-top: 1.5mm; }
 .fs-notes {
-  column-count: 2; column-gap: 7mm; font-size: 6.15pt; line-height: 1.45; color: #4a4f57;
+  display: grid; grid-template-columns: 1.62fr 1fr; gap: 0 7mm;
+  font-size: 5.9pt; line-height: 1.38; color: #4a4f57;
 }
-.fs-notes p { margin: 0 0 0.9mm; break-inside: avoid; }
+.fs-notes p { margin: 0; }
+.fs-notes p + p { border-left: 0.4pt solid #d8d5cc; padding-left: 5mm; }
 .fs-notes b { color: #16181b; font-weight: 600; }
 .fs-notes .h { display: block; font-weight: 700; color: #16181b; letter-spacing: 0.03em; margin-bottom: 0.5mm; }
 .fs-footrow {
   display: flex; justify-content: space-between; gap: 5mm;
-  margin-top: 1.6mm; padding-top: 1.3mm; border-top: 0.5pt solid #cfccc2;
-  font-size: 5.9pt; color: #6b7078; letter-spacing: 0;
+  margin-top: 1.3mm; padding-top: 1.1mm; border-top: 0.5pt solid #cfccc2;
+  font-size: 5.8pt; color: #6b7078; letter-spacing: 0;
 }
 .fs-footrow .mono { font-family: var(--mono); letter-spacing: 0; }
 
@@ -204,6 +206,7 @@ body.fs {
   .fs-heat td { font-size: 10px; padding: 6px 0; }
   .fs-quiet { font-size: 11.5px; }
   .fs-note-ref { font-size: 10px; }
-  .fs-notes { column-count: 1; font-size: 10.5px; line-height: 1.55; }
+  .fs-notes { display: block; font-size: 10.5px; line-height: 1.55; }
+  .fs-notes p + p { border-left: none; padding-left: 0; margin-top: 10px; }
   .fs-footrow { flex-direction: column; gap: 5px; font-size: 10px; }
 }

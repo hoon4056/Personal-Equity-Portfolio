@@ -52,12 +52,16 @@
  "amount_krw":500000,"note":"…","evidence_ref":"B-2"}
 ```
 
-`kind`: `deposit` · `withdraw` · `dividend` · `interest` · `fee` · `tax` · `transfer`
+`kind`: `deposit` · `withdraw` · `dividend` · `interest` · `fee` · `tax` · `transfer` · `adjustment`
 
 - `deposit`·`withdraw`만 **외부 현금흐름(CF)** 이며 TWR에서 뺀다. 배당·이자는 수익으로 본다.
 - **계좌 간 내부 이체**는 `transfer` 두 줄로 적는다. 한 줄은 보내는 계좌에 음수, 다른 한 줄은 받는 계좌에 양수이고,
   두 줄을 `transfer_id`·`counter_account`로 짝짓는다. 외부 입출금이 아니므로 TWR에서 빠지며(CF 0),
   11-30 CMA→종합 이체가 그 예다(1,000,955원 두 줄).
+- `adjustment`는 **원인을 특정하지 못한 계좌 내 증감**(정산 차액·미분류 조정)이다. 외부 입출금이 아니므로
+  CF에서 빼지 않고 수익(또는 비용)으로 NAV에 남긴다. 원인을 확인하면 `correction_of` 필드를 가진 행으로
+  재분류한다. 첫 사례: 2026-12-02 종합 계좌 +4,847원(`cf_20261202_001`) — 브로커 화면 출금가능금액
+  124,370원과 원장 계산 119,523원의 차이, 증빙 B-2.
 
 ### `prices/YYYY-MM-DD.jsonl` — 종가·환율
 
