@@ -807,14 +807,22 @@ def check_html(v: V, R: dict, d: dict) -> None:
         for html_text, name in ((idx, "요약"), (pre_html, "출범 전 페이지"), (fs, "팩트시트")):
             has(html_text, C.signed(life["amount_krw"]), f"{name} 계좌 통산 금액")
             has(html_text, C.pct(life["return_pct"]), f"{name} 계좌 통산 수익률")
-        has(pre_html, C.signed(pre["totals"]["sum_krw"]), "출범 전 페이지 내역 합계")
-        has(pre_html, C.num(pre["totals"]["rows"]), "출범 전 페이지 행 수")
-        has(pre_html, C.signed(pre["reconciliation"]["difference_krw"]), "출범 전 페이지 차이 설명")
+        im = pre.get("items_meta") or {}
+        has(pre_html, C.num(im.get("rows")), "출범 전 페이지 행 수")
         has(pre_html, C.short_hash(pre["source"]["sha256"], 12), "출범 전 페이지 원문 해시")
-        # 내역 행 수·합계가 원문에서 다시 계산한 값과 같아야 한다
-        msum = sum(i["amount_krw"] for i in pre["items"])
-        v.eq(msum, pre["totals"]["sum_krw"], "출범 전 내역 합계 = 행의 합")
-        v.eq(len(pre["items"]), pre["totals"]["rows"], "출범 전 행 수")
+        v.eq(len(pre["items"]), im.get("rows"), "출범 전 행 수")
+        # 내역은 원문 '3. 투자수익 내역' 줄과 1:1이어야 한다(합계를 만들지 않으므로 행 대조로 검증한다)
+        src_rows = [m.groups() for m in re.finditer(r"^- (.+) / (.+) / ([+-][\d,]+)원$",
+                   (C.ROOT / pre["source"]["file"]).read_text(encoding="utf-8"), re.M)]
+        v.eq(len(src_rows), len(pre["items"]), "출범 전 내역 행 수 = 원문 줄 수")
+        v.ok(all(i["name"] == r[1].strip() and i["category"] == r[0].strip()
+                 and i["amount_krw"] == int(r[2].replace(",", ""))
+                 for i, r in zip(pre["items"], src_rows)), "출범 전 내역 = 원문 줄 그대로")
+        # 단순 합계는 계좌 손익이 아니므로 화면 어디에도 남기지 않는다(회귀 방지)
+        v.ok(im.get("total_disclosed") is False, "출범 전 내역 합계 미공시")
+        msum = C.signed(sum(i["amount_krw"] for i in pre["items"]))
+        for html_text, name in ((idx, "요약"), (pre_html, "출범 전 페이지"), (fs, "팩트시트")):
+            v.ok(msum not in html_text, f"{name}에 출범 전 내역 단순 합계({msum})가 없음")
         v.ok(pre["disclosure"]["included_in_nav"] is False, "출범 전 손익은 NAV 미반영")
     for s in d["securities"]:
         has(holdings, s["name"], f"종목 표 이름 {s['ticker']}")

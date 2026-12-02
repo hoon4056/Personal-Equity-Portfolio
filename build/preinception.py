@@ -11,7 +11,9 @@
 
 원칙
   * 원문 줄은 지우거나 합치지 않는다. 같은 종목이 두 번 나와도 그대로 둔다(원문에 구간 표기가 없다).
-  * 합계는 단순 합이다. 증권사 화면의 통산 손익(-509,993원)과는 산식이 달라 **맞추지 않고 병기**한다.
+  * 합계를 만들지 않는다. 항목에는 매매 손익 외에 예수금·외화 잔액 증감이 섞여 있어 단순 합이
+    계좌 손익이 아니다. 출범 전 계좌 손익은 증권사 화면값(broker_lifetime, 시간평잔) 하나로 공시한다.
+    (2026-12-02 운용자 지적: 내역을 단순 합산한 숫자가 -500만 원 손실로 오해됨 → 표기 제거)
 
 사용
   python3 build/preinception.py            # meta/preinception.json 갱신 + 요약 출력
@@ -22,7 +24,6 @@ from __future__ import annotations
 import argparse
 import re
 import sys
-from collections import OrderedDict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -93,19 +94,11 @@ def build() -> dict:
     rows = parse_rows(text)
     header = parse_header(text)
 
-    by_cat: "OrderedDict[str, dict]" = OrderedDict()
-    for r in rows:
-        c = by_cat.setdefault(r["category"], {"rows": 0, "sum_krw": 0})
-        c["rows"] += 1
-        c["sum_krw"] += r["amount_krw"]
-
-    total = sum(r["amount_krw"] for r in rows)
-    pos = [r for r in rows if r["amount_krw"] > 0]
-    neg = [r for r in rows if r["amount_krw"] < 0]
     lifetime = BROKER_LIFETIME
     return {
         "_doc": "출범 전(2026-12-02 기산 이전) 계좌의 매매 손익 내역. 원문은 사용자가 2026-12-02 18:51 KST에 "
-                "직접 전달한 M-STOCK 조회 내역이며, 이 파일은 그 항목 줄을 그대로 옮겨 합계만 계산한 사본이다. "
+                "직접 전달한 M-STOCK 조회 내역이며, 이 파일은 그 항목 줄을 그대로 옮긴 사본이다. "
+                "항목 단순 합은 계좌 손익이 아니어서 합계를 계산하지 않는다(items_meta.note). "
                 "사이트·팩트시트의 출범 전 숫자는 이 파일에서만 나온다.",
         "inception_date": C.INCEPTION_DATE,
         "period": {"start": "2025-12-02", "end": "2026-12-01"},
@@ -116,19 +109,12 @@ def build() -> dict:
         "balance_screen": {**header["balance"], "holdings": header["holdings"],
                            "as_of": "2026-12-02 18:51 KST", "evidence_ref": "C-1"},
         "items": rows,
-        "totals": {
-            "rows": len(rows), "sum_krw": total,
-            "positive_rows": len(pos), "positive_krw": sum(r["amount_krw"] for r in pos),
-            "negative_rows": len(neg), "negative_krw": sum(r["amount_krw"] for r in neg),
-            "by_category": by_cat,
-        },
-        "reconciliation": {
-            "broker_lifetime_krw": lifetime["amount_krw"],
-            "itemized_sum_krw": total,
-            "difference_krw": lifetime["amount_krw"] - total,
-            "note": ("두 값은 산식이 다르다. 화면 값(-509,993원)은 증권사가 시간평잔을 기준으로 계산한 "
-                     "계좌 통산 수익률이고, 아래 내역은 2025.12.02~2026.12.01 종목별 표시 손익의 단순 합이다. "
-                     "제공 자료만으로 두 값의 차이를 분해할 수 없어 임의로 맞추지 않고 두 값을 모두 공시한다."),
+        "items_meta": {
+            "rows": len(rows),
+            "total_disclosed": False,
+            "note": ("항목에는 매매 손익 외에 예수금·외화 잔액의 증감이 섞여 있어 단순 합은 계좌 손익이 아니다. "
+                     "그래서 합계를 계산해 공시하지 않는다. 출범 전 계좌 손익은 증권사 '내 투자수익' 화면값"
+                     "(broker_lifetime, 시간평잔) 하나로만 공시한다."),
         },
         "disclosure": {
             "included_in_nav": False,
@@ -150,12 +136,10 @@ def main() -> int:
         print(f"[check] meta/preinception.json {'일치' if same else '불일치'}")
         return 0 if same else 1
     C.write_json(OUT, fresh)
-    t = fresh["totals"]
-    print(f"[write] {OUT.relative_to(C.ROOT)} · 항목 {t['rows']}건 · 합계 {C.signed(t['sum_krw'])}원")
-    print(f"        증권사 통산 {C.signed(fresh['broker_lifetime']['amount_krw'])}원 "
-          f"({C.pct(fresh['broker_lifetime']['return_pct'])}%) · 차이 {C.signed(fresh['reconciliation']['difference_krw'])}원")
-    for k, v in t["by_category"].items():
-        print(f"        {k}: {v['rows']}건 {C.signed(v['sum_krw'])}원")
+    m = fresh["items_meta"]
+    print(f"[write] {OUT.relative_to(C.ROOT)} · 항목 {m['rows']}건 · 합계 미공시")
+    print(f"        출범 전 계좌 손익(단일 값) {C.signed(fresh['broker_lifetime']['amount_krw'])}원 "
+          f"({C.pct(fresh['broker_lifetime']['return_pct'])}%, 시간평잔)")
     return 0
 
 

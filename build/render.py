@@ -673,24 +673,20 @@ def render_index(d: dict, base: str) -> str:
 
     preinc_block = ""
     if pre and life:
-        pt = pre.get("totals") or {}
-        rc = pre.get("reconciliation") or {}
+        pm = pre.get("items_meta") or {}
         preinc_block = section("출범 전 기록", "Pre-Inception · 기산 이전 계좌 통산", f'''
-<div class="stat-grid three">
+<div class="stat-grid two">
   <div class="stat"><div class="k">계좌 통산 손익 (출범 전 포함)</div>
     <div class="v {pct_cls(life["return_pct"])}">{C.signed(life["amount_krw"])}원</div>
     <div class="n">{C.pct(life["return_pct"])}% · 증권사 ‘내 투자수익’ · 시간평잔 기준 · 계좌 전체 이력</div></div>
-  <div class="stat"><div class="k">출범 전 매매 손익 내역</div>
-    <div class="v">{C.signed(pt["sum_krw"])}원</div>
-    <div class="n">{pt["rows"]}행 단순 합 · {esc(pre["period"]["start"][:4])}.{esc(pre["period"]["start"][5:7])}–{esc(pre["period"]["end"][:4])}.{esc(pre["period"]["end"][5:7])}</div></div>
   <div class="stat"><div class="k">기산 이후 성과</div>
     <div class="v">{C.pct(latest_twr)}%</div>
     <div class="n">NAV 지수 {C.num(nav_idx, 2)} · 기산 {d["inception"]["date"]} = 1,000.00 · 표본 {perf["sample"]["days"]}일</div></div>
 </div>
-<div class="callout" style="margin-top:14px"><b>두 숫자는 분모가 다릅니다.</b>
-기산 이후 성과({C.pct(latest_twr)}%)는 {d["inception"]["date"]} 종가를 NAV 지수 1,000.00 으로 놓고 일별 TWR 로 이은 값입니다.
-계좌 통산 손익은 증권사가 계좌 전체 이력을 시간평잔으로 계산한 값이고, 매매 손익 내역은 그 기간 종목별 표시 손익의 단순 합입니다.
-셋을 더하거나 서로 맞추지 않고 <b>각각 그대로 공시</b>하며, 차이는 출범 전 기록 페이지에 적었습니다.
+<div class="callout" style="margin-top:14px"><b>출범 전 손익은 화면 값 하나로 적습니다.</b>
+출범 전 계좌 통산 손익은 증권사 ‘내 투자수익’ 화면이 시간평잔으로 계산한 {C.signed(life["amount_krw"])}원({C.pct(life["return_pct"])}%)입니다.
+{pm.get("rows")}행의 개별 매매 손익 내역에는 예수금·외화 잔액 증감이 섞여 있어 단순 합을 손익으로 쓰지 않으며, 기산 NAV·TWR 에도 반영하지 않습니다.
+기산 이후 성과는 {d["inception"]["date"]} 종가를 NAV 지수 1,000.00 으로 놓고 일별 TWR 로 따로 이어 갑니다.
 <a href="{base}preinception/index.html" style="margin-left:6px">출범 전 기록 전문 →</a></div>
 ''', "preinception")
 
@@ -1710,10 +1706,8 @@ python3 tools/verify_baseline.py   # 브로커 화면 캡처와 1원 대조</pre
 def render_preinception(d: dict, base: str) -> str:
     pre = d.get("preinception") or {}
     life = pre.get("broker_lifetime") or {}
-    tot = pre.get("totals") or {}
-    rc = pre.get("reconciliation") or {}
+    im = pre.get("items_meta") or {}
     items = pre.get("items") or []
-    cats = (tot.get("by_category") or {})
     src = pre.get("source") or {}
     bal = pre.get("balance_screen") or {}
 
@@ -1722,10 +1716,6 @@ def render_preinception(d: dict, base: str) -> str:
         f'<td class="name">{esc(i["name"])}</td>'
         f'<td class="num {pct_cls(i["amount_krw"])}">{C.signed(i["amount_krw"])}</td></tr>'
         for i in items)
-    cat_rows = "".join(
-        f'<tr><td class="name">{esc(k)}</td><td class="num">{v["rows"]}</td>'
-        f'<td class="num {pct_cls(v["sum_krw"])}">{C.signed(v["sum_krw"])}</td></tr>'
-        for k, v in cats.items())
 
     body = f"""
 <div class="doc-head">
@@ -1742,50 +1732,37 @@ def render_preinception(d: dict, base: str) -> str:
   </div>
 </div>
 
-<div class="stat-grid three" style="margin-top:18px">
+<div class="stat-grid two" style="margin-top:18px">
   <div class="stat"><div class="k">계좌 통산 손익 (출범 전 포함)</div>
     <div class="v {pct_cls(life.get('return_pct'))}">{C.signed(life.get('amount_krw'))}원</div>
-    <div class="n">{C.pct(life.get('return_pct'))}% · 증권사 ‘내 투자수익’ · {esc(life.get('basis', ''))}</div></div>
-  <div class="stat"><div class="k">매매 손익 내역 합계</div>
-    <div class="v {pct_cls(tot.get('sum_krw'))}">{C.signed(tot.get('sum_krw'))}원</div>
-    <div class="n">{tot.get('rows')}행 단순 합 · 양수 {tot.get('positive_rows')}행 {C.signed(tot.get('positive_krw'))}원 · 음수 {tot.get('negative_rows')}행 {C.signed(tot.get('negative_krw'))}원</div></div>
+    <div class="n">{C.pct(life.get('return_pct'))}% · 증권사 ‘내 투자수익’ 화면 · {esc(life.get('basis', '').split('—')[0].strip())} · 계좌 전체 이력</div></div>
   <div class="stat"><div class="k">2026-12-02 잔고 (출처 대조)</div>
     <div class="v">{C.num(bal.get('total_net_assets_krw'))}원</div>
     <div class="n">보유 평가 {C.num(bal.get('holdings_value_krw'))} · 예수금 {C.num(bal.get('cash_krw'))} — 사이트는 같은 날 KRX 종가로 다시 평가</div></div>
 </div>
 
-<div class="callout warn" style="margin-top:16px">
-  <b>두 숫자를 합치지 않습니다.</b> 증권사 화면의 통산 손익 {C.signed(life.get('amount_krw'))}원({C.pct(life.get('return_pct'))}%)과
-  아래 내역의 단순 합 {C.signed(tot.get('sum_krw'))}원은 산식이 다릅니다 — 화면은 계좌 전체 이력을 시간평잔으로 계산한 값이고,
-  내역은 {esc(pre.get('period', {}).get('start', ''))}~{esc(pre.get('period', {}).get('end', ''))} 종목별 표시 손익입니다.
-  제공 자료만으로 차이 {C.signed(rc.get('difference_krw'))}원을 분해할 수 없어 <b>어느 쪽도 보정하지 않고 두 값을 모두</b> 적었습니다.
+<div class="callout" style="margin-top:16px">
+  <b>출범 전 계좌 손익은 이 한 값입니다.</b> 증권사 ‘내 투자수익’ 화면이 시간평잔으로 계산한 계좌 통산 손익
+  {C.signed(life.get('amount_krw'))}원({C.pct(life.get('return_pct'))}%)이며, 기산 NAV·TWR 에는 넣지 않습니다.
+  아래 {im.get('rows')}행은 {esc(pre.get('period', {}).get('start', ''))}~{esc(pre.get('period', {}).get('end', ''))} 개별 손익 내역을 원문 그대로 옮긴 참고 기록입니다.
+  항목에 예수금·외화 잔액의 증감이 섞여 있어 단순 합은 계좌 손익이 되지 않으므로 <b>합계를 내지 않습니다.</b>
   공식 수익률 트랙레코드는 {d['inception']['date']} 종가 NAV {C.num(d['totals']['nav_krw'])}원(NAV 지수 1,000.00)을 기산점으로 따로 산출합니다.
 </div>
 
 {section("매매 손익 내역", "원문 기재 순 — 같은 종목이 두 번 나오면 그대로 둔다", f'''
 <div class="tbl-wrap hint">
 <table class="tbl stick">
-  <caption>제공 자료의 항목 줄을 순서·표기 그대로 옮겼습니다. 금액 단위 원. 합계 {C.signed(tot.get('sum_krw'))}원.</caption>
+  <caption>제공 자료의 항목 줄을 순서·표기 그대로 옮겼습니다. 금액 단위 원. 합계는 내지 않습니다.</caption>
   <thead><tr><th class="num">#</th><th>구분</th><th>종목</th><th class="num">손익</th></tr></thead>
   <tbody>{rows}</tbody>
-  <tfoot><tr><td colspan="3">합계</td><td class="num {pct_cls(tot.get('sum_krw'))}">{C.signed(tot.get('sum_krw'))}</td></tr></tfoot>
-</table>
-</div>
-''', "items")}
-
-{section("구분별 합계", "주식 · 해외주식 · 외화 · 예수금 · CMA/RP", f'''
-<div class="tbl-wrap">
-<table class="tbl">
-  <thead><tr><th>구분</th><th class="num">행</th><th class="num">합계 (원)</th></tr></thead>
-  <tbody>{cat_rows}</tbody>
-  <tfoot><tr><td>합계</td><td class="num">{tot.get('rows')}</td><td class="num">{C.signed(tot.get('sum_krw'))}</td></tr></tfoot>
 </table>
 </div>
 <ul class="notes">
   <li><span class="n">1</span><span>예수금·외화 항목은 매매 손익이 아니라 계좌 잔액의 증감으로 표시된 값입니다. 원문 표기를 그대로 두었습니다.</span></li>
   <li><span class="n">2</span><span>같은 종목이 두 번 나오는 것은 원문이 두 구간으로 나누어 적혀 있기 때문이며, 자료에는 구간 표기가 없습니다. 구간을 추정해 합치지 않았습니다.</span></li>
+  <li><span class="n">3</span><span>위 두 이유로 단순 합은 계좌 손익이 아니어서 합계를 적지 않습니다. 출범 전 계좌 손익은 위의 증권사 화면값 하나로 공시합니다.</span></li>
 </ul>
-''', "summary")}
+''', "items")}
 
 {section("공시 기준", "출처·산식·증빙", f'''
 <div class="tbl-wrap"><table class="tbl">
@@ -1800,7 +1777,7 @@ def render_preinception(d: dict, base: str) -> str:
   </tbody>
 </table></div>
 <ul class="notes">
-  <li><span class="n">1</span><span>{esc(rc.get('note') or '')}</span></li>
+  <li><span class="n">1</span><span>{esc(im.get('note') or '')}</span></li>
   <li><span class="n">2</span><span>{esc((pre.get('disclosure') or {}).get('note') or '')}</span></li>
 </ul>
 <p class="small" style="margin-top:14px"><a href="{base}index.html">← 요약으로</a></p>

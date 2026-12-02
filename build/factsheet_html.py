@@ -64,7 +64,7 @@ def render(d: dict, base: str = "") -> str:
     ytd = latest_row["twr_cum_pct"]
     pre = d.get("preinception") or {}
     life = pre.get("broker_lifetime") or {}
-    pre_tot = pre.get("totals") or {}
+    pre_meta = pre.get("items_meta") or {}
 
     # ── 핵심 지표 ──────────────────────────────────────────────────────────
     nav_rows = [
@@ -346,7 +346,7 @@ def render(d: dict, base: str = "") -> str:
       <b>5)</b> 한계: 기록 {perf['sample']['days']}일(기산일 이후), 기산 전 체결일 미기록, 해외 매입금액의 표시 환율 역산.
       <b>6)</b> 봉인: 원장·스냅샷 sha256을 OpenTimestamps {len(seal.get('attestations', []))}개 캘린더에 제출(HTML 제외). 계좌번호 끝자리만 표기, 명세서 원본 비공개(sha256).
       <b>7)</b> 배당은 수령일 현금흐름으로 TWR 반영(재투자 가정 없음, 기산 이후 0건).{esc(adj_txt)} 환헤지 미실시(환노출 100%). {int(d['as_of'][5:7])}월은 부분 월(1일).
-      <b>8)</b> 출범 전 기록: 기산 이전 계좌 통산 손상은 증권사 '내 투자수익' 화면 기준 {C.signed(life['amount_krw']) if life else '—'}원({C.pct(life['return_pct']) if life else '—'}%, 시간평잔)이고, {pre.get('period', {}).get('start', '—')}~{pre.get('period', {}).get('end', '—')} 매매 손익 내역 {pre_tot.get('rows', 0)}행의 단순 합은 {C.signed(pre_tot.get('sum_krw')) if pre_tot else '—'}원이다. 두 값은 산식이 달라 합산하지 않으며, 어느 쪽도 기산 NAV·TWR에 반영하지 않는다(별도 공시).
+      <b>8)</b> 출범 전 기록: 기산 이전 계좌 통산 손익은 증권사 '내 투자수익' 화면값 {C.signed(life['amount_krw']) if life else '—'}원({C.pct(life['return_pct']) if life else '—'}%, 시간평잔)이다. {pre.get('period', {}).get('start', '—')}~{pre.get('period', {}).get('end', '—')} 매매 손익 내역 {pre_meta.get('rows', 0)}행은 원문 그대로 옮긴 참고 기록이며, 예수금·외화 잔액 증감이 섞여 있어 합계를 내지 않는다. 어느 쪽도 기산 NAV·TWR에 반영하지 않는다(별도 공시).
       </p>
       <p><span class="h">유의사항</span>
       본 자료는 개인 계좌의 운용 기록. 투자 권유 아님. 수익률은 일별 종가 기준 시간가중수익률(TWR), 순보수·세전.
