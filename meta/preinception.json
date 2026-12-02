@@ -1,0 +1,472 @@
+{
+  "_doc": "출범 전(2026-12-02 기산 이전) 계좌의 매매 손익 내역. 원문은 사용자가 2026-12-02 18:51 KST에 직접 전달한 M-STOCK 조회 내역이며, 이 파일은 그 항목 줄을 그대로 옮겨 합계만 계산한 사본이다. 사이트·팩트시트의 출범 전 숫자는 이 파일에서만 나온다.",
+  "inception_date": "2026-12-02",
+  "period": {
+    "start": "2025-12-02",
+    "end": "2026-12-01"
+  },
+  "source": {
+    "file": "data/broker_trading_history_20251202_20261201.md",
+    "sha256": "809bf9271f741b845dc5ca39af8e094c148b425782b89faaadc1338656729b2f",
+    "bytes": 3387,
+    "delivered_at": "2026-12-02 18:51 KST",
+    "from": "사용자 직접 전달 (증권사 앱 조회 내역)"
+  },
+  "broker_lifetime": {
+    "amount_krw": -509993,
+    "return_pct": -5.22,
+    "basis": "시간평잔 기준 — 증권사 앱 '내 투자수익' 화면",
+    "as_of": "2026-12-02",
+    "evidence_ref": "C-2",
+    "screen_note": "화면 상단 기간 표기는 상태바에 일부 가려짐 · 수익금액 그래프 축은 2011년부터 시작"
+  },
+  "balance_screen": {
+    "total_net_assets_krw": 21472729,
+    "holdings_value_krw": 21251946,
+    "cash_krw": 220783,
+    "cash_main_krw": 124370,
+    "cash_isa_krw": 96413,
+    "holdings": [
+      {
+        "account": "종합",
+        "kind": "주식",
+        "name": "SK하이닉스",
+        "qty": 3,
+        "cost_krw": 2782000,
+        "value_krw": 3804000
+      },
+      {
+        "account": "종합",
+        "kind": "주식",
+        "name": "삼성전자",
+        "qty": 16,
+        "cost_krw": 2630900,
+        "value_krw": 3083200
+      },
+      {
+        "account": "종합",
+        "kind": "주식",
+        "name": "동운아나텍",
+        "qty": 203,
+        "cost_krw": 4790650,
+        "value_krw": 4029550
+      },
+      {
+        "account": "종합",
+        "kind": "주식",
+        "name": "서진시스템",
+        "qty": 137,
+        "cost_krw": 3333100,
+        "value_krw": 4664850
+      },
+      {
+        "account": "종합",
+        "kind": "해외주식",
+        "name": "알파벳 A",
+        "qty": 8,
+        "cost_krw": 3012235,
+        "value_krw": 3134346
+      },
+      {
+        "account": "ISA",
+        "kind": "주식",
+        "name": "SK하이닉스",
+        "qty": 2,
+        "cost_krw": 3000000,
+        "value_krw": 2536000
+      }
+    ],
+    "as_of": "2026-12-02 18:51 KST",
+    "evidence_ref": "C-1"
+  },
+  "items": [
+    {
+      "i": 1,
+      "category": "주식",
+      "name": "SK하이닉스",
+      "amount_krw": 1683639
+    },
+    {
+      "i": 2,
+      "category": "주식",
+      "name": "현대건설",
+      "amount_krw": 10848
+    },
+    {
+      "i": 3,
+      "category": "주식",
+      "name": "현대차",
+      "amount_krw": -37913
+    },
+    {
+      "i": 4,
+      "category": "주식",
+      "name": "삼성전자",
+      "amount_krw": 534444
+    },
+    {
+      "i": 5,
+      "category": "주식",
+      "name": "이수페타시스",
+      "amount_krw": -181957
+    },
+    {
+      "i": 6,
+      "category": "주식",
+      "name": "LS ELECTRIC",
+      "amount_krw": -31874
+    },
+    {
+      "i": 7,
+      "category": "주식",
+      "name": "두산에너빌리티",
+      "amount_krw": -1432366
+    },
+    {
+      "i": 8,
+      "category": "주식",
+      "name": "리노공업",
+      "amount_krw": -5804
+    },
+    {
+      "i": 9,
+      "category": "주식",
+      "name": "현대글로비스",
+      "amount_krw": -71321
+    },
+    {
+      "i": 10,
+      "category": "주식",
+      "name": "동운아나텍",
+      "amount_krw": -2515916
+    },
+    {
+      "i": 11,
+      "category": "주식",
+      "name": "지씨셀",
+      "amount_krw": -530838
+    },
+    {
+      "i": 12,
+      "category": "주식",
+      "name": "아톤",
+      "amount_krw": -87777
+    },
+    {
+      "i": 13,
+      "category": "주식",
+      "name": "서진시스템",
+      "amount_krw": 1207445
+    },
+    {
+      "i": 14,
+      "category": "주식",
+      "name": "HK이노엔",
+      "amount_krw": -70833
+    },
+    {
+      "i": 15,
+      "category": "주식",
+      "name": "HD현대일렉트릭",
+      "amount_krw": -16804
+    },
+    {
+      "i": 16,
+      "category": "주식",
+      "name": "두산로보틱스",
+      "amount_krw": 381147
+    },
+    {
+      "i": 17,
+      "category": "해외주식",
+      "name": "어버브 푸드 인그리디언츠",
+      "amount_krw": -1343
+    },
+    {
+      "i": 18,
+      "category": "해외주식",
+      "name": "브로드컴",
+      "amount_krw": -124287
+    },
+    {
+      "i": 19,
+      "category": "해외주식",
+      "name": "코인베이스 글로벌",
+      "amount_krw": -1033694
+    },
+    {
+      "i": 20,
+      "category": "해외주식",
+      "name": "그래닛셰어즈 코인베이스(COIN) -2X",
+      "amount_krw": -46708
+    },
+    {
+      "i": 21,
+      "category": "해외주식",
+      "name": "YIELDMAX COIN OPTION INCOME STRATEGY",
+      "amount_krw": -233492
+    },
+    {
+      "i": 22,
+      "category": "해외주식",
+      "name": "서클 인터넷 그룹",
+      "amount_krw": 53922
+    },
+    {
+      "i": 23,
+      "category": "해외주식",
+      "name": "데어 바이오사이언스",
+      "amount_krw": -364
+    },
+    {
+      "i": 24,
+      "category": "해외주식",
+      "name": "알파벳 A",
+      "amount_krw": 97879
+    },
+    {
+      "i": 25,
+      "category": "해외주식",
+      "name": "허싸이 그룹(ADR)",
+      "amount_krw": 171169
+    },
+    {
+      "i": 26,
+      "category": "해외주식",
+      "name": "머크",
+      "amount_krw": -44071
+    },
+    {
+      "i": 27,
+      "category": "해외주식",
+      "name": "엔비디아",
+      "amount_krw": -14777
+    },
+    {
+      "i": 28,
+      "category": "해외주식",
+      "name": "디렉시온 엔비디아(NVDA) -1X",
+      "amount_krw": -1598
+    },
+    {
+      "i": 29,
+      "category": "해외주식",
+      "name": "포니 AI(ADR)",
+      "amount_krw": 8599
+    },
+    {
+      "i": 30,
+      "category": "해외주식",
+      "name": "로빈 에너지",
+      "amount_krw": -3574
+    },
+    {
+      "i": 31,
+      "category": "해외주식",
+      "name": "템퍼스 AI",
+      "amount_krw": -90052
+    },
+    {
+      "i": 32,
+      "category": "해외주식",
+      "name": "테슬라",
+      "amount_krw": -17497
+    },
+    {
+      "i": 33,
+      "category": "해외주식",
+      "name": "USA 레어 어스",
+      "amount_krw": -5868
+    },
+    {
+      "i": 34,
+      "category": "외화",
+      "name": "미국달러",
+      "amount_krw": -71122
+    },
+    {
+      "i": 35,
+      "category": "예수금",
+      "name": "예수금",
+      "amount_krw": 132633
+    },
+    {
+      "i": 36,
+      "category": "주식",
+      "name": "SK하이닉스",
+      "amount_krw": -480108
+    },
+    {
+      "i": 37,
+      "category": "주식",
+      "name": "현대건설",
+      "amount_krw": 74180
+    },
+    {
+      "i": 38,
+      "category": "주식",
+      "name": "현대차",
+      "amount_krw": 28843
+    },
+    {
+      "i": 39,
+      "category": "주식",
+      "name": "삼성전자",
+      "amount_krw": -429633
+    },
+    {
+      "i": 40,
+      "category": "주식",
+      "name": "GS건설",
+      "amount_krw": -9117
+    },
+    {
+      "i": 41,
+      "category": "주식",
+      "name": "현대위아",
+      "amount_krw": -81351
+    },
+    {
+      "i": 42,
+      "category": "주식",
+      "name": "현대모비스",
+      "amount_krw": 99659
+    },
+    {
+      "i": 43,
+      "category": "주식",
+      "name": "두산에너빌리티",
+      "amount_krw": 14623
+    },
+    {
+      "i": 44,
+      "category": "주식",
+      "name": "한화오션",
+      "amount_krw": 127479
+    },
+    {
+      "i": 45,
+      "category": "주식",
+      "name": "산일전기",
+      "amount_krw": -50268
+    },
+    {
+      "i": 46,
+      "category": "주식",
+      "name": "현대글로비스",
+      "amount_krw": -866117
+    },
+    {
+      "i": 47,
+      "category": "주식",
+      "name": "테크윙",
+      "amount_krw": -6396
+    },
+    {
+      "i": 48,
+      "category": "주식",
+      "name": "엑시콘",
+      "amount_krw": 157006
+    },
+    {
+      "i": 49,
+      "category": "주식",
+      "name": "HL만도",
+      "amount_krw": -5119
+    },
+    {
+      "i": 50,
+      "category": "주식",
+      "name": "원익IPS",
+      "amount_krw": -1171213
+    },
+    {
+      "i": 51,
+      "category": "주식",
+      "name": "솔브레인",
+      "amount_krw": -154063
+    },
+    {
+      "i": 52,
+      "category": "주식",
+      "name": "DL이앤씨",
+      "amount_krw": -168890
+    },
+    {
+      "i": 53,
+      "category": "주식",
+      "name": "컨텍",
+      "amount_krw": -44860
+    },
+    {
+      "i": 54,
+      "category": "주식",
+      "name": "두산로보틱스",
+      "amount_krw": 218145
+    },
+    {
+      "i": 55,
+      "category": "주식",
+      "name": "루미르",
+      "amount_krw": 5966
+    },
+    {
+      "i": 56,
+      "category": "예수금",
+      "name": "예수금",
+      "amount_krw": 5237
+    },
+    {
+      "i": 57,
+      "category": "CMA/RP",
+      "name": "CMA RP_개인",
+      "amount_krw": 679
+    },
+    {
+      "i": 58,
+      "category": "예수금",
+      "name": "예수금",
+      "amount_krw": 7
+    }
+  ],
+  "totals": {
+    "rows": 58,
+    "sum_krw": -5125436,
+    "positive_rows": 21,
+    "positive_krw": 5013549,
+    "negative_rows": 37,
+    "negative_krw": -10138985,
+    "by_category": {
+      "주식": {
+        "rows": 36,
+        "sum_krw": -3907114
+      },
+      "해외주식": {
+        "rows": 17,
+        "sum_krw": -1285756
+      },
+      "외화": {
+        "rows": 1,
+        "sum_krw": -71122
+      },
+      "예수금": {
+        "rows": 3,
+        "sum_krw": 137877
+      },
+      "CMA/RP": {
+        "rows": 1,
+        "sum_krw": 679
+      }
+    }
+  },
+  "reconciliation": {
+    "broker_lifetime_krw": -509993,
+    "itemized_sum_krw": -5125436,
+    "difference_krw": 4615443,
+    "note": "두 값은 산식이 다르다. 화면 값(-509,993원)은 증권사가 시간평잔을 기준으로 계산한 계좌 통산 수익률이고, 아래 내역은 2025.12.02~2026.12.01 종목별 표시 손익의 단순 합이다. 제공 자료만으로 두 값의 차이를 분해할 수 없어 임의로 맞추지 않고 두 값을 모두 공시한다."
+  },
+  "disclosure": {
+    "included_in_nav": false,
+    "note": "출범 전 손익은 기산 NAV(2026-12-02, 1,000.00)에 반영하지 않는다. 기산 전에 발생한 손익을 기산 이후 성과(TWR)에 섞으면 펀드 성과의 분모가 달라지기 때문이다. 기산 이후 성과와 출범 전 계좌 통산 기록을 나란히 공시한다."
+  }
+}

@@ -24,6 +24,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from collections import OrderedDict
 from datetime import date, datetime, timedelta
@@ -471,9 +472,10 @@ def twr_series(snaps: list[dict], flows: list[dict]) -> list[dict]:
 def benchmark_series(upto: str | None = None) -> dict:
     """BM_A(KOSPI200 50% + Nasdaq100 원화 50%, 매일 50:50 복원) 지수.
 
-    기준값은 기산 스냅샷의 가격 기준일(첫 벤치마크 행) 종가다.
+    기준값은 기산 스냅샷의 가격 기준일(첫 벤치마크 행) 종가다. 기산 이전 시세는 쓰지 않는다.
     """
     dates = sorted(p.stem for p in (C.LEDGER / "benchmarks").glob("*.jsonl"))
+    dates = [d for d in dates if d >= C.INCEPTION_DATE]
     if upto:
         dates = [d for d in dates if d <= upto]
     rows = []
@@ -528,6 +530,7 @@ def comparison_series(upto: str | None = None) -> dict:
     해외 지수는 그날 기준환율로 원화 환산한다(포트폴리오와 같은 축). 성과 판정에는 쓰지 않는다.
     """
     dates = sorted(p.stem for p in (C.LEDGER / "benchmarks").glob("*.jsonl"))
+    dates = [d for d in dates if d >= C.INCEPTION_DATE]
     if upto:
         dates = [d for d in dates if d <= upto]
     raw: dict[str, list[dict]] = {}
@@ -893,9 +896,34 @@ def monitoring(agg: dict) -> list[dict]:
 # --------------------------------------------------------------------------- #
 # 스냅샷
 # --------------------------------------------------------------------------- #
-def ledger_hashes() -> dict:
-    return {str(p.relative_to(C.ROOT)): C.sha256_file(p)
-            for p in sorted(C.LEDGER.rglob("*.jsonl"))}
+def ledger_hashes(as_of: str) -> dict:
+    """원장 파일별 **기준일 시점 해시** — 그 날짜까지의 행만으로 계산한다.
+
+    파일 전체를 해시하면 원장이 자랄 때마다 과거 스냅샷의 해시가 어긋난다(2026-12-02 발견).
+    그래서 행 단위로 `기준일 이하`만 골라 정규화한 뒤 해시한다. 파일 이름이 기준일인
+    가격·벤치마크 파일은 as_of 이후 파일을 아예 넣지 않는다.
+    """
+    out: dict[str, str] = {}
+    for p in sorted(C.LEDGER.rglob("*.jsonl")):
+        rel = str(p.relative_to(C.ROOT))
+        if p.parent.name in ("prices", "benchmarks") and p.stem > as_of:
+            continue
+        rows = C.read_jsonl(p)
+        kept = []
+        for r in rows:
+            d = r.get("trade_date") or r.get("date")
+            if d is None or d <= as_of:
+                kept.append(r)
+        payload = "\n".join(json.dumps(r, ensure_ascii=False, sort_keys=True,
+                                       separators=(",", ":")) for r in kept)
+        out[rel] = C.sha256_bytes(payload.encode("utf-8"))
+    return out
+
+
+def relaunch_record() -> dict | None:
+    """공식 기산 리셋 기록(data/relaunch_{기산일}.json) — 있으면 새 사슬의 머리가 이전 기산을 잇는다."""
+    path = C.ROOT / "data" / f"relaunch_{C.INCEPTION_DATE}.json"
+    return C.read_json(path) if path.exists() else None
 
 
 def build_snapshot(inp: dict, agg: dict, rev: dict | None = None,
@@ -933,10 +961,24 @@ def build_snapshot(inp: dict, agg: dict, rev: dict | None = None,
                                          "avg_price_local", "currency", "cost_krw",
                                          "price_local", "value_krw", "pnl_krw",
                                          "return_pct")} for p in agg["positions"]],
-        "ledger_hashes": ledger_hashes(),
+        "ledger_hashes": ledger_hashes(as_of),
+        "ledger_hash_method": "rows_at_or_before_date",
         "prev_snapshot": prev["as_of"] if prev else None,
         "prev_hash": prev_hash if prev_hash is not None else (prev["hash"] if prev else None),
     }
+    if prev is None and not rev:
+        rec = relaunch_record()
+        if rec:
+            snap["epoch"] = {
+                "id": f"{as_of}-relaunch",
+                "prior_inception": rec.get("prior_inception"),
+                "prior_snapshot": {"as_of": rec["pilot"]["dates"][-1],
+                                  "object_hash": rec["pilot"]["last_object_hash"],
+                                  "file": rec["pilot"]["archive"] + "snapshots/"
+                                          + rec["pilot"]["dates"][-1] + ".json"},
+                "record": f"data/relaunch_{as_of}.json",
+                "reason": rec.get("reason"),
+            }
     if rev:
         snap["revision"] = rev
     if prev:
@@ -961,6 +1003,10 @@ def write_snapshot(inp: dict, agg: dict, revision: dict | None = None) -> tuple[
         prev = None
     elif prev is None:
         nav_index = C.NAV_INDEX_BASE
+        rec = relaunch_record()
+        if rec:
+            # 기산 리셋: 파일럿의 마지막 스냅샷 해시를 이어 새 사슬의 머리를 만든다(지우지 않고 잇는다).
+            prev_hash = rec["pilot"]["last_object_hash"]
     else:
         cf = external_flow(as_of, inp["cash_flows"])
         r = ((agg["nav_krw"] - cf) / prev["nav"]["nav_krw"] - 1) if prev["nav"]["nav_krw"] else 0.0
@@ -1071,6 +1117,10 @@ def build(as_of: str | None = None, revision: dict | None = None) -> dict:
     # 기산 스냅샷 정정 기록(v1→v2) — 있으면 화면이 사유·종목별 차이를 그대로 보여준다
     rev_path = C.ROOT / "data" / "snapshot_revisions" / f"{C.INCEPTION_DATE}.json"
     derived["revision_record"] = C.read_json(rev_path) if rev_path.exists() else None
+    # 기산 리셋 기록과 출범 전 기록 — 화면은 이 두 파일의 숫자만 옮긴다
+    derived["relaunch"] = relaunch_record()
+    pre_path = C.META / "preinception.json"
+    derived["preinception"] = C.read_json(pre_path) if pre_path.exists() else None
 
     # 전일 대비 변화(있을 때만)
     if len(perf["series"]) >= 2:
@@ -1102,6 +1152,8 @@ def build(as_of: str | None = None, revision: dict | None = None) -> dict:
         "revision": man.get("revision"),
         "ips_items": [i for i in man.get("items", []) if str(i.get("name", "")).startswith("ips")],
         "snapshot_items": [i for i in man.get("items", []) if str(i.get("name", "")).startswith("snapshot")],
+        "archived_items": man.get("archived", []),
+        "manifest_relaunch": man.get("relaunch"),
     }
     if snap_path.exists():
         snap = C.read_json(snap_path)

@@ -182,6 +182,7 @@ def shell(d: dict, base: str, title: str, desc: str, active: str, body: str,
       <a href="{base}factsheet.pdf">PDF</a>
       <a href="{base}ips/index.html#ots">OTS 검증 절차</a>
       <a href="{base}ips/index.html#method">산출 방법론</a>
+      <a href="{base}preinception/index.html">출범 전 기록</a>
       <a href="{base}about/index.html">운용자·제약</a>
     </div>
   </div>
@@ -490,6 +491,18 @@ def render_index(d: dict, base: str) -> str:
     idx_meta = (f"기산 대비 지수 {C.signed(idx_delta, 2)}"
                 + (f" · 전일 지수 {C.signed(nav_idx - prev_idx, 2)}" if prev_idx is not None else ""))
 
+    # 계좌 통산 손익(출범 전 포함) — 펀드 성과와 섞지 않고 배지로만 알린다.
+    pre = d.get("preinception") or {}
+    life = pre.get("broker_lifetime") or {}
+    preinc_badge = ""
+    if life:
+        preinc_badge = (
+            f'<a class="preinc" href="{base}preinception/index.html">'
+            f'<span class="k">계좌 통산 손익 <span>출범 전 포함</span></span>'
+            f'<b class="v">{C.signed(life["amount_krw"])}원</b>'
+            f'<b class="pct {pct_cls(life["return_pct"])}">{C.pct(life["return_pct"])}%</b>'
+            f'<span class="n">증권사 <b>내 투자수익</b> · 시간평잔 기준 · 기산 이후 성과와 별개 →</span></a>')
+
     hero = f"""
 <section class="hero">
   <div class="hero-in">
@@ -506,6 +519,7 @@ def render_index(d: dict, base: str) -> str:
             <span class="hq-m">{esc(idx_meta)}</span>
           </div>
         </div>
+        {preinc_badge}
         <div class="doc-meta">
           <span>기준일 <b>{d['as_of']}</b></span>
           <span>가격 <b>{d['price_date']} 종가</b></span>
@@ -590,7 +604,7 @@ def render_index(d: dict, base: str) -> str:
     stats = f"""
 <div class="stat-grid" style="margin-top:12px">
   <div class="stat"><div class="k">통합 종목</div><div class="v">{con['securities']}</div><div class="n">포지션 {con['positions']}개 · 계좌 3</div></div>
-  <div class="stat"><div class="k">Top3 집중도</div><div class="v">{C.pct(con['top3_nav_pct'], signed=False)}%</div><div class="n">SK하이닉스 · 서진시스템 · 동운아나텍</div></div>
+  <div class="stat"><div class="k">Top3 집중도</div><div class="v">{C.pct(con['top3_nav_pct'], signed=False)}%</div><div class="n">{esc(' · '.join(x['name'] for x in top3))}</div></div>
   <div class="stat"><div class="k">반도체 밸류체인</div><div class="v">{C.pct(con['semis_chain_nav_pct'], signed=False)}%</div><div class="n">메모리 {C.pct(memory['weight_nav_pct'], signed=False)} + 장비·부품 {C.pct(semis['weight_nav_pct'], signed=False)}</div></div>
   <div class="stat"><div class="k">회전율 (개시 이후)</div><div class="v">{C.pct(turnover, 2, signed=False)}%</div><div class="n">체결 {len(d['transactions'])}건 · NAV 대비 누적 체결금액</div></div>
 </div>"""
@@ -657,6 +671,29 @@ def render_index(d: dict, base: str) -> str:
   </div>
 </div>"""
 
+    preinc_block = ""
+    if pre and life:
+        pt = pre.get("totals") or {}
+        rc = pre.get("reconciliation") or {}
+        preinc_block = section("출범 전 기록", "Pre-Inception · 기산 이전 계좌 통산", f'''
+<div class="stat-grid three">
+  <div class="stat"><div class="k">계좌 통산 손익 (출범 전 포함)</div>
+    <div class="v {pct_cls(life["return_pct"])}">{C.signed(life["amount_krw"])}원</div>
+    <div class="n">{C.pct(life["return_pct"])}% · 증권사 ‘내 투자수익’ · 시간평잔 기준 · 계좌 전체 이력</div></div>
+  <div class="stat"><div class="k">출범 전 매매 손익 내역</div>
+    <div class="v">{C.signed(pt["sum_krw"])}원</div>
+    <div class="n">{pt["rows"]}행 단순 합 · {esc(pre["period"]["start"][:4])}.{esc(pre["period"]["start"][5:7])}–{esc(pre["period"]["end"][:4])}.{esc(pre["period"]["end"][5:7])}</div></div>
+  <div class="stat"><div class="k">기산 이후 성과</div>
+    <div class="v">{C.pct(latest_twr)}%</div>
+    <div class="n">NAV 지수 {C.num(nav_idx, 2)} · 기산 {d["inception"]["date"]} = 1,000.00 · 표본 {perf["sample"]["days"]}일</div></div>
+</div>
+<div class="callout" style="margin-top:14px"><b>두 숫자는 분모가 다릅니다.</b>
+기산 이후 성과({C.pct(latest_twr)}%)는 {d["inception"]["date"]} 종가를 NAV 지수 1,000.00 으로 놓고 일별 TWR 로 이은 값입니다.
+계좌 통산 손익은 증권사가 계좌 전체 이력을 시간평잔으로 계산한 값이고, 매매 손익 내역은 그 기간 종목별 표시 손익의 단순 합입니다.
+셋을 더하거나 서로 맞추지 않고 <b>각각 그대로 공시</b>하며, 차이는 출범 전 기록 페이지에 적었습니다.
+<a href="{base}preinception/index.html" style="margin-left:6px">출범 전 기록 전문 →</a></div>
+''', "preinception")
+
     reached = [p["label"] for p in perf["periods"] if p["available"] and p["label"] != "개시 이후"]
     perf_note1 = (f"개시 이후 누적 {C.pct(perf['series'][-1]['twr_cum_pct'])}% "
                   f"(표본 {perf['sample']['days']}일). " +
@@ -688,7 +725,7 @@ def render_index(d: dict, base: str) -> str:
 <ul class="notes">
   <li><span class="n">1</span><span>{esc(perf_note1)}</span></li>
   <li><span class="n">0</span><span>종목의 '당일 변동'은 직전 거래일 종가 대비 <b>가격 변동</b>이며 누적 TWR에 포함되지 않습니다.
-  기산일 화면의 값은 기산 전(11-26 → 11-27) 변동으로, 이 계좌의 성과가 아닙니다.</span></li>
+  기산일 화면의 값은 기산 전({esc(day.get('prev_price_date') or '—')} → {esc(day.get('price_date') or '—')}) 변동으로, 이 계좌의 성과가 아닙니다.</span></li>
   <li><span class="n">2</span><span>{esc(perf_note2)}</span></li>
 </ul>"""
 
@@ -907,6 +944,7 @@ def render_index(d: dict, base: str) -> str:
 {misc}
 <div style="margin-top:30px">{chart}</div>
 {seal_card}
+{preinc_block}
 {section("성과 · 리스크", "일별 TWR · 순보수 · 12개월 미만 연율화 금지", perf_body, "performance")}
 {section("기여도", "종목 → 버킷 → 통화 → 계좌",
   "<div class='subhead'><b>종목별</b><span>합계 = 총수익률</span></div>" + attr_sec +
@@ -1227,7 +1265,7 @@ def render_journal(d: dict, base: str) -> str:
 <article class="pm-card" data-kind="회고" id="{esc(pm['id'])}">
   <div class="pm-head">
     <h3>{esc(pm['title'])}</h3>
-    <div class="pm-meta">{esc(pm['period'])} · {esc(pm['status'])}</div>
+    <div class="pm-meta">{esc(pm['period'])} · {esc(pm['status'])}{(' · 산출 ' + esc(pm['computed_as_of']) + ' 기준') if pm.get('computed_as_of') else ''}</div>
   </div>
   <div class="grid3" style="margin-bottom:14px">
     <div><div class="tiny">수량</div><div><b>{c['qty']}주</b></div></div>
@@ -1245,7 +1283,7 @@ def render_journal(d: dict, base: str) -> str:
     tl = []
     for ev in j["events"]:
         kind = {"seal": "봉인", "inception": "리밸런싱", "ips": "봉인", "trade": "체결",
-                "adjust": "정산"}.get(ev["type"], "기타")
+                "adjust": "정산", "relaunch": "기산", "disclosure": "공시"}.get(ev["type"], "기타")
         sealed = " sealed" if ev["type"] in ("seal", "ips") else ""
         tl.append(f"""<li class="{sealed.strip()}" data-kind="{kind}">
   <div class="when">{esc(ev['date'])}</div>
@@ -1351,8 +1389,12 @@ def render_ips(d: dict, base: str) -> str:
       <td class="muted small h-sm">{esc(r['reason'])}</td>
       <td><span class="badge">폐지</span></td></tr>""" for r in ips.get("retired", []))
 
-    raw_hash = {"0.1": (ips.get("supersedes") or {}).get("sha256"),
-                str(ips["version"]): d.get("ips_hash")}
+    raw_hash = {}
+    for h in ips.get("history", []):
+        raw_hash[h["version"]] = h.get("sha256")
+    if ips.get("supersedes"):
+        raw_hash[ips["supersedes"]["version"]] = ips["supersedes"].get("sha256")
+    raw_hash[str(ips["version"])] = d.get("ips_hash")
     version_hash = {k: (C.short_hash(v, 12) if v else None) for k, v in raw_hash.items()}
 
     ips_rows = []
@@ -1385,14 +1427,48 @@ def render_ips(d: dict, base: str) -> str:
             f'<td class="mono h-sm">{esc(C.short_hash(item.get("digest"), 12))}</td>'
             f'<td class="small nowrap">{esc(kst(item.get("submitted_at")))}</td>'
             f'<td>{badge}</td></tr>')
+    for item in sorted(seal.get("archived_items") or [], key=lambda x: x.get("file") or ""):
+        st = item.get("status")
+        if st == "bitcoin":
+            badge = f'<span class="badge ok">블록 #{item.get("bitcoin_block")}</span>'
+        elif st == "pending":
+            badge = '<span class="badge warn">캘린더 접수</span>'
+        else:
+            badge = '<span class="badge">—</span>'
+        snap_rows.append(
+            f'<tr><td class="mono">{esc(item.get("file"))} <span class="badge">기산 리셋 전</span></td>'
+            f'<td class="mono h-sm">{esc(C.short_hash(item.get("digest"), 12))}</td>'
+            f'<td class="small nowrap">{esc(kst(item.get("submitted_at")))}</td>'
+            f'<td>{badge}</td></tr>')
     daily_seal_block = ""
     if snap_rows:
         daily_seal_block = (
             '<div class="subhead"><b>일별 스냅샷 봉인</b><span>해시 체인 · 날짜마다 한 건</span></div>'
             '<div class="tbl-wrap"><table class="tbl">'
-            '<caption>일별 정산 스냅샷의 봉인 기록입니다. 각 스냅샷의 prev_hash는 직전 스냅샷의 객체 해시입니다.</caption>'
+            '<caption>일별 정산 스냅샷의 봉인 기록입니다. 각 스냅샷의 prev_hash는 직전 스냅샷의 객체 해시이고, '
+            f'기산 리셋 전 기록은 보존 폴더에서 같은 증명으로 검증됩니다.</caption>'
             '<thead><tr><th>대상</th><th class="h-sm">sha256</th><th>제출 (KST)</th><th>상태</th></tr></thead>'
             f'<tbody>{"".join(snap_rows)}</tbody></table></div>')
+
+    relaunch_block = ""
+    rl = d.get("relaunch") or {}
+    if rl:
+        chain_rows = "".join(
+            f'<tr><td class="nowrap">{esc(s["as_of"])}</td><td>{esc(s.get("version", "v1"))}</td>'
+            f'<td class="num">{C.num(s["nav_krw"])}</td><td class="num">{C.num(s["nav_index"], 2)}</td>'
+            f'<td class="mono h-sm">{esc(C.short_hash(s["object_hash"], 12))}</td></tr>'
+            for s in (rl.get("pilot") or {}).get("snapshots", []))
+        relaunch_block = (
+            '<div class="subhead"><b>기산 리셋</b><span>2026-11-29 파일럿 → 2026-12-02 공식 1일</span></div>'
+            '<div class="callout"><b>공식 기산일을 2026-12-02 로 다시 잡았다.</b> '
+            f'{esc(rl.get("reason") or "")}'
+            ' 이전 기록은 지우지 않고 보존 폴더에 두었고, 새 기산 스냅샷의 prev_hash는 파일럿의 마지막 스냅샷 해시를 잇는다.'
+            '</div>'
+            '<div class="tbl-wrap"><table class="tbl">'
+            '<caption>보존된 파일럿 스냅샷 — 해시 체인과 봉인 증명은 그대로 유효하다.</caption>'
+            '<thead><tr><th>기준일</th><th>버전</th><th class="num">NAV (원)</th><th class="num">NAV 지수</th><th>객체 해시</th></tr></thead>'
+            f'<tbody>{chain_rows}</tbody></table></div>'
+            f'<div class="tiny" style="margin-top:8px">보존 경로 <span class="mono">{esc((rl.get("pilot") or {}).get("archive", ""))}</span></div>')
 
     revision_block = ""
     if rev_rec:
@@ -1552,6 +1628,7 @@ def render_ips(d: dict, base: str) -> str:
     블록 높이로 승격되고, 그때부터 사후 수정이 불가능한 시점 증명이 됩니다.</p>
   </div>
 </div>
+{relaunch_block}
 {daily_seal_block}
 <div class="subhead"><b>IPS 봉인</b><span>버전별 해시 · 버전은 지우지 않습니다</span></div>
 <div class="tbl-wrap"><table class="tbl">
@@ -1627,6 +1704,113 @@ python3 tools/verify_baseline.py   # 브로커 화면 캡처와 1원 대조</pre
 
 
 # --------------------------------------------------------------------------- #
+# 출범 전 기록 (/preinception)
+# --------------------------------------------------------------------------- #
+def render_preinception(d: dict, base: str) -> str:
+    pre = d.get("preinception") or {}
+    life = pre.get("broker_lifetime") or {}
+    tot = pre.get("totals") or {}
+    rc = pre.get("reconciliation") or {}
+    items = pre.get("items") or []
+    cats = (tot.get("by_category") or {})
+    src = pre.get("source") or {}
+    bal = pre.get("balance_screen") or {}
+
+    rows = "".join(
+        f'<tr><td class="num muted h-sm">{i["i"]}</td><td class="small">{esc(i["category"])}</td>'
+        f'<td class="name">{esc(i["name"])}</td>'
+        f'<td class="num {pct_cls(i["amount_krw"])}">{C.signed(i["amount_krw"])}</td></tr>'
+        for i in items)
+    cat_rows = "".join(
+        f'<tr><td class="name">{esc(k)}</td><td class="num">{v["rows"]}</td>'
+        f'<td class="num {pct_cls(v["sum_krw"])}">{C.signed(v["sum_krw"])}</td></tr>'
+        for k, v in cats.items())
+
+    body = f"""
+<div class="doc-head">
+  <div>
+    <p class="eyebrow">Pre-Inception · 출범 전 기록</p>
+    <h1>출범 전 계좌 기록</h1>
+    <div class="sub">기산({d['inception']['date']}) 이전에 계좌에서 발생한 손익 — 기산 이후 성과와 섞지 않고 그대로 공시합니다.</div>
+    <div class="doc-meta">
+      <span>내역 기간 <b>{esc(pre.get('period', {}).get('start', '—'))} ~ {esc(pre.get('period', {}).get('end', '—'))}</b></span>
+      <span>기산 <b>{d['inception']['date']}</b></span>
+      <span>원문 <b>사용자 전달 2026-12-02 18:51 KST</b></span>
+      <span>원문 sha256 <b class="mono">{esc(C.short_hash(src.get('sha256'), 12))}</b></span>
+    </div>
+  </div>
+</div>
+
+<div class="stat-grid three" style="margin-top:18px">
+  <div class="stat"><div class="k">계좌 통산 손익 (출범 전 포함)</div>
+    <div class="v {pct_cls(life.get('return_pct'))}">{C.signed(life.get('amount_krw'))}원</div>
+    <div class="n">{C.pct(life.get('return_pct'))}% · 증권사 ‘내 투자수익’ · {esc(life.get('basis', ''))}</div></div>
+  <div class="stat"><div class="k">매매 손익 내역 합계</div>
+    <div class="v {pct_cls(tot.get('sum_krw'))}">{C.signed(tot.get('sum_krw'))}원</div>
+    <div class="n">{tot.get('rows')}행 단순 합 · 양수 {tot.get('positive_rows')}행 {C.signed(tot.get('positive_krw'))}원 · 음수 {tot.get('negative_rows')}행 {C.signed(tot.get('negative_krw'))}원</div></div>
+  <div class="stat"><div class="k">2026-12-02 잔고 (출처 대조)</div>
+    <div class="v">{C.num(bal.get('total_net_assets_krw'))}원</div>
+    <div class="n">보유 평가 {C.num(bal.get('holdings_value_krw'))} · 예수금 {C.num(bal.get('cash_krw'))} — 사이트는 같은 날 KRX 종가로 다시 평가</div></div>
+</div>
+
+<div class="callout warn" style="margin-top:16px">
+  <b>두 숫자를 합치지 않습니다.</b> 증권사 화면의 통산 손익 {C.signed(life.get('amount_krw'))}원({C.pct(life.get('return_pct'))}%)과
+  아래 내역의 단순 합 {C.signed(tot.get('sum_krw'))}원은 산식이 다릅니다 — 화면은 계좌 전체 이력을 시간평잔으로 계산한 값이고,
+  내역은 {esc(pre.get('period', {}).get('start', ''))}~{esc(pre.get('period', {}).get('end', ''))} 종목별 표시 손익입니다.
+  제공 자료만으로 차이 {C.signed(rc.get('difference_krw'))}원을 분해할 수 없어 <b>어느 쪽도 보정하지 않고 두 값을 모두</b> 적었습니다.
+  공식 수익률 트랙레코드는 {d['inception']['date']} 종가 NAV {C.num(d['totals']['nav_krw'])}원(NAV 지수 1,000.00)을 기산점으로 따로 산출합니다.
+</div>
+
+{section("매매 손익 내역", "원문 기재 순 — 같은 종목이 두 번 나오면 그대로 둔다", f'''
+<div class="tbl-wrap hint">
+<table class="tbl stick">
+  <caption>제공 자료의 항목 줄을 순서·표기 그대로 옮겼습니다. 금액 단위 원. 합계 {C.signed(tot.get('sum_krw'))}원.</caption>
+  <thead><tr><th class="num">#</th><th>구분</th><th>종목</th><th class="num">손익</th></tr></thead>
+  <tbody>{rows}</tbody>
+  <tfoot><tr><td colspan="3">합계</td><td class="num {pct_cls(tot.get('sum_krw'))}">{C.signed(tot.get('sum_krw'))}</td></tr></tfoot>
+</table>
+</div>
+''', "items")}
+
+{section("구분별 합계", "주식 · 해외주식 · 외화 · 예수금 · CMA/RP", f'''
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>구분</th><th class="num">행</th><th class="num">합계 (원)</th></tr></thead>
+  <tbody>{cat_rows}</tbody>
+  <tfoot><tr><td>합계</td><td class="num">{tot.get('rows')}</td><td class="num">{C.signed(tot.get('sum_krw'))}</td></tr></tfoot>
+</table>
+</div>
+<ul class="notes">
+  <li><span class="n">1</span><span>예수금·외화 항목은 매매 손익이 아니라 계좌 잔액의 증감으로 표시된 값입니다. 원문 표기를 그대로 두었습니다.</span></li>
+  <li><span class="n">2</span><span>같은 종목이 두 번 나오는 것은 원문이 두 구간으로 나누어 적혀 있기 때문이며, 자료에는 구간 표기가 없습니다. 구간을 추정해 합치지 않았습니다.</span></li>
+</ul>
+''', "summary")}
+
+{section("공시 기준", "출처·산식·증빙", f'''
+<div class="tbl-wrap"><table class="tbl">
+  <thead><tr><th style="width:170px">항목</th><th>내용</th></tr></thead>
+  <tbody>
+    <tr><td class="name nowrap">출처</td><td class="small">사용자가 2026-12-02 18:51 KST 에 전달한 증권사 앱 조회 내역(<span class="mono">{esc(src.get('file', '—'))}</span>). 원문은 저장소에 그대로 보관하며 손대지 않습니다.</td></tr>
+    <tr><td class="name nowrap">원문 해시</td><td class="small mono">{esc(src.get('sha256', '—'))} · {C.num(src.get('bytes'))} bytes</td></tr>
+    <tr><td class="name nowrap">통산 손익 증빙</td><td class="small">증권사 앱 ‘내 투자수익’ 화면 캡처 — 원본 비공개, sha256 공개, 요청 시 대조(<span class="mono">{esc(life.get('evidence_ref', '—'))}</span>).</td></tr>
+    <tr><td class="name nowrap">NAV 반영</td><td class="small">반영하지 않음. 기산 NAV 는 {d['inception']['date']} 종가 기준 {C.num(d['totals']['nav_krw'])}원이고, NAV 지수는 1,000.00 에서 시작합니다.</td></tr>
+    <tr><td class="name nowrap">이중계산 방지</td><td class="small">매매 손익 내역은 기산 전에 종료된 거래의 기록입니다. 기산 이후 체결·현금흐름은 원장(transactions·cash_flows)에 따로 남고 서로 겹치지 않습니다.</td></tr>
+    <tr><td class="name nowrap">공개 범위</td><td class="small">전액 공개. 계좌번호·전화번호는 어떤 형태로도 표시하지 않습니다.</td></tr>
+  </tbody>
+</table></div>
+<ul class="notes">
+  <li><span class="n">1</span><span>{esc(rc.get('note') or '')}</span></li>
+  <li><span class="n">2</span><span>{esc((pre.get('disclosure') or {}).get('note') or '')}</span></li>
+</ul>
+<p class="small" style="margin-top:14px"><a href="{base}index.html">← 요약으로</a></p>
+''', "basis")}
+"""
+    return shell(d, base, f"출범 전 기록 · {d['as_of']}",
+                 "2026-12-02 기산 이전 계좌의 매매 손익 내역과 계좌 통산 손익. 기산 이후 성과와 분리해 공시합니다.",
+                 "preinception/index.html", body)
+
+
+# --------------------------------------------------------------------------- #
 # 소개 (/about)
 # --------------------------------------------------------------------------- #
 def render_about(d: dict, base: str) -> str:
@@ -1638,7 +1822,7 @@ def render_about(d: dict, base: str) -> str:
   <div>
     <p class="eyebrow">About · 운용자</p>
     <h1>이동훈 <span class="en-inline">Donghoon Lee</span></h1>
-    <div class="sub">개인 계좌 운용 기록 — 2026년 11월 개시 · KRW · 순보수 기준</div>
+    <div class="sub">개인 계좌 운용 기록 — {d['inception']['date'][:4]}년 {int(d['inception']['date'][5:7])}월 개시 · KRW · 순보수 기준</div>
     <div class="doc-meta">
       <span>기산 <b>{d['inception']['date']}</b></span>
       <span>기록 <b>{n_days}일</b></span>
@@ -1714,7 +1898,7 @@ python3 verify.py --as-of {d['as_of']}      # 원장 → 스냅샷 → 화면 �
 python3 tools/verify_baseline.py            # 브로커 화면 캡처와 1원 대조</pre></div>
 <div class="notes" style="margin-top:12px">
   <li><span class="n">1</span><span>저장소는 모의펀드 기록과 코드·데이터·커밋 이력을 공유하지 않는다.</span></li>
-  <li><span class="n">2</span><span>기산 스냅샷은 KRX 정규장 확정 종가로 재봉인(v2)했고, 이전 봉인은 삭제하지 않았다 — <a href="{base}ips/index.html#revision">정정 기록</a>.</span></li>
+  <li><span class="n">2</span><span>2026-11-29~12-02 파일럿 사흘 기록은 지우지 않고 보존했다 — <a href="{base}preinception/index.html">출범 전 기록</a>.</span></li>
 </div>
 ''', "repro")}
 """
@@ -1749,6 +1933,7 @@ def build(active: str | None = None) -> None:
         "journal/index.html": render_journal(d, "../"),
         "ips/index.html": render_ips(d, "../"),
         "about/index.html": render_about(d, "../"),
+        "preinception/index.html": render_preinception(d, "../"),
         "factsheet.html": render_factsheet(d, ""),
     }
     for sec in d["securities"]:

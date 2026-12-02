@@ -114,6 +114,36 @@
       "contains": "phone_number_in_account_header",
       "public": false,
       "registered_at": "2026-12-02"
+    },
+    {
+      "ref": "C-1",
+      "desc": "2026-12-02 자산 현황·현재 잔고·투자수익 내역 (사용자 직접 전달)",
+      "file_name": "broker_trading_history_20251202_20261201.md",
+      "sha256": "809bf9271f741b845dc5ca39af8e094c148b425782b89faaadc1338656729b2f",
+      "bytes": 3387,
+      "content": "총 순자산 21,472,729 · 보유 평가 21,251,946 · 예수금 220,783(종합 124,370 + ISA 96,413) · 잔고 6건 · 투자수익 내역 58행(2025.12.02~2026.12.01)",
+      "notes": [
+        "원문은 data/ 에 그대로 보존하며 공개 저장소에 함께 올린다 — 계좌번호·전화번호 없음",
+        "항목 줄 58행은 build/preinception.py 가 meta/preinception.json 으로 옮긴다"
+      ],
+      "contains": "none",
+      "public": true,
+      "registered_at": "2026-12-02"
+    },
+    {
+      "ref": "C-2",
+      "desc": "증권사 앱 '내 투자수익' 화면 — 계좌 통산 수익",
+      "file_name": "1000022133-aae7303c01894490b17539a5b48b180e.jpg",
+      "sha256": "3679d043d4943e4defddd754824efcb38840ac04d4d71652092a57c2c7dd448e",
+      "bytes": 109636,
+      "content": "내 투자수익 -509,993원 · -5.22% · 시간평잔 기준 · 수익금액 그래프 축 2011년부터 · 상단 기간 표기는 상태바에 일부 가려짐",
+      "notes": [
+        "원본 비공개(휴대폰 상태바가 함께 찍힘) — sha256 만 공개",
+        "매매내역 58행 단순 합계(-5,125,436원)와 산식이 달라 합산하지 않는다"
+      ],
+      "contains": "phone_status_bar",
+      "public": false,
+      "registered_at": "2026-12-02"
     }
   ]
 }

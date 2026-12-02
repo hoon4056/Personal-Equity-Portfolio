@@ -1,0 +1,334 @@
+{
+  "_doc": "공식 기산일 리셋 결정 기록. 새 12-02 스냅샷의 epoch 블록이 이 파일을 가리킨다.",
+  "relaunch_date": "2026-12-02",
+  "prior_inception": "2026-11-29",
+  "reason": "운용자 지시(2026-12-02): 11/29~12/02 파일럿을 출범 전 기록으로 넘기고 오늘(12-02) 종가를 새 기산(NAV 1,000.00)으로 삼는다. 기산 이후 체결 0건 상태로 시작해 IPS-5·IPS-8 확인 필요 경고를 남기지 않는다.",
+  "pilot": {
+    "archive": "snapshots/pilot-20261129/",
+    "dates": [
+      "2026-11-29",
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02"
+    ],
+    "snapshots": [
+      {
+        "as_of": "2026-11-29",
+        "version": "v3",
+        "object_hash": "7366aff8470b4ff47f0f74ae1951caaff7909e53e89fcc8ac2c6599db8652206",
+        "file_sha256": "f6d0f36d4c5dd2923cb58ea3d40a82fcaf3f7e78fb4bc8d91494714c67ece413",
+        "nav_krw": 20436293,
+        "nav_index": 1000.0,
+        "file": "snapshots/pilot-20261129/snapshots/2026-11-29.json"
+      },
+      {
+        "as_of": "2026-11-30",
+        "version": "v2",
+        "object_hash": "e1a5d61e26a9e7bc7530f904cf8e6f084f3b3b1c4b2de971748f72c3b8032e35",
+        "file_sha256": "f090797ceffebac60abf47fe1245c7bf49fcca3724561f51dd53f6b589733831",
+        "nav_krw": 21506821.0,
+        "nav_index": 1052.3836686036946,
+        "file": "snapshots/pilot-20261129/snapshots/2026-11-30.json"
+      },
+      {
+        "as_of": "2026-12-01",
+        "version": "v2",
+        "object_hash": "3360e7fe94e8b2499afecbf6bd29596c6993ca9b820e5c361609dd4200bb7336",
+        "file_sha256": "c5eb57ada2a8734c9a3afb672c14ae4451bb1dcffb27dd6cbdc2a6d066449919",
+        "nav_krw": 21699654.0,
+        "nav_index": 1061.8194796874366,
+        "file": "snapshots/pilot-20261129/snapshots/2026-12-01.json"
+      },
+      {
+        "as_of": "2026-12-02",
+        "version": "v1",
+        "object_hash": "5e5f5afa60637d9bd8e235da156ed8275c79a38b685e04767c6a6e08b1aa82dc",
+        "file_sha256": "944f7bc03b4b0adfb8122f23fb957e2e148e900feefbf3714f6b6d6d58679290",
+        "nav_krw": 21771970.0,
+        "nav_index": 1065.3580862243462,
+        "file": "snapshots/pilot-20261129/snapshots/2026-12-02.json"
+      }
+    ],
+    "last_object_hash": "5e5f5afa60637d9bd8e235da156ed8275c79a38b685e04767c6a6e08b1aa82dc",
+    "last_file_sha256": "944f7bc03b4b0adfb8122f23fb957e2e148e900feefbf3714f6b6d6d58679290",
+    "bitcoin_blocks": {
+      "2026-11-29": 978433,
+      "2026-11-30": 978433,
+      "2026-12-01": 978433
+    }
+  },
+  "archived_files": [
+    {
+      "from": "snapshots/2026-11-29.json",
+      "to": "snapshots/pilot-20261129/snapshots/2026-11-29.json",
+      "sha256": "f6d0f36d4c5dd2923cb58ea3d40a82fcaf3f7e78fb4bc8d91494714c67ece413",
+      "bytes": 6651
+    },
+    {
+      "from": "audit/ots/2026-11-29.json.ots",
+      "to": "snapshots/pilot-20261129/ots/2026-11-29.json.ots",
+      "sha256": "e5e363c8894b369a39b5c745e21882ba9131f8d91d881f972dfc0e49353986ad",
+      "bytes": 1805
+    },
+    {
+      "from": "snapshots/2026-11-30.json",
+      "to": "snapshots/pilot-20261129/snapshots/2026-11-30.json",
+      "sha256": "f090797ceffebac60abf47fe1245c7bf49fcca3724561f51dd53f6b589733831",
+      "bytes": 5788
+    },
+    {
+      "from": "audit/ots/2026-11-30.json.ots",
+      "to": "snapshots/pilot-20261129/ots/2026-11-30.json.ots",
+      "sha256": "5eddbc3b9f5671c258bc8bc962fada5366965b4f1c183085f9df11046f9351eb",
+      "bytes": 1805
+    },
+    {
+      "from": "snapshots/2026-12-01.json",
+      "to": "snapshots/pilot-20261129/snapshots/2026-12-01.json",
+      "sha256": "c5eb57ada2a8734c9a3afb672c14ae4451bb1dcffb27dd6cbdc2a6d066449919",
+      "bytes": 5732
+    },
+    {
+      "from": "audit/ots/2026-12-01.json.ots",
+      "to": "snapshots/pilot-20261129/ots/2026-12-01.json.ots",
+      "sha256": "24e713daf98b235aea36b332f759e1153aa4aae04dc785813a1cac61bae20406",
+      "bytes": 1665
+    },
+    {
+      "from": "snapshots/2026-12-02.json",
+      "to": "snapshots/pilot-20261129/snapshots/2026-12-02.json",
+      "sha256": "944f7bc03b4b0adfb8122f23fb957e2e148e900feefbf3714f6b6d6d58679290",
+      "bytes": 5503
+    },
+    {
+      "from": "audit/ots/2026-12-02.json.ots",
+      "to": "snapshots/pilot-20261129/ots/2026-12-02.json.ots",
+      "sha256": "ea54fa7631504970600cbe634856294fa9fcf68177ebebb1f2bf93b1ee6a0178",
+      "bytes": 769
+    },
+    {
+      "from": "ledger/holdings_inception.jsonl",
+      "to": "snapshots/pilot-20261129/ledger/holdings_inception.jsonl",
+      "sha256": "42d4754e2460ee4630b49ca9fb6bb19c61dbc0c886f3c9bca8fd9eea4a135d5b",
+      "bytes": 2292
+    },
+    {
+      "from": "ledger/transactions.jsonl",
+      "to": "snapshots/pilot-20261129/ledger/transactions.jsonl",
+      "sha256": "673d70d3f53b853ca1c135603f082705b8ebc7cc3c6674dad02480db913fcd61",
+      "bytes": 729
+    },
+    {
+      "from": "ledger/cash_flows.jsonl",
+      "to": "snapshots/pilot-20261129/ledger/cash_flows.jsonl",
+      "sha256": "55a0215218acef5ed49cc79f4eab3d76d407abd147b56cc101cd48f347227052",
+      "bytes": 1576
+    },
+    {
+      "from": "ledger/prices/2026-11-29.jsonl",
+      "to": "snapshots/pilot-20261129/ledger/prices/2026-11-29.jsonl",
+      "sha256": "e4ae4d3e0020ad8587d183f7a3d719d37d4df9d614889d698c84368e2364e174",
+      "bytes": 3892
+    },
+    {
+      "from": "ledger/prices/2026-11-30.jsonl",
+      "to": "snapshots/pilot-20261129/ledger/prices/2026-11-30.jsonl",
+      "sha256": "c743f158f652b358c4d89c4d144993616fb6838491a6cc0d8e42e21302f422c2",
+      "bytes": 2805
+    },
+    {
+      "from": "ledger/prices/2026-12-01.jsonl",
+      "to": "snapshots/pilot-20261129/ledger/prices/2026-12-01.jsonl",
+      "sha256": "8c3932e08393a290405c5ec9b1cecc6c74a087f9046dd8224322f87a9d03436b",
+      "bytes": 3078
+    },
+    {
+      "from": "ledger/prices/2026-12-02.jsonl",
+      "to": "snapshots/pilot-20261129/ledger/prices/2026-12-02.jsonl",
+      "sha256": "83f0685a0e9de96d1928bcbed5e53101dcd1284de06979187edb55af9ed77871",
+      "bytes": 3333
+    },
+    {
+      "from": "ledger/benchmarks/2026-11-29.jsonl",
+      "to": "snapshots/pilot-20261129/ledger/benchmarks/2026-11-29.jsonl",
+      "sha256": "5ee19b323e8522e2e95d1b9b80f62c371d7c047875175452188b6e4cfb6ebe3d",
+      "bytes": 2575
+    },
+    {
+      "from": "ledger/benchmarks/2026-11-30.jsonl",
+      "to": "snapshots/pilot-20261129/ledger/benchmarks/2026-11-30.jsonl",
+      "sha256": "64c9f92f8b46413d3a9da36b4b1492eb654995108f3955f53a21797850304c45",
+      "bytes": 2475
+    },
+    {
+      "from": "ledger/benchmarks/2026-12-01.jsonl",
+      "to": "snapshots/pilot-20261129/ledger/benchmarks/2026-12-01.jsonl",
+      "sha256": "1b933906d5d7ca7664724f59a023e538eb9e35618371374ff93e123a3ebff018",
+      "bytes": 2719
+    },
+    {
+      "from": "ledger/benchmarks/2026-12-02.jsonl",
+      "to": "snapshots/pilot-20261129/ledger/benchmarks/2026-12-02.jsonl",
+      "sha256": "40c94a88f40cb28dadd6dd834c2bf8d3ecb954b1343d202d841cf9bca671ba13",
+      "bytes": 2719
+    },
+    {
+      "from": "audit/ots/manifest.json",
+      "to": "snapshots/pilot-20261129/manifest.json",
+      "sha256": "fcb9de0bca7a8d5cec35264ed4166c29241f06fe3b55e083067e3720a678b072",
+      "bytes": 23611
+    }
+  ],
+  "inception_holdings": [
+    {
+      "lot_id": "L1",
+      "account": "ACCT_MAIN",
+      "ticker": "000660",
+      "name": "SK하이닉스",
+      "market": "KOSPI",
+      "currency": "KRW",
+      "bucket": "memory_semis",
+      "qty": 3,
+      "avg_price_local": 927333.333333,
+      "cost_krw": 2782000,
+      "cost_basis": "broker_balance_20261202",
+      "opened_before_inception": true,
+      "evidence_ref": "증빙 C-1",
+      "note": "2026-12-02 기산 보유분 — 같은 날 사용자가 전달한 잔고 화면 값(수량·매입금액). 체결 일시는 원장에 없다(소급하지 않음)."
+    },
+    {
+      "lot_id": "L2",
+      "account": "ACCT_MAIN",
+      "ticker": "005930",
+      "name": "삼성전자",
+      "market": "KOSPI",
+      "currency": "KRW",
+      "bucket": "memory_semis",
+      "qty": 16,
+      "avg_price_local": 164431.25,
+      "cost_krw": 2630900,
+      "cost_basis": "broker_balance_20261202",
+      "opened_before_inception": true,
+      "evidence_ref": "증빙 C-1",
+      "note": "2026-12-02 기산 보유분 — 같은 날 사용자가 전달한 잔고 화면 값(수량·매입금액). 체결 일시는 원장에 없다(소급하지 않음)."
+    },
+    {
+      "lot_id": "L3",
+      "account": "ACCT_MAIN",
+      "ticker": "094170",
+      "name": "동운아나텍",
+      "market": "KOSDAQ",
+      "currency": "KRW",
+      "bucket": "semi_equipment_parts",
+      "qty": 203,
+      "avg_price_local": 23599.261084,
+      "cost_krw": 4790650,
+      "cost_basis": "broker_balance_20261202",
+      "opened_before_inception": true,
+      "evidence_ref": "증빙 C-1",
+      "note": "2026-12-02 기산 보유분 — 같은 날 사용자가 전달한 잔고 화면 값(수량·매입금액). 체결 일시는 원장에 없다(소급하지 않음)."
+    },
+    {
+      "lot_id": "L4",
+      "account": "ACCT_MAIN",
+      "ticker": "178320",
+      "name": "서진시스템",
+      "market": "KOSDAQ",
+      "currency": "KRW",
+      "bucket": "semi_equipment_parts",
+      "qty": 137,
+      "avg_price_local": 24329.19708,
+      "cost_krw": 3333100,
+      "cost_basis": "broker_balance_20261202",
+      "opened_before_inception": true,
+      "evidence_ref": "증빙 C-1",
+      "note": "2026-12-02 기산 보유분 — 같은 날 사용자가 전달한 잔고 화면 값(수량·매입금액). 체결 일시는 원장에 없다(소급하지 않음)."
+    },
+    {
+      "lot_id": "L5",
+      "account": "ACCT_MAIN",
+      "ticker": "GOOGL",
+      "name": "알파벳 A",
+      "market": "NASDAQ",
+      "currency": "USD",
+      "bucket": "us_platform",
+      "qty": 8,
+      "avg_price_local": 284.2375,
+      "cost_krw": 3012235,
+      "cost_basis": "broker_balance_20261202_usd_legs",
+      "opened_before_inception": true,
+      "evidence_ref": "증빙 C-1",
+      "note": "2026-12-02 기산 보유분 8주. 원화매입금액은 잔고 화면 값(3,012,235원)이고, 달러 원가는 기산 전 5주(A-6)와 11-30 3주(B-1)의 체결 단가를 더해 2,273.90달러로 둔다. fx_buy 는 원화매입금액÷달러원가로 역산한 표시 환율(1,324.70원) — 개별 매입환율은 기산 잔고 화면에 없다. 환율효과는 기산 이후 변동분만 계산한다.",
+      "cost_usd": 2273.9,
+      "fx_buy": 1324.7,
+      "cost_krw_actual": 3012235
+    },
+    {
+      "lot_id": "L6",
+      "account": "ACCT_ISA",
+      "ticker": "000660",
+      "name": "SK하이닉스",
+      "market": "KOSPI",
+      "currency": "KRW",
+      "bucket": "memory_semis",
+      "qty": 2,
+      "avg_price_local": 1500000.0,
+      "cost_krw": 3000000,
+      "cost_basis": "broker_balance_20261202",
+      "opened_before_inception": true,
+      "evidence_ref": "증빙 C-1",
+      "note": "2026-12-02 기산 보유분 — 같은 날 사용자가 전달한 잔고 화면 값(수량·매입금액). 체결 일시는 원장에 없다(소급하지 않음)."
+    }
+  ],
+  "accounts": [
+    {
+      "id": "ACCT_MAIN",
+      "label": "종합",
+      "display_no": "종합 *-0",
+      "cash_krw": 124370
+    },
+    {
+      "id": "ACCT_CMA",
+      "label": "CMA",
+      "display_no": "CMA *-1",
+      "cash_krw": 0
+    },
+    {
+      "id": "ACCT_ISA",
+      "label": "ISA(중개형)",
+      "display_no": "ISA *-2",
+      "cash_krw": 96413
+    },
+    {
+      "id": "ACCT_GOLD",
+      "label": "금현물",
+      "display_no": "금현물 *-3",
+      "cash_krw": 0
+    }
+  ],
+  "inception_nav": {
+    "equity_krw": 19548885,
+    "cash_krw": 220783
+  },
+  "screen_vs_krx": {
+    "screen_holdings_value_krw": 21251946,
+    "note": "화면 평가액(18:51 캡처)과 KRX 정규장 확정 종가 평가액의 차이는 사이트가 종가를 쓰기 때문에 생긴다."
+  },
+  "googl_usd_legs": [
+    {
+      "qty": 5,
+      "avg_usd": 287.296,
+      "usd": 1436.48,
+      "evidence_ref": "A-6",
+      "desc": "기산 전 5주 — 종합 해외주식 평가 캡처(2026-11-29)"
+    },
+    {
+      "qty": 3,
+      "avg_usd": 279.14,
+      "usd": 837.42,
+      "evidence_ref": "B-1",
+      "desc": "2026-11-30 프리마켓 3주 — 해외주식매매일지 상세"
+    }
+  ],
+  "disclosure": "출범 전 손익은 기산 NAV에 반영하지 않는다. 기산 이후 성과(TWR)는 2026-12-02 = 1,000.00 에서 시작한다."
+}

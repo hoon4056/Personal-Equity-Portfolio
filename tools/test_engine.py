@@ -27,6 +27,11 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "build"))
+import common as C  # noqa: E402
+
+INCEPTION = C.INCEPTION_DATE          # 2026-12-02
+D1, D2, D3 = "2026-12-03", "2026-12-04", "2026-12-05"
 
 
 class T:
@@ -63,7 +68,7 @@ def run(repo: Path, *args: str) -> subprocess.CompletedProcess:
                           capture_output=True)
 
 
-PREV: dict[str, float] = {}   # 종목별 직전 종가(테스트에서 날짜 순서대로 갱신)
+PREV: dict[str, float] = {}    # 종목별 직전 종가(테스트에서 날짜 순서대로 갱신)
 PREVDATE: dict[str, str] = {}  # 그 종가의 기준일
 LAST_DATE: list[str] = [""]
 
@@ -77,7 +82,7 @@ def price_row(date: str, price_date: str, ticker: str, name: str, market: str,
             "prev_close": prev, "prev_close_date": (PREVDATE["__date__"] if prev else None),
             "change_pct": ((close / prev - 1) * 100) if prev else None,
             "note": "단위 테스트용 가상 종가 — 실제 원장에 기록하지 않는다.",
-            "verified_at": "2026-12-01T00:00:00+09:00"}
+            "verified_at": "2026-12-03T00:00:00+09:00"}
 
 
 def write_prices(repo: Path, date: str, price_date: str, closes: dict[str, float],
@@ -91,7 +96,7 @@ def write_prices(repo: Path, date: str, price_date: str, closes: dict[str, float
         price_row(date, price_date, "GOOGL", "알파벳 A", "NASDAQ", closes["GOOGL"], "USD"),
         {"date": date, "price_date": price_date, "fx_pair": "USDKRW", "rate": fx,
          "source": "test", "crosscheck": "confirmed", "sources": {"test": fx},
-         "spread_pct": 0.0, "note": "단위 테스트용 가상 환율.", "verified_at": "2026-12-01T00:00:00+09:00"},
+         "spread_pct": 0.0, "note": "단위 테스트용 가상 환율.", "verified_at": "2026-12-03T00:00:00+09:00"},
     ]
     for k, v in closes.items():
         PREV[k] = v
@@ -123,155 +128,173 @@ def main() -> int:
     tmp = Path(tempfile.mkdtemp(prefix="rp-engine-"))
     repo = tmp / "repo"
     cp(ROOT, repo)
-    # 복사본에서만 정산한다 — site 는 다시 만들기 때문에 지워도 된다
     try:
         # 이 저장소는 정산할수록 스냅샷이 쌓인다. 테스트는 기산 스냅샷 하나에서 시작해야 아래 손 계산이
         # 성립하므로, 복사본에서 기산 이후 산출물(스냅샷·OTS·정산 로그·파생)을 먼저 지운다.
-        # 원본 저장소의 원장·기록은 건드리지 않는다.
-        inception = "2026-11-29"
+        # 원본 저장소의 원장·기록은 건드리지 않는다(파일럿 보존 폴더도 그대로 둔다).
         for p in sorted((repo / "snapshots").glob("*.json")):
-            if p.stem != inception:
+            if p.stem != INCEPTION:
                 p.unlink()
         for p in sorted((repo / "audit" / "ots").glob("*.ots")):
-            if not (p.name.startswith(inception) or p.name.startswith("ips")):
+            if not (p.name.startswith(INCEPTION) or p.name.startswith("ips")):
                 p.unlink()
         man_path = repo / "audit" / "ots" / "manifest.json"
         if man_path.exists():
             man = json.loads(man_path.read_text(encoding="utf-8"))
             man["items"] = [i for i in man.get("items", [])
-                            if i["name"].startswith("ips") or inception in i.get("file", "")]
-            man["as_of"] = inception
+                            if i["name"].startswith("ips") or INCEPTION in i.get("file", "")]
+            man["archived"] = [i for i in man.get("archived", []) if i.get("file") and (repo / i["file"]).exists()]
+            man["as_of"] = INCEPTION
             man_path.write_text(json.dumps(man, ensure_ascii=False, indent=1), encoding="utf-8")
         for p in sorted((repo / "audit" / "settle").glob("*.json")) if (repo / "audit" / "settle").exists() else []:
             p.unlink()
         for p in sorted((repo / "build" / "derived").glob("*.json")):
-            if p.stem != inception:
+            if p.stem != INCEPTION:
                 p.unlink()
-        # 실제 원장의 체결·현금흐름은 이 테스트의 손 계산(기산 포트폴리오만)과 섞이지 않도록 비운다.
-        (repo / "ledger" / "transactions.jsonl").write_text("", encoding="utf-8")
-        (repo / "ledger" / "cash_flows.jsonl").write_text("", encoding="utf-8")
+        for p in sorted((repo / "ledger" / "prices").glob("*.jsonl")):
+            if p.stem != INCEPTION:
+                p.unlink()
+        for p in sorted((repo / "ledger" / "benchmarks").glob("*.jsonl")):
+            if p.stem != INCEPTION:
+                p.unlink()
         snaps = sorted(p.stem for p in (repo / "snapshots").glob("*.json"))
         t.eq(len(snaps), 1, "복사본 기산 스냅샷 1건")
-        snap0 = json.loads((repo / "snapshots" / "2026-11-29.json").read_text(encoding="utf-8"))
-        for row in (json.loads(l) for l in (repo / "ledger/prices/2026-11-29.jsonl")
-                    .read_text(encoding="utf-8").splitlines() if l.strip()):
-            if row.get("ticker"):
-                PREV[row["ticker"]] = row["close"]
+
+        snap0 = json.loads((repo / "snapshots" / f"{INCEPTION}.json").read_text(encoding="utf-8"))
+        p0 = {r["ticker"]: r["close"] for r in
+              (json.loads(l) for l in (repo / "ledger/prices" / f"{INCEPTION}.jsonl")
+               .read_text(encoding="utf-8").splitlines() if l.strip()) if r.get("ticker")}
+        fx0 = next(r["rate"] for r in
+                   (json.loads(l) for l in (repo / "ledger/prices" / f"{INCEPTION}.jsonl")
+                    .read_text(encoding="utf-8").splitlines() if l.strip()) if r.get("fx_pair") == "USDKRW")
+        b0 = {r["index"]: r["close"] for r in
+              (json.loads(l) for l in (repo / "ledger/benchmarks" / f"{INCEPTION}.jsonl")
+               .read_text(encoding="utf-8").splitlines() if l.strip())}
+        for k, v in p0.items():
+            PREV[k] = v
         nav0 = snap0["nav"]["nav_krw"]
+        cash0 = snap0["nav"]["cash_krw"]
+        eq0 = snap0["nav"]["equity_krw"]
+        t.eq(eq0 + cash0, nav0, "기산 NAV = 주식 + 현금")
+        t.eq(snap0["prev_hash"], json.loads((repo / "data" / f"relaunch_{INCEPTION}.json")
+                                            .read_text(encoding="utf-8"))["pilot"]["last_object_hash"],
+             "기산 스냅샷 prev_hash = 파일럿 마지막 해시(기산 리셋)")
 
-        # ── 1일차 (11-30): 현금흐름 없음 ─────────────────────────────────
-        c1 = {"000660": 1_120_000, "005930": 180_500, "094170": 21_000, "178320": 34_200,
-              "GOOGL": 278.40}
-        fx1 = 1_345.20
-        write_prices(repo, "2026-11-30", "2026-11-30", c1, fx1, (762.30, 26_980.10))
-        r = run(repo, "build/settle.py", "--date", "2026-11-30", "--skip-prices", "--no-ots")
-        t.ok(r.returncode == 0, f"11-30 정산 종료코드 0 (실제 {r.returncode}) {r.stdout[-400:]}{r.stderr[-400:]}")
-        s1 = json.loads((repo / "snapshots" / "2026-11-30.json").read_text(encoding="utf-8"))
-        # 손 계산
-        eq1 = (3 * 1_120_000 + 16 * 180_500 + 203 * 21_000 + 137 * 34_200
-               + round(round(5 * 278.40, 2) * fx1) + 2 * 1_120_000)
-        nav1 = eq1 + 1_338_999
-        t.eq(s1["nav"]["equity_krw"], eq1, "11-30 주식 평가(손 계산)")
-        t.eq(s1["nav"]["nav_krw"], nav1, "11-30 NAV(손 계산)")
+        # ── 1일차 (12-03): 현금흐름 없음 ─────────────────────────────────
+        c1 = {"000660": 1_300_000, "005930": 196_000, "094170": 20_500, "178320": 34_500,
+              "GOOGL": 301.20}
+        fx1 = 1_330.10
+        write_prices(repo, D1, D1, c1, fx1, (840.50, 27_640.00))
+        r = run(repo, "build/settle.py", "--date", D1, "--skip-prices", "--no-ots")
+        t.ok(r.returncode == 0, f"12-03 정산 종료코드 0 (실제 {r.returncode}) {r.stdout[-300:]}{r.stderr[-300:]}")
+        s1 = json.loads((repo / "snapshots" / f"{D1}.json").read_text(encoding="utf-8"))
+        eq1 = (3 * c1["000660"] + 16 * c1["005930"] + 203 * c1["094170"] + 137 * c1["178320"]
+               + round(round(8 * c1["GOOGL"], 2) * fx1) + 2 * c1["000660"])
+        nav1 = eq1 + cash0
+        t.eq(s1["nav"]["equity_krw"], eq1, "12-03 주식 평가(손 계산)")
+        t.eq(s1["nav"]["nav_krw"], nav1, "12-03 NAV(손 계산)")
         r1 = (nav1 / nav0 - 1) * 100
-        t.eq(s1["settlement"]["daily_return_pct"], r1, "11-30 일별 TWR = NAV1/NAV0 − 1", tol=1e-9)
-        t.eq(s1["nav"]["nav_index"], 1000.0 * (1 + r1 / 100), "11-30 지수 = 1000×(1+r)", tol=1e-9)
-        t.eq(s1["prev_hash"], snap0["hash"], "11-30 prev_hash = 기산 스냅샷 해시")
-        t.eq(s1["settlement"]["cash_flow_krw"], 0, "11-30 외부 현금흐름 0")
+        t.eq(s1["settlement"]["daily_return_pct"], r1, "12-03 일별 TWR = NAV1/NAV0 − 1", tol=1e-9)
+        t.eq(s1["nav"]["nav_index"], 1000.0 * (1 + r1 / 100), "12-03 지수 = 1000×(1+r)", tol=1e-9)
+        t.eq(s1["prev_hash"], snap0["hash"], "12-03 prev_hash = 기산 스냅샷 해시")
+        t.eq(s1["settlement"]["cash_flow_krw"], 0, "12-03 외부 현금흐름 0")
 
-        # ── 2일차 (12-01): 입금 50만 + 매수 1건 + 해외 종가 상승 ─────────
-        c2 = {"000660": 1_130_000, "005930": 182_000, "094170": 20_700, "178320": 34_900,
-              "GOOGL": 281.10}
-        fx2 = 1_350.40
-        write_prices(repo, "2026-12-01", "2026-12-01", c2, fx2, (769.80, 27_120.50))
+        # ── 2일차 (12-04): 입금 50만 + 매수 1건 + 해외 종가 하락 ─────────
+        c2 = {"000660": 1_290_000, "005930": 195_000, "094170": 20_300, "178320": 34_300,
+              "GOOGL": 300.10}
+        fx2 = 1_328.40
+        write_prices(repo, D2, D2, c2, fx2, (836.20, 27_500.00))
         append_jsonl(repo / "ledger" / "cash_flows.jsonl", {
-            "id": "cf_test_1", "date": "2026-12-01", "account": "ACCT_MAIN", "kind": "deposit",
+            "id": "cf_test_1", "date": D2, "account": "ACCT_MAIN", "kind": "deposit",
             "amount_krw": 500_000, "note": "단위 테스트용 입금", "evidence_ref": None})
         append_jsonl(repo / "ledger" / "transactions.jsonl", {
-            "trade_id": "tx_test_1", "trade_date": "2026-12-01", "recorded_at": "2026-12-01T20:00:00+09:00",
+            "trade_id": "tx_test_1", "trade_date": D2, "recorded_at": f"{D2}T20:00:00+09:00",
             "account": "ACCT_MAIN", "ticker": "178320", "name": "서진시스템", "market": "KOSDAQ",
-            "side": "buy", "qty": 2, "price_local": 34_900, "currency": "KRW",
-            "gross_krw": 69_800, "fee_krw": 0, "tax_krw": 0, "net_krw": 69_800,
+            "side": "buy", "qty": 2, "price_local": 34_300, "currency": "KRW",
+            "gross_krw": 68_600, "fee_krw": 0, "tax_krw": 0, "net_krw": 68_600,
             "bucket": "semi_equipment_parts", "thesis_ref": "th_test", "evidence": None,
             "note": "단위 테스트용 매수"})
-        r = run(repo, "build/settle.py", "--date", "2026-12-01", "--skip-prices", "--no-ots")
-        t.ok(r.returncode == 0, f"12-01 정산 종료코드 0 (실제 {r.returncode}) {r.stdout[-400:]}{r.stderr[-400:]}")
-        s2 = json.loads((repo / "snapshots" / "2026-12-01.json").read_text(encoding="utf-8"))
+        r = run(repo, "build/settle.py", "--date", D2, "--skip-prices", "--no-ots")
+        t.ok(r.returncode == 0, f"12-04 정산 종료코드 0 (실제 {r.returncode}) {r.stdout[-300:]}{r.stderr[-300:]}")
+        s2 = json.loads((repo / "snapshots" / f"{D2}.json").read_text(encoding="utf-8"))
         cash1 = s1["nav"]["cash_krw"]
-        eq2 = (3 * 1_130_000 + 16 * 182_000 + 203 * 20_700 + 139 * 34_900
-               + round(round(5 * 281.10, 2) * fx2) + 2 * 1_130_000)
-        t.eq(s2["nav"]["equity_krw"], eq2, "12-01 주식 평가(손 계산, 매수 2주 포함)")
-        nav2 = eq2 + cash1 + 500_000 - 69_800
-        t.eq(s2["nav"]["cash_krw"], cash1 + 500_000 - 69_800, "12-01 현금 = 전일 + 입금 − 매수대금")
-        t.eq(s2["nav"]["nav_krw"], nav2, "12-01 NAV(손 계산)")
+        eq2 = (3 * c2["000660"] + 16 * c2["005930"] + 203 * c2["094170"] + 139 * c2["178320"]
+               + round(round(8 * c2["GOOGL"], 2) * fx2) + 2 * c2["000660"])
+        t.eq(s2["nav"]["equity_krw"], eq2, "12-04 주식 평가(손 계산, 매수 2주 포함)")
+        t.eq(s2["nav"]["cash_krw"], cash1 + 500_000 - 68_600, "12-04 현금 = 전일 + 입금 − 매수대금")
+        nav2 = eq2 + cash1 + 500_000 - 68_600
+        t.eq(s2["nav"]["nav_krw"], nav2, "12-04 NAV(손 계산)")
         r2 = (nav2 - 500_000) / nav1 - 1
-        t.eq(s2["settlement"]["daily_return_pct"], r2 * 100, "12-01 일별 TWR = (NAV−CF)/전일NAV − 1", tol=1e-9)
-        t.eq(s2["nav"]["nav_index"], 1000.0 * (1 + r1 / 100) * (1 + r2), "12-01 지수 = 연결", tol=1e-8)
-        t.eq(s2["prev_hash"], s1["hash"], "12-01 prev_hash = 11-30 스냅샷 해시")
-        d2 = json.loads((repo / "build" / "derived" / "2026-12-01.json").read_text(encoding="utf-8"))
+        t.eq(s2["settlement"]["daily_return_pct"], r2 * 100, "12-04 일별 TWR = (NAV−CF)/전일NAV − 1", tol=1e-9)
+        t.eq(s2["nav"]["nav_index"], 1000.0 * (1 + r1 / 100) * (1 + r2), "12-04 지수 = 연결", tol=1e-8)
+        t.eq(s2["prev_hash"], s1["hash"], "12-04 prev_hash = 12-03 스냅샷 해시")
+        d2 = json.loads((repo / "build" / "derived" / f"{D2}.json").read_text(encoding="utf-8"))
         t.eq(d2["twr_cum_pct"], ((1 + r1 / 100) * (1 + r2) - 1) * 100, "파생 누적 TWR = Π(1+r) − 1", tol=1e-6)
-        # 당일 변동: 12-01 종가 vs 11-30 종가(테스트 가상값) — 수량·수익률 손 계산.
-        # 당일(12-01) 매수한 2주는 매수가(34,900)가 기준이므로 당일 변동에 0을 더한다.
+        # 당일 변동: 12-04 종가 vs 12-03 종가(테스트 가상값). 당일 매수 2주는 매수가가 기준이라 0.
         day_exp = (3 * (c2["000660"] - c1["000660"]) + 16 * (c2["005930"] - c1["005930"])
                    + 203 * (c2["094170"] - c1["094170"]) + 137 * (c2["178320"] - c1["178320"])
                    + 2 * (c2["000660"] - c1["000660"])
-                   + round(5 * (c2["GOOGL"] - c1["GOOGL"]) * fx2))
-        t.eq(d2["day"]["pnl_krw"], day_exp, "12-01 당일 변동(손 계산)", tol=2)
-        t.eq(d2["day"]["prev_price_date"], "2026-11-30", "당일 변동 기준일")
-        t.eq(len(d2["performance"]["series"]), 3, "시계열 3점")
+                   + round(8 * (c2["GOOGL"] - c1["GOOGL"]) * fx2))
+        t.eq(d2["day"]["pnl_krw"], day_exp, "12-04 당일 변동(손 계산)", tol=2)
+        t.eq(d2["day"]["prev_price_date"], D1, "당일 변동 기준일")
+        t.eq(len(d2["performance"]["series"]), 3, "시계열 3점(기산·12-03·12-04)")
         t.ok(d2["change"] is not None, "전일 대비 블록 존재")
-        # 벤치마크: KOSPI200 +3.98%·NDX +0.52%·환율 +0.39% → BM_A 일별 50:50 복원
-        rk = 769.80 / 762.30 - 1
-        rn = (27_120.50 / 26_980.10) * (1_350.40 / 1_345.20) - 1
-        bm2 = 1000.0 * (1 + 0.5 * (762.30 / 758.51 - 1) + 0.5 * ((26_980.10 / 26_726.39) * (1_345.20 / 1342.70) - 1))
-        bm2 *= 1 + (0.5 * rk + 0.5 * rn)
-        t.eq(d2["performance"]["benchmark"]["points"][-1]["index"], bm2, "벤치마크 지수(손 계산)", tol=1e-6)
+        # 벤치마크: 기산(12-02) 종가 기준 50:50 복원 (기산일은 1,000)
+        rk1 = 840.50 / b0["KOSPI200"] - 1
+        rn1 = (27_640.00 / b0["NASDAQ100"]) * (fx1 / fx0) - 1
+        rk2 = 836.20 / 840.50 - 1
+        rn2 = (27_500.00 / 27_640.00) * (fx2 / fx1) - 1
+        bm1 = 1000.0 * (1 + 0.5 * rk1 + 0.5 * rn1)
+        bm2 = bm1 * (1 + 0.5 * rk2 + 0.5 * rn2)
+        pts = d2["performance"]["benchmark"]["points"]
+        t.eq(pts[0]["index"], 1000.0, "벤치마크 기산 지수 1,000")
+        t.eq(pts[-1]["index"], bm2, "벤치마크 지수(손 계산)", tol=1e-6)
         pos_178320 = next(p for p in s2["positions"] if p["ticker"] == "178320" and p["account"] == "ACCT_MAIN")
-        t.eq(pos_178320["qty"], 137, "12-01 서진시스템 lot1 수량 137(기산분)")
+        t.eq(pos_178320["qty"], 137, "12-04 서진시스템 lot1 수량 137(기산분)")
         t.ok(any(p["lot_id"].startswith("T") for p in s2["positions"]), "매수분 새 lot 생성")
 
-        # ── 3일차 (12-02): 매도 1건 (FIFO) ───────────────────────────────
+        # ── 3일차 (12-05): 매도 1건 (FIFO) ───────────────────────────────
         c3 = dict(c2)
-        write_prices(repo, "2026-12-02", "2026-12-02", c3, fx2, (769.80, 27_120.50))
+        write_prices(repo, D3, D3, c3, fx2, (836.20, 27_500.00))
         append_jsonl(repo / "ledger" / "transactions.jsonl", {
-            "trade_id": "tx_test_2", "trade_date": "2026-12-02", "recorded_at": "2026-12-02T20:00:00+09:00",
+            "trade_id": "tx_test_2", "trade_date": D3, "recorded_at": f"{D3}T20:00:00+09:00",
             "account": "ACCT_MAIN", "ticker": "178320", "name": "서진시스템", "market": "KOSDAQ",
-            "side": "sell", "qty": 3, "price_local": 34_900, "currency": "KRW",
-            "gross_krw": 104_700, "fee_krw": 0, "tax_krw": 0, "net_krw": 104_700,
+            "side": "sell", "qty": 3, "price_local": 34_300, "currency": "KRW",
+            "gross_krw": 102_900, "fee_krw": 0, "tax_krw": 0, "net_krw": 102_900,
             "bucket": "semi_equipment_parts", "evidence": None, "note": "단위 테스트용 매도(FIFO)"})
-        r = run(repo, "build/settle.py", "--date", "2026-12-02", "--skip-prices", "--no-ots")
-        t.ok(r.returncode == 0, f"12-02 정산 종료코드 0 ({r.stderr[-300:]})")
-        s3 = json.loads((repo / "snapshots" / "2026-12-02.json").read_text(encoding="utf-8"))
+        r = run(repo, "build/settle.py", "--date", D3, "--skip-prices", "--no-ots")
+        t.ok(r.returncode == 0, f"12-05 정산 종료코드 0 ({r.stderr[-300:]})")
+        s3 = json.loads((repo / "snapshots" / f"{D3}.json").read_text(encoding="utf-8"))
         lots = [p for p in s3["positions"] if p["ticker"] == "178320"]
-        t.eq(sum(p["qty"] for p in lots), 136, "12-02 서진시스템 총 136주(139−3)")
+        t.eq(sum(p["qty"] for p in lots), 136, "12-05 서진시스템 총 136주(139−3)")
         t.ok(all(p["qty"] > 0 for p in lots), "0주 lot 이 남지 않음")
-        t.eq(s3["nav"]["nav_krw"], s2["nav"]["nav_krw"], "12-02 종가 동일 → NAV 불변(매매는 NAV 중립)")
-        d3 = json.loads((repo / "build" / "derived" / "2026-12-02.json").read_text(encoding="utf-8"))
-        t.eq(d3["twr_cum_pct"], d2["twr_cum_pct"], "12-02 누적 TWR 불변", tol=1e-9)
+        t.eq(s3["nav"]["nav_krw"], s2["nav"]["nav_krw"], "12-05 종가 동일 → NAV 불변(매매는 NAV 중립)")
+        t.eq(s3["nav"]["cash_krw"], s2["nav"]["cash_krw"] + 102_900, "12-05 현금 = 전일 + 매도대금")
+        d3 = json.loads((repo / "build" / "derived" / f"{D3}.json").read_text(encoding="utf-8"))
+        t.eq(d3["twr_cum_pct"], d2["twr_cum_pct"], "12-05 누적 TWR 불변", tol=1e-9)
 
         # ── 4) 휴장 skip · 중복 거부 ────────────────────────────────────
-        r = run(repo, "build/settle.py", "--date", "2026-12-02", "--skip-prices", "--no-ots")
+        r = run(repo, "build/settle.py", "--date", D3, "--skip-prices", "--no-ots")
         t.ok(r.returncode == 0 and "이미 봉인" in r.stdout, "같은 날짜 재정산은 덮어쓰지 않음")
-        write_prices(repo, "2026-12-05", "2026-12-02", c3, fx2, (769.80, 27_120.50))
-        r = run(repo, "build/settle.py", "--date", "2026-12-05", "--skip-prices", "--no-ots")
+        write_prices(repo, "2026-12-08", D3, c3, fx2, (836.20, 27_500.00))
+        r = run(repo, "build/settle.py", "--date", "2026-12-08", "--skip-prices", "--no-ots")
         t.ok(r.returncode == 3, f"휴장(가격 기준일 동일)이면 skip 3 (실제 {r.returncode})")
-        t.ok(not (repo / "snapshots" / "2026-12-05.json").exists(), "휴장일 스냅샷을 만들지 않음")
+        t.ok(not (repo / "snapshots" / "2026-12-08.json").exists(), "휴장일 스냅샷을 만들지 않음")
 
         # ── 5) 미확정 시세 차단 ─────────────────────────────────────────
-        bad = [dict(price_row("2026-12-08", "2026-12-08", "000660", "SK하이닉스", "KOSPI", 0)),
-               {"date": "2026-12-08", "price_date": "2026-12-08", "ticker": "005930", "close": None,
+        bad = [dict(price_row("2026-12-11", "2026-12-11", "000660", "SK하이닉스", "KOSPI", 0)),
+               {"date": "2026-12-11", "price_date": "2026-12-11", "ticker": "005930", "close": None,
                 "crosscheck": "blocked"},
-               {"date": "2026-12-08", "price_date": "2026-12-08", "fx_pair": "USDKRW", "rate": 1350.0}]
-        (repo / "ledger" / "prices").mkdir(parents=True, exist_ok=True)
-        (repo / "ledger" / "prices" / "2026-12-08.jsonl").write_text(
+               {"date": "2026-12-11", "price_date": "2026-12-11", "fx_pair": "USDKRW", "rate": 1350.0}]
+        (repo / "ledger" / "prices" / "2026-12-11.jsonl").write_text(
             "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in bad), encoding="utf-8")
-        r = run(repo, "build/settle.py", "--date", "2026-12-08", "--skip-prices", "--no-ots")
+        r = run(repo, "build/settle.py", "--date", "2026-12-11", "--skip-prices", "--no-ots")
         t.ok(r.returncode == 1, f"미확정 시세면 보류 1 (실제 {r.returncode})")
-        t.ok(not (repo / "snapshots" / "2026-12-08.json").exists(), "차단 시 스냅샷 미생성")
+        t.ok(not (repo / "snapshots" / "2026-12-11.json").exists(), "차단 시 스냅샷 미생성")
 
         # ── 6) 시계열 검증 스크립트 ─────────────────────────────────────
-        r = run(repo, "verify.py", "--as-of", "2026-12-02")
-        t.ok(r.returncode == 0, f"verify 12-02 통과 ({r.stdout.strip().splitlines()[-1] if r.stdout else ''})")
+        r = run(repo, "verify.py", "--as-of", D3)
+        t.ok(r.returncode == 0, f"verify {D3} 통과 ({r.stdout.strip().splitlines()[-1] if r.stdout else ''})")
         out = r.stdout.strip().splitlines()
         if out:
             print("  · " + out[-1])

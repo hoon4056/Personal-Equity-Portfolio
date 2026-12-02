@@ -19,8 +19,11 @@ AUDIT = ROOT / "audit"
 DERIVED = ROOT / "build" / "derived"
 SITE = ROOT / "site"
 
-INCEPTION_DATE = "2026-11-29"
+INCEPTION_DATE = "2026-12-02"
 NAV_INDEX_BASE = 1000.0
+# 2026-12-02 공식 기산 이전의 파일럿 기산일. 그 기록은 snapshots/pilot-20261129/ 에 보존돼 있다.
+PRIOR_INCEPTION_DATE = "2026-11-29"
+PILOT_DIR = SNAPSHOTS / "pilot-20261129"
 
 # 외부 현금흐름(수익률에서 빼는 것)과 수익(수익률에 넣는 것)의 구분.
 # 배당·이자는 '받은 돈'이지만 운용 성과이므로 NAV에 남겨 수익률에 포함한다.

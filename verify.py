@@ -276,10 +276,44 @@ def check_baseline(v: V, R: dict, base: dict, as_of: str) -> None:
              f"{sec['lot_id']} 화면값−KRX 차이")
     v.eq(R["equity"], dv["total_market_value_krw"] + dv["valuation_revision_delta"]
          if "valuation_revision_delta" in dv else R["equity"], "주식 평가(자체)")
-    vr = base["valuation_revision"]
-    v.eq(R["equity"], vr["v2_nav_krw"] - R["cash"], "주식 평가 = v2 NAV − 현금")
-    v.eq(vr["v2_nav_krw"] - vr["v1_nav_krw"], vr["delta_nav_krw"], "v1→v2 NAV 차이")
+    if "valuation_revision" in base:
+        vr = base["valuation_revision"]
+        v.eq(R["equity"], vr["v2_nav_krw"] - R["cash"], "주식 평가 = v2 NAV − 현금")
+        v.eq(vr["v2_nav_krw"] - vr["v1_nav_krw"], vr["delta_nav_krw"], "v1→v2 NAV 차이")
+    else:
+        # 2026-12-02 기산: 화면값과 KRX 종가를 둘 다 적어 두고, 사이트는 종가를 쓴다.
+        v.eq(R["equity"], dv["krx_equity_krw"], "주식 평가 = KRX 종가 평가(화면값 아님)")
+        v.eq(R["nav"], dv["krx_nav_krw"], "NAV = KRX 평가 + 현금")
+        v.eq(dv["total_market_value_krw"] - dv["krx_equity_krw"], dv["screen_minus_krx_krw"],
+             "화면값−KRX 차이 = 기록")
     v.ok(abs(R["equity"] + R["cash"] - R["nav"]) == 0, "주식+현금=NAV (1원 오차 없음)")
+
+
+def ledger_digest(path: Path, as_of: str) -> str:
+    """원장 파일의 기준일 시점 해시 — verify 쪽 독립 구현(compute.py 의 함수를 부르지 않는다).
+
+    행의 날짜(trade_date/date)가 as_of 이하인 행만 골라 키 정렬 JSON 으로 이어 붙인 뒤 sha256.
+    파일 이름이 기준일인 가격·벤치마크 파일은 as_of 이후 파일을 제외한다.
+    """
+    buf = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        row = json.loads(line)
+        d = row.get("trade_date") or row.get("date")
+        if d is None or d <= as_of:
+            buf.append(json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(",", ":")))
+    return C.sha256_bytes("\n".join(buf).encode("utf-8"))
+
+
+def expected_ledger_hashes(as_of: str) -> dict[str, str]:
+    out = {}
+    for p in sorted(C.LEDGER.rglob("*.jsonl")):
+        if p.parent.name in ("prices", "benchmarks") and p.stem > as_of:
+            continue
+        out[str(p.relative_to(C.ROOT))] = ledger_digest(p, as_of)
+    return out
 
 
 def check_snapshot(v: V, R: dict, snap: dict, prev: dict | None, as_of: str, d: dict) -> None:
@@ -299,8 +333,11 @@ def check_snapshot(v: V, R: dict, snap: dict, prev: dict | None, as_of: str, d: 
         v.eq(a["equity_krw"] + a["cash_krw"], a["total_krw"], f"스냅샷 {a['id']} 순자산 합")
     recalc = C.sha256_bytes(C.canonical_bytes(snap))
     v.eq(recalc, snap["hash"], "스냅샷 해시 재계산")
+    expect = expected_ledger_hashes(as_of)
+    v.eq(snap.get("ledger_hash_method"), "rows_at_or_before_date", "원장 해시 방식 표기")
+    v.eq(set(snap["ledger_hashes"]), set(expect), "원장 해시 대상 파일 목록")
     for path, h in snap["ledger_hashes"].items():
-        v.eq(C.sha256_file(C.ROOT / path), h, f"원장 해시 {path} (봉인 후 변조 없음)")
+        v.eq(h, expect.get(path), f"원장 해시 {path} (기준일까지의 행)")
 
     # 해시 체인 · NAV 지수 연결
     if prev is None:
@@ -308,6 +345,23 @@ def check_snapshot(v: V, R: dict, snap: dict, prev: dict | None, as_of: str, d: 
             v.eq(snap["prev_hash"], snap["revision"].get("supersedes_hash"), "정정 스냅샷 prev_hash = v1 객체 해시")
             v.ok(snap["prev_hash"] is not None, "정정 스냅샷은 v1 해시를 잇는다")
             v.eq(snap["nav"]["nav_index"], C.NAV_INDEX_BASE, "정정 스냅샷 지수 = 기산값")
+        elif snap.get("epoch"):
+            # 기산 리셋: 새 사슬의 머리는 파일럿의 마지막 스냅샷 해시를 잇는다(기록을 지우지 않는다).
+            rec_path = C.ROOT / "data" / f"relaunch_{as_of}.json"
+            v.ok(rec_path.exists(), "기산 리셋 기록 파일 없음")
+            rec = json.loads(rec_path.read_text(encoding="utf-8")) if rec_path.exists() else {}
+            pilot = rec.get("pilot") or {}
+            v.eq(snap["epoch"].get("id"), f"{as_of}-relaunch", "epoch id")
+            v.eq(snap["prev_hash"], pilot.get("last_object_hash"), "epoch prev_hash = 파일럿 마지막 객체 해시")
+            v.ok(snap.get("prev_snapshot") is None, "epoch 머리의 prev_snapshot 은 null")
+            v.eq(snap["nav"]["nav_index"], C.NAV_INDEX_BASE, "epoch 머리 지수 = 1,000")
+            prior = snap["epoch"].get("prior_snapshot") or {}
+            pfile = C.ROOT / str(prior.get("file"))
+            v.ok(pfile.exists(), "파일럿 마지막 스냅샷 보존본이 있다")
+            if pfile.exists():
+                v.eq(C.sha256_file(pfile), pilot.get("last_file_sha256"), "파일럿 스냅샷 파일 해시 보존")
+                v.eq(json.loads(pfile.read_text(encoding="utf-8"))["hash"], pilot.get("last_object_hash"),
+                     "파일럿 스냅샷 객체 해시 보존")
         else:
             v.ok(snap["prev_hash"] is None, "첫 스냅샷 prev_hash 는 null")
     else:
@@ -363,7 +417,7 @@ def check_derived(v: V, R: dict, d: dict, snap: dict) -> None:
     comp = {c["id"]: c for c in d["compliance"]}
     v.ok(all(c["status"] != "breach" for c in d["compliance"]), "상한 초과(breach) 판정이 없다")
     v.ok(all("limit" not in c for c in d["compliance"]), "점검표에 정량 한도 필드가 없다")
-    v.ok(d["ips"]["version"] == "1.0" and d["ips"]["status"] == "confirmed", "IPS v1.0 확정 상태")
+    v.ok(d["ips"]["version"] == "1.1" and d["ips"]["status"] == "confirmed", "IPS v1.1 확정 상태")
     tx = C.read_jsonl(C.LEDGER / "transactions.jsonl")
     tx_asof = [t for t in tx if (t.get("trade_date") or "") <= d["as_of"]]
     allowed = {"KOSPI", "KOSDAQ", "NASDAQ", "NYSE"}
@@ -402,7 +456,9 @@ def check_derived(v: V, R: dict, d: dict, snap: dict) -> None:
     v.ok(any("레버리지" in r["text"] for r in ips["rules"] if r["id"] == "IPS-4"), "IPS-4 무레버리지")
     v.ok(any("−25%" in r["text"] and "재검토" in r["text"] for r in ips["rules"]), "−25% 가설 재검토 규칙")
     v.eq(d["ips_hash"], C.sha256_file(C.META / "ips.json"), "파생 ips_hash = 현재 파일")
-    v.eq(ips["supersedes"]["sha256"], C.sha256_file(C.META / "ips" / "ips-v0.1.json"),
+    v.eq(ips["supersedes"]["sha256"], C.sha256_file(C.META / "ips" / "ips-v1.0.json"),
+         "v1.0 보관본 해시")
+    v.eq((ips.get("history") or [{}])[0].get("sha256"), C.sha256_file(C.META / "ips" / "ips-v0.1.json"),
          "v0.1 보관본 해시")
 
 
@@ -637,8 +693,9 @@ def check_revision(v: V, as_of: str) -> None:
     if as_of != C.INCEPTION_DATE:
         return
     rev_path = C.ROOT / "data" / "snapshot_revisions" / f"{as_of}.json"
-    v.ok(rev_path.exists(), "정정 기록 파일 없음")
     if not rev_path.exists():
+        # 정정이 없는 기산일이 정상이다(2026-12-02 리셋). 정정이 있으면 아래를 전수로 본다.
+        v.ok(True, "기산 스냅샷 정정 기록 없음(정정 0건)")
         return
     rec = json.loads(rev_path.read_text(encoding="utf-8"))
     snap = C.read_json(C.snapshot_path(as_of))
@@ -719,7 +776,7 @@ def check_revision(v: V, as_of: str) -> None:
 def check_html(v: V, R: dict, d: dict) -> None:
     site = C.SITE
     pages = ["index.html", "holdings/index.html", "journal/index.html", "ips/index.html",
-             "about/index.html", "factsheet.html"]
+             "about/index.html", "preinception/index.html", "factsheet.html"]
     for p in pages:
         v.ok((site / p).exists(), f"페이지 없음 {p}")
     v.ok((site / "factsheet.pdf").exists(), "팩트시트 PDF 없음 (build/factsheet_pdf.py)")
@@ -740,6 +797,25 @@ def check_html(v: V, R: dict, d: dict) -> None:
     has(idx, C.pct(d["concentration"]["top3_nav_pct"], signed=False), "요약 Top3")
     has(idx, C.pct(d["concentration"]["semis_chain_nav_pct"], signed=False), "요약 반도체")
     has(idx, C.pct(d["twr_cum_pct"]), "요약 누적 TWR")
+    # 출범 전 기록(계좌 통산) — 사이트 메인 배지·전용 페이지·팩트시트 세 곳에 같은 숫자가 있어야 한다
+    pre = d.get("preinception") or {}
+    life = pre.get("broker_lifetime") or {}
+    if life:
+        v.ok(pre.get("source", {}).get("sha256") == C.sha256_file(C.ROOT / pre["source"]["file"]),
+             "출범 전 원문 해시 = 현재 파일")
+        pre_html = (site / "preinception/index.html").read_text(encoding="utf-8")
+        for html_text, name in ((idx, "요약"), (pre_html, "출범 전 페이지"), (fs, "팩트시트")):
+            has(html_text, C.signed(life["amount_krw"]), f"{name} 계좌 통산 금액")
+            has(html_text, C.pct(life["return_pct"]), f"{name} 계좌 통산 수익률")
+        has(pre_html, C.signed(pre["totals"]["sum_krw"]), "출범 전 페이지 내역 합계")
+        has(pre_html, C.num(pre["totals"]["rows"]), "출범 전 페이지 행 수")
+        has(pre_html, C.signed(pre["reconciliation"]["difference_krw"]), "출범 전 페이지 차이 설명")
+        has(pre_html, C.short_hash(pre["source"]["sha256"], 12), "출범 전 페이지 원문 해시")
+        # 내역 행 수·합계가 원문에서 다시 계산한 값과 같아야 한다
+        msum = sum(i["amount_krw"] for i in pre["items"])
+        v.eq(msum, pre["totals"]["sum_krw"], "출범 전 내역 합계 = 행의 합")
+        v.eq(len(pre["items"]), pre["totals"]["rows"], "출범 전 행 수")
+        v.ok(pre["disclosure"]["included_in_nav"] is False, "출범 전 손익은 NAV 미반영")
     for s in d["securities"]:
         has(holdings, s["name"], f"종목 표 이름 {s['ticker']}")
         has(holdings, C.pct(s["weight_nav_pct"], signed=False) + "%", f"종목 표 비중 {s['ticker']}")
@@ -814,7 +890,7 @@ def check_html(v: V, R: dict, d: dict) -> None:
 
     # IPS v1.0 — 상한·초과 경고가 화면에 남아 있지 않은지
     ips_html = (site / "ips/index.html").read_text(encoding="utf-8")
-    v.ok("v1.0 확정" in ips_html, "IPS 페이지에 v1.0 확정 표시")
+    v.ok(f"v{d['ips']['version']} 확정" in ips_html, "IPS 페이지에 현재 버전 확정 표시")
     v.ok("상한 없음" in ips_html, "IPS 페이지에 '상한 없음' 공시")
     v.ok("모니터링" in ips_html, "IPS 페이지에 집중도 모니터링 블록")
     v.ok("한도 미확정" not in ips_html, "IPS 페이지에 '한도 미확정' 없음")
@@ -836,6 +912,18 @@ def check_html(v: V, R: dict, d: dict) -> None:
 # --------------------------------------------------------------------------- #
 # 5. 개인정보 노출 검사
 # --------------------------------------------------------------------------- #
+def scrub_digests(text: str) -> str:
+    """해시·다이제스트 문자열을 지운 사본 — 전화번호 패턴의 오탐을 막는다.
+
+    긴 16진 문자열은 우연히 '01…'로 시작하는 11자리 숫자를 품을 수 있다.
+    다만 숫자만으로 된 문자열은 지우지 않는다(그 자체가 전화번호일 수 있다).
+    """
+    def repl(m: "re.Match") -> str:
+        tok = m.group(0)
+        return " " if re.search(r"[a-fA-F]", tok) else tok
+    return re.sub(r"(?<![0-9a-fA-F])[0-9a-fA-F]{10,}(?![0-9a-fA-F])", repl, text)
+
+
 def check_privacy(v: V) -> None:
     # 실제 값이 아니라 형식으로 찾는다. 검사 코드 자체가 개인정보를 담지 않게 하기 위해서다.
     unit = r"비행단|사단|군단|여단|전단"
@@ -865,6 +953,7 @@ def check_privacy(v: V) -> None:
                 text = ""
         else:
             text = f.read_bytes().decode("utf-8", "ignore")
+        text = scrub_digests(text)
         for label, rx in patterns.items():
             m = rx.search(text)
             v.ok(m is None, f"{f.relative_to(C.ROOT)} 에 {label} 노출: {m.group(0) if m else ''}")
@@ -908,22 +997,43 @@ def check_seal(v: V, d: dict, as_of: str, require_seal: bool = True) -> None:
     v.eq(len(names), len(set(names)), "스냅샷 봉인 항목 이름 중복 없음")
     # IPS 버전별 봉인
     ips_items = [i for i in items if str(i.get("name", "")).startswith("ips")]
-    v.ok(len(ips_items) >= 2, f"IPS 봉인 항목 수 {len(ips_items)} (v0.1·v1.0)")
+    v.ok(len(ips_items) >= 3, f"IPS 봉인 항목 수 {len(ips_items)} (v0.1·v1.0·v1.1)")
     current = [i for i in ips_items if i.get("file") == "meta/ips.json"]
     v.eq(len(current), 1, "현재 IPS 파일을 가리키는 봉인 항목")
     if current:
         v.eq(C.sha256_file(C.META / "ips.json"), current[0]["digest"],
-             "meta/ips.json = 최신(v1.0) 봉인 다이제스트")
+             "meta/ips.json = 최신 봉인 다이제스트")
     old = next((i for i in ips_items if i.get("file") == "meta/ips/ips-v0.1.json"), None)
     v.ok(old is not None, "v0.1 보관본 봉인 항목 없음")
     if old:
         v.eq(C.sha256_file(C.META / "ips" / "ips-v0.1.json"), old["digest"],
              "v0.1 보관본 = 봉인 다이제스트")
-        v.eq(d["ips"]["supersedes"]["sha256"], old["digest"], "supersedes 해시 = v0.1 봉인 다이제스트")
+        v.eq((d["ips"].get("history") or [{}])[0].get("sha256"), old["digest"],
+             "history v0.1 해시 = 봉인 다이제스트")
+    prior = next((i for i in ips_items if i.get("file") == "meta/ips/ips-v1.0.json"), None)
+    v.ok(prior is not None, "v1.0 보관본 봉인 항목 없음")
+    if prior:
+        v.eq(C.sha256_file(C.META / "ips" / "ips-v1.0.json"), prior["digest"],
+             "v1.0 보관본 = 봉인 다이제스트")
+        v.eq(d["ips"]["supersedes"]["sha256"], prior["digest"], "supersedes 해시 = v1.0 봉인 다이제스트")
     v.eq(d["ips_hash"], C.sha256_file(C.META / "ips.json"), "파생 ips_hash = 현재 파일")
     item = C.seal_item(as_of, man)
     v.eq(d["seal"]["ots_status"], item.get("status") if item else "not_submitted",
          "파생 봉인 상태 = manifest 항목")
+    # 대체된 봉인도 증명이 살아 있는지
+    # 대체된 봉인·보존된 파일럿 봉인도 증명이 살아 있는지
+    for x in man.get("archived", []):
+        src, ots = C.ROOT / x["file"], C.ROOT / (x.get("ots") or "")
+        v.ok(src.exists(), f"보존 스냅샷 원본: {x.get('file')}")
+        if x.get("ots"):
+            v.ok(ots.exists(), f"보존 스냅샷 증명: {x.get('ots')}")
+        if src.exists() and x.get("ots") and ots.exists():
+            res = T.verify_file(src, ots)
+            v.ok(res["digest_match"], f"보존 증명 다이제스트 일치 {x.get('name')}")
+            v.eq(res["digest"], x.get("digest"), f"보존 증명 digest = manifest {x.get('name')}")
+            v.eq(json.loads(src.read_text(encoding="utf-8"))["hash"], x.get("snapshot_object_hash"),
+                 f"보존 스냅샷 객체 해시 {x.get('name')}")
+
     # 대체된 봉인도 증명이 살아 있는지
     for x in man.get("superseded", []):
         files = x.get("files") or []

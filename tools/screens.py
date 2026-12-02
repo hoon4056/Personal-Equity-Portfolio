@@ -28,6 +28,7 @@ PAGES = [
     ("journal", "journal/index.html"),
     ("ips", "ips/index.html"),
     ("about", "about/index.html"),
+    ("preinception", "preinception/index.html"),
     ("stock-000660", "holdings/000660/index.html"),
     ("stock-GOOGL", "holdings/GOOGL/index.html"),
 ]

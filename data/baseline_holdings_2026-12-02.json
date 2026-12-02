@@ -1,0 +1,321 @@
+{
+  "as_of": "2026-12-02",
+  "source": "사용자 전달 2026-12-02 18:51 KST 자산 현황·잔고 (meta/preinception.json · 증빙 C-1)",
+  "broker": "증권사 앱. 증권사명은 공개하지 않는다.",
+  "owner_display": "이동훈",
+  "currency": "KRW",
+  "note": "화면 평가액은 캡처 시점 값이고, 사이트는 같은 날 KRX 정규장 확정 종가(해외는 직전 정규장 종가)로 다시 평가한다. 두 값의 차이는 lot 별로 남긴다.",
+  "accounts": [
+    {
+      "id": "ACCT_MAIN",
+      "label": "종합",
+      "display_no": "종합 *-0",
+      "screen_totals": {
+        "cash_krw": 124370,
+        "cash_kind": "출금가능·주문가능금액"
+      },
+      "net_assets_krw": 18840316,
+      "evidence_ref": "증빙 C-1"
+    },
+    {
+      "id": "ACCT_CMA",
+      "label": "CMA",
+      "display_no": "CMA *-1",
+      "screen_totals": {
+        "cash_krw": 0,
+        "cash_kind": "예수금"
+      },
+      "net_assets_krw": 0,
+      "evidence_ref": "증빙 C-1",
+      "note": "2026-11-30 예수금 전액을 종합 계좌로 옮겨 0원."
+    },
+    {
+      "id": "ACCT_ISA",
+      "label": "ISA(중개형)",
+      "display_no": "ISA *-2",
+      "screen_totals": {
+        "cash_krw": 96413,
+        "cash_kind": "주문가능금액"
+      },
+      "net_assets_krw": 2632413,
+      "evidence_ref": "증빙 C-1"
+    },
+    {
+      "id": "ACCT_GOLD",
+      "label": "금현물",
+      "display_no": "금현물 *-3",
+      "screen_totals": {
+        "cash_krw": 0,
+        "cash_kind": "-"
+      },
+      "net_assets_krw": 0,
+      "evidence_ref": "증빙 C-1",
+      "note": "잔고 없음"
+    }
+  ],
+  "lots": [
+    {
+      "lot_id": "L1",
+      "account": "ACCT_MAIN",
+      "ticker": "000660",
+      "name": "SK하이닉스",
+      "market": "KOSPI",
+      "currency": "KRW",
+      "qty": 3,
+      "cost_krw": 2782000,
+      "cost_basis": "broker_balance_20261202",
+      "market_value_krw": 3804000,
+      "pnl_krw": 1022000,
+      "return_pct": 36.74,
+      "krx_close": 1291000.0,
+      "fx_base": 1326.0,
+      "avg_price": 927333,
+      "last_price": 1268000,
+      "krx_market_value_krw": 3873000.0,
+      "screen_minus_krx_krw": -69000.0
+    },
+    {
+      "lot_id": "L2",
+      "account": "ACCT_MAIN",
+      "ticker": "005930",
+      "name": "삼성전자",
+      "market": "KOSPI",
+      "currency": "KRW",
+      "qty": 16,
+      "cost_krw": 2630900,
+      "cost_basis": "broker_balance_20261202",
+      "market_value_krw": 3083200,
+      "pnl_krw": 452300,
+      "return_pct": 17.19,
+      "krx_close": 195500.0,
+      "fx_base": 1326.0,
+      "avg_price": 164431,
+      "last_price": 192700,
+      "krx_market_value_krw": 3128000.0,
+      "screen_minus_krx_krw": -44800.0
+    },
+    {
+      "lot_id": "L3",
+      "account": "ACCT_MAIN",
+      "ticker": "094170",
+      "name": "동운아나텍",
+      "market": "KOSDAQ",
+      "currency": "KRW",
+      "qty": 203,
+      "cost_krw": 4790650,
+      "cost_basis": "broker_balance_20261202",
+      "market_value_krw": 4029550,
+      "pnl_krw": -761100,
+      "return_pct": -15.89,
+      "krx_close": 20200.0,
+      "fx_base": 1326.0,
+      "avg_price": 23599,
+      "last_price": 19850,
+      "krx_market_value_krw": 4100600.0,
+      "screen_minus_krx_krw": -71050.0
+    },
+    {
+      "lot_id": "L4",
+      "account": "ACCT_MAIN",
+      "ticker": "178320",
+      "name": "서진시스템",
+      "market": "KOSDAQ",
+      "currency": "KRW",
+      "qty": 137,
+      "cost_krw": 3333100,
+      "cost_basis": "broker_balance_20261202",
+      "market_value_krw": 4664850,
+      "pnl_krw": 1331750,
+      "return_pct": 39.96,
+      "krx_close": 34200.0,
+      "fx_base": 1326.0,
+      "avg_price": 24329,
+      "last_price": 34050,
+      "krx_market_value_krw": 4685400.0,
+      "screen_minus_krx_krw": -20550.0
+    },
+    {
+      "lot_id": "L5",
+      "account": "ACCT_MAIN",
+      "ticker": "GOOGL",
+      "name": "알파벳 A",
+      "market": "NASDAQ",
+      "currency": "USD",
+      "qty": 8,
+      "cost_krw": 3012235,
+      "cost_basis": "broker_balance_20261202",
+      "market_value_krw": 3134346,
+      "pnl_krw": 122111,
+      "return_pct": 4.05,
+      "krx_close": 299.98,
+      "fx_base": 1326.0,
+      "avg_price_usd": 284.2375,
+      "cost_usd": 2273.9,
+      "fx_buy": 1324.7,
+      "cost_krw_actual": 3012235,
+      "fx_pnl_krw": 0,
+      "last_price_usd": 295.47,
+      "value_usd": 2363.76,
+      "krx_value_usd": 2399.84,
+      "krx_market_value_krw": 3182188,
+      "screen_price_local": 391793.25,
+      "screen_minus_krx_krw": -47842
+    },
+    {
+      "lot_id": "L6",
+      "account": "ACCT_ISA",
+      "ticker": "000660",
+      "name": "SK하이닉스",
+      "market": "KOSPI",
+      "currency": "KRW",
+      "qty": 2,
+      "cost_krw": 3000000,
+      "cost_basis": "broker_balance_20261202",
+      "market_value_krw": 2536000,
+      "pnl_krw": -464000,
+      "return_pct": -15.47,
+      "krx_close": 1291000.0,
+      "fx_base": 1326.0,
+      "avg_price": 1500000,
+      "last_price": 1268000,
+      "krx_market_value_krw": 2582000.0,
+      "screen_minus_krx_krw": -46000.0
+    }
+  ],
+  "derived": {
+    "total_cost_krw": 19548885,
+    "total_market_value_krw": 21251946,
+    "total_pnl_krw": 1703061,
+    "total_return_pct": 8.7118,
+    "weights_pct": {
+      "L1": 17.9,
+      "L2": 14.51,
+      "L3": 18.96,
+      "L4": 21.95,
+      "L5": 14.75,
+      "L6": 11.93
+    },
+    "weights_nav_pct": {
+      "L1": 17.72,
+      "L2": 14.36,
+      "L3": 18.77,
+      "L4": 21.72,
+      "L5": 14.6,
+      "L6": 11.81
+    },
+    "contribution_pct_points": {
+      "L1": 5.23,
+      "L2": 2.31,
+      "L3": -3.89,
+      "L4": 6.81,
+      "L5": 0.62,
+      "L6": -2.37
+    },
+    "account_subtotals": {
+      "ACCT_MAIN": {
+        "cost_krw": 16548885,
+        "market_value_krw": 18715946,
+        "return_pct": 13.09
+      },
+      "ACCT_ISA": {
+        "cost_krw": 3000000,
+        "market_value_krw": 2536000,
+        "return_pct": -15.47
+      }
+    },
+    "security_aggregates": {
+      "000660": {
+        "qty": 5,
+        "cost_krw": 5782000,
+        "market_value_krw": 6340000,
+        "pnl_krw": 558000,
+        "return_pct": 9.65,
+        "avg_price": 1156400,
+        "weight_pct": 29.83,
+        "weight_nav_pct": 29.53
+      },
+      "005930": {
+        "qty": 16,
+        "cost_krw": 2630900,
+        "market_value_krw": 3083200,
+        "pnl_krw": 452300,
+        "return_pct": 17.19,
+        "avg_price": 164431,
+        "weight_pct": 14.51,
+        "weight_nav_pct": 14.36
+      },
+      "178320": {
+        "qty": 137,
+        "cost_krw": 3333100,
+        "market_value_krw": 4664850,
+        "pnl_krw": 1331750,
+        "return_pct": 39.96,
+        "avg_price": 24329,
+        "weight_pct": 21.95,
+        "weight_nav_pct": 21.72
+      },
+      "094170": {
+        "qty": 203,
+        "cost_krw": 4790650,
+        "market_value_krw": 4029550,
+        "pnl_krw": -761100,
+        "return_pct": -15.89,
+        "avg_price": 23599,
+        "weight_pct": 18.96,
+        "weight_nav_pct": 18.77
+      },
+      "GOOGL": {
+        "qty": 8,
+        "cost_krw": 3012235,
+        "market_value_krw": 3134346,
+        "pnl_krw": 122111,
+        "return_pct": 4.05,
+        "avg_price": 376529,
+        "weight_pct": 14.75,
+        "weight_nav_pct": 14.6
+      }
+    },
+    "buckets_pct": {
+      "memory_semis": 44.34,
+      "semi_equipment_parts": 40.91,
+      "us_platform": 14.75
+    },
+    "buckets_nav_pct": {
+      "memory_semis": 43.88,
+      "semi_equipment_parts": 40.49,
+      "us_platform": 14.6
+    },
+    "concentration": {
+      "positions": 6,
+      "unique_securities": 5,
+      "top1_pct": 29.83,
+      "top3_pct": 70.74,
+      "top1_nav_pct": 29.53,
+      "top3_nav_pct": 70.02,
+      "semis_chain_pct": 85.25,
+      "semis_chain_nav_pct": 84.37
+    },
+    "cash_krw": 220783,
+    "cash_weight_pct": 1.0282,
+    "cash_by_account": {
+      "ACCT_MAIN": 124370,
+      "ACCT_CMA": 0,
+      "ACCT_ISA": 96413,
+      "ACCT_GOLD": 0
+    },
+    "aum_krw": 21472729,
+    "equity_weight_pct": 98.9718,
+    "account_net_assets": {
+      "ACCT_MAIN": 18840316,
+      "ACCT_CMA": 0,
+      "ACCT_ISA": 2632413,
+      "ACCT_GOLD": 0
+    },
+    "krx_equity_krw": 21551188.0,
+    "krx_nav_krw": 21771971.0,
+    "screen_minus_krx_krw": -299242.0
+  },
+  "account_number_policy": "계좌번호는 전체를 저장하지 않고 '*-N' 표기만 쓴다.",
+  "cash_note": "현금 220,783원 = 종합 124,370 + ISA 96,413. 사용자 전달 자료와 14:34 종합 계좌 상세(124,370원)가 같다.",
+  "valuation_basis": "화면값(18:51 캡처)과 KRX 정규장 확정 종가를 함께 적고, 사이트는 종가를 쓴다."
+}

@@ -13,22 +13,22 @@
     }
   },
   "inception": {
-    "date": "2026-11-29",
+    "date": "2026-12-02",
     "nav_index_base": 1000.0
   },
   "nav": {
-    "equity_krw": 21551187.0,
+    "equity_krw": 21551188.0,
     "cash_krw": 220783,
-    "nav_krw": 21771970.0,
-    "nav_index": 1065.3580862243462,
-    "cost_krw": 19588475,
-    "pnl_krw": 1962712.0,
-    "return_pct_preinception": 10.019728437257111
+    "nav_krw": 21771971.0,
+    "nav_index": 1000.0,
+    "cost_krw": 19548885,
+    "pnl_krw": 2002303.0,
+    "return_pct_preinception": 10.242543244793758
   },
   "settlement": {
     "cash_flow_krw": 0,
-    "daily_return_pct": 0.33325876993246517,
-    "prev_nav_krw": 21699654.0,
+    "daily_return_pct": null,
+    "prev_nav_krw": null,
     "trade_count": 0
   },
   "accounts": [
@@ -36,12 +36,12 @@
       "id": "ACCT_MAIN",
       "label": "종합",
       "display_no": "종합 *-0",
-      "equity_krw": 18969187.0,
+      "equity_krw": 18969188.0,
       "cash_krw": 124370,
-      "total_krw": 19093557.0,
-      "cost_krw": 16588475,
-      "pnl_krw": 2380712.0,
-      "return_pct": 14.351602543332042
+      "total_krw": 19093558.0,
+      "cost_krw": 16548885,
+      "pnl_krw": 2420303.0,
+      "return_pct": 14.625172632476449
     },
     {
       "id": "ACCT_CMA",
@@ -83,7 +83,7 @@
       "account": "ACCT_MAIN",
       "ticker": "000660",
       "qty": 3,
-      "avg_price_local": 927333,
+      "avg_price_local": 927333.333333,
       "currency": "KRW",
       "cost_krw": 2782000,
       "price_local": 1291000.0,
@@ -96,7 +96,7 @@
       "account": "ACCT_MAIN",
       "ticker": "005930",
       "qty": 16,
-      "avg_price_local": 164431,
+      "avg_price_local": 164431.25,
       "currency": "KRW",
       "cost_krw": 2630900,
       "price_local": 195500.0,
@@ -109,7 +109,7 @@
       "account": "ACCT_MAIN",
       "ticker": "094170",
       "qty": 203,
-      "avg_price_local": 23599,
+      "avg_price_local": 23599.261084,
       "currency": "KRW",
       "cost_krw": 4790650,
       "price_local": 20200.0,
@@ -122,7 +122,7 @@
       "account": "ACCT_MAIN",
       "ticker": "178320",
       "qty": 137,
-      "avg_price_local": 24329,
+      "avg_price_local": 24329.19708,
       "currency": "KRW",
       "cost_krw": 3333100,
       "price_local": 34200.0,
@@ -134,56 +134,49 @@
       "lot_id": "L5",
       "account": "ACCT_MAIN",
       "ticker": "GOOGL",
-      "qty": 5,
-      "avg_price_local": 287.296,
+      "qty": 8,
+      "avg_price_local": 284.2375,
       "currency": "USD",
-      "cost_krw": 1928762,
+      "cost_krw": 3012235,
       "price_local": 299.98,
-      "value_krw": 1988867,
-      "pnl_krw": 60105,
-      "return_pct": 3.1162476241236603
+      "value_krw": 3182188,
+      "pnl_krw": 169953,
+      "return_pct": 5.642089677598195
     },
     {
       "lot_id": "L6",
       "account": "ACCT_ISA",
       "ticker": "000660",
       "qty": 2,
-      "avg_price_local": 1500000,
+      "avg_price_local": 1500000.0,
       "currency": "KRW",
       "cost_krw": 3000000,
       "price_local": 1291000.0,
       "value_krw": 2582000.0,
       "pnl_krw": -418000.0,
       "return_pct": -13.933333333333334
-    },
-    {
-      "lot_id": "T1",
-      "account": "ACCT_MAIN",
-      "ticker": "GOOGL",
-      "qty": 3,
-      "avg_price_local": 279.14,
-      "currency": "USD",
-      "cost_krw": 1123063,
-      "price_local": 299.98,
-      "value_krw": 1193320,
-      "pnl_krw": 70257,
-      "return_pct": 6.255837829222403
     }
   ],
   "ledger_hashes": {
-    "ledger/benchmarks/2026-11-29.jsonl": "5ee19b323e8522e2e95d1b9b80f62c371d7c047875175452188b6e4cfb6ebe3d",
-    "ledger/benchmarks/2026-11-30.jsonl": "64c9f92f8b46413d3a9da36b4b1492eb654995108f3955f53a21797850304c45",
-    "ledger/benchmarks/2026-12-01.jsonl": "1b933906d5d7ca7664724f59a023e538eb9e35618371374ff93e123a3ebff018",
-    "ledger/benchmarks/2026-12-02.jsonl": "40c94a88f40cb28dadd6dd834c2bf8d3ecb954b1343d202d841cf9bca671ba13",
-    "ledger/cash_flows.jsonl": "55a0215218acef5ed49cc79f4eab3d76d407abd147b56cc101cd48f347227052",
-    "ledger/holdings_inception.jsonl": "42d4754e2460ee4630b49ca9fb6bb19c61dbc0c886f3c9bca8fd9eea4a135d5b",
-    "ledger/prices/2026-11-29.jsonl": "e4ae4d3e0020ad8587d183f7a3d719d37d4df9d614889d698c84368e2364e174",
-    "ledger/prices/2026-11-30.jsonl": "c743f158f652b358c4d89c4d144993616fb6838491a6cc0d8e42e21302f422c2",
-    "ledger/prices/2026-12-01.jsonl": "8c3932e08393a290405c5ec9b1cecc6c74a087f9046dd8224322f87a9d03436b",
-    "ledger/prices/2026-12-02.jsonl": "83f0685a0e9de96d1928bcbed5e53101dcd1284de06979187edb55af9ed77871",
-    "ledger/transactions.jsonl": "673d70d3f53b853ca1c135603f082705b8ebc7cc3c6674dad02480db913fcd61"
+    "ledger/benchmarks/2026-12-02.jsonl": "1f60a54845f4d79754a7e0c194a8b052543839fc537edfd0b4374a237442ee48",
+    "ledger/cash_flows.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ledger/holdings_inception.jsonl": "5a8330e7ce66c70a3c3f586e51724b906edd6b76905406f2f8a1151dc8de60e7",
+    "ledger/prices/2026-12-02.jsonl": "baeca3ce928a9c3b1985bbda6d8b3f44edcd4173523b44aaba849f54efb47111",
+    "ledger/transactions.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "prev_snapshot": "2026-12-01",
-  "prev_hash": "3360e7fe94e8b2499afecbf6bd29596c6993ca9b820e5c361609dd4200bb7336",
-  "hash": "5e5f5afa60637d9bd8e235da156ed8275c79a38b685e04767c6a6e08b1aa82dc"
+  "ledger_hash_method": "rows_at_or_before_date",
+  "prev_snapshot": null,
+  "prev_hash": "5e5f5afa60637d9bd8e235da156ed8275c79a38b685e04767c6a6e08b1aa82dc",
+  "epoch": {
+    "id": "2026-12-02-relaunch",
+    "prior_inception": "2026-11-29",
+    "prior_snapshot": {
+      "as_of": "2026-12-02",
+      "object_hash": "5e5f5afa60637d9bd8e235da156ed8275c79a38b685e04767c6a6e08b1aa82dc",
+      "file": "snapshots/pilot-20261129/snapshots/2026-12-02.json"
+    },
+    "record": "data/relaunch_2026-12-02.json",
+    "reason": "운용자 지시(2026-12-02): 11/29~12/02 파일럿을 출범 전 기록으로 넘기고 오늘(12-02) 종가를 새 기산(NAV 1,000.00)으로 삼는다. 기산 이후 체결 0건 상태로 시작해 IPS-5·IPS-8 확인 필요 경고를 남기지 않는다."
+  },
+  "hash": "f962fbfb5dd8d02462114237e88c723dc88ea62d78e1f4d5ee1f42dffc6b198e"
 }

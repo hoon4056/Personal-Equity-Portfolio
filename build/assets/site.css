@@ -282,6 +282,37 @@ main { min-width: 0; }
 .hero .hq-row .down { color: #7fb0e8; }
 [data-colors="global"] .hero .hq-row .up { color: #74c8a2; }
 [data-colors="global"] .hero .hq-row .down { color: #e08a80; }
+/* 계좌 통산 손익 배지 — 기산 이후 성과(NAV 지수)와 섮지 않고 한 줄로만 알린다 */
+.hero .preinc {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 10px;
+  margin-top: 14px; padding: 9px 12px 10px; width: fit-content; max-width: 100%;
+  border: 1px solid var(--ink-line-2); border-left: 2px solid var(--brass);
+  text-decoration: none;
+}
+.hero .preinc:hover { border-color: var(--brass); }
+.hero .preinc .k {
+  font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--brass); font-weight: 500;
+}
+.hero .preinc .k span {
+  margin-left: 6px; letter-spacing: 0.02em; text-transform: none;
+  color: var(--ink-text-2); font-size: 10px;
+}
+.hero .preinc .v {
+  font-size: 15px; font-weight: 650; color: var(--ink-text);
+  font-variant-numeric: tabular-nums; letter-spacing: -0.01em;
+}
+.hero .preinc .pct {
+  font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.hero .preinc .up { color: #e08a80; }
+.hero .preinc .down { color: #7fb0e8; }
+[data-colors="global"] .hero .preinc .up { color: #74c8a2; }
+[data-colors="global"] .hero .preinc .down { color: #e08a80; }
+.hero .preinc .n {
+  flex-basis: 100%; font-size: 10px; color: var(--ink-text-2); letter-spacing: 0.01em;
+}
+.hero .preinc .n b { color: var(--ink-text); font-weight: 500; }
 .hero-actions { display: flex; flex-direction: column; align-items: stretch; gap: 10px; min-width: 226px; }
 .seal-box {
   border: 1px solid var(--ink-line-2); padding: 13px 15px;

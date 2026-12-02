@@ -1,12 +1,52 @@
 {
   "as_of": "2026-12-02",
   "network": "OpenTimestamps (public calendars)",
+  "updated_at": "2026-12-02T19:43:20+09:00",
+  "relaunch": {
+    "date": "2026-12-02",
+    "prior_inception": "2026-11-29",
+    "prior_last_object_hash": "5e5f5afa60637d9bd8e235da156ed8275c79a38b685e04767c6a6e08b1aa82dc",
+    "archive": "snapshots/pilot-20261129/",
+    "reason": "운용자 지시로 공식 기산일을 2026-12-02 로 새로 잡았다. 11-29~12-02 파일럿 사흘 기록은 지우지 않고 보존 폴더로 옮겼고, 출범 전 계좌 통산 손익은 별도 공시한다."
+  },
+  "ledger_change_note": "2026-12-02 공식 기산 — 파일럿 원장(11-30 알파벳 A 3주 매수·CMA 내부 이체·12-02 정산 차액)은 snapshots/pilot-20261129/ledger/ 에 보존하고, 12-02 잔고 6개 lot 을 기산 보유로 새 원장을 썼다. 기산 이후 체결 0건 · 외부 현금흐름 0건.",
   "items": [
     {
       "name": "snapshot:2026-12-02",
       "file": "snapshots/2026-12-02.json",
       "ots": "audit/ots/2026-12-02.json.ots",
-      "digest": "944f7bc03b4b0adfb8122f23fb957e2e148e900feefbf3714f6b6d6d58679290",
+      "digest": "a6b6880616d40cd55fca98e93292e9342dc83459895b313de9f2c32ae884f56a",
+      "status": "pending",
+      "bitcoin_block": null,
+      "calendars": [
+        "https://alice.btc.calendar.opentimestamps.org",
+        "https://bob.btc.calendar.opentimestamps.org",
+        "https://btc.calendar.catallaxy.com"
+      ],
+      "attestations": [
+        {
+          "kind": "pending",
+          "calendar": "https://alice.btc.calendar.opentimestamps.org",
+          "commitment": "6b0ff6433af3d12d22bb41c60b159e5d50ba13e022dedf40ca7fb2ac5c7aa7cb3e8e2f78367ec4cd5b58611f"
+        },
+        {
+          "kind": "pending",
+          "calendar": "https://bob.btc.calendar.opentimestamps.org",
+          "commitment": "6b0ff64413bbd6a5f6b9103888abdfb8015e7e207ae2bd05d84e6a4054a589553336feb97463573afa864730"
+        },
+        {
+          "kind": "pending",
+          "calendar": "https://btc.calendar.catallaxy.com",
+          "commitment": "6b0ff64444f5118baa3731ecc27539ef4b4fe134d4ed12f1deca108a8a02a8362fa97eea20555114e815f270"
+        }
+      ],
+      "submitted_at": "2026-12-02T19:43:16+09:00"
+    },
+    {
+      "name": "ips-v1.1",
+      "file": "meta/ips.json",
+      "ots": "audit/ots/ips-v1.1.json.ots",
+      "digest": "cbac79c026ee0c183d88ca9997e27c280c13cc8cc4d30b023be04fbeb3256933",
       "status": "pending",
       "bitcoin_block": null,
       "calendars": [
@@ -18,180 +58,20 @@
         {
           "kind": "pending",
           "calendar": "https://btc.calendar.catallaxy.com",
-          "commitment": "6b0fbec8ded0375785b0d12606fc2d466c9ea6b75ff962fb4e2309c682ab02f897e75305c9eab5793e17b198"
+          "commitment": "6b0ff6486945fbf784b4df5b0ae1b2875726155aefc9239d7883ffe414231561c2b8e859349e297bc76f97f3"
         },
         {
           "kind": "pending",
           "calendar": "https://bob.btc.calendar.opentimestamps.org",
-          "commitment": "6b0fbec714d2ffb43e51fddf05dd8355befa365b3abcd6bf6c945e7e04b4c44fcd5957f69d03c41044a4e54b"
+          "commitment": "6b0ff6476cdeda502048715a28ad7fc39ed8da13f2bdfbe22f2cd59d5a2effa053d937c3ef80dc55293c4a24"
         },
         {
           "kind": "pending",
           "calendar": "https://alice.btc.calendar.opentimestamps.org",
-          "commitment": "6b0fbec6ec3953074d9c06fae11e782fa9a4538bb31f9e94f0d9a5b4a4e3e6ba17f1042076ef95e41be6aaa7"
+          "commitment": "6b0ff646b5445ef9d21ab2bf46d20a7718642f721379d5c887f794a26f35a6b951c3b918324381dc6183a960"
         }
       ],
-      "submitted_at": "2026-12-02T15:46:32+09:00"
-    },
-    {
-      "name": "ips-v1.0",
-      "file": "meta/ips.json",
-      "ots": "audit/ots/ips-v1.0.json.ots",
-      "digest": "5eb3e1bd2df4dca932156237e64d473f5677f69807bd6f220d24354ea0de828d",
-      "status": "bitcoin",
-      "bitcoin_block": 978094,
-      "calendars": [
-        "https://alice.btc.calendar.opentimestamps.org",
-        "https://bob.btc.calendar.opentimestamps.org",
-        "https://btc.calendar.catallaxy.com"
-      ],
-      "attestations": [
-        {
-          "kind": "pending",
-          "calendar": "https://btc.calendar.catallaxy.com",
-          "commitment": "6b0bff17d275248860f19c8cb6a9540e6869ddaa9c625eebb70d494f3b210baf82a5f1560e2f79567198a006"
-        },
-        {
-          "kind": "block",
-          "chain": "bitcoin",
-          "block_height": 978094,
-          "commitment": "b94edd0579f9bb35365f3cf37653d60c62ef53a32c183f45cec7e87af9f600fc"
-        },
-        {
-          "kind": "pending",
-          "calendar": "https://bob.btc.calendar.opentimestamps.org",
-          "commitment": "6b0bff17b7a45da1063cdd1555ed223871f55ae94e2270276dd21a6f50b5504478186c57881ff327a19a51e6"
-        },
-        {
-          "kind": "block",
-          "chain": "bitcoin",
-          "block_height": 978062,
-          "commitment": "40efea1e1a18a526990b9c352a15e8527a7e501e63404397718f1ce3c60a97d6"
-        },
-        {
-          "kind": "pending",
-          "calendar": "https://alice.btc.calendar.opentimestamps.org",
-          "commitment": "6b0bff15fa4b7972e74d19fd917122fa208d7ee03ede893c4c467afd9b03a65d8f652d6b5527346fdb307b44"
-        },
-        {
-          "kind": "block",
-          "chain": "bitcoin",
-          "block_height": 978061,
-          "commitment": "0efba8fa32959de402543d0febf07e8f9d3eecd5f3544dce029a6c344c50ee7d"
-        }
-      ],
-      "submitted_at": "2026-11-29T19:31:51+09:00"
-    },
-    {
-      "name": "snapshot:2026-12-01",
-      "file": "snapshots/2026-12-01.json",
-      "ots": "audit/ots/2026-12-01.json.ots",
-      "digest": "c5eb57ada2a8734c9a3afb672c14ae4451bb1dcffb27dd6cbdc2a6d066449919",
-      "status": "bitcoin",
-      "bitcoin_block": 978433,
-      "calendars": [
-        "https://alice.btc.calendar.opentimestamps.org",
-        "https://bob.btc.calendar.opentimestamps.org",
-        "https://btc.calendar.catallaxy.com"
-      ],
-      "attestations": [
-        {
-          "kind": "pending",
-          "calendar": "https://bob.btc.calendar.opentimestamps.org",
-          "commitment": "6b0fa341c569d0f4c17e28c69046b71772a6534c90172b9577eb6dac9271a2fdd5ec28bee5072f9d931cd791"
-        },
-        {
-          "kind": "pending",
-          "calendar": "https://btc.calendar.catallaxy.com",
-          "commitment": "6b0fa3420ad71b5c225f82bfeb0058bd4672bdc1f3e7fb340a41353390d69537cbe09dbb77e5e53bf53b95e9"
-        },
-        {
-          "kind": "block",
-          "chain": "bitcoin",
-          "block_height": 978433,
-          "commitment": "f42e081222580ec1aa09e497bd9a008b4915bd8e1e69b6e18386272800f42109"
-        },
-        {
-          "kind": "pending",
-          "calendar": "https://alice.btc.calendar.opentimestamps.org",
-          "commitment": "6b0fa34044edcb34373b073de21241ac8e91ef5195d9a4c7ed223152e1d0e8bed3f8094294232445ce735c80"
-        }
-      ],
-      "submitted_at": "2026-12-02T13:49:06+09:00"
-    },
-    {
-      "name": "snapshot:2026-11-30",
-      "file": "snapshots/2026-11-30.json",
-      "ots": "audit/ots/2026-11-30.json.ots",
-      "digest": "f090797ceffebac60abf47fe1245c7bf49fcca3724561f51dd53f6b589733831",
-      "status": "bitcoin",
-      "bitcoin_block": 978433,
-      "calendars": [
-        "https://alice.btc.calendar.opentimestamps.org",
-        "https://bob.btc.calendar.opentimestamps.org",
-        "https://btc.calendar.catallaxy.com"
-      ],
-      "attestations": [
-        {
-          "kind": "pending",
-          "calendar": "https://bob.btc.calendar.opentimestamps.org",
-          "commitment": "6b0fa33d7517f70a2549b79328e890d0a14006b03d5d598c82b10a33212db70a8df59230116d9a5fc8b7e155"
-        },
-        {
-          "kind": "pending",
-          "calendar": "https://alice.btc.calendar.opentimestamps.org",
-          "commitment": "6b0fa33cc89373aa2696718f51cf467ac4b353ca1f591792371140be518a58c18bcc9c12db456f6dc127f442"
-        },
-        {
-          "kind": "pending",
-          "calendar": "https://btc.calendar.catallaxy.com",
-          "commitment": "6b0fa33fa05f71ca4da563ab9d392c8c68b3b60e580bc0a4a2394363feb9a85c25749018b3464258c709a561"
-        },
-        {
-          "kind": "block",
-          "chain": "bitcoin",
-          "block_height": 978433,
-          "commitment": "f42e081222580ec1aa09e497bd9a008b4915bd8e1e69b6e18386272800f42109"
-        }
-      ],
-      "submitted_at": "2026-12-02T13:49:03+09:00"
-    },
-    {
-      "name": "snapshot:2026-11-29",
-      "file": "snapshots/2026-11-29.json",
-      "ots": "audit/ots/2026-11-29.json.ots",
-      "digest": "f6d0f36d4c5dd2923cb58ea3d40a82fcaf3f7e78fb4bc8d91494714c67ece413",
-      "status": "bitcoin",
-      "bitcoin_block": 978433,
-      "calendars": [
-        "https://alice.btc.calendar.opentimestamps.org",
-        "https://bob.btc.calendar.opentimestamps.org",
-        "https://btc.calendar.catallaxy.com"
-      ],
-      "attestations": [
-        {
-          "kind": "pending",
-          "calendar": "https://btc.calendar.catallaxy.com",
-          "commitment": "6b0fa339426b0660094da0890b6749fbb6d5c1434fdb3f35f2d92d5635c8a384952e5a90fe2159c3b6496562"
-        },
-        {
-          "kind": "block",
-          "chain": "bitcoin",
-          "block_height": 978433,
-          "commitment": "f42e081222580ec1aa09e497bd9a008b4915bd8e1e69b6e18386272800f42109"
-        },
-        {
-          "kind": "pending",
-          "calendar": "https://bob.btc.calendar.opentimestamps.org",
-          "commitment": "6b0fa338129edf2aeb3e5caa9f487641b7e99df708f73277408304be9d7b740dd6ebd78fdd6b64db1ca7a268"
-        },
-        {
-          "kind": "pending",
-          "calendar": "https://alice.btc.calendar.opentimestamps.org",
-          "commitment": "6b0fa336150e82c6c21fb34e600d4d2ff11ca33d8a8c459541dc75ce21d4f94d98d04fd0e2951b5e3ba90ba1"
-        }
-      ],
-      "submitted_at": "2026-12-02T13:48:57+09:00"
+      "submitted_at": "2026-12-02T19:43:20+09:00"
     },
     {
       "name": "ips-v0.1",
@@ -242,36 +122,188 @@
       ],
       "submitted_at": "2026-11-29T19:21:29+09:00",
       "archived_note": "v0.1 초안. v1.0 확정 시 해시 그대로 보관."
+    },
+    {
+      "name": "ips-v1.0",
+      "file": "meta/ips/ips-v1.0.json",
+      "ots": "audit/ots/ips-v1.0.json.ots",
+      "digest": "5eb3e1bd2df4dca932156237e64d473f5677f69807bd6f220d24354ea0de828d",
+      "status": "bitcoin",
+      "bitcoin_block": 978094,
+      "calendars": [
+        "https://alice.btc.calendar.opentimestamps.org",
+        "https://bob.btc.calendar.opentimestamps.org",
+        "https://btc.calendar.catallaxy.com"
+      ],
+      "attestations": [
+        {
+          "kind": "pending",
+          "calendar": "https://btc.calendar.catallaxy.com",
+          "commitment": "6b0bff17d275248860f19c8cb6a9540e6869ddaa9c625eebb70d494f3b210baf82a5f1560e2f79567198a006"
+        },
+        {
+          "kind": "block",
+          "chain": "bitcoin",
+          "block_height": 978094,
+          "commitment": "b94edd0579f9bb35365f3cf37653d60c62ef53a32c183f45cec7e87af9f600fc"
+        },
+        {
+          "kind": "pending",
+          "calendar": "https://bob.btc.calendar.opentimestamps.org",
+          "commitment": "6b0bff17b7a45da1063cdd1555ed223871f55ae94e2270276dd21a6f50b5504478186c57881ff327a19a51e6"
+        },
+        {
+          "kind": "block",
+          "chain": "bitcoin",
+          "block_height": 978062,
+          "commitment": "40efea1e1a18a526990b9c352a15e8527a7e501e63404397718f1ce3c60a97d6"
+        },
+        {
+          "kind": "pending",
+          "calendar": "https://alice.btc.calendar.opentimestamps.org",
+          "commitment": "6b0bff15fa4b7972e74d19fd917122fa208d7ee03ede893c4c467afd9b03a65d8f652d6b5527346fdb307b44"
+        },
+        {
+          "kind": "block",
+          "chain": "bitcoin",
+          "block_height": 978061,
+          "commitment": "0efba8fa32959de402543d0febf07e8f9d3eecd5f3544dce029a6c344c50ee7d"
+        }
+      ],
+      "submitted_at": "2026-11-29T23:20:00+09:00",
+      "note": "v1.0 판본 보관 — v1.1 로 올리면서 meta/ips.json 자리를 비웠다. 같은 내용의 증명을 그대로 쓴다."
     }
   ],
-  "ledger_change_note": "2026-11-30 알파벳 A 3주 매수(tx_20261130_001)와 CMA→종합 계좌 내부 이체(cf_20261130_001·002)를 원장에 추가했다. 같은 원장을 쓰지 않았던 11-29·11-30·12-01 스냅샷을 다시 봉인했다.",
-  "updated_at": "2026-12-02T15:47:19+09:00",
-  "snapshot": "snapshots/2026-12-02.json",
-  "ots": "audit/ots/2026-12-02.json.ots",
-  "status": "pending",
-  "digest": "944f7bc03b4b0adfb8122f23fb957e2e148e900feefbf3714f6b6d6d58679290",
-  "bitcoin_block": null,
-  "submitted_at": "2026-12-02T15:46:32+09:00",
-  "calendars": [
-    "https://alice.btc.calendar.opentimestamps.org",
-    "https://bob.btc.calendar.opentimestamps.org",
-    "https://btc.calendar.catallaxy.com"
-  ],
-  "attestations": [
+  "archived": [
     {
-      "kind": "pending",
-      "calendar": "https://btc.calendar.catallaxy.com",
-      "commitment": "6b0fbec8ded0375785b0d12606fc2d466c9ea6b75ff962fb4e2309c682ab02f897e75305c9eab5793e17b198"
+      "name": "snapshot:2026-12-02",
+      "file": "snapshots/pilot-20261129/snapshots/2026-12-02.json",
+      "ots": "snapshots/pilot-20261129/ots/2026-12-02.json.ots",
+      "digest": "944f7bc03b4b0adfb8122f23fb957e2e148e900feefbf3714f6b6d6d58679290",
+      "bitcoin_block": null,
+      "status": "pending",
+      "submitted_at": "2026-12-02T15:46:32+09:00",
+      "attestations": [
+        {
+          "kind": "pending",
+          "calendar": "https://btc.calendar.catallaxy.com",
+          "commitment": "6b0fbec8ded0375785b0d12606fc2d466c9ea6b75ff962fb4e2309c682ab02f897e75305c9eab5793e17b198"
+        },
+        {
+          "kind": "pending",
+          "calendar": "https://bob.btc.calendar.opentimestamps.org",
+          "commitment": "6b0fbec714d2ffb43e51fddf05dd8355befa365b3abcd6bf6c945e7e04b4c44fcd5957f69d03c41044a4e54b"
+        },
+        {
+          "kind": "pending",
+          "calendar": "https://alice.btc.calendar.opentimestamps.org",
+          "commitment": "6b0fbec6ec3953074d9c06fae11e782fa9a4538bb31f9e94f0d9a5b4a4e3e6ba17f1042076ef95e41be6aaa7"
+        }
+      ],
+      "snapshot_object_hash": "5e5f5afa60637d9bd8e235da156ed8275c79a38b685e04767c6a6e08b1aa82dc",
+      "reason": "2026-12-02 공식 기산 리셋 — 11-29~12-02 파일럿 기록. 봉인 증명은 그대로 유효하다."
     },
     {
-      "kind": "pending",
-      "calendar": "https://bob.btc.calendar.opentimestamps.org",
-      "commitment": "6b0fbec714d2ffb43e51fddf05dd8355befa365b3abcd6bf6c945e7e04b4c44fcd5957f69d03c41044a4e54b"
+      "name": "snapshot:2026-12-01",
+      "file": "snapshots/pilot-20261129/snapshots/2026-12-01.json",
+      "ots": "snapshots/pilot-20261129/ots/2026-12-01.json.ots",
+      "digest": "c5eb57ada2a8734c9a3afb672c14ae4451bb1dcffb27dd6cbdc2a6d066449919",
+      "bitcoin_block": 978433,
+      "status": "bitcoin",
+      "submitted_at": "2026-12-02T13:49:06+09:00",
+      "attestations": [
+        {
+          "kind": "pending",
+          "calendar": "https://bob.btc.calendar.opentimestamps.org",
+          "commitment": "6b0fa341c569d0f4c17e28c69046b71772a6534c90172b9577eb6dac9271a2fdd5ec28bee5072f9d931cd791"
+        },
+        {
+          "kind": "pending",
+          "calendar": "https://btc.calendar.catallaxy.com",
+          "commitment": "6b0fa3420ad71b5c225f82bfeb0058bd4672bdc1f3e7fb340a41353390d69537cbe09dbb77e5e53bf53b95e9"
+        },
+        {
+          "kind": "block",
+          "chain": "bitcoin",
+          "block_height": 978433,
+          "commitment": "f42e081222580ec1aa09e497bd9a008b4915bd8e1e69b6e18386272800f42109"
+        },
+        {
+          "kind": "pending",
+          "calendar": "https://alice.btc.calendar.opentimestamps.org",
+          "commitment": "6b0fa34044edcb34373b073de21241ac8e91ef5195d9a4c7ed223152e1d0e8bed3f8094294232445ce735c80"
+        }
+      ],
+      "snapshot_object_hash": "3360e7fe94e8b2499afecbf6bd29596c6993ca9b820e5c361609dd4200bb7336",
+      "reason": "2026-12-02 공식 기산 리셋 — 11-29~12-02 파일럿 기록. 봉인 증명은 그대로 유효하다."
     },
     {
-      "kind": "pending",
-      "calendar": "https://alice.btc.calendar.opentimestamps.org",
-      "commitment": "6b0fbec6ec3953074d9c06fae11e782fa9a4538bb31f9e94f0d9a5b4a4e3e6ba17f1042076ef95e41be6aaa7"
+      "name": "snapshot:2026-11-30",
+      "file": "snapshots/pilot-20261129/snapshots/2026-11-30.json",
+      "ots": "snapshots/pilot-20261129/ots/2026-11-30.json.ots",
+      "digest": "f090797ceffebac60abf47fe1245c7bf49fcca3724561f51dd53f6b589733831",
+      "bitcoin_block": 978433,
+      "status": "bitcoin",
+      "submitted_at": "2026-12-02T13:49:03+09:00",
+      "attestations": [
+        {
+          "kind": "pending",
+          "calendar": "https://bob.btc.calendar.opentimestamps.org",
+          "commitment": "6b0fa33d7517f70a2549b79328e890d0a14006b03d5d598c82b10a33212db70a8df59230116d9a5fc8b7e155"
+        },
+        {
+          "kind": "pending",
+          "calendar": "https://alice.btc.calendar.opentimestamps.org",
+          "commitment": "6b0fa33cc89373aa2696718f51cf467ac4b353ca1f591792371140be518a58c18bcc9c12db456f6dc127f442"
+        },
+        {
+          "kind": "pending",
+          "calendar": "https://btc.calendar.catallaxy.com",
+          "commitment": "6b0fa33fa05f71ca4da563ab9d392c8c68b3b60e580bc0a4a2394363feb9a85c25749018b3464258c709a561"
+        },
+        {
+          "kind": "block",
+          "chain": "bitcoin",
+          "block_height": 978433,
+          "commitment": "f42e081222580ec1aa09e497bd9a008b4915bd8e1e69b6e18386272800f42109"
+        }
+      ],
+      "snapshot_object_hash": "e1a5d61e26a9e7bc7530f904cf8e6f084f3b3b1c4b2de971748f72c3b8032e35",
+      "reason": "2026-12-02 공식 기산 리셋 — 11-29~12-02 파일럿 기록. 봉인 증명은 그대로 유효하다."
+    },
+    {
+      "name": "snapshot:2026-11-29",
+      "file": "snapshots/pilot-20261129/snapshots/2026-11-29.json",
+      "ots": "snapshots/pilot-20261129/ots/2026-11-29.json.ots",
+      "digest": "f6d0f36d4c5dd2923cb58ea3d40a82fcaf3f7e78fb4bc8d91494714c67ece413",
+      "bitcoin_block": 978433,
+      "status": "bitcoin",
+      "submitted_at": "2026-12-02T13:48:57+09:00",
+      "attestations": [
+        {
+          "kind": "pending",
+          "calendar": "https://btc.calendar.catallaxy.com",
+          "commitment": "6b0fa339426b0660094da0890b6749fbb6d5c1434fdb3f35f2d92d5635c8a384952e5a90fe2159c3b6496562"
+        },
+        {
+          "kind": "block",
+          "chain": "bitcoin",
+          "block_height": 978433,
+          "commitment": "f42e081222580ec1aa09e497bd9a008b4915bd8e1e69b6e18386272800f42109"
+        },
+        {
+          "kind": "pending",
+          "calendar": "https://bob.btc.calendar.opentimestamps.org",
+          "commitment": "6b0fa338129edf2aeb3e5caa9f487641b7e99df708f73277408304be9d7b740dd6ebd78fdd6b64db1ca7a268"
+        },
+        {
+          "kind": "pending",
+          "calendar": "https://alice.btc.calendar.opentimestamps.org",
+          "commitment": "6b0fa336150e82c6c21fb34e600d4d2ff11ca33d8a8c459541dc75ce21d4f94d98d04fd0e2951b5e3ba90ba1"
+        }
+      ],
+      "snapshot_object_hash": "7366aff8470b4ff47f0f74ae1951caaff7909e53e89fcc8ac2c6599db8652206",
+      "reason": "2026-12-02 공식 기산 리셋 — 11-29~12-02 파일럿 기록. 봉인 증명은 그대로 유효하다."
     }
   ],
   "superseded": [
@@ -541,49 +573,35 @@
       }
     }
   ],
-  "resubmitted_at": "2026-11-29T19:21:26+09:00",
-  "revision": {
-    "snapshot": "v3",
-    "as_of": "2026-11-29",
-    "versions": [
-      "v1",
-      "v2",
-      "v3"
-    ],
-    "record": "data/snapshot_revisions/2026-11-29.json",
-    "note": "이전 버전 스냅샷·증명은 superseded 에 보존. prev_hash 로 이전 해시를 잇는다."
-  },
-  "snapshots": [
-    "2026-11-29",
-    "2026-11-30",
-    "2026-12-01",
-    "2026-12-02"
+  "snapshot": "snapshots/2026-12-02.json",
+  "ots": "audit/ots/2026-12-02.json.ots",
+  "status": "pending",
+  "digest": "a6b6880616d40cd55fca98e93292e9342dc83459895b313de9f2c32ae884f56a",
+  "bitcoin_block": null,
+  "submitted_at": "2026-12-02T19:43:16+09:00",
+  "calendars": [
+    "https://alice.btc.calendar.opentimestamps.org",
+    "https://bob.btc.calendar.opentimestamps.org",
+    "https://btc.calendar.catallaxy.com"
   ],
-  "revisions": {
-    "2026-11-29": {
-      "snapshot": "v3",
-      "versions": [
-        "v1",
-        "v2",
-        "v3"
-      ],
-      "record": "data/snapshot_revisions/2026-11-29.json"
+  "attestations": [
+    {
+      "kind": "pending",
+      "calendar": "https://alice.btc.calendar.opentimestamps.org",
+      "commitment": "6b0ff6433af3d12d22bb41c60b159e5d50ba13e022dedf40ca7fb2ac5c7aa7cb3e8e2f78367ec4cd5b58611f"
     },
-    "2026-11-30": {
-      "snapshot": "v2",
-      "versions": [
-        "v1",
-        "v2"
-      ],
-      "record": "data/snapshot_revisions/2026-11-30.json"
+    {
+      "kind": "pending",
+      "calendar": "https://bob.btc.calendar.opentimestamps.org",
+      "commitment": "6b0ff64413bbd6a5f6b9103888abdfb8015e7e207ae2bd05d84e6a4054a589553336feb97463573afa864730"
     },
-    "2026-12-01": {
-      "snapshot": "v2",
-      "versions": [
-        "v1",
-        "v2"
-      ],
-      "record": "data/snapshot_revisions/2026-12-01.json"
+    {
+      "kind": "pending",
+      "calendar": "https://btc.calendar.catallaxy.com",
+      "commitment": "6b0ff64444f5118baa3731ecc27539ef4b4fe134d4ed12f1deca108a8a02a8362fa97eea20555114e815f270"
     }
-  }
+  ],
+  "snapshots": [
+    "2026-12-02"
+  ]
 }

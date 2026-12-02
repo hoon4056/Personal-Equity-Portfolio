@@ -62,6 +62,9 @@ def render(d: dict, base: str = "") -> str:
                      + (" 벤치마크 일별 50:50 복원." if bench_cum is not None else ""))
     yr = d["as_of"][:4]
     ytd = latest_row["twr_cum_pct"]
+    pre = d.get("preinception") or {}
+    life = pre.get("broker_lifetime") or {}
+    pre_tot = pre.get("totals") or {}
 
     # ── 핵심 지표 ──────────────────────────────────────────────────────────
     nav_rows = [
@@ -69,6 +72,8 @@ def render(d: dict, base: str = "") -> str:
         ("주식 매입원가 / 평가손익", f"{C.num(t['cost_krw'])} / {C.signed(t['pnl_krw'])}"),
         ("보유분 수익률 (평단)", f"{C.pct(t['return_pct'])}%"),
         ("누적 TWR (개시 이후)", f"{C.pct(twr)}%" if twr is not None else "—"),
+        ("계좌 통산 손익 (출범 전 포함)",
+         (f"{C.signed(life['amount_krw'])}원 · {C.pct(life['return_pct'])}%") if life else "—"),
         ("벤치마크 대비", (f"{C.pct(bench_diff)}%p" if bench_diff is not None else "—")),
         ("Top1 / Top3", f"{C.pct(con['top1_nav_pct'], 2, False)}% / {C.pct(con['top3_nav_pct'], 2, False)}%"),
         ("반도체·AI 하드웨어", f"{C.pct(con['semis_chain_nav_pct'], 2, False)}%"),
@@ -336,11 +341,12 @@ def render(d: dict, base: str = "") -> str:
       <p><span class="h">산출 기준</span>
       <b>1)</b> 수익률: 일별 연결 TWR(r = (NAV − CF) ÷ 전일NAV − 1). 12개월 미만 연율화 없음.
       <b>2)</b> 비중: 총 운용자산(현금 포함) 대비. 기여도·평가손익: 보유주식 매입원가 대비. 분모 상이. 수익률 열은 국내 KRW, 해외는 현지통화(USD)·원화 병기.
-      <b>3)</b> 가격: KRX·미국 정규장 종가 {d['price_date']}. 환율: {esc(d['fx'].get('source') or '기준환율')} {d['fx']['rate']:,.2f}원. 소스 불일치 시 '교차검증 대기'. 미국 정규장이 아직 마감 전인 날의 해외 보유분은 직전 정규장 종가로, 같은 날 체결분은 체결가로 평가한다(11-30 알파벳 5주·3주).
-      <b>4)</b> 통화: (1+r_KRW) = (1+r_local) × (1+r_fx). {esc(cur_mix)} 주가효과 = (현재가−평단)×수량×기준환율, 환율효과 = 평단×수량×(기준환율−매입환율). 분해 — {esc(cur_split)}. 계좌 간 내부 이체는 외부 현금흐름(CF)에서 제외. 기여도·평가손익은 통합 종목 매입원가 {C.num(sec_cost)}원(5주 브로커 재환산 1,928,762 + 3주 실제 1,123,063) 기준이라 알파벳 평가손익 {C.signed(sec_pnl)}원(기여 {C.pct(sec_pnl / t['cost_krw'] * 100, 2)}%p)이고, 실제 매입환율 기준 {C.signed(act_total)}원과의 차이 {C.signed(sec_pnl - act_total)}원은 5주 매입환율(1,338.62원)과 기산 기준환율 차이다. 수익률 열: 국내 KRW, 해외 현지통화·원화 병기.
-      <b>5)</b> 한계: 기록 {perf['sample']['days']}일(기산일 이후), 기산 전 체결일 미기록, 해외 매입금액의 기준환율 재환산.
+      <b>3)</b> 가격: KRX·미국 정규장 종가 {d['price_date']}. 환율: {esc(d['fx'].get('source') or '기준환율')} {d['fx']['rate']:,.2f}원. 소스 불일치 시 '교차검증 대기'. 미국 정규장이 아직 마감 전인 날의 해외 보유분은 직전 정규장 종가로 평가한다(기산일 알파벳 A 는 2026-12-01 미국 종가).
+      <b>4)</b> 통화: (1+r_KRW) = (1+r_local) × (1+r_fx). {esc(cur_mix)} 주가효과 = (현재가−평단)×수량×기준환율, 환율효과 = 평단×수량×(기준환율−매입환율). 분해 — {esc(cur_split)}. 기여도·평가손익은 통합 종목 매입원가 {C.num(sec_cost)}원 기준이라 알파벳 평가손익 {C.signed(sec_pnl)}원(기여 {C.pct(sec_pnl / t['cost_krw'] * 100, 2)}%p)이다. 이 원가의 외화 부분은 기산 전 5주(1,436.48달러·A-6)와 11-30 3주(837.42달러·B-1)의 체결 단가를 더한 2,273.90달러이고, 표시 매입환율 {esc(cur_fx_txt)}는 잔고 화면의 원화매입금액{(' ' + C.num(sec_cost) + '원')}을 달러원가로 나누어 역산한 값이다. 환율효과는 기산 이후 변동분만 계산한다. 수익률 열: 국내 KRW, 해외 현지통화·원화 병기.
+      <b>5)</b> 한계: 기록 {perf['sample']['days']}일(기산일 이후), 기산 전 체결일 미기록, 해외 매입금액의 표시 환율 역산.
       <b>6)</b> 봉인: 원장·스냅샷 sha256을 OpenTimestamps {len(seal.get('attestations', []))}개 캘린더에 제출(HTML 제외). 계좌번호 끝자리만 표기, 명세서 원본 비공개(sha256).
-      <b>7)</b> 배당은 수령일 현금흐름으로 TWR 반영(재투자 가정 없음, 기산 이후 0건).{esc(adj_txt)} 환헤지 미실시(환노출 100%). 11월은 부분 월(1일).
+      <b>7)</b> 배당은 수령일 현금흐름으로 TWR 반영(재투자 가정 없음, 기산 이후 0건).{esc(adj_txt)} 환헤지 미실시(환노출 100%). {int(d['as_of'][5:7])}월은 부분 월(1일).
+      <b>8)</b> 출범 전 기록: 기산 이전 계좌 통산 손상은 증권사 '내 투자수익' 화면 기준 {C.signed(life['amount_krw']) if life else '—'}원({C.pct(life['return_pct']) if life else '—'}%, 시간평잔)이고, {pre.get('period', {}).get('start', '—')}~{pre.get('period', {}).get('end', '—')} 매매 손익 내역 {pre_tot.get('rows', 0)}행의 단순 합은 {C.signed(pre_tot.get('sum_krw')) if pre_tot else '—'}원이다. 두 값은 산식이 달라 합산하지 않으며, 어느 쪽도 기산 NAV·TWR에 반영하지 않는다(별도 공시).
       </p>
       <p><span class="h">유의사항</span>
       본 자료는 개인 계좌의 운용 기록. 투자 권유 아님. 수익률은 일별 종가 기준 시간가중수익률(TWR), 순보수·세전.
