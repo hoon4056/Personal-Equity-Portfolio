@@ -1244,7 +1244,8 @@ def render_journal(d: dict, base: str) -> str:
 
     tl = []
     for ev in j["events"]:
-        kind = {"seal": "봉인", "inception": "리밸런싱", "ips": "봉인", "trade": "체결"}.get(ev["type"], "기타")
+        kind = {"seal": "봉인", "inception": "리밸런싱", "ips": "봉인", "trade": "체결",
+                "adjust": "정산"}.get(ev["type"], "기타")
         sealed = " sealed" if ev["type"] in ("seal", "ips") else ""
         tl.append(f"""<li class="{sealed.strip()}" data-kind="{kind}">
   <div class="when">{esc(ev['date'])}</div>
