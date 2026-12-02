@@ -634,6 +634,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: -0.015em; }
 }
 .stat .n { font-size: 10.5px; color: var(--text-3); margin-top: 6px; line-height: 1.5; }
 .stat-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stat-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 /* ---------------------------------------------------------------- 대사 줄 (원금 + 손익 + 현금 = NAV) */
 .recon {
@@ -1141,6 +1142,12 @@ code, kbd { font-family: var(--mono); font-size: 0.94em; }
     border-top: 1px solid var(--line);
   }
   .stat-grid.three .stat:first-child { border-top: 0; }
+  .stat-grid.two { grid-template-columns: minmax(0, 1fr); }
+  .stat-grid.two .stat {
+    border-left: 0; border-bottom: 0; padding: 14px 0;
+    border-top: 1px solid var(--line);
+  }
+  .stat-grid.two .stat:first-child { border-top: 0; }
   .doc-head h1 { font-size: 26px; }
 }
 
