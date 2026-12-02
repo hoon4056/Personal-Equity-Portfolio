@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-01",
-  "generated_at": "2026-12-02T14:00:25+09:00",
+  "generated_at": "2026-12-02T14:15:52+09:00",
   "inception": {
     "date": "2026-11-29",
     "nav_index_base": 1000.0
@@ -38,6 +38,7 @@
       "cost_krw": 2782000,
       "avg_price_local": 927333,
       "evidence_ref": "증빙 A-4",
+      "trade_date": null,
       "opened_before_inception": true,
       "price_local": 1260000.0,
       "prev_close": 1237000.0,
@@ -68,6 +69,7 @@
       "cost_krw": 2630900,
       "avg_price_local": 164431,
       "evidence_ref": "증빙 A-4",
+      "trade_date": null,
       "opened_before_inception": true,
       "price_local": 193200.0,
       "prev_close": 191700.0,
@@ -98,6 +100,7 @@
       "cost_krw": 4790650,
       "avg_price_local": 23599,
       "evidence_ref": "증빙 A-4",
+      "trade_date": null,
       "opened_before_inception": true,
       "price_local": 20500.0,
       "prev_close": 20850.0,
@@ -128,6 +131,7 @@
       "cost_krw": 3333100,
       "avg_price_local": 24329,
       "evidence_ref": "증빙 A-4",
+      "trade_date": null,
       "opened_before_inception": true,
       "price_local": 35050.0,
       "prev_close": 35450.0,
@@ -158,6 +162,7 @@
       "cost_krw": 1928762,
       "avg_price_local": 287.296,
       "evidence_ref": "증빙 A-6·A-7",
+      "trade_date": null,
       "opened_before_inception": true,
       "price_local": 295.16,
       "prev_close": 274.96,
@@ -188,6 +193,7 @@
       "cost_krw": 3000000,
       "avg_price_local": 1500000,
       "evidence_ref": "증빙 A-5",
+      "trade_date": null,
       "opened_before_inception": true,
       "price_local": 1260000.0,
       "prev_close": 1237000.0,
@@ -218,6 +224,7 @@
       "cost_krw": 1123063,
       "avg_price_local": 279.14,
       "evidence_ref": "B-1",
+      "trade_date": "2026-11-30",
       "opened_before_inception": false,
       "price_local": 295.16,
       "prev_close": 274.96,
@@ -623,7 +630,7 @@
       "return_fx_pct": -1.18559391544254,
       "return_krw_pct": 4.485500813400495,
       "contribution_pct": 0.25716652266192236,
-      "trade_date": null,
+      "trade_date": "2026-11-30",
       "note": "개시 이후 매수분 — 매입환율이 실제 지출이므로 환율효과는 매입환율↔기준환율 차이"
     }
   ],

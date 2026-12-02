@@ -208,7 +208,7 @@ def value_positions(inp: dict, state: dict) -> list[dict]:
         rows.append({
             **{k: lot.get(k) for k in ("lot_id", "account", "ticker", "name", "market",
                                        "currency", "bucket", "qty", "cost_krw",
-                                       "avg_price_local", "evidence_ref")},
+                                       "avg_price_local", "evidence_ref", "trade_date")},
             "opened_before_inception": lot.get("opened_before_inception", False),
             "price_local": price["close"],
             "prev_close": prev,

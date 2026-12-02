@@ -1081,22 +1081,55 @@ def render_security(d: dict, sec: dict, base: str) -> str:
   <td class="num h-sm">{C.num(sec['cost_krw'])}</td><td class="num">{C.num(sec['value_krw'])}</td>
   <td class="num">{pct_cell(sec['return_pct'])}</td><td class="num">{C.pct(sec['weight_nav_pct'], signed=False)}%</td><td></td></tr></tfoot>"""
 
-    cur = next((c for c in d["currency_decomposition"] if c["ticker"] == ticker), None)
+    curs = [c for c in d["currency_decomposition"] if c["ticker"] == ticker]
     cur_block = ""
-    if cur:
-        cur_block = f"""
-<div class="subhead"><b>통화 분해</b><span>USD → KRW</span></div>
+    for cur in curs:
+        lot_label = (f"{cur['qty']}주 · {cur['trade_date']} 매수" if cur.get("trade_date")
+                     else f"{cur['qty']}주 · 기산 전")
+        cur_block += f"""
+<div class="subhead"><b>통화 분해 — {esc(lot_label)}</b><span>USD → KRW</span></div>
 <div class="tbl-wrap"><table class="tbl">
-  <caption>브로커 표시 수익률과 실제 원화 수익률은 다릅니다.</caption>
+  <caption>{esc(lot_label)}의 주가 효과와 환율 효과를 나눕니다. 브로커 표시 수익률과 실제 원화 수익률은 다릅니다.</caption>
   <thead><tr><th>항목</th><th class="num">값</th><th>산식</th></tr></thead>
   <tbody>
     <tr><td>주가수익률 (USD)</td><td class="num">{C.pct(cur['return_local_pct'])}%</td><td class="muted small">${cur['last_price_usd']:.4f} ÷ ${cur['avg_price_usd']:.4f} − 1</td></tr>
-    <tr><td>주가효과</td><td class="num">{signed_money_span(cur['price_effect_krw'])}원</td><td class="muted small">평가액 − 원화매입금액(브로커)</td></tr>
+    <tr><td>주가효과</td><td class="num">{signed_money_span(cur['price_effect_krw'])}원</td><td class="muted small">평가액 − 매입가(기준환율 환산)</td></tr>
     <tr><td>환율효과</td><td class="num">{signed_money_span(cur['fx_effect_krw'])}원</td><td class="muted small">(기준환율 − 매입환율) × 매입 외화</td></tr>
     <tr><td>합계</td><td class="num">{signed_money_span(cur['total_effect_krw'])}원</td><td class="muted small">실제 지출 {C.num(cur['cost_krw_actual'])}원 대비</td></tr>
     <tr><td>원화 총수익률</td><td class="num">{pct_span(cur['return_krw_pct'])}</td><td class="muted small">합계 ÷ 실제 지출</td></tr>
   </tbody>
 </table></div>"""
+
+    # 상태 배지: 기산 전 보유분과 개시 이후 체결분을 구분한다(같은 종목에 둘 다 있을 수 있다).
+    pre_lots = [l for l in lots if l.get("opened_before_inception")]
+    post_lots = [l for l in lots if not l.get("opened_before_inception")]
+    badges = []
+    if pre_lots:
+        badges.append('<span class="badge">기산 전 보유</span>')
+    if post_lots:
+        badges.append('<span class="badge">개시 이후 체결</span>')
+    if not th.get("authored_at"):
+        badges.append('<span class="badge warn">thesis 미작성</span>')
+    lot_badges = "\n    ".join(badges)
+
+    # 체결 이력: 원장(transactions)의 이 종목 행 + 기산 전 보유 잔량
+    txs = [t for t in d.get("transactions", []) if t.get("ticker") == ticker]
+    rows = []
+    if pre_lots:
+        pre_ev = " · ".join(dict.fromkeys(
+            x.strip() for l in pre_lots for x in l["evidence_ref"].replace("증빙", "").split("·")))
+        rows.append('<tr><td class="muted">—</td><td>기산 전 보유</td>'
+                    f'<td class="num">{sum(l["qty"] for l in pre_lots)}</td>'
+                    '<td class="num">—</td><td class="muted small">체결일 미기록</td>'
+                    f'<td class="muted small">증빙 {esc(pre_ev)}</td></tr>')
+    for t in txs:
+        side_txt = {"buy": "매수", "sell": "매도"}.get(t.get("side"), esc(t.get("side") or "—"))
+        px = C.num(t.get("price_local"), 2) if t.get("currency") == "KRW" else f"${t.get('price_local', 0):,.4f}"
+        rows.append(f'<tr><td>{esc(t.get("trade_date"))}</td><td>{side_txt}</td>'
+                    f'<td class="num">{t.get("qty")}</td><td class="num">{px}</td>'
+                    f'<td class="muted small">{esc(t.get("evidence") or "—")}</td>'
+                    f'<td class="muted small">기록 {esc((t.get("recorded_at") or "")[:10] or "—")}</td></tr>')
+    trade_rows = "".join(rows) or '<tr><td colspan="6" class="muted">체결 기록 없음</td></tr>'
 
     thesis_axes = [("사업", th.get("thesis", {}).get("axis_business")),
                    ("밸류에이션", th.get("thesis", {}).get("axis_valuation")),
@@ -1119,8 +1152,7 @@ def render_security(d: dict, sec: dict, base: str) -> str:
     </div>
   </div>
   <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
-    <span class="badge">기산 전 보유</span>
-    <span class="badge warn">thesis 미작성</span>
+    {lot_badges}
   </div>
 </div>
 
@@ -1171,14 +1203,11 @@ def render_security(d: dict, sec: dict, base: str) -> str:
 <div class="tbl-wrap"><table class="tbl">
   <caption>이 종목의 체결 기록입니다. 기산 전 매수는 원장에 체결일이 없습니다.</caption>
   <thead><tr><th>날짜</th><th>구분</th><th class="num">수량</th><th class="num">단가</th><th>근거</th><th>기록</th></tr></thead>
-  <tbody><tr><td class="muted">—</td><td>기산 전 보유</td><td class="num">{sec['qty']}</td>
-  <td class="num">—</td><td class="muted small">체결일 미기록</td><td class="muted small">증빙 {esc(ev_refs)}</td></tr></tbody>
+  <tbody>{trade_rows}</tbody>
 </table></div>
 <div class="tiny" style="margin-top:8px">개시 이후 체결부터 날짜·수량·단가·수수료·근거·thesis 해시를 한 행으로 남깁니다.</div>
 ''', "trades")}
 """
-    if cur:
-        body = body  # 통화 분해는 위에서 이미 붙였다
     return shell(d, base, f"{sec['name']} {ticker} · {d['as_of']}",
                  f"{sec['name']} 보유 내역·비중·기여도·투자 논리 상태.",
                  "holdings/index.html", body)

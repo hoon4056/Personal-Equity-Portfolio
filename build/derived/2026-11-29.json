@@ -1,6 +1,6 @@
 {
   "as_of": "2026-11-29",
-  "generated_at": "2026-12-02T13:55:28+09:00",
+  "generated_at": "2026-12-02T14:15:44+09:00",
   "inception": {
     "date": "2026-11-29",
     "nav_index_base": 1000.0
@@ -38,6 +38,7 @@
       "cost_krw": 2782000,
       "avg_price_local": 927333,
       "evidence_ref": "증빙 A-4",
+      "trade_date": null,
       "opened_before_inception": true,
       "price_local": 1110000,
       "prev_close": 1053000,
@@ -68,6 +69,7 @@
       "cost_krw": 2630900,
       "avg_price_local": 164431,
       "evidence_ref": "증빙 A-4",
+      "trade_date": null,
       "opened_before_inception": true,
       "price_local": 179100,
       "prev_close": 171300,
@@ -98,6 +100,7 @@
       "cost_krw": 4790650,
       "avg_price_local": 23599,
       "evidence_ref": "증빙 A-4",
+      "trade_date": null,
       "opened_before_inception": true,
       "price_local": 20850,
       "prev_close": 18170,
@@ -128,6 +131,7 @@
       "cost_krw": 3333100,
       "avg_price_local": 24329,
       "evidence_ref": "증빙 A-4",
+      "trade_date": null,
       "opened_before_inception": true,
       "price_local": 33600,
       "prev_close": 27750,
@@ -158,6 +162,7 @@
       "cost_krw": 1928762,
       "avg_price_local": 287.296,
       "evidence_ref": "증빙 A-6·A-7",
+      "trade_date": null,
       "opened_before_inception": true,
       "price_local": 274.96,
       "prev_close": 273.1,
@@ -188,6 +193,7 @@
       "cost_krw": 3000000,
       "avg_price_local": 1500000,
       "evidence_ref": "증빙 A-5",
+      "trade_date": null,
       "opened_before_inception": true,
       "price_local": 1110000,
       "prev_close": 1053000,
@@ -501,8 +507,8 @@
   ],
   "cash_bucket": {
     "key": "cash",
-    "label": "현금·CMA",
-    "desc": "예수금·CMA",
+    "label": "현금성 자산",
+    "desc": "종합·ISA 예수금",
     "order": 4,
     "value_krw": 1338999,
     "cost_krw": 1338999,
@@ -980,7 +986,7 @@
     },
     {
       "key": "cash",
-      "label": "현금·CMA",
+      "label": "현금성 자산",
       "value": 6.552064016698137,
       "unit": "%",
       "note": "목표·범위 없음"
