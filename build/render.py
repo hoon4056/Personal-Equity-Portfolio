@@ -1468,7 +1468,8 @@ def render_ips(d: dict, base: str) -> str:
             '<caption>보존된 파일럿 스냅샷 — 해시 체인과 봉인 증명은 그대로 유효하다.</caption>'
             '<thead><tr><th>기준일</th><th>버전</th><th class="num">NAV (원)</th><th class="num">NAV 지수</th><th>객체 해시</th></tr></thead>'
             f'<tbody>{chain_rows}</tbody></table></div>'
-            f'<div class="tiny" style="margin-top:8px">보존 경로 <span class="mono">{esc((rl.get("pilot") or {}).get("archive", ""))}</span></div>')
+            f'<div class="tiny" style="margin-top:8px">보존 경로 <span class="mono">{esc((rl.get("pilot") or {}).get("archive", ""))}</span></div>'
+            '<div class="tiny" style="margin-top:4px">파일럿 12-02 의 NAV 는 알파벳 A 를 5주·3주 두 lot 으로 나누어 각각 원 단위 반올림한 값(21,771,970)이고, 공식 기산은 8주 한 lot 으로 반올림한 값(21,771,971)이다. 1원 차이는 lot 반올림의 차이다.</div>')
 
     revision_block = ""
     if rev_rec:
