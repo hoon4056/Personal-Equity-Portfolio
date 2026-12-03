@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-03",
-  "generated_at": "2026-12-03T15:41:28+09:00",
+  "generated_at": "2026-12-03T23:11:08+09:00",
   "inception": {
     "date": "2026-12-02",
     "nav_index_base": 1000.0
@@ -2611,7 +2611,7 @@
     "snapshot_path": "snapshots/2026-12-03.json",
     "snapshot_hash": "3f1846ac2df4256fb7efb74808bff111783ec1881307ef19255353c6656555ba",
     "ots_file": "audit/ots/2026-12-03.json.ots",
-    "ots_status": "pending",
+    "ots_status": "bitcoin",
     "attestations": [
       {
         "kind": "pending",
@@ -2619,18 +2619,36 @@
         "commitment": "6b110f18a30dcdfa567b4a1343e11287974af23b79985ffbe7a5afea9fdc3772236e3caa03a9e80c87b38095"
       },
       {
+        "kind": "block",
+        "chain": "bitcoin",
+        "block_height": 978608,
+        "commitment": "9b54fd7354d03f717c3cbec9b05ec3496b2182b1736e774b8e82f49af325bb61"
+      },
+      {
         "kind": "pending",
         "calendar": "https://bob.btc.calendar.opentimestamps.org",
         "commitment": "6b110f18b0e8ceac7011dfdfd388132ea3e9507cd5ce83bf171dba52b21f81c0edcc0a3ff9666b7dee0c7f71"
       },
       {
+        "kind": "block",
+        "chain": "bitcoin",
+        "block_height": 978598,
+        "commitment": "d8b4dec4df2a3a6e33e8750913e6fe40c77172b3aca3bdaa72539b1de9091468"
+      },
+      {
         "kind": "pending",
         "calendar": "https://alice.btc.calendar.opentimestamps.org",
         "commitment": "6b110f17692eb5fd15a1246c4a390513de5a285bbeaba00b7ae7298be20359b8b9933b51698d2e971e1e96e3"
+      },
+      {
+        "kind": "block",
+        "chain": "bitcoin",
+        "block_height": 978595,
+        "commitment": "93e75df71ddacf0591605b1288f3c3e337a772107f905740b7188648191708e7"
       }
     ],
     "submitted_at": "2026-12-03T15:41:28+09:00",
-    "bitcoin_block": null,
+    "bitcoin_block": 978608,
     "digest": "3f1846ac2df4256fb7efb74808bff111783ec1881307ef19255353c6656555ba",
     "ledger_change_note": "2026-12-02 공식 기산 — 파일럿 원장(11-30 알파벳 A 3주 매수·CMA 내부 이체·12-02 정산 차액)은 snapshots/pilot-20261129/ledger/ 에 보존하고, 12-02 잔고 6개 lot 을 기산 보유로 새 원장을 썼다. 기산 이후 체결 0건 · 외부 현금흐름 0건.",
     "superseded": [
@@ -3058,8 +3076,8 @@
         "file": "snapshots/2026-12-03.json",
         "ots": "audit/ots/2026-12-03.json.ots",
         "digest": "3f1846ac2df4256fb7efb74808bff111783ec1881307ef19255353c6656555ba",
-        "status": "pending",
-        "bitcoin_block": null,
+        "status": "bitcoin",
+        "bitcoin_block": 978608,
         "calendars": [
           "https://alice.btc.calendar.opentimestamps.org",
           "https://bob.btc.calendar.opentimestamps.org",
@@ -3072,14 +3090,32 @@
             "commitment": "6b110f18a30dcdfa567b4a1343e11287974af23b79985ffbe7a5afea9fdc3772236e3caa03a9e80c87b38095"
           },
           {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978608,
+            "commitment": "9b54fd7354d03f717c3cbec9b05ec3496b2182b1736e774b8e82f49af325bb61"
+          },
+          {
             "kind": "pending",
             "calendar": "https://bob.btc.calendar.opentimestamps.org",
             "commitment": "6b110f18b0e8ceac7011dfdfd388132ea3e9507cd5ce83bf171dba52b21f81c0edcc0a3ff9666b7dee0c7f71"
           },
           {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978598,
+            "commitment": "d8b4dec4df2a3a6e33e8750913e6fe40c77172b3aca3bdaa72539b1de9091468"
+          },
+          {
             "kind": "pending",
             "calendar": "https://alice.btc.calendar.opentimestamps.org",
             "commitment": "6b110f17692eb5fd15a1246c4a390513de5a285bbeaba00b7ae7298be20359b8b9933b51698d2e971e1e96e3"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978595,
+            "commitment": "93e75df71ddacf0591605b1288f3c3e337a772107f905740b7188648191708e7"
           }
         ],
         "submitted_at": "2026-12-03T15:41:28+09:00"
