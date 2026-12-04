@@ -962,6 +962,10 @@ def render_holdings(d: dict, base: str) -> str:
     t = d["totals"]
     con = d["concentration"]
     rows = []
+    # 당일 체결분을 체결가로 평가한 종목 — '당일 변동'은 그 종목의 시장 등락률일 뿐 보유 손익이 아니다.
+    today_cost = {sec["ticker"] for sec in d["securities"]
+                  if all(p.get("trade_date") == d["as_of"] and p.get("price_date") != d["as_of"]
+                         for p in d["positions"] if p["ticker"] == sec["ticker"])}
     cards = []
     for s in d["securities"]:
         cls = "up" if s["return_pct"] > 0 else ("down" if s["return_pct"] < 0 else "flat")
@@ -973,7 +977,7 @@ def render_holdings(d: dict, base: str) -> str:
   <td class="num h-sm">{s['qty']}</td>
   <td class="num h-sm">{C.num(s['avg_price_local']) if s['currency'] == 'KRW' else '$' + f"{s['avg_price_local']:.4f}"}</td>
   <td class="num h-sm">{C.num(s['price_local']) if s['currency'] == 'KRW' else '$' + f"{s['price_local']:.4f}"}</td>
-  <td class="num">{pct_cell(s.get('day_change_pct'))}</td>
+  <td class="num">{pct_cell(s.get('day_change_pct'))}{('<span class="tk"> 체결가 평가</span>') if s['ticker'] in today_cost else ''}</td>
   <td class="num"><span class="{cls}">{C.pct(s['return_pct'])}%</span></td>
   <td class="num">{C.pct(s['contribution_pct'])}%p</td>
   <td class="h-sm"><span class="tag-k">{accts}</span></td>
@@ -985,7 +989,7 @@ def render_holdings(d: dict, base: str) -> str:
   <div class="hc-sub">{esc(s['ticker'])} · {esc(s['market'])} · {esc(accts)}</div>
   <div class="hc-nums"><span>{s['qty']}주</span><span>평단 {price}</span>
     <span class="{cls}">{C.pct(s['return_pct'])}%</span><span>기여 {C.pct(s['contribution_pct'])}%p</span>
-    <span class="hc-day">당일 {pct_cell(s.get('day_change_pct'))}</span></div>
+    <span class="hc-day">당일 {pct_cell(s.get('day_change_pct'))}{(' · 체결가 평가') if s['ticker'] in today_cost else ''}</span></div>
 </a>""")
     rows.append(f"""<tr data-weight="{con['cash_weight_pct']:.4f}" data-contrib="0" data-ret="0">
   <td class="name">현금성 자산<span class="tk">종합·ISA 예수금</span></td>
