@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-04",
-  "generated_at": "2026-12-04T20:25:39+09:00",
+  "generated_at": "2026-12-04T23:11:41+09:00",
   "inception": {
     "date": "2026-12-02",
     "nav_index_base": 1000.0
@@ -2908,7 +2908,7 @@
     "snapshot_path": "snapshots/2026-12-04.json",
     "snapshot_hash": "adbd5fe4628c76f95b5dc0746d42bbefc610abcc4d3e8c734c3a9df1f83bf707",
     "ots_file": "audit/ots/2026-12-04.json.ots",
-    "ots_status": "pending",
+    "ots_status": "bitcoin",
     "attestations": [
       {
         "kind": "pending",
@@ -2916,18 +2916,36 @@
         "commitment": "6b12a00cff6685b6bd99019b5095c6f48d370974b10c5cdf89267f867bb359d2f57d3452bd6f5754cc390740"
       },
       {
+        "kind": "block",
+        "chain": "bitcoin",
+        "block_height": 978747,
+        "commitment": "3f19ae73fb497dbaf90f75adbd35dd64a0ff582b6d1c8983a2253c64821a2f3b"
+      },
+      {
         "kind": "pending",
         "calendar": "https://btc.calendar.catallaxy.com",
         "commitment": "6b12a00d8a2e27c9f1bdcf101d59a5fcb98deb101b0fab20d06de50b65611fead068baec83b5e9a379a3151f"
       },
       {
+        "kind": "block",
+        "chain": "bitcoin",
+        "block_height": 978746,
+        "commitment": "ae85bc93b9206d76b79d910cd5bae0bdfbca598c364cb293ba120662446bfa71"
+      },
+      {
         "kind": "pending",
         "calendar": "https://alice.btc.calendar.opentimestamps.org",
         "commitment": "6b12a00a48ae30c6f04731db1861f1a8bc61a8309b321997c57ba942fb4cdad486d908ee94130a1e0be5b3cb"
+      },
+      {
+        "kind": "block",
+        "chain": "bitcoin",
+        "block_height": 978750,
+        "commitment": "666e16b974952be63f3880a6cecc4158377d16d8f9981bb5f0d370cb2e95425c"
       }
     ],
     "submitted_at": "2026-12-04T20:12:13+09:00",
-    "bitcoin_block": null,
+    "bitcoin_block": 978747,
     "digest": "adbd5fe4628c76f95b5dc0746d42bbefc610abcc4d3e8c734c3a9df1f83bf707",
     "ledger_change_note": "2026-12-04 장 마감 정산(15:40 봉인) 뒤 접수된 체결 3건을 원장에 추가했다 — 알파벳 A 8주 전량 매도(tx_20261204_001), 클라우드플레이어 6주 신규 매수(tx_20261204_002), 동운아나텍 4주 시간외 추가 매수(tx_20261204_003). 같은 날 가격 파일에 NET 종가 행을 넣고 12-04 스냅샷을 v2로 다시 봉인했다. 외부 입출금 0원(CF 0).",
     "superseded": [
@@ -3399,8 +3417,8 @@
         "file": "snapshots/2026-12-04.json",
         "ots": "audit/ots/2026-12-04.json.ots",
         "digest": "adbd5fe4628c76f95b5dc0746d42bbefc610abcc4d3e8c734c3a9df1f83bf707",
-        "status": "pending",
-        "bitcoin_block": null,
+        "status": "bitcoin",
+        "bitcoin_block": 978747,
         "calendars": [
           "https://alice.btc.calendar.opentimestamps.org",
           "https://bob.btc.calendar.opentimestamps.org",
@@ -3413,14 +3431,32 @@
             "commitment": "6b12a00cff6685b6bd99019b5095c6f48d370974b10c5cdf89267f867bb359d2f57d3452bd6f5754cc390740"
           },
           {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978747,
+            "commitment": "3f19ae73fb497dbaf90f75adbd35dd64a0ff582b6d1c8983a2253c64821a2f3b"
+          },
+          {
             "kind": "pending",
             "calendar": "https://btc.calendar.catallaxy.com",
             "commitment": "6b12a00d8a2e27c9f1bdcf101d59a5fcb98deb101b0fab20d06de50b65611fead068baec83b5e9a379a3151f"
           },
           {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978746,
+            "commitment": "ae85bc93b9206d76b79d910cd5bae0bdfbca598c364cb293ba120662446bfa71"
+          },
+          {
             "kind": "pending",
             "calendar": "https://alice.btc.calendar.opentimestamps.org",
             "commitment": "6b12a00a48ae30c6f04731db1861f1a8bc61a8309b321997c57ba942fb4cdad486d908ee94130a1e0be5b3cb"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978750,
+            "commitment": "666e16b974952be63f3880a6cecc4158377d16d8f9981bb5f0d370cb2e95425c"
           }
         ],
         "submitted_at": "2026-12-04T20:12:13+09:00"
