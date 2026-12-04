@@ -1,0 +1,73 @@
+{
+  "as_of": "2026-12-04",
+  "title": "2026-12-04 스냅샷 재봉인",
+  "recorded_at": "2026-12-04T20:11:48+09:00",
+  "reason": "2026-12-04 15:40 정산(봉인) 뒤에 같은 날 체결 3건이 접수됐다 — 알파벳 A 8주 전량 매도(tx_20261204_001·프리마켓), 클라우드플레이어 6주 신규 매수(tx_20261204_002·프리마켓), 동운아나텍 4주 시간외 추가 매수(tx_20261204_003). 원장·NET 가격·예수금을 반영해 12-04 스냅샷을 v2로 다시 계산한다. v1과 그 증명은 지우지 않고 superseded에 보존한다.",
+  "versions": [
+    {
+      "version": "v1",
+      "snapshot_file": "snapshots/superseded/2026-12-04-v1.json",
+      "snapshot_object_hash": "09dc9fca764404aaa5501ea394a38660a6befc179f8967d2b50da30203e6c507",
+      "snapshot_file_sha256": "d5e504b92e7e2a2f1ecdfcad7cebac1e51dfe5740a50c51d33b2c721006c11d3",
+      "ots": "audit/ots/superseded/2026-12-04-v1.ots",
+      "bitcoin_block": null,
+      "submitted_at": "2026-12-04T15:41:34+09:00",
+      "nav_krw": 20658558.0,
+      "equity_krw": 20437775.0,
+      "cash_krw": 220783,
+      "numbers_changed": null,
+      "reason": "2026-12-04 15:40 정산(봉인) 뒤에 같은 날 체결 3건이 접수됐다 — 알파벳 A 8주 전량 매도(tx_20261204_001·프리마켓), 클라우드플레이어 6주 신규 매수(tx_20261204_002·프리마켓), 동운아나텍 4주 시간외 추가 매수(tx_20261204_003). 원장·NET 가격·예수금을 반영해 12-04 스냅샷을 v2로 다시 계산한다. v1과 그 증명은 지우지 않고 superseded에 보존한다."
+    },
+    {
+      "version": "v2",
+      "snapshot_file": "snapshots/2026-12-04.json",
+      "snapshot_object_hash": "d5f3eca2b188e47e5b06ee74eb9fbd4c671294dab442895f5608751fc5a1e758",
+      "snapshot_file_sha256": "adbd5fe4628c76f95b5dc0746d42bbefc610abcc4d3e8c734c3a9df1f83bf707",
+      "ots": null,
+      "bitcoin_block": null,
+      "submitted_at": null,
+      "nav_krw": 20601722.0,
+      "equity_krw": 20305788.0,
+      "cash_krw": 295934,
+      "numbers_changed": true,
+      "change": {
+        "nav_krw": -56836.0,
+        "nav_pct": -0.2751208482218362,
+        "equity_krw": -131987.0,
+        "cash_krw": 75151
+      },
+      "reason": "2026-12-04 15:40 정산(봉인) 뒤에 같은 날 체결 3건이 접수됐다 — 알파벳 A 8주 전량 매도(tx_20261204_001·프리마켓), 클라우드플레이어 6주 신규 매수(tx_20261204_002·프리마켓), 동운아나텍 4주 시간외 추가 매수(tx_20261204_003). 원장·NET 가격·예수금을 반영해 12-04 스냅샷을 v2로 다시 계산한다. v1과 그 증명은 지우지 않고 superseded에 보존한다."
+    }
+  ],
+  "current": {
+    "version": "v2",
+    "snapshot_file": "snapshots/2026-12-04.json",
+    "supersedes": "snapshots/superseded/2026-12-04-v1.json",
+    "supersedes_hash": "09dc9fca764404aaa5501ea394a38660a6befc179f8967d2b50da30203e6c507",
+    "prev_hash": "09dc9fca764404aaa5501ea394a38660a6befc179f8967d2b50da30203e6c507",
+    "reason": "2026-12-04 15:40 정산(봉인) 뒤에 같은 날 체결 3건이 접수됐다 — 알파벳 A 8주 전량 매도(tx_20261204_001·프리마켓), 클라우드플레이어 6주 신규 매수(tx_20261204_002·프리마켓), 동운아나텍 4주 시간외 추가 매수(tx_20261204_003). 원장·NET 가격·예수금을 반영해 12-04 스냅샷을 v2로 다시 계산한다. v1과 그 증명은 지우지 않고 superseded에 보존한다.",
+    "numbers_changed": true,
+    "snapshot_fields": {
+      "version": "v2",
+      "resupersede": true,
+      "supersedes": "snapshots/superseded/2026-12-04-v1.json",
+      "supersedes_hash": "09dc9fca764404aaa5501ea394a38660a6befc179f8967d2b50da30203e6c507",
+      "reason": "2026-12-04 15:40 정산(봉인) 뒤에 같은 날 체결 3건이 접수됐다 — 알파벳 A 8주 전량 매도(tx_20261204_001·프리마켓), 클라우드플레이어 6주 신규 매수(tx_20261204_002·프리마켓), 동운아나텍 4주 시간외 추가 매수(tx_20261204_003). 원장·NET 가격·예수금을 반영해 12-04 스냅샷을 v2로 다시 계산한다. v1과 그 증명은 지우지 않고 superseded에 보존한다."
+    },
+    "snapshot_object_hash": "d5f3eca2b188e47e5b06ee74eb9fbd4c671294dab442895f5608751fc5a1e758",
+    "snapshot_file_sha256": "adbd5fe4628c76f95b5dc0746d42bbefc610abcc4d3e8c734c3a9df1f83bf707",
+    "nav_krw": 20601722.0,
+    "equity_krw": 20305788.0,
+    "cash_krw": 295934,
+    "change": {
+      "nav_krw": -56836.0,
+      "nav_pct": -0.2751208482218362,
+      "equity_krw": -131987.0,
+      "cash_krw": 75151
+    },
+    "ots": null,
+    "digest": null,
+    "bitcoin_block": null,
+    "submitted_at": null
+  }
+}

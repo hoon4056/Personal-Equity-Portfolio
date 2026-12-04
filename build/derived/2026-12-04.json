@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-04",
-  "generated_at": "2026-12-04T15:41:34+09:00",
+  "generated_at": "2026-12-04T20:25:39+09:00",
   "inception": {
     "date": "2026-12-02",
     "nav_index_base": 1000.0
@@ -10,21 +10,21 @@
   "price_date": "2026-12-04",
   "valuation_basis": "KRX 정규장 확정 종가 (국내) · 정규장 종가 (해외) · 매매기준율 (환율)",
   "totals": {
-    "equity_krw": 20437775.0,
-    "cash_krw": 220783,
-    "nav_krw": 20658558.0,
-    "cost_krw": 19548885,
-    "pnl_krw": 888890.0,
-    "return_pct": 4.547011248979162,
-    "equity_weight_pct": 98.93127584219576,
-    "cash_weight_pct": 1.0687241578042377,
-    "day_pnl_krw": -1473954,
-    "day_pnl_pct": -6.726780894378531,
-    "prev_equity_krw": 21911729.0
+    "equity_krw": 20305788.0,
+    "cash_krw": 295934,
+    "nav_krw": 20601722.0,
+    "cost_krw": 19492030,
+    "pnl_krw": 813758.0,
+    "return_pct": 4.174824274331612,
+    "equity_weight_pct": 98.56354726075811,
+    "cash_weight_pct": 1.4364527392418944,
+    "day_pnl_krw": -1475640,
+    "day_pnl_pct": -6.774762426044793,
+    "prev_equity_krw": 21781428.0
   },
-  "nav_index": 948.8602570708917,
-  "twr_cum_pct": -5.113974292910828,
-  "twr_daily_pct": -6.650820599273077,
+  "nav_index": 946.2497446831984,
+  "twr_cum_pct": -5.375025531680155,
+  "twr_daily_pct": -6.907643653448481,
   "positions": [
     {
       "lot_id": "L1",
@@ -53,9 +53,9 @@
       "valued_at_cost": false,
       "pnl_krw": 977000.0,
       "return_pct": 35.11861969805895,
-      "weight_nav_pct": 18.19584890678236,
-      "weight_equity_pct": 18.392413068448008,
-      "contribution_pct": 4.997727491874857
+      "weight_nav_pct": 18.246047587672525,
+      "weight_equity_pct": 18.511963190002774,
+      "contribution_pct": 5.012305029286329
     },
     {
       "lot_id": "L2",
@@ -84,9 +84,9 @@
       "valued_at_cost": false,
       "pnl_krw": 389900.0,
       "return_pct": 14.820023566080048,
-      "weight_nav_pct": 14.622511406652874,
-      "weight_equity_pct": 14.780473901880221,
-      "contribution_pct": 1.994487153615155
+      "weight_nav_pct": 14.662851969364501,
+      "weight_equity_pct": 14.876546529491986,
+      "contribution_pct": 2.0003047399372975
     },
     {
       "lot_id": "L3",
@@ -115,9 +115,9 @@
       "valued_at_cost": false,
       "pnl_krw": -862600.0,
       "return_pct": -18.005907340340038,
-      "weight_nav_pct": 19.014153843651624,
-      "weight_equity_pct": 19.219557901973182,
-      "contribution_pct": -4.412527875630758
+      "weight_nav_pct": 19.066610062984054,
+      "weight_equity_pct": 19.34448443960904,
+      "contribution_pct": -4.42539848338013
     },
     {
       "lot_id": "L4",
@@ -146,40 +146,9 @@
       "valued_at_cost": false,
       "pnl_krw": 804300.0,
       "return_pct": 24.13068914824038,
-      "weight_nav_pct": 20.027535319744967,
-      "weight_equity_pct": 20.243886626601967,
-      "contribution_pct": 4.114301148121747
-    },
-    {
-      "lot_id": "L5",
-      "account": "ACCT_MAIN",
-      "ticker": "GOOGL",
-      "name": "알파벳 A",
-      "market": "NASDAQ",
-      "currency": "USD",
-      "bucket": "us_platform",
-      "qty": 8,
-      "cost_krw": 3012235,
-      "avg_price_local": 284.2375,
-      "evidence_ref": "증빙 C-1",
-      "trade_date": null,
-      "opened_before_inception": true,
-      "price_local": 291.71,
-      "prev_close": 291.63,
-      "prev_close_date": "2026-12-02",
-      "day_change_pct": 0.02743202002537526,
-      "day_pnl_krw": 846,
-      "price_date": "2026-12-03",
-      "price_source": "yahoo",
-      "price_crosscheck": "confirmed",
-      "value_usd": 2333.68,
-      "value_krw": 3086525,
-      "valued_at_cost": false,
-      "pnl_krw": 74290,
-      "return_pct": 2.4662750416219184,
-      "weight_nav_pct": 14.940660427509025,
-      "weight_equity_pct": 15.10205978879795,
-      "contribution_pct": 0.3800216738704023
+      "weight_nav_pct": 20.082787254385824,
+      "weight_equity_pct": 20.375471269571023,
+      "contribution_pct": 4.126301878254856
     },
     {
       "lot_id": "L6",
@@ -208,9 +177,71 @@
       "valued_at_cost": false,
       "pnl_krw": -494000.0,
       "return_pct": -16.466666666666665,
-      "weight_nav_pct": 12.130565937854907,
-      "weight_equity_pct": 12.261608712298672,
-      "contribution_pct": -2.5269983428722402
+      "weight_nav_pct": 12.164031725115017,
+      "weight_equity_pct": 12.341308793335182,
+      "contribution_pct": -2.534369175504039
+    },
+    {
+      "lot_id": "T1",
+      "account": "ACCT_MAIN",
+      "ticker": "NET",
+      "name": "클라우드플레이어",
+      "market": "NYSE",
+      "currency": "USD",
+      "bucket": "us_platform",
+      "qty": 6,
+      "cost_krw": 2877138,
+      "avg_price_local": 363.0,
+      "evidence_ref": "B-4",
+      "trade_date": "2026-12-04",
+      "opened_before_inception": false,
+      "price_local": 373.65,
+      "prev_close": 329.98,
+      "prev_close_date": "2026-12-02",
+      "day_change_pct": 13.234135402146,
+      "day_pnl_krw": 0,
+      "price_date": "2026-12-03",
+      "price_source": "yahoo+naver",
+      "price_crosscheck": "confirmed",
+      "value_usd": 2241.9,
+      "value_krw": 2877138,
+      "valued_at_cost": true,
+      "pnl_krw": 0,
+      "return_pct": 0.0,
+      "weight_nav_pct": 13.965521911226645,
+      "weight_equity_pct": 14.169053670805583,
+      "contribution_pct": 0.0
+    },
+    {
+      "lot_id": "T2",
+      "account": "ACCT_MAIN",
+      "ticker": "094170",
+      "name": "동운아나텍",
+      "market": "KOSDAQ",
+      "currency": "KRW",
+      "bucket": "semi_equipment_parts",
+      "qty": 4,
+      "cost_krw": 78242,
+      "avg_price_local": 19560,
+      "evidence_ref": "B-5",
+      "trade_date": "2026-12-04",
+      "opened_before_inception": false,
+      "price_local": 19350.0,
+      "prev_close": 20750.0,
+      "prev_close_date": "2026-12-03",
+      "day_change_pct": -6.746987951807226,
+      "day_pnl_krw": -840,
+      "price_date": "2026-12-04",
+      "price_source": "krx",
+      "price_crosscheck": "confirmed",
+      "value_usd": null,
+      "value_krw": 77400.0,
+      "valued_at_cost": false,
+      "pnl_krw": -842.0,
+      "return_pct": -1.076148360215741,
+      "weight_nav_pct": 0.37569675000953806,
+      "weight_equity_pct": 0.38117210718441463,
+      "contribution_pct": -0.004319714262701217
     }
   ],
   "securities": [
@@ -234,10 +265,10 @@
       "prev_close_date": "2026-12-03",
       "day_change_pct": -6.282722513089,
       "day_pnl_krw": -420000,
-      "day_contribution_pct": -2.148460129567492,
-      "weight_nav_pct": 30.326414844637267,
-      "weight_equity_pct": 30.65402178074668,
-      "contribution_pct": 2.470729149002616,
+      "day_contribution_pct": -2.154726829375904,
+      "weight_nav_pct": 30.41007931278754,
+      "weight_equity_pct": 30.853271983337955,
+      "contribution_pct": 2.4779358537822893,
       "accounts": [
         "ACCT_ISA",
         "ACCT_MAIN"
@@ -269,10 +300,10 @@
       "prev_close_date": "2026-12-03",
       "day_change_pct": -12.209302325581394,
       "day_pnl_krw": -575400,
-      "day_contribution_pct": -2.943390377507464,
-      "weight_nav_pct": 20.027535319744967,
-      "weight_equity_pct": 20.243886626601967,
-      "contribution_pct": 4.114301148121747,
+      "day_contribution_pct": -2.9519757562449884,
+      "weight_nav_pct": 20.082787254385824,
+      "weight_equity_pct": 20.375471269571023,
+      "contribution_pct": 4.126301878254856,
       "accounts": [
         "ACCT_MAIN"
       ],
@@ -289,63 +320,31 @@
       "currency": "KRW",
       "bucket": "semi_equipment_parts",
       "bucket_label": "반도체 장비·부품",
-      "qty": 203,
-      "cost_krw": 4790650,
-      "value_krw": 3928050.0,
-      "pnl_krw": -862600.0,
-      "return_pct": -18.005907340340038,
-      "avg_price_krw": 23599.26108374384,
-      "avg_price_local": 23599.26108374384,
+      "qty": 207,
+      "cost_krw": 4868892,
+      "value_krw": 4005450.0,
+      "pnl_krw": -863442.0,
+      "return_pct": -17.73384991903702,
+      "avg_price_krw": 23521.217391304348,
+      "avg_price_local": 23521.217391304348,
       "price_local": 19350.0,
       "price_date": "2026-12-04",
       "prev_close": 20750.0,
       "prev_close_date": "2026-12-03",
       "day_change_pct": -6.746987951807226,
-      "day_pnl_krw": -284200,
-      "day_contribution_pct": -1.4537913543406695,
-      "weight_nav_pct": 19.014153843651624,
-      "weight_equity_pct": 19.219557901973182,
-      "contribution_pct": -4.412527875630758,
+      "day_pnl_krw": -285040,
+      "day_contribution_pct": -1.4623412748697802,
+      "weight_nav_pct": 19.442306812993593,
+      "weight_equity_pct": 19.72565654679346,
+      "contribution_pct": -4.429718197642831,
       "accounts": [
         "ACCT_MAIN"
       ],
       "lots": [
-        "L3"
+        "L3",
+        "T2"
       ],
-      "opened_before_inception": true,
-      "price_crosscheck": "confirmed"
-    },
-    {
-      "ticker": "GOOGL",
-      "name": "알파벳 A",
-      "market": "NASDAQ",
-      "currency": "USD",
-      "bucket": "us_platform",
-      "bucket_label": "미국 플랫폼",
-      "qty": 8,
-      "cost_krw": 3012235,
-      "value_krw": 3086525,
-      "pnl_krw": 74290,
-      "return_pct": 2.4662750416219184,
-      "avg_price_krw": 376529.375,
-      "avg_price_local": 284.2375,
-      "price_local": 291.71,
-      "price_date": "2026-12-03",
-      "prev_close": 291.63,
-      "prev_close_date": "2026-12-02",
-      "day_change_pct": 0.02743202002537526,
-      "day_pnl_krw": 846,
-      "day_contribution_pct": 0.0043276125467002335,
-      "weight_nav_pct": 14.940660427509025,
-      "weight_equity_pct": 15.10205978879795,
-      "contribution_pct": 0.3800216738704023,
-      "accounts": [
-        "ACCT_MAIN"
-      ],
-      "lots": [
-        "L5"
-      ],
-      "opened_before_inception": true,
+      "opened_before_inception": false,
       "price_crosscheck": "confirmed"
     },
     {
@@ -368,10 +367,10 @@
       "prev_close_date": "2026-12-03",
       "day_change_pct": -6.069651741293535,
       "day_pnl_krw": -195200,
-      "day_contribution_pct": -0.9985224221227962,
-      "weight_nav_pct": 14.622511406652874,
-      "weight_equity_pct": 14.780473901880221,
-      "contribution_pct": 1.994487153615155,
+      "day_contribution_pct": -1.001434945462325,
+      "weight_nav_pct": 14.662851969364501,
+      "weight_equity_pct": 14.876546529491986,
+      "contribution_pct": 2.0003047399372975,
       "accounts": [
         "ACCT_MAIN"
       ],
@@ -380,6 +379,39 @@
       ],
       "opened_before_inception": true,
       "price_crosscheck": "confirmed_majority"
+    },
+    {
+      "ticker": "NET",
+      "name": "클라우드플레이어",
+      "market": "NYSE",
+      "currency": "USD",
+      "bucket": "us_platform",
+      "bucket_label": "미국 플랫폼",
+      "qty": 6,
+      "cost_krw": 2877138,
+      "value_krw": 2877138,
+      "pnl_krw": 0,
+      "return_pct": 0.0,
+      "avg_price_krw": 479523.0,
+      "avg_price_local": 363.0,
+      "price_local": 373.65,
+      "price_date": "2026-12-03",
+      "prev_close": 329.98,
+      "prev_close_date": "2026-12-02",
+      "day_change_pct": 13.234135402146,
+      "day_pnl_krw": 0,
+      "day_contribution_pct": 0.0,
+      "weight_nav_pct": 13.965521911226645,
+      "weight_equity_pct": 14.169053670805583,
+      "contribution_pct": 0.0,
+      "accounts": [
+        "ACCT_MAIN"
+      ],
+      "lots": [
+        "T1"
+      ],
+      "opened_before_inception": false,
+      "price_crosscheck": "confirmed"
     }
   ],
   "accounts": [
@@ -389,14 +421,14 @@
       "kind": "brokerage",
       "display_no": "종합 *-0",
       "cash_kind": "주문가능금액",
-      "equity_krw": 17931775.0,
-      "cash_krw": 124370,
-      "total_krw": 18056145.0,
-      "cost_krw": 16548885,
-      "pnl_krw": 1382890.0,
-      "return_pct": 8.35639379934056,
-      "weight_pct": 87.40273643494382,
-      "positions": 5,
+      "equity_krw": 17799788.0,
+      "cash_krw": 199521,
+      "total_krw": 17999309.0,
+      "cost_krw": 16492030,
+      "pnl_krw": 1307758.0,
+      "return_pct": 7.929636315238331,
+      "weight_pct": 87.36798312296419,
+      "positions": 6,
       "evidence_ref": "증빙 A-2",
       "note": "국내주식 + 해외주식"
     },
@@ -429,7 +461,7 @@
       "cost_krw": 3000000,
       "pnl_krw": -494000.0,
       "return_pct": -16.466666666666665,
-      "weight_pct": 12.597263565056185,
+      "weight_pct": 12.632016877035813,
       "positions": 1,
       "evidence_ref": "증빙 A-1",
       "note": "세제 계좌"
@@ -462,9 +494,9 @@
       "cost_krw": 8412900,
       "pnl_krw": 872900.0,
       "return_pct": 10.375732506032403,
-      "weight_nav_pct": 44.948926251290146,
-      "weight_equity_pct": 45.4344956826269,
-      "contribution_pct": 4.465216302617771,
+      "weight_nav_pct": 45.07293128215205,
+      "weight_equity_pct": 45.72981851282994,
+      "contribution_pct": 4.478240593719587,
       "tickers": [
         "000660",
         "005930",
@@ -476,16 +508,17 @@
       "label": "반도체 장비·부품",
       "desc": "장비·케이스·부품, 팹리스 IC",
       "order": 2,
-      "value_krw": 8065450.0,
-      "cost_krw": 8123750,
-      "pnl_krw": -58300.0,
-      "return_pct": -0.717648869056778,
-      "weight_nav_pct": 39.04168916339659,
-      "weight_equity_pct": 39.46344452857515,
-      "contribution_pct": -0.29822672750901136,
+      "value_krw": 8142850.0,
+      "cost_krw": 8201992,
+      "pnl_krw": -59142.0,
+      "return_pct": -0.7210687354974256,
+      "weight_nav_pct": 39.52509406737942,
+      "weight_equity_pct": 40.10112781636448,
+      "contribution_pct": -0.3034163193879755,
       "tickers": [
         "094170",
-        "178320"
+        "178320",
+        "094170"
       ]
     },
     {
@@ -493,15 +526,15 @@
       "label": "미국 플랫폼",
       "desc": "미국 상장 플랫폼·광고",
       "order": 3,
-      "value_krw": 3086525,
-      "cost_krw": 3012235,
-      "pnl_krw": 74290,
-      "return_pct": 2.4662750416219184,
-      "weight_nav_pct": 14.940660427509025,
-      "weight_equity_pct": 15.10205978879795,
-      "contribution_pct": 0.3800216738704023,
+      "value_krw": 2877138,
+      "cost_krw": 2877138,
+      "pnl_krw": 0,
+      "return_pct": 0.0,
+      "weight_nav_pct": 13.965521911226645,
+      "weight_equity_pct": 14.169053670805583,
+      "contribution_pct": 0.0,
       "tickers": [
-        "GOOGL"
+        "NET"
       ]
     }
   ],
@@ -510,27 +543,27 @@
     "label": "현금성 자산",
     "desc": "종합·ISA 예수금",
     "order": 4,
-    "value_krw": 220783,
-    "cost_krw": 220783,
+    "value_krw": 295934,
+    "cost_krw": 295934,
     "pnl_krw": 0,
     "return_pct": null,
-    "weight_nav_pct": 1.0687241578042377,
+    "weight_nav_pct": 1.4364527392418944,
     "weight_equity_pct": null,
     "contribution_pct": 0.0,
     "tickers": []
   },
   "concentration": {
-    "positions": 6,
+    "positions": 7,
     "securities": 5,
-    "top1_nav_pct": 30.326414844637267,
-    "top3_nav_pct": 69.36810400803385,
-    "top1_equity_pct": 30.65402178074668,
-    "top3_equity_pct": 70.11746630932183,
+    "top1_nav_pct": 30.41007931278754,
+    "top3_nav_pct": 69.93517338016696,
+    "top1_equity_pct": 30.853271983337955,
+    "top3_equity_pct": 70.95439979970243,
     "top1_ticker": "000660",
-    "semis_chain_nav_pct": 83.99061541468673,
-    "semis_chain_equity_pct": 84.89794021120206,
-    "cash_weight_pct": 1.0687241578042377,
-    "equity_weight_pct": 98.93127584219576
+    "semis_chain_nav_pct": 84.59802534953145,
+    "semis_chain_equity_pct": 85.83094632919442,
+    "cash_weight_pct": 1.4364527392418944,
+    "equity_weight_pct": 98.56354726075811
   },
   "fx": {
     "date": "2026-12-04",
@@ -555,26 +588,28 @@
   },
   "currency_decomposition": [
     {
-      "ticker": "GOOGL",
-      "name": "알파벳 A",
-      "lot_id": "L5",
-      "qty": 8,
-      "avg_price_usd": 284.2375,
-      "last_price_usd": 291.71,
-      "fx_buy": 1324.7,
+      "ticker": "NET",
+      "name": "클라우드플레이어",
+      "lot_id": "T1",
+      "qty": 6,
+      "avg_price_usd": 363.0,
+      "last_price_usd": 373.65,
+      "fx_buy": 1321.0,
       "fx_base": 1322.6,
-      "cost_usd": 2273.9,
-      "value_usd": 2333.68,
-      "cost_krw_broker": 3012235,
-      "cost_krw_actual": 3012235,
-      "value_krw": 3086525,
-      "price_effect_krw": 74290,
+      "cost_usd": 2178.0,
+      "value_usd": 2241.9,
+      "cost_krw_broker": 2877138,
+      "cost_krw_actual": 2877138,
+      "value_krw": 2877138,
+      "price_effect_krw": 0,
       "fx_effect_krw": 0,
-      "total_effect_krw": 74290,
-      "return_local_pct": 2.6289634548572804,
-      "return_fx_pct": -0.15853189320633732,
-      "return_krw_pct": 2.4662750416219184,
-      "contribution_pct": 0.3800216738704023
+      "total_effect_krw": 0,
+      "return_local_pct": 0.0,
+      "return_fx_pct": 0.0,
+      "return_krw_pct": 0.0,
+      "contribution_pct": 0.0,
+      "trade_date": "2026-12-04",
+      "note": "개시 이후 매수분 — 매입환율이 실제 지출이므로 환율효과는 매입환율↔기준환율 차이"
     }
   ],
   "performance": {
@@ -603,10 +638,10 @@
       },
       {
         "date": "2026-12-04",
-        "nav_krw": 20658558.0,
-        "nav_index": 948.8602570708917,
-        "twr_cum_pct": -5.113974292910828,
-        "twr_daily_pct": -6.650820599273077,
+        "nav_krw": 20601722.0,
+        "nav_index": 946.2497446831984,
+        "twr_cum_pct": -5.375025531680155,
+        "twr_daily_pct": -6.907643653448481,
         "cash_flow_krw": 0,
         "price_date": "2026-12-04",
         "bench_index": 989.7192014245423,
@@ -632,9 +667,9 @@
       },
       {
         "label": "YTD",
-        "port_pct": -5.113974292910828,
+        "port_pct": -5.375025531680155,
         "bench_pct": -1.0280798575457606,
-        "diff_pp": -4.085894435365067,
+        "diff_pp": -4.346945674134394,
         "available": true,
         "note": "2026-12-02 기준"
       },
@@ -648,9 +683,9 @@
       },
       {
         "label": "개시 이후",
-        "port_pct": -5.113974292910828,
+        "port_pct": -5.375025531680155,
         "bench_pct": -1.0280798575457606,
-        "diff_pp": -4.085894435365067,
+        "diff_pp": -4.346945674134394,
         "available": true,
         "note": "기록 3일 · 기산 2026-12-02"
       }
@@ -662,14 +697,14 @@
         "inflow": 0,
         "outflow": 0,
         "dividend": 0,
-        "end_nav": 20658558.0,
-        "twr_pct": -5.113974292910828,
+        "end_nav": 20601722.0,
+        "twr_pct": -5.3750255316801665,
         "bench_pct": -1.0280798575457606,
-        "excess_pp": -4.085894435365067,
-        "trades": 0,
+        "excess_pp": -4.346945674134406,
+        "trades": 3,
         "partial": true,
         "days": 3,
-        "ret_product": 0.9488602570708917
+        "ret_product": 0.9462497446831983
       }
     ],
     "drawdown": [
@@ -683,28 +718,28 @@
       },
       {
         "date": "2026-12-04",
-        "dd_pct": -6.650820599273077
+        "dd_pct": -6.907643653448481
       }
     ],
     "risk": [
       {
         "key": "mdd",
         "label": "최대 낙폭 (MDD)",
-        "value": -6.650820599273077,
+        "value": -6.907643653448481,
         "unit": "%",
         "note": "일별 NAV 고점 대비"
       },
       {
         "key": "vol",
         "label": "일간 변동성",
-        "value": 5.866979604678445,
+        "value": 6.048580927850914,
         "unit": "%",
         "note": "일수익률 표준편차 (연율화 안 함)"
       },
       {
         "key": "vol_ann",
         "label": "연변동성",
-        "value": 93.13541388640326,
+        "value": 96.018245519651,
         "unit": "%",
         "note": "252거래일 미만 — 참고값"
       },
@@ -825,8 +860,8 @@
   "day": {
     "price_date": "2026-12-04",
     "prev_price_date": "2026-12-03",
-    "pnl_krw": -1473954,
-    "pct": -6.726780894378531
+    "pnl_krw": -1475640,
+    "pct": -6.774762426044793
   },
   "comparison": {
     "base_date": "2026-12-02",
@@ -973,16 +1008,20 @@
       }
     ]
   },
-  "state_notes": [],
+  "state_notes": [
+    "2026-12-04 ACCT_MAIN GOOGL 매도 8주 · 현금 +3,030,531원",
+    "2026-12-04 ACCT_MAIN NET 매수 6주 · 현금 -2,877,138원",
+    "2026-12-04 ACCT_MAIN 094170 매수 4주 · 현금 -78,242원"
+  ],
   "signals": {
     "universe_out": [],
     "leverage": [],
-    "buys": 0,
-    "buys_without_thesis": 0,
+    "buys": 2,
+    "buys_without_thesis": 2,
     "late_records": [],
     "minus25": [],
     "minus25_without_memo": [],
-    "transactions": 0,
+    "transactions": 3,
     "cash_flows": 0
   },
   "compliance": [
@@ -1012,12 +1051,12 @@
       "id": "IPS-5",
       "label": "사전 thesis 없는 매수",
       "metric": "체결",
-      "actual": 0,
+      "actual": 2,
       "unit": "건",
       "target": "0건",
-      "status": "none",
+      "status": "warn",
       "basis": "confirmed",
-      "note": "개시 이후 매수 0건 — 점검할 체결이 없음"
+      "note": "매수 2건 중 사전 thesis 없음"
     },
     {
       "id": "IPS-6",
@@ -1037,9 +1076,9 @@
       "actual": 0,
       "unit": "건",
       "target": "0건",
-      "status": "none",
+      "status": "ok",
       "basis": "confirmed",
-      "note": "개시 이후 체결 0건 — 점검할 기록이 없음"
+      "note": "체결 3건 전부 24시간 안에 기록"
     },
     {
       "id": "IPS-9",
@@ -1056,40 +1095,40 @@
       "id": "IPS-1",
       "label": "벤치마크 초과 (개시 이후)",
       "metric": "초과수익",
-      "actual": -4.085894435365067,
+      "actual": -4.346945674134394,
       "unit": "%p",
       "target": "기준선 0%p",
       "status": "pending",
       "basis": "confirmed",
-      "note": "3년 목표 — 표본 부족, 참고값 (포트 -5.11% vs 벤치 -1.03%)"
+      "note": "3년 목표 — 표본 부족, 참고값 (포트 -5.38% vs 벤치 -1.03%)"
     }
   ],
   "monitoring": [
     {
       "key": "top1",
       "label": "Top1",
-      "value": 30.326414844637267,
+      "value": 30.41007931278754,
       "unit": "%",
       "note": "SK하이닉스 · 상한 없음"
     },
     {
       "key": "top3",
       "label": "Top3 합계",
-      "value": 69.36810400803385,
+      "value": 69.93517338016696,
       "unit": "%",
       "note": "상한 없음"
     },
     {
       "key": "semis",
       "label": "반도체·AI 하드웨어",
-      "value": 83.99061541468673,
+      "value": 84.59802534953145,
       "unit": "%",
       "note": "메모리 + 장비·부품 · 상한 없음"
     },
     {
       "key": "cash",
       "label": "현금성 자산",
-      "value": 1.0687241578042377,
+      "value": 1.4364527392418944,
       "unit": "%",
       "note": "목표·범위 없음"
     }
@@ -1210,9 +1249,109 @@
       "fetch_errors": null,
       "note": "정규장 종가 일치(프리·애프터 제외)",
       "verified_at": "2026-12-04T15:41:00+09:00"
+    },
+    "NET": {
+      "date": "2026-12-04",
+      "price_date": "2026-12-03",
+      "ticker": "NET",
+      "name": "클라우드플레이어",
+      "market": "NYSE",
+      "currency": "USD",
+      "close": 373.65,
+      "source": "yahoo+naver",
+      "crosscheck": "confirmed",
+      "prev_close": 329.98,
+      "prev_close_date": "2026-12-02",
+      "change_pct": 13.234135402146,
+      "sources": {
+        "yahoo": 373.65,
+        "naver": 373.65
+      },
+      "spread_pct": 0.0,
+      "fetch_errors": null,
+      "note": "정규장 종가 일치(프리·애프터 제외). 12-04 프리마켓 화면(현재가 361.00 · 전일 대비 -12.65)과 같은 전일 종가.",
+      "verified_at": "2026-12-04T20:25:00+09:00"
     }
   },
-  "transactions": [],
+  "transactions": [
+    {
+      "trade_id": "tx_20261204_001",
+      "trade_date": "2026-12-04",
+      "ts_kst": null,
+      "session": "premarket",
+      "account": "ACCT_MAIN",
+      "ticker": "GOOGL",
+      "name": "알파벳 A",
+      "market": "NASDAQ",
+      "currency": "USD",
+      "bucket": "us_platform",
+      "side": "sell",
+      "qty": 8,
+      "price_local": 287.5,
+      "fx_rate": 1321.0,
+      "gross_krw": 3038300,
+      "fee_krw": 7769,
+      "tax_krw": 0,
+      "net_krw": 3030531,
+      "thesis_ref": null,
+      "recorded_at": "2026-12-04T20:20:00+09:00",
+      "source": "broker_screen",
+      "evidence": "B-3",
+      "note": "2026-12-04 미국 프리마켓 전량 매도(잔고 0). 브로커 표기 — 수량 8, 평균단가 287.5000달러(매매비용 포함), 매도금액 2,300.00달러, 원화매도금액 3,038,300원(매매일환율 1,321.00원), 매매비용(원) 7,769원. 수수료 5.75달러·세금 0.05달러를 브로커가 매입평균환율 1,339.53원으로 환산한 값이 7,769원이므로 입금액은 3,038,300 − 7,769 = 3,030,531원으로 본다(예수금 화면 캡처는 아직 없어 다음 잔고 화면으로 대조 필요). 브로커 화면의 원화 손익 -15,426원(-0.51%)은 매입평균환율 1,339.53원을 적용한 값이고, 이 원장의 알파벳 A 원화 원가는 12-02 기산 잔고 화면값 3,012,235원(역산 표시환율 1,324.70원)이라 이 매도로 +18,296원이 실현된다. 두 값의 차이는 매입환율과 기산 표시환율의 차이뿐이며, 12-02 기산 NAV가 이미 1,324.70원으로 평가했기 때문에 생긴다. 매도 사유(운용자): 단기 트레이딩 — 차트."
+    },
+    {
+      "trade_id": "tx_20261204_002",
+      "trade_date": "2026-12-04",
+      "ts_kst": null,
+      "session": "premarket",
+      "account": "ACCT_MAIN",
+      "ticker": "NET",
+      "name": "클라우드플레이어",
+      "market": "NYSE",
+      "currency": "USD",
+      "bucket": "us_platform",
+      "side": "buy",
+      "qty": 6,
+      "price_local": 363.0,
+      "fx_rate": 1321.0,
+      "gross_krw": 2877138,
+      "fee_krw": 0,
+      "tax_krw": 0,
+      "net_krw": 2877138,
+      "lot_id": "T1",
+      "thesis_ref": null,
+      "recorded_at": "2026-12-04T20:20:00+09:00",
+      "source": "broker_screen",
+      "evidence": "B-4",
+      "note": "2026-12-04 미국 프리마켓 신규 매수(체결 후 잔고 6주). 브로커 표기 — 수량 6, 평균단가 363.0000달러(매매비용 포함), 매수금액 2,178.00달러, 원화매수금액 2,877,138원(매매일환율 1,321.00원). 매수 화면에 수수료·세금 칸이 없어 비용은 평균단가에 포함된 것으로 본다(알파벳 A 11-30 매수와 같은 처리). 대금은 같은 날 알파벳 A 매도대금에서 나갔다(외부 입출금 아님, CF 0). 매수 전 thesis 문서는 없다 — 체결 후 같은 날 운용자 발화(보안 이슈·단기 트레이딩)로 정리한 기록만 있고, 원장 thesis_ref 는 비워 두어 IPS-5 점검에 그대로 드러나게 했다."
+    },
+    {
+      "trade_id": "tx_20261204_003",
+      "trade_date": "2026-12-04",
+      "ts_kst": null,
+      "session": "after_hours",
+      "account": "ACCT_MAIN",
+      "ticker": "094170",
+      "name": "동운아나텍",
+      "market": "KOSDAQ",
+      "currency": "KRW",
+      "bucket": "semi_equipment_parts",
+      "side": "buy",
+      "qty": 4,
+      "price_local": 19560,
+      "fx_rate": null,
+      "gross_krw": 78240,
+      "fee_krw": 2,
+      "tax_krw": 0,
+      "net_krw": 78242,
+      "lot_id": "T2",
+      "thesis_ref": null,
+      "recorded_at": "2026-12-04T20:20:00+09:00",
+      "source": "broker_screen",
+      "evidence": "B-5",
+      "note": "2026-12-04 정규장 마감 후 시간외(NXT) 추가 매수 — 화면 현재가 19,580원(KRX 시세 기준), 체결 평균단가 19,560원, 매수금액 78,240원 + 수수료 2원 = 78,242원을 종합 계좌 원화 예수금에서 차감(외부 입출금 아님, CF 0). 체결 후 잔고 207주·앱 평균단가 23,521원 = 원장 (203주 4,790,650원 + 4주 78,242원) ÷ 207주. 평가는 12-04 KRX 확정 종가 19,350원 기준을 유지한다(시간외 체결가와 종가가 다르므로 수량만 늘리고 평가는 종가). 매수 전 thesis 문서 없음 — 사유·3축을 통보받지 않아 소급 작성하지 않는다(IPS-5 점검에 그대로 드러남)."
+    }
+  ],
   "cash_flows": [],
   "journal": {
     "_doc": "매매일지·회고. 체결은 ledger/transactions.jsonl이 원장이고, 이 파일은 그 위의 서사(회고·사건)만 담는다. 회고는 3단(진입 가설 → 무엇이 틀렸나 → 바꾼 규칙) 고정 구조이며, 규칙 개정으로 이어지지 않은 회고는 쓰지 않는다.",
@@ -1328,6 +1467,30 @@
         "type": "disclosure",
         "title": "출범 전 기록 문구 정정 — 내역 합계 표기 삭제",
         "text": "운용자가 출범 전 기록 페이지의 내역 합계 숫자를 지적해 표기를 고쳤다. 항목에는 매매 손익이 아닌 예수금·외화 잔액 증감이 섞여 있어 단순 합이 계좌 손익이 아니고, 그 숫자가 계좌 손실로 오해될 수 있었다. 사이트·팩트시트·일지에서 내역 합계와 구분별 합계 표를 빼고, 출범 전 계좌 손익은 증권사 화면값 -509,993원(-5.22%, 시간평잔) 하나로 적는다. 원문 58행과 원장·NAV·TWR 값은 바뀌지 않았다."
+      },
+      {
+        "date": "2026-12-04",
+        "type": "trade",
+        "title": "알파벳 A 8주 전량 매도 — 차트 보고 정리 (프리마켓)",
+        "text": "2026-12-04 프리마켓에서 알파벳 A 8주를 평균 287.50달러(매매비용 포함 · 매도금액 2,300.00달러 · 원화매도금액 3,038,300원)에 전량 매도했다. 매매비용 7,769원을 빼고 3,030,531원이 들어왔다. 원장 원가 3,012,235원 대비 +18,296원 실현. 증권사 화면의 원화 손익이 -15,426원(-0.51%)인 것은 매입평균환율 1,339.53원을 적용한 값이고, 기산 NAV는 12-02 표시환율 1,324.70원으로 평가해 두었기 때문에 두 숫자가 다르다(환차손익 -42,618원). 사유는 차트 흐름에 따른 단기 트레이딩(운용자 발화). 매매비용 7,769원은 브로커가 외화 수수료 5.80달러를 매입평균환율 1,339.53원으로 환산해 표기한 원화값이다(매도일 환율 1,321.00원으로 환산하면 7,662원, 차액 107원). 예수금 대사(3,038,300 − 7,769 = 3,030,531원)를 위해 브로커 표기 원화금액을 우선 적용한다."
+      },
+      {
+        "date": "2026-12-04",
+        "type": "trade",
+        "title": "클라우드플레이어 6주 신규 매수 (프리마켓)",
+        "text": "같은 프리마켓에서 클라우드플레이어 6주를 평균 363.00달러(매수금액 2,178.00달러 · 원화 2,877,138원 · 매매일환율 1,321.00원)에 샀다. 대금은 알파벳 매도대금에서 나갔다(외부 입출금 0). 사유는 '보안 이슈가 한동안 이슈가 될 것'이라는 판단의 단기 트레이딩(운용자 발화). 매수 전 thesis 문서는 없다 — 원장 thesis_ref 를 비워 두었고 IPS-5가 '사전 thesis 없는 매수'로 표시한다. 12-04에는 미국 정규장이 아직 마감 전이라 12-03 종가(373.65달러)와 무관하게 체결가로 평가한다(평가손익 0)."
+      },
+      {
+        "date": "2026-12-04",
+        "type": "trade",
+        "title": "동운아나텍 4주 추가 매수 (시간외)",
+        "text": "정규장 마감 뒤 시간외에서 동운아나텍 4주를 19,560원(매수금액 78,240원 + 수수료 2원)에 더 샀다. 잔고는 203주에서 207주, 앱 평균단가 23,521원. 평가는 12-04 KRX 확정 종가 19,350원으로 유지해 4주분 -840원이 잡힌다. 매수 전 thesis 문서와 매수 사유는 통보받지 않았다 — IPS-5에 그대로 남긴다."
+      },
+      {
+        "date": "2026-12-04",
+        "type": "revision",
+        "title": "12-04 스냅샷 재봉인 — v1 → v2 (장 마감 후 체결 3건)",
+        "text": "15:40 정산으로 봉인한 12-04 스냅샷에 같은 날 체결 3건이 빠져 있어 v2로 다시 계산했다. v1과 그 증명은 snapshots/superseded·audit/ots/superseded 에 보존하고, v2의 prev_hash 는 12-03 스냅샷 해시를 잇는다. NAV 20,658,558원 → 20,601,722원(-56,836원), 일별 TWR -6.65% → -6.91%, 지수 948.86 → 946.25. 차이는 알파벳 A를 종가(291.71달러)로 평가하던 자리를 실제 매도대금(3,030,531원)으로 바꾼 -55,994원과 동운아나텍 4주 체결분 평가 -842원이다."
       }
     ],
     "filters": [
@@ -1389,7 +1552,7 @@
       "ticker": "094170",
       "name": "동운아나텍",
       "status": "not_authored_pre_inception",
-      "status_note": "기산(2026-11-29) 전 보유분이라 매수 시점의 문서가 없다. 지난 시점을 되짚어 쓰는 thesis는 검증 가치가 없으므로 소급 작성하지 않는다.",
+      "status_note": "기산(2026-11-29) 전 보유분이라 매수 시점의 문서가 없고, 2026-12-04 시간외 4주 추가 매수도 매수 전 문서 없이 체결됐다(매수 사유·3축은 통보받지 않아 소급 작성하지 않는다). 지난 시점을 되짚어 쓰는 thesis는 검증 가치가 없으므로 두 건 모두 원장 thesis_ref 를 비워 둔다.",
       "authored_at": null,
       "sha256": null,
       "thesis": {
@@ -1453,6 +1616,30 @@
       "catalysts": [],
       "kill_switch": [],
       "policy": "개시 이후 추가 매수부터 매수 집행 전에 3축과 Kill Switch를 쓰고 sha256을 원장에 남긴다."
+    },
+    "NET": {
+      "ticker": "NET",
+      "name": "클라우드플레이어",
+      "status": "authored_after_execution",
+      "status_note": "매수 전 문서가 아니다. 2026-12-04 프리마켓 체결(6주 · 평균 363.00달러) 뒤 같은 날 20:20 KST에 운용자 발화를 그대로 옮겨 정리했다. 원장 thesis_ref 는 비워 두었고, IPS-5 점검에 '사전 thesis 없는 매수'로 그대로 드러난다(사후에 지킨 것으로 만들지 않는다).",
+      "authored_at": "2026-12-04T20:20:00+09:00",
+      "authored_before_execution": false,
+      "sha256": null,
+      "thesis": {
+        "axis_business": "운용자 발화 — '요즘 보안 이슈가 한동안 이슈가 될 것 같다'. 클라우드플레이어의 엣지 보안·CDN·제로트러스트 수요가 보안 사고·규제 강화 국면에서 부각된다는 판단. 심층 분석 문서는 없음.",
+        "axis_valuation": "운용자 판단 미기재 — 내재가치 밴드·목표가 없음. 체결 평균단가 363.00달러(매매비용 포함) · 원화 2,877,138원(매매일환율 1,321.00원).",
+        "axis_catalyst": "보안 사고·규제 뉴스 흐름. 보유 기간 목표 없음 — '단기적 트레이딩'(운용자).",
+        "one_line": "보안 이슈 국면의 단기 트레이딩 — 매수 전 문서 없이 체결 후 정리."
+      },
+      "valuation": {
+        "basis_period": null,
+        "assumptions": null,
+        "fair_value_band_krw": null,
+        "upside_pct": null
+      },
+      "catalysts": [],
+      "kill_switch": [],
+      "policy": "개시 이후 추가 매수부터 매수 집행 전에 3축과 Kill Switch를 쓰고 sha256을 원장에 남긴다. 이 건은 그 규칙을 지키지 못했다."
     }
   },
   "ips": {
@@ -1677,7 +1864,7 @@
   "evidence": {
     "_doc": "원장 각 행의 증빙. 원본 스크린샷은 계좌 헤더에 휴대폰 번호가 찍혀 있어 공개하지 않고 sha256만 공개한다. 증명하려는 사람은 원본을 받아 해시를 대조할 수 있다.",
     "privacy": "원본 비공개 · sha256 공개 · 요청 시 대조 가능",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-04",
     "items": [
       {
         "ref": "A-1",
@@ -1821,6 +2008,61 @@
         "contains": "phone_status_bar",
         "public": false,
         "registered_at": "2026-12-02"
+      },
+      {
+        "ref": "B-3",
+        "desc": "해외주식매매일지 상세 — 알파벳 A 8주 전량 매도",
+        "file_name": "1000022171-79148594eec0440b9cc2db4f1e103fe0.jpg",
+        "sha256": "77deea96505400ecafed66807587e90d139ec8f4dfc4b138e9883aa852dacfa3",
+        "bytes": 151116,
+        "content": "알파벳 A(GOOGL) 매도 8주 · 평균단가 287.5000 · 매도금액 2,300.00 · 원화매도금액 3,038,300 · 원화총평가손익 -15,426 · 원화수익률 -0.51 · 수익률 +0.89 · 매매비용(원) 7,769 · 환차손익 -42,618 · 수수료 5.75 · 세금 0.05 · 매입평균환율 1,339.53 · 매매일환율 1,321.00 · 현재가 286.8500(-1.67%)",
+        "notes": [
+          "숫자 확인 — 원장 tx_20261204_001 과 1:1",
+          "같은 화면의 매수/잔고 탭(별도 파일)에서 잔고수량 0 확인"
+        ],
+        "companion": {
+          "file_name": "1000022169-1ba2bee1544942afb52a80ac89e8813f.jpg",
+          "sha256": "41de744d1a8e5aacf0e8dfb848596687d1cd073283352c6ba9c089a4b143c048",
+          "bytes": 129429
+        },
+        "contains": "phone_number_in_account_header",
+        "public": false,
+        "registered_at": "2026-12-04"
+      },
+      {
+        "ref": "B-4",
+        "desc": "해외주식매매일지 상세 — 클라우드플레이어 6주 신규 매수",
+        "file_name": "1000022165-261a83959f2347ad964fb655db9eeba1.jpg",
+        "sha256": "3b82aec8752aeccc133619bafd1d131d4913c4123693a4aa8cadbc4dbe21ba85",
+        "bytes": 129544,
+        "content": "클라우드플레이어(NET) 매수 6주 · 잔고수량 6 · 평균단가 363.0000 · 매수금액 2,178.00 · 원화매수금액 2,877,138 · 매매일환율 1,321.00 · 현재가 361.0000(-3.39%, 프리마켓) · 매도 0",
+        "notes": [
+          "숫자 확인 — 원장 tx_20261204_002 와 1:1",
+          "매수 화면에 수수료 칸 없음 — 비용은 평균단가에 포함된 것으로 처리"
+        ],
+        "companion": {
+          "file_name": "1000022167-f681e4b1f26d477a90857e616a6b6ee1.jpg",
+          "sha256": "fee221ddf65352aca54076cc4f2018a54188ea974a5022da664281ab98aea39b",
+          "bytes": 138903
+        },
+        "contains": "phone_number_in_account_header",
+        "public": false,
+        "registered_at": "2026-12-04"
+      },
+      {
+        "ref": "B-5",
+        "desc": "국내주식매매일지 상세 — 동운아나텍 4주 추가 매수",
+        "file_name": "1000022173-0a67455556cf48f79f79aa4f976868a9.jpg",
+        "sha256": "4759e0bbf16809b64ea43069ae1b90933ec1a5a0438ed159bd2ca299ab7154ad",
+        "bytes": 114888,
+        "content": "동운아나텍 매수 4주 · 평균단가 19,560 · 매수금액 78,240 · 수수료 2 · 매매비용 0 · 잔고수량 207 · 평균단가 23,521 · 현재가 19,580(-5.64%, KRX 시세 기준)",
+        "notes": [
+          "숫자 확인 — 원장 tx_20261204_003 과 1:1",
+          "체결 후 앱 평균단가 23,521원 = 원장 (203주 4,790,650 + 4주 78,242) ÷ 207주"
+        ],
+        "contains": "phone_number_in_account_header",
+        "public": false,
+        "registered_at": "2026-12-04"
       }
     ]
   },
@@ -1842,7 +2084,7 @@
       "label": "종합",
       "kind": "brokerage",
       "display_no": "종합 *-0",
-      "cash_krw": 124370,
+      "cash_krw": 199521,
       "cash_kind": "주문가능금액",
       "note": "국내주식 + 해외주식",
       "evidence_ref": "증빙 A-2"
@@ -2657,37 +2899,37 @@
   },
   "change": {
     "prev_date": "2026-12-03",
-    "nav_krw": -1471854.0,
-    "nav_pct": -6.650820599273073,
-    "twr_pct": -6.650820599273077,
+    "nav_krw": -1528690.0,
+    "nav_pct": -6.907643653448477,
+    "twr_pct": -6.907643653448481,
     "cash_flow_krw": 0
   },
   "seal": {
     "snapshot_path": "snapshots/2026-12-04.json",
-    "snapshot_hash": "d5e504b92e7e2a2f1ecdfcad7cebac1e51dfe5740a50c51d33b2c721006c11d3",
+    "snapshot_hash": "adbd5fe4628c76f95b5dc0746d42bbefc610abcc4d3e8c734c3a9df1f83bf707",
     "ots_file": "audit/ots/2026-12-04.json.ots",
     "ots_status": "pending",
     "attestations": [
       {
         "kind": "pending",
         "calendar": "https://bob.btc.calendar.opentimestamps.org",
-        "commitment": "6b12609a7226fb7fadc0fe1b1eb1ae6f44cacc522144990b56b867bcc3d5104e338fd55eaaef0057699ab7d8"
-      },
-      {
-        "kind": "pending",
-        "calendar": "https://alice.btc.calendar.opentimestamps.org",
-        "commitment": "6b1260991d3f5e06c8e49373c0bb117a456f5d9f027c4350f052f71d2cd96164c3792d055a829ad652770585"
+        "commitment": "6b12a00cff6685b6bd99019b5095c6f48d370974b10c5cdf89267f867bb359d2f57d3452bd6f5754cc390740"
       },
       {
         "kind": "pending",
         "calendar": "https://btc.calendar.catallaxy.com",
-        "commitment": "6b12609d3166ded2fbd4006e3d51e1e1473b650cc48406235fddd84e0963cabea8f900e3917d9bc504ed0749"
+        "commitment": "6b12a00d8a2e27c9f1bdcf101d59a5fcb98deb101b0fab20d06de50b65611fead068baec83b5e9a379a3151f"
+      },
+      {
+        "kind": "pending",
+        "calendar": "https://alice.btc.calendar.opentimestamps.org",
+        "commitment": "6b12a00a48ae30c6f04731db1861f1a8bc61a8309b321997c57ba942fb4cdad486d908ee94130a1e0be5b3cb"
       }
     ],
-    "submitted_at": "2026-12-04T15:41:34+09:00",
+    "submitted_at": "2026-12-04T20:12:13+09:00",
     "bitcoin_block": null,
-    "digest": "d5e504b92e7e2a2f1ecdfcad7cebac1e51dfe5740a50c51d33b2c721006c11d3",
-    "ledger_change_note": "2026-12-02 공식 기산 — 파일럿 원장(11-30 알파벳 A 3주 매수·CMA 내부 이체·12-02 정산 차액)은 snapshots/pilot-20261129/ledger/ 에 보존하고, 12-02 잔고 6개 lot 을 기산 보유로 새 원장을 썼다. 기산 이후 체결 0건 · 외부 현금흐름 0건.",
+    "digest": "adbd5fe4628c76f95b5dc0746d42bbefc610abcc4d3e8c734c3a9df1f83bf707",
+    "ledger_change_note": "2026-12-04 장 마감 정산(15:40 봉인) 뒤 접수된 체결 3건을 원장에 추가했다 — 알파벳 A 8주 전량 매도(tx_20261204_001), 클라우드플레이어 6주 신규 매수(tx_20261204_002), 동운아나텍 4주 시간외 추가 매수(tx_20261204_003). 같은 날 가격 파일에 NET 종가 행을 넣고 12-04 스냅샷을 v2로 다시 봉인했다. 외부 입출금 0원(CF 0).",
     "superseded": [
       {
         "digest": "a8b4a58106f4b2881e61dcb7cd9322ecf9b9955e70717c62e6b9e132c9a373b2",
@@ -2953,9 +3195,53 @@
           "equity_krw": 1173438.0,
           "cash_krw": -1123063
         }
+      },
+      {
+        "name": "snapshot 2026-12-04 v1",
+        "digest": "d5e504b92e7e2a2f1ecdfcad7cebac1e51dfe5740a50c51d33b2c721006c11d3",
+        "snapshot_object_hash": "09dc9fca764404aaa5501ea394a38660a6befc179f8967d2b50da30203e6c507",
+        "bitcoin_block": null,
+        "submitted_at": "2026-12-04T15:41:34+09:00",
+        "attestations": [
+          {
+            "kind": "pending",
+            "calendar": "https://bob.btc.calendar.opentimestamps.org",
+            "commitment": "6b12609a7226fb7fadc0fe1b1eb1ae6f44cacc522144990b56b867bcc3d5104e338fd55eaaef0057699ab7d8"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://alice.btc.calendar.opentimestamps.org",
+            "commitment": "6b1260991d3f5e06c8e49373c0bb117a456f5d9f027c4350f052f71d2cd96164c3792d055a829ad652770585"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://btc.calendar.catallaxy.com",
+            "commitment": "6b12609d3166ded2fbd4006e3d51e1e1473b650cc48406235fddd84e0963cabea8f900e3917d9bc504ed0749"
+          }
+        ],
+        "files": [
+          "snapshots/superseded/2026-12-04-v1.json",
+          "audit/ots/superseded/2026-12-04-v1.ots"
+        ],
+        "superseded_at": "2026-12-04T20:11:48+09:00",
+        "reason": "2026-12-04 15:40 정산(봉인) 뒤에 같은 날 체결 3건이 접수됐다 — 알파벳 A 8주 전량 매도(tx_20261204_001·프리마켓), 클라우드플레이어 6주 신규 매수(tx_20261204_002·프리마켓), 동운아나텍 4주 시간외 추가 매수(tx_20261204_003). 원장·NET 가격·예수금을 반영해 12-04 스냅샷을 v2로 다시 계산한다. v1과 그 증명은 지우지 않고 superseded에 보존한다.",
+        "numbers_changed": true,
+        "record": "data/snapshot_revisions/2026-12-04.json",
+        "change": {
+          "nav_krw": -56836.0,
+          "nav_pct": -0.2751208482218362,
+          "equity_krw": -131987.0,
+          "cash_krw": 75151
+        }
       }
     ],
-    "revision": null,
+    "revision": {
+      "version": "v2",
+      "resupersede": true,
+      "supersedes": "snapshots/superseded/2026-12-04-v1.json",
+      "supersedes_hash": "09dc9fca764404aaa5501ea394a38660a6befc179f8967d2b50da30203e6c507",
+      "reason": "2026-12-04 15:40 정산(봉인) 뒤에 같은 날 체결 3건이 접수됐다 — 알파벳 A 8주 전량 매도(tx_20261204_001·프리마켓), 클라우드플레이어 6주 신규 매수(tx_20261204_002·프리마켓), 동운아나텍 4주 시간외 추가 매수(tx_20261204_003). 원장·NET 가격·예수금을 반영해 12-04 스냅샷을 v2로 다시 계산한다. v1과 그 증명은 지우지 않고 superseded에 보존한다."
+    },
     "ips_items": [
       {
         "name": "ips-v1.1",
@@ -3112,7 +3398,7 @@
         "name": "snapshot:2026-12-04",
         "file": "snapshots/2026-12-04.json",
         "ots": "audit/ots/2026-12-04.json.ots",
-        "digest": "d5e504b92e7e2a2f1ecdfcad7cebac1e51dfe5740a50c51d33b2c721006c11d3",
+        "digest": "adbd5fe4628c76f95b5dc0746d42bbefc610abcc4d3e8c734c3a9df1f83bf707",
         "status": "pending",
         "bitcoin_block": null,
         "calendars": [
@@ -3124,20 +3410,20 @@
           {
             "kind": "pending",
             "calendar": "https://bob.btc.calendar.opentimestamps.org",
-            "commitment": "6b12609a7226fb7fadc0fe1b1eb1ae6f44cacc522144990b56b867bcc3d5104e338fd55eaaef0057699ab7d8"
-          },
-          {
-            "kind": "pending",
-            "calendar": "https://alice.btc.calendar.opentimestamps.org",
-            "commitment": "6b1260991d3f5e06c8e49373c0bb117a456f5d9f027c4350f052f71d2cd96164c3792d055a829ad652770585"
+            "commitment": "6b12a00cff6685b6bd99019b5095c6f48d370974b10c5cdf89267f867bb359d2f57d3452bd6f5754cc390740"
           },
           {
             "kind": "pending",
             "calendar": "https://btc.calendar.catallaxy.com",
-            "commitment": "6b12609d3166ded2fbd4006e3d51e1e1473b650cc48406235fddd84e0963cabea8f900e3917d9bc504ed0749"
+            "commitment": "6b12a00d8a2e27c9f1bdcf101d59a5fcb98deb101b0fab20d06de50b65611fead068baec83b5e9a379a3151f"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://alice.btc.calendar.opentimestamps.org",
+            "commitment": "6b12a00a48ae30c6f04731db1861f1a8bc61a8309b321997c57ba942fb4cdad486d908ee94130a1e0be5b3cb"
           }
         ],
-        "submitted_at": "2026-12-04T15:41:34+09:00"
+        "submitted_at": "2026-12-04T20:12:13+09:00"
       },
       {
         "name": "snapshot:2026-12-03",
@@ -3377,7 +3663,7 @@
       "archive": "snapshots/pilot-20261129/",
       "reason": "운용자 지시로 공식 기산일을 2026-12-02 로 새로 잡았다. 11-29~12-02 파일럿 사흘 기록은 지우지 않고 보존 폴더로 옮겼고, 출범 전 계좌 통산 손익은 별도 공시한다."
     },
-    "snapshot_object_hash": "09dc9fca764404aaa5501ea394a38660a6befc179f8967d2b50da30203e6c507",
+    "snapshot_object_hash": "d5f3eca2b188e47e5b06ee74eb9fbd4c671294dab442895f5608751fc5a1e758",
     "prev_hash": "0400335271f7fc7ca19e608636e760bd4e7d7bf8b1ccb8524a1bc5a2045943b4",
     "prev_snapshot": "2026-12-03",
     "ledger_hashes": {
@@ -3388,12 +3674,12 @@
       "ledger/holdings_inception.jsonl": "5a8330e7ce66c70a3c3f586e51724b906edd6b76905406f2f8a1151dc8de60e7",
       "ledger/prices/2026-12-02.jsonl": "baeca3ce928a9c3b1985bbda6d8b3f44edcd4173523b44aaba849f54efb47111",
       "ledger/prices/2026-12-03.jsonl": "c51351b272e81c9285f729e4a413a4d8778e48eca2ccff423aa7a4585016630b",
-      "ledger/prices/2026-12-04.jsonl": "02bb2b7146a45d3c407343b9f189e794b078c546183c20f1fc586d811eb67086",
-      "ledger/transactions.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "ledger/prices/2026-12-04.jsonl": "8b80f87502a7aaf9626e85407dba1fa493b66eeed92d1b3c6fd846ffb2faa4ef",
+      "ledger/transactions.jsonl": "f826f459be6321ca15015fe80b595e53f88efb7fe010ca85599d38d3ea729085"
     },
-    "snapshot_version": "v1",
+    "snapshot_version": "v2",
     "valuation_captured_at": "2026-12-02T18:51:00+09:00",
-    "seal_lag_minutes": 2691
+    "seal_lag_minutes": 2961
   },
   "valuation_captured_at": "2026-12-02T18:51:00+09:00"
 }

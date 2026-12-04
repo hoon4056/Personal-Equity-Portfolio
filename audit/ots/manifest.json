@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-04",
   "network": "OpenTimestamps (public calendars)",
-  "updated_at": "2026-12-04T15:41:34+09:00",
+  "updated_at": "2026-12-04T20:12:13+09:00",
   "relaunch": {
     "date": "2026-12-02",
     "prior_inception": "2026-11-29",
@@ -9,13 +9,13 @@
     "archive": "snapshots/pilot-20261129/",
     "reason": "운용자 지시로 공식 기산일을 2026-12-02 로 새로 잡았다. 11-29~12-02 파일럿 사흘 기록은 지우지 않고 보존 폴더로 옮겼고, 출범 전 계좌 통산 손익은 별도 공시한다."
   },
-  "ledger_change_note": "2026-12-02 공식 기산 — 파일럿 원장(11-30 알파벳 A 3주 매수·CMA 내부 이체·12-02 정산 차액)은 snapshots/pilot-20261129/ledger/ 에 보존하고, 12-02 잔고 6개 lot 을 기산 보유로 새 원장을 썼다. 기산 이후 체결 0건 · 외부 현금흐름 0건.",
+  "ledger_change_note": "2026-12-04 장 마감 정산(15:40 봉인) 뒤 접수된 체결 3건을 원장에 추가했다 — 알파벳 A 8주 전량 매도(tx_20261204_001), 클라우드플레이어 6주 신규 매수(tx_20261204_002), 동운아나텍 4주 시간외 추가 매수(tx_20261204_003). 같은 날 가격 파일에 NET 종가 행을 넣고 12-04 스냅샷을 v2로 다시 봉인했다. 외부 입출금 0원(CF 0).",
   "items": [
     {
       "name": "snapshot:2026-12-04",
       "file": "snapshots/2026-12-04.json",
       "ots": "audit/ots/2026-12-04.json.ots",
-      "digest": "d5e504b92e7e2a2f1ecdfcad7cebac1e51dfe5740a50c51d33b2c721006c11d3",
+      "digest": "adbd5fe4628c76f95b5dc0746d42bbefc610abcc4d3e8c734c3a9df1f83bf707",
       "status": "pending",
       "bitcoin_block": null,
       "calendars": [
@@ -27,20 +27,20 @@
         {
           "kind": "pending",
           "calendar": "https://bob.btc.calendar.opentimestamps.org",
-          "commitment": "6b12609a7226fb7fadc0fe1b1eb1ae6f44cacc522144990b56b867bcc3d5104e338fd55eaaef0057699ab7d8"
-        },
-        {
-          "kind": "pending",
-          "calendar": "https://alice.btc.calendar.opentimestamps.org",
-          "commitment": "6b1260991d3f5e06c8e49373c0bb117a456f5d9f027c4350f052f71d2cd96164c3792d055a829ad652770585"
+          "commitment": "6b12a00cff6685b6bd99019b5095c6f48d370974b10c5cdf89267f867bb359d2f57d3452bd6f5754cc390740"
         },
         {
           "kind": "pending",
           "calendar": "https://btc.calendar.catallaxy.com",
-          "commitment": "6b12609d3166ded2fbd4006e3d51e1e1473b650cc48406235fddd84e0963cabea8f900e3917d9bc504ed0749"
+          "commitment": "6b12a00d8a2e27c9f1bdcf101d59a5fcb98deb101b0fab20d06de50b65611fead068baec83b5e9a379a3151f"
+        },
+        {
+          "kind": "pending",
+          "calendar": "https://alice.btc.calendar.opentimestamps.org",
+          "commitment": "6b12a00a48ae30c6f04731db1861f1a8bc61a8309b321997c57ba942fb4cdad486d908ee94130a1e0be5b3cb"
         }
       ],
-      "submitted_at": "2026-12-04T15:41:34+09:00"
+      "submitted_at": "2026-12-04T20:12:13+09:00"
     },
     {
       "name": "ips-v1.1",
@@ -687,14 +687,52 @@
         "equity_krw": 1173438.0,
         "cash_krw": -1123063
       }
+    },
+    {
+      "name": "snapshot 2026-12-04 v1",
+      "digest": "d5e504b92e7e2a2f1ecdfcad7cebac1e51dfe5740a50c51d33b2c721006c11d3",
+      "snapshot_object_hash": "09dc9fca764404aaa5501ea394a38660a6befc179f8967d2b50da30203e6c507",
+      "bitcoin_block": null,
+      "submitted_at": "2026-12-04T15:41:34+09:00",
+      "attestations": [
+        {
+          "kind": "pending",
+          "calendar": "https://bob.btc.calendar.opentimestamps.org",
+          "commitment": "6b12609a7226fb7fadc0fe1b1eb1ae6f44cacc522144990b56b867bcc3d5104e338fd55eaaef0057699ab7d8"
+        },
+        {
+          "kind": "pending",
+          "calendar": "https://alice.btc.calendar.opentimestamps.org",
+          "commitment": "6b1260991d3f5e06c8e49373c0bb117a456f5d9f027c4350f052f71d2cd96164c3792d055a829ad652770585"
+        },
+        {
+          "kind": "pending",
+          "calendar": "https://btc.calendar.catallaxy.com",
+          "commitment": "6b12609d3166ded2fbd4006e3d51e1e1473b650cc48406235fddd84e0963cabea8f900e3917d9bc504ed0749"
+        }
+      ],
+      "files": [
+        "snapshots/superseded/2026-12-04-v1.json",
+        "audit/ots/superseded/2026-12-04-v1.ots"
+      ],
+      "superseded_at": "2026-12-04T20:11:48+09:00",
+      "reason": "2026-12-04 15:40 정산(봉인) 뒤에 같은 날 체결 3건이 접수됐다 — 알파벳 A 8주 전량 매도(tx_20261204_001·프리마켓), 클라우드플레이어 6주 신규 매수(tx_20261204_002·프리마켓), 동운아나텍 4주 시간외 추가 매수(tx_20261204_003). 원장·NET 가격·예수금을 반영해 12-04 스냅샷을 v2로 다시 계산한다. v1과 그 증명은 지우지 않고 superseded에 보존한다.",
+      "numbers_changed": true,
+      "record": "data/snapshot_revisions/2026-12-04.json",
+      "change": {
+        "nav_krw": -56836.0,
+        "nav_pct": -0.2751208482218362,
+        "equity_krw": -131987.0,
+        "cash_krw": 75151
+      }
     }
   ],
   "snapshot": "snapshots/2026-12-04.json",
   "ots": "audit/ots/2026-12-04.json.ots",
   "status": "pending",
-  "digest": "d5e504b92e7e2a2f1ecdfcad7cebac1e51dfe5740a50c51d33b2c721006c11d3",
+  "digest": "adbd5fe4628c76f95b5dc0746d42bbefc610abcc4d3e8c734c3a9df1f83bf707",
   "bitcoin_block": null,
-  "submitted_at": "2026-12-04T15:41:34+09:00",
+  "submitted_at": "2026-12-04T20:12:13+09:00",
   "calendars": [
     "https://alice.btc.calendar.opentimestamps.org",
     "https://bob.btc.calendar.opentimestamps.org",
@@ -704,22 +742,32 @@
     {
       "kind": "pending",
       "calendar": "https://bob.btc.calendar.opentimestamps.org",
-      "commitment": "6b12609a7226fb7fadc0fe1b1eb1ae6f44cacc522144990b56b867bcc3d5104e338fd55eaaef0057699ab7d8"
-    },
-    {
-      "kind": "pending",
-      "calendar": "https://alice.btc.calendar.opentimestamps.org",
-      "commitment": "6b1260991d3f5e06c8e49373c0bb117a456f5d9f027c4350f052f71d2cd96164c3792d055a829ad652770585"
+      "commitment": "6b12a00cff6685b6bd99019b5095c6f48d370974b10c5cdf89267f867bb359d2f57d3452bd6f5754cc390740"
     },
     {
       "kind": "pending",
       "calendar": "https://btc.calendar.catallaxy.com",
-      "commitment": "6b12609d3166ded2fbd4006e3d51e1e1473b650cc48406235fddd84e0963cabea8f900e3917d9bc504ed0749"
+      "commitment": "6b12a00d8a2e27c9f1bdcf101d59a5fcb98deb101b0fab20d06de50b65611fead068baec83b5e9a379a3151f"
+    },
+    {
+      "kind": "pending",
+      "calendar": "https://alice.btc.calendar.opentimestamps.org",
+      "commitment": "6b12a00a48ae30c6f04731db1861f1a8bc61a8309b321997c57ba942fb4cdad486d908ee94130a1e0be5b3cb"
     }
   ],
   "snapshots": [
     "2026-12-02",
     "2026-12-03",
     "2026-12-04"
-  ]
+  ],
+  "revision": {
+    "snapshot": "v2",
+    "as_of": "2026-12-04",
+    "versions": [
+      "v1",
+      "v2"
+    ],
+    "record": "data/snapshot_revisions/2026-12-04.json",
+    "note": "이전 버전 스냅샷·증명은 superseded 에 보존. prev_hash 로 이전 해시를 잇는다."
+  }
 }

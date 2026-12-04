@@ -1,150 +1,205 @@
 {
-  "_doc": "원장 각 행의 증빙. 원본 스크린샷은 계좌 헤더에 휴대폰 번호가 찍혀 있어 공개하지 않고 sha256만 공개한다. 증명하려는 사람은 원본을 받아 해시를 대조할 수 있다.",
-  "privacy": "원본 비공개 · sha256 공개 · 요청 시 대조 가능",
-  "as_of": "2026-12-02",
-  "items": [
-    {
-      "ref": "A-1",
-      "desc": "ISA 계좌 평가 상세 (KRX 시세)",
-      "file_name": "1000022077-dfbf5b3497d340dfb60af304be7e69ae.jpg",
-      "sha256": "e3a3c1c8132ea1ffb4a45a61b9581b27ab8c6f974004838f8fe374baf6362856",
-      "bytes": 113678,
-      "content": "현금 96,413 / 평가 2,222,000 / 순자산 2,318,413",
-      "notes": [
-        "숫자 확인"
-      ],
-      "contains": "phone_number_in_account_header",
-      "public": false
-    },
-    {
-      "ref": "A-2",
-      "desc": "종합 계좌 평가 상세 (KRX 시세)",
-      "file_name": "1000022079-01f0726908ba4e5abf1f57bb9f7aba53.jpg",
-      "sha256": "f5e2dd6cbaaeb5a19ba18ca14bc1e16a9429626dd0857c536d1c8034777a288a",
-      "bytes": 114887,
-      "content": "현금 241,631 / 평가 16,854,394 / 순자산 17,096,025",
-      "notes": [
-        "숫자 확인"
-      ],
-      "contains": "phone_number_in_account_header",
-      "public": false
-    },
-    {
-      "ref": "A-3",
-      "desc": "MY자산 계좌 목록",
-      "file_name": "1000022081-4132d0c4268a4c3f9fdc151f1b546645.jpg",
-      "sha256": "c643f8a5c00c22292e2ee2bb11f32eb64167c355a90ba93e9cf5ff3fa9951d85",
-      "bytes": 157100,
-      "content": "종합 17,087,475 / CMA 1,000,955(+308) / ISA 2,318,413 / 금현물 0",
-      "notes": [
-        "요약 탭 값 - 상세와 8,550원 차이"
-      ],
-      "contains": "phone_number_in_account_header",
-      "public": false
-    },
-    {
-      "ref": "A-4",
-      "desc": "종합 국내주식 보유",
-      "file_name": "1000022063-81cccee6d79047f3b4fe5388472fb093.jpg",
-      "sha256": "6f0c5496f318750ff90bc6d3583c1c26ffd50a13b4faf9b8e00419ccb9d703be",
-      "bytes": 205343,
-      "content": "SK하이닉스 3 · 삼성전자 16 · 동운아나텍 203 · 서진시스템 137 (매매비용 토글 켜짐)",
-      "notes": [],
-      "contains": "phone_number_in_account_header",
-      "public": false
-    },
-    {
-      "ref": "A-5",
-      "desc": "ISA 국내주식 보유",
-      "file_name": "1000022067-4ee719d826cf45ed8762404a5f3dc4e6.jpg",
-      "sha256": "463f4106ad5f27509b263aef695523c702bad9c573e2e7013d44828b185d5a73",
-      "bytes": 144927,
-      "content": "SK하이닉스 2 · 평단 1,500,000 · -25.93%",
-      "notes": [],
-      "contains": "phone_number_in_account_header",
-      "public": false
-    },
-    {
-      "ref": "A-6",
-      "desc": "종합 해외주식 평가",
-      "file_name": "1000022069-e1dde7795de94baa94f87834ff6fb081.jpg",
-      "sha256": "d59e17d3a2a2656307e442b0bb2160ab24f1eb79ebac61217ef568efdae14d30",
-      "bytes": 136183,
-      "content": "알파벳 A 5 · 원화매입 1,928,762 · 평가 1,845,944 · -4.29%",
-      "notes": [],
-      "contains": "phone_number_in_account_header",
-      "public": false
-    },
-    {
-      "ref": "A-7",
-      "desc": "해외주식 환차손익잔고",
-      "file_name": "1000022073-2c6e7b7b879e4d9fb3fb876cc9ba53bb.jpg",
-      "sha256": "802af73620d9112763076d7345df6650c9d153e5bcf84a42cac3be2e39074b70",
-      "bytes": 98379,
-      "content": "차손익 5,861 · 기준환율 1,342.70 · 매입환율 1,338.62",
-      "notes": [],
-      "contains": "none",
-      "public": false
-    },
-    {
-      "ref": "B-1",
-      "desc": "해외주식매매일지 상세 — 알파벳 A 3주 매수",
-      "file_name": "1000022125-3fcfef9b14464b25b7bbcc85e77a46f1.jpg",
-      "sha256": "955d7a89f2f3e47998e7a4f74862e5e4437dbd3f34bf2531ed79b7ad71a96b1c",
-      "bytes": 128800,
-      "content": "알파벳 A(GOOGL) 매수 3주 · 평균단가 279.1400 · 매수금액 837.42 · 원화매수금액 1,123,063 · 매도 0 · 잔고수량 8 (평균단가 매매비용 포함)",
-      "notes": [
-        "숫자 확인 — 원장 tx_20261130_001 과 1:1"
-      ],
-      "contains": "phone_number_in_account_header",
-      "public": false,
-      "registered_at": "2026-12-02"
-    },
-    {
-      "ref": "B-2",
-      "desc": "종합 계좌 평가 금액 상세 (KRX 시세) — 2026-12-02 14:34 화면",
-      "file_name": "1000022127-9818a635e3064a7bb577dcbd92cab8d0.jpg",
-      "sha256": "71d3476b09eb2667451556b650007c7a2b2af0f60743c5bbcc43e5f36100f9ef",
-      "bytes": 111088,
-      "content": "출금가능금액·주문가능금액 124,370 / 순자산총액 19,347,785 / 총매입금액 16,548,885 / 총평가금액 19,223,415 / 총평가손익 2,674,530 / 총평가수익률 16.16%",
-      "notes": [
-        "원장 현금 계산 119,523원(241,631 + 1,000,955 − 1,123,063)과 +4,847원 차이 → cf_20261202_001(adjustment)로 기록",
-        "화면 시각 14:34 KST — 장중 평가액이라 종가 기준 검증 대상이 아니다(현금 항목만 대조)"
-      ],
-      "contains": "phone_number_in_account_header",
-      "public": false,
-      "registered_at": "2026-12-02"
-    },
-    {
-      "ref": "C-1",
-      "desc": "2026-12-02 자산 현황·현재 잔고·투자수익 내역 (사용자 직접 전달)",
-      "file_name": "broker_trading_history_20251202_20261201.md",
-      "sha256": "809bf9271f741b845dc5ca39af8e094c148b425782b89faaadc1338656729b2f",
-      "bytes": 3387,
-      "content": "총 순자산 21,472,729 · 보유 평가 21,251,946 · 예수금 220,783(종합 124,370 + ISA 96,413) · 잔고 6건 · 투자수익 내역 58행(2025.12.02~2026.12.01)",
-      "notes": [
-        "원문은 data/ 에 그대로 보존하며 공개 저장소에 함께 올린다 — 계좌번호·전화번호 없음",
-        "항목 줄 58행은 build/preinception.py 가 meta/preinception.json 으로 옮긴다"
-      ],
-      "contains": "none",
-      "public": true,
-      "registered_at": "2026-12-02"
-    },
-    {
-      "ref": "C-2",
-      "desc": "증권사 앱 '내 투자수익' 화면 — 계좌 통산 수익",
-      "file_name": "1000022133-aae7303c01894490b17539a5b48b180e.jpg",
-      "sha256": "3679d043d4943e4defddd754824efcb38840ac04d4d71652092a57c2c7dd448e",
-      "bytes": 109636,
-      "content": "내 투자수익 -509,993원 · -5.22% · 시간평잔 기준 · 수익금액 그래프 축 2011년부터 · 상단 기간 표기는 상태바에 일부 가려짐",
-      "notes": [
-        "원본 비공개(휴대폰 상태바가 함께 찍힘) — sha256 만 공개",
-        "이 화면값(시간평잔)을 출범 전 계좌 손익의 단일 값으로 쓴다",
-        "매매내역 58행은 예수금·외화 잔액 증감이 섞여 있어 합계를 내지 않는다"
-      ],
-      "contains": "phone_status_bar",
-      "public": false,
-      "registered_at": "2026-12-02"
-    }
-  ]
+ "_doc": "원장 각 행의 증빙. 원본 스크린샷은 계좌 헤더에 휴대폰 번호가 찍혀 있어 공개하지 않고 sha256만 공개한다. 증명하려는 사람은 원본을 받아 해시를 대조할 수 있다.",
+ "privacy": "원본 비공개 · sha256 공개 · 요청 시 대조 가능",
+ "as_of": "2026-12-04",
+ "items": [
+  {
+   "ref": "A-1",
+   "desc": "ISA 계좌 평가 상세 (KRX 시세)",
+   "file_name": "1000022077-dfbf5b3497d340dfb60af304be7e69ae.jpg",
+   "sha256": "e3a3c1c8132ea1ffb4a45a61b9581b27ab8c6f974004838f8fe374baf6362856",
+   "bytes": 113678,
+   "content": "현금 96,413 / 평가 2,222,000 / 순자산 2,318,413",
+   "notes": [
+    "숫자 확인"
+   ],
+   "contains": "phone_number_in_account_header",
+   "public": false
+  },
+  {
+   "ref": "A-2",
+   "desc": "종합 계좌 평가 상세 (KRX 시세)",
+   "file_name": "1000022079-01f0726908ba4e5abf1f57bb9f7aba53.jpg",
+   "sha256": "f5e2dd6cbaaeb5a19ba18ca14bc1e16a9429626dd0857c536d1c8034777a288a",
+   "bytes": 114887,
+   "content": "현금 241,631 / 평가 16,854,394 / 순자산 17,096,025",
+   "notes": [
+    "숫자 확인"
+   ],
+   "contains": "phone_number_in_account_header",
+   "public": false
+  },
+  {
+   "ref": "A-3",
+   "desc": "MY자산 계좌 목록",
+   "file_name": "1000022081-4132d0c4268a4c3f9fdc151f1b546645.jpg",
+   "sha256": "c643f8a5c00c22292e2ee2bb11f32eb64167c355a90ba93e9cf5ff3fa9951d85",
+   "bytes": 157100,
+   "content": "종합 17,087,475 / CMA 1,000,955(+308) / ISA 2,318,413 / 금현물 0",
+   "notes": [
+    "요약 탭 값 - 상세와 8,550원 차이"
+   ],
+   "contains": "phone_number_in_account_header",
+   "public": false
+  },
+  {
+   "ref": "A-4",
+   "desc": "종합 국내주식 보유",
+   "file_name": "1000022063-81cccee6d79047f3b4fe5388472fb093.jpg",
+   "sha256": "6f0c5496f318750ff90bc6d3583c1c26ffd50a13b4faf9b8e00419ccb9d703be",
+   "bytes": 205343,
+   "content": "SK하이닉스 3 · 삼성전자 16 · 동운아나텍 203 · 서진시스템 137 (매매비용 토글 켜짐)",
+   "notes": [],
+   "contains": "phone_number_in_account_header",
+   "public": false
+  },
+  {
+   "ref": "A-5",
+   "desc": "ISA 국내주식 보유",
+   "file_name": "1000022067-4ee719d826cf45ed8762404a5f3dc4e6.jpg",
+   "sha256": "463f4106ad5f27509b263aef695523c702bad9c573e2e7013d44828b185d5a73",
+   "bytes": 144927,
+   "content": "SK하이닉스 2 · 평단 1,500,000 · -25.93%",
+   "notes": [],
+   "contains": "phone_number_in_account_header",
+   "public": false
+  },
+  {
+   "ref": "A-6",
+   "desc": "종합 해외주식 평가",
+   "file_name": "1000022069-e1dde7795de94baa94f87834ff6fb081.jpg",
+   "sha256": "d59e17d3a2a2656307e442b0bb2160ab24f1eb79ebac61217ef568efdae14d30",
+   "bytes": 136183,
+   "content": "알파벳 A 5 · 원화매입 1,928,762 · 평가 1,845,944 · -4.29%",
+   "notes": [],
+   "contains": "phone_number_in_account_header",
+   "public": false
+  },
+  {
+   "ref": "A-7",
+   "desc": "해외주식 환차손익잔고",
+   "file_name": "1000022073-2c6e7b7b879e4d9fb3fb876cc9ba53bb.jpg",
+   "sha256": "802af73620d9112763076d7345df6650c9d153e5bcf84a42cac3be2e39074b70",
+   "bytes": 98379,
+   "content": "차손익 5,861 · 기준환율 1,342.70 · 매입환율 1,338.62",
+   "notes": [],
+   "contains": "none",
+   "public": false
+  },
+  {
+   "ref": "B-1",
+   "desc": "해외주식매매일지 상세 — 알파벳 A 3주 매수",
+   "file_name": "1000022125-3fcfef9b14464b25b7bbcc85e77a46f1.jpg",
+   "sha256": "955d7a89f2f3e47998e7a4f74862e5e4437dbd3f34bf2531ed79b7ad71a96b1c",
+   "bytes": 128800,
+   "content": "알파벳 A(GOOGL) 매수 3주 · 평균단가 279.1400 · 매수금액 837.42 · 원화매수금액 1,123,063 · 매도 0 · 잔고수량 8 (평균단가 매매비용 포함)",
+   "notes": [
+    "숫자 확인 — 원장 tx_20261130_001 과 1:1"
+   ],
+   "contains": "phone_number_in_account_header",
+   "public": false,
+   "registered_at": "2026-12-02"
+  },
+  {
+   "ref": "B-2",
+   "desc": "종합 계좌 평가 금액 상세 (KRX 시세) — 2026-12-02 14:34 화면",
+   "file_name": "1000022127-9818a635e3064a7bb577dcbd92cab8d0.jpg",
+   "sha256": "71d3476b09eb2667451556b650007c7a2b2af0f60743c5bbcc43e5f36100f9ef",
+   "bytes": 111088,
+   "content": "출금가능금액·주문가능금액 124,370 / 순자산총액 19,347,785 / 총매입금액 16,548,885 / 총평가금액 19,223,415 / 총평가손익 2,674,530 / 총평가수익률 16.16%",
+   "notes": [
+    "원장 현금 계산 119,523원(241,631 + 1,000,955 − 1,123,063)과 +4,847원 차이 → cf_20261202_001(adjustment)로 기록",
+    "화면 시각 14:34 KST — 장중 평가액이라 종가 기준 검증 대상이 아니다(현금 항목만 대조)"
+   ],
+   "contains": "phone_number_in_account_header",
+   "public": false,
+   "registered_at": "2026-12-02"
+  },
+  {
+   "ref": "C-1",
+   "desc": "2026-12-02 자산 현황·현재 잔고·투자수익 내역 (사용자 직접 전달)",
+   "file_name": "broker_trading_history_20251202_20261201.md",
+   "sha256": "809bf9271f741b845dc5ca39af8e094c148b425782b89faaadc1338656729b2f",
+   "bytes": 3387,
+   "content": "총 순자산 21,472,729 · 보유 평가 21,251,946 · 예수금 220,783(종합 124,370 + ISA 96,413) · 잔고 6건 · 투자수익 내역 58행(2025.12.02~2026.12.01)",
+   "notes": [
+    "원문은 data/ 에 그대로 보존하며 공개 저장소에 함께 올린다 — 계좌번호·전화번호 없음",
+    "항목 줄 58행은 build/preinception.py 가 meta/preinception.json 으로 옮긴다"
+   ],
+   "contains": "none",
+   "public": true,
+   "registered_at": "2026-12-02"
+  },
+  {
+   "ref": "C-2",
+   "desc": "증권사 앱 '내 투자수익' 화면 — 계좌 통산 수익",
+   "file_name": "1000022133-aae7303c01894490b17539a5b48b180e.jpg",
+   "sha256": "3679d043d4943e4defddd754824efcb38840ac04d4d71652092a57c2c7dd448e",
+   "bytes": 109636,
+   "content": "내 투자수익 -509,993원 · -5.22% · 시간평잔 기준 · 수익금액 그래프 축 2011년부터 · 상단 기간 표기는 상태바에 일부 가려짐",
+   "notes": [
+    "원본 비공개(휴대폰 상태바가 함께 찍힘) — sha256 만 공개",
+    "이 화면값(시간평잔)을 출범 전 계좌 손익의 단일 값으로 쓴다",
+    "매매내역 58행은 예수금·외화 잔액 증감이 섞여 있어 합계를 내지 않는다"
+   ],
+   "contains": "phone_status_bar",
+   "public": false,
+   "registered_at": "2026-12-02"
+  },
+  {
+   "ref": "B-3",
+   "desc": "해외주식매매일지 상세 — 알파벳 A 8주 전량 매도",
+   "file_name": "1000022171-79148594eec0440b9cc2db4f1e103fe0.jpg",
+   "sha256": "77deea96505400ecafed66807587e90d139ec8f4dfc4b138e9883aa852dacfa3",
+   "bytes": 151116,
+   "content": "알파벳 A(GOOGL) 매도 8주 · 평균단가 287.5000 · 매도금액 2,300.00 · 원화매도금액 3,038,300 · 원화총평가손익 -15,426 · 원화수익률 -0.51 · 수익률 +0.89 · 매매비용(원) 7,769 · 환차손익 -42,618 · 수수료 5.75 · 세금 0.05 · 매입평균환율 1,339.53 · 매매일환율 1,321.00 · 현재가 286.8500(-1.67%)",
+   "notes": [
+    "숫자 확인 — 원장 tx_20261204_001 과 1:1",
+    "같은 화면의 매수/잔고 탭(별도 파일)에서 잔고수량 0 확인"
+   ],
+   "companion": {
+    "file_name": "1000022169-1ba2bee1544942afb52a80ac89e8813f.jpg",
+    "sha256": "41de744d1a8e5aacf0e8dfb848596687d1cd073283352c6ba9c089a4b143c048",
+    "bytes": 129429
+   },
+   "contains": "phone_number_in_account_header",
+   "public": false,
+   "registered_at": "2026-12-04"
+  },
+  {
+   "ref": "B-4",
+   "desc": "해외주식매매일지 상세 — 클라우드플레이어 6주 신규 매수",
+   "file_name": "1000022165-261a83959f2347ad964fb655db9eeba1.jpg",
+   "sha256": "3b82aec8752aeccc133619bafd1d131d4913c4123693a4aa8cadbc4dbe21ba85",
+   "bytes": 129544,
+   "content": "클라우드플레이어(NET) 매수 6주 · 잔고수량 6 · 평균단가 363.0000 · 매수금액 2,178.00 · 원화매수금액 2,877,138 · 매매일환율 1,321.00 · 현재가 361.0000(-3.39%, 프리마켓) · 매도 0",
+   "notes": [
+    "숫자 확인 — 원장 tx_20261204_002 와 1:1",
+    "매수 화면에 수수료 칸 없음 — 비용은 평균단가에 포함된 것으로 처리"
+   ],
+   "companion": {
+    "file_name": "1000022167-f681e4b1f26d477a90857e616a6b6ee1.jpg",
+    "sha256": "fee221ddf65352aca54076cc4f2018a54188ea974a5022da664281ab98aea39b",
+    "bytes": 138903
+   },
+   "contains": "phone_number_in_account_header",
+   "public": false,
+   "registered_at": "2026-12-04"
+  },
+  {
+   "ref": "B-5",
+   "desc": "국내주식매매일지 상세 — 동운아나텍 4주 추가 매수",
+   "file_name": "1000022173-0a67455556cf48f79f79aa4f976868a9.jpg",
+   "sha256": "4759e0bbf16809b64ea43069ae1b90933ec1a5a0438ed159bd2ca299ab7154ad",
+   "bytes": 114888,
+   "content": "동운아나텍 매수 4주 · 평균단가 19,560 · 매수금액 78,240 · 수수료 2 · 매매비용 0 · 잔고수량 207 · 평균단가 23,521 · 현재가 19,580(-5.64%, KRX 시세 기준)",
+   "notes": [
+    "숫자 확인 — 원장 tx_20261204_003 과 1:1",
+    "체결 후 앱 평균단가 23,521원 = 원장 (203주 4,790,650 + 4주 78,242) ÷ 207주"
+   ],
+   "contains": "phone_number_in_account_header",
+   "public": false,
+   "registered_at": "2026-12-04"
+  }
+ ]
 }

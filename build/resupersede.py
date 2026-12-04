@@ -182,7 +182,7 @@ def archive(date: str, reason: str, dry: bool) -> int:
     return 0
 
 
-def finalize(date: str) -> int:
+def finalize(date: str, note: str = "") -> int:
     rec = load_rec(date)
     if not rec.get("current") or not rec.get("versions"):
         print("[fail] reinstate 기록이 없습니다 — archive 단계를 먼저 실행하세요.", file=sys.stderr)
@@ -250,9 +250,9 @@ def finalize(date: str) -> int:
                        "versions": [v["version"] for v in rec["versions"]],
                        "record": f"data/snapshot_revisions/{date}.json",
                        "note": "이전 버전 스냅샷·증명은 superseded 에 보존. prev_hash 로 이전 해시를 잇는다."}
-    man["ledger_change_note"] = (
-        "2026-11-30 알파벳 A 3주 매수(tx_20261130_001)와 CMA→종합 계좌 내부 이체(cf_20261130_001·002)를 "
-        "원장에 추가했다. 같은 원장을 쓰지 않았던 11-29·11-30·12-01 스냅샷을 다시 봉인했다.")
+    if note:
+        # 원장 변경 사유는 그때그때 다르다 — 넘겨받은 문장만 적고, 없으면 기존 값을 그대로 둔다.
+        man["ledger_change_note"] = note
     C.write_json(C.AUDIT / "ots" / "manifest.json", man)
     C.write_json(rec_path(date), rec)
     print(f"[finalize] {date} {cur_block['version']} · NAV {C.num(cur['nav']['nav_krw'])} "
@@ -267,9 +267,10 @@ def main() -> int:
     ap.add_argument("--reason", default="")
     ap.add_argument("--finalize", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--note", default="", help="manifest 의 ledger_change_note 에 적을 원장 변경 사유")
     a = ap.parse_args()
     if a.finalize:
-        return finalize(a.date)
+        return finalize(a.date, note=a.note)
     if not a.reason:
         print("[fail] --reason 이 필요합니다.", file=sys.stderr)
         return 2

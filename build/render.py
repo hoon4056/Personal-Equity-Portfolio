@@ -720,8 +720,10 @@ def render_index(d: dict, base: str) -> str:
 </div>
 <ul class="notes">
   <li><span class="n">1</span><span>{esc(perf_note1)}</span></li>
-  <li><span class="n">0</span><span>종목의 '당일 변동'은 직전 거래일 종가 대비 <b>가격 변동</b>이며 누적 TWR에 포함되지 않습니다.
-  기산일 화면의 값은 기산 전({esc(day.get('prev_price_date') or '—')} → {esc(day.get('price_date') or '—')}) 변동으로, 이 계좌의 성과가 아닙니다.</span></li>
+  <li><span class="n">0</span><span>'당일 변동' {C.signed(day.get('pnl_krw'))}원({C.pct(day.get('pct'))}%)은 {esc(day.get('price_date') or '—')} 종가 기준 <b>보유 잔고 종목</b>의
+  {esc(day.get('prev_price_date') or '—')} 종가 대비 평가액 증감 합계입니다. 당일 전량 매도한 종목의 손익과 장중 체결 단가 차이는 빠져 있어,
+  계좌 전체의 실제 하루 성과는 일별 TWR {C.pct(d['twr_daily_pct'])}%입니다(TWR에 당일 변동이 포함되지 않습니다).
+  기산일 화면의 값은 기산 전 변동으로, 이 계좌의 성과가 아닙니다.</span></li>
   <li><span class="n">2</span><span>{esc(perf_note2)}</span></li>
 </ul>"""
 
@@ -886,7 +888,7 @@ def render_index(d: dict, base: str) -> str:
         <td class="num">{signed_money_span(c['total_effect_krw'])}</td>
         <td class="num">{C.pct(c['return_krw_pct'])}%</td></tr>"""
         for c in d["currency_decomposition"])
-    cur_lots = [c for c in d["currency_decomposition"] if c["ticker"] == "GOOGL"] or d["currency_decomposition"]
+    cur_lots = d["currency_decomposition"]
     cur_last = cur_lots[0]["last_price_usd"] if cur_lots else 0.0
     lot_txt = " · ".join(f"{c['qty']}주 평균 ${C.num(c['avg_price_usd'], 4)} (매입환율 {C.num(c['fx_buy'], 2)})"
                         for c in cur_lots)
@@ -894,7 +896,7 @@ def render_index(d: dict, base: str) -> str:
     cur_tbl = f"""
 <div class="tbl-wrap">
 <table class="tbl">
-  <caption>통화 분해 — 알파벳 A. 단위 원. 증권사 앱의 수익률은 주가(USD) 기준이고, 실제 원화 수익은 환율효과를 포함합니다.</caption>
+  <caption>통화 분해 — {esc(' · '.join(dict.fromkeys(c['name'] for c in d["currency_decomposition"])) or '해외 보유 없음')}. 단위 원. 증권사 앱의 수익률은 주가(USD) 기준이고, 실제 원화 수익은 환율효과를 포함합니다.</caption>
   <thead><tr><th>종목</th><th class="num">주가수익률(USD)</th><th class="num">주가효과</th>
   <th class="num">환율효과</th><th class="num">합계</th><th class="num">원화수익률</th></tr></thead>
   <tbody>{cur_rows}</tbody>
@@ -1144,6 +1146,9 @@ def render_security(d: dict, sec: dict, base: str) -> str:
         badges.append('<span class="badge">개시 이후 체결</span>')
     if not th.get("authored_at"):
         badges.append('<span class="badge warn">thesis 미작성</span>')
+    elif th.get("status") == "authored_after_execution":
+        # 사전 문서가 아니라 체결 뒤에 정리한 논리 — 사전 기록으로 보이지 않게 배지로 구분한다.
+        badges.append('<span class="badge warn">사후 보완 논리 · 체결 후 작성</span>')
     lot_badges = "\n    ".join(badges)
 
     # 체결 이력: 원장(transactions)의 이 종목 행 + 기산 전 보유 잔량

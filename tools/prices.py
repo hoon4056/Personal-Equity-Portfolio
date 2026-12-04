@@ -60,7 +60,65 @@ KRX = [
     {"ticker": "094170", "name": "동운아나텍", "market": "KOSDAQ", "yahoo": "094170.KQ"},
     {"ticker": "178320", "name": "서진시스템", "market": "KOSDAQ", "yahoo": "178320.KQ"},
 ]
-US = [{"ticker": "GOOGL", "name": "알파벳 A", "market": "NASDAQ", "yahoo": "GOOGL", "naver": "GOOGL.O"}]
+US = [{"ticker": "NET", "name": "클라우드플레이어", "market": "NYSE", "yahoo": "NET", "naver": "NET"}]
+# 위 두 목록은 원장을 읽지 못할 때 쓰는 기본값이다. 실제 수집 목록은 아래 held_items() 로 원장에서 만든다
+# (2026-12-04 알파벳 A 전량 매도·클라우드플레이어 매수 뒤, 종목이 바뀌면 시세 목록도 따라가야 한다).
+
+
+def _ledger_rows() -> tuple[list[dict], list[dict]]:
+    def _load(name: str) -> list[dict]:
+        path = ROOT / "ledger" / name
+        if not path.exists():
+            return []
+        return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    return _load("holdings_inception.jsonl"), _load("transactions.jsonl")
+
+
+def held_items(date_str: str) -> list[dict]:
+    """원장 기준 그 날짜에 수량이 남아 있는 종목 — 시세를 받아야 하는 목록."""
+    lots, tx = _ledger_rows()
+    held: dict[str, dict] = {}
+
+    def slot(row: dict) -> dict:
+        cur = held.setdefault(row["ticker"], {"ticker": row["ticker"], "name": row.get("name") or row["ticker"],
+                                              "market": row.get("market") or "", "currency": row.get("currency") or "KRW",
+                                              "qty": 0})
+        if row.get("name"):
+            cur["name"] = row["name"]
+        if row.get("market"):
+            cur["market"] = row["market"]
+        return cur
+
+    for row in lots:
+        slot(row)["qty"] += int(row.get("qty", 0))
+    for t in sorted(tx, key=lambda x: (x.get("trade_date") or "", x.get("trade_id") or "")):
+        if (t.get("trade_date") or "") > date_str:
+            continue
+        side = t.get("side")
+        slot(t)["qty"] += int(t.get("qty", 0)) * (1 if side == "buy" else -1 if side == "sell" else 0)
+    return [v for v in held.values() if v["qty"] > 0]
+
+
+def krx_items(date_str: str) -> list[dict]:
+    items = []
+    for h in held_items(date_str):
+        if h["currency"] != "KRW":
+            continue
+        market = h["market"] if h["market"] in ("KOSPI", "KOSDAQ") else "KOSPI"
+        items.append({"ticker": h["ticker"], "name": h["name"], "market": market,
+                      "yahoo": f"{h['ticker']}.{'KS' if market == 'KOSPI' else 'KQ'}"})
+    return items or KRX
+
+
+def us_items(date_str: str) -> list[dict]:
+    items = []
+    for h in held_items(date_str):
+        if h["currency"] != "USD":
+            continue
+        market = h["market"] if h["market"] in ("NASDAQ", "NYSE") else "NASDAQ"
+        items.append({"ticker": h["ticker"], "name": h["name"], "market": market, "yahoo": h["ticker"],
+                      "naver": f"{h['ticker']}.O" if market == "NASDAQ" else h["ticker"]})
+    return items or US
 INDICES = [
     {"index": "KOSPI200", "name": "코스피200", "currency": "KRW",
      "naver": "KPI200", "yahoo": "^KS200", "role": "BM_A 구성(50%)"},
@@ -393,13 +451,16 @@ def main() -> int:
     bench_rows: list[dict] = []
     problems: list[str] = []
 
-    # ── 국내 4종목 ──────────────────────────────────────────────
-    krx_data = {item["ticker"]: collect_krx(item, start, tdate) for item in KRX}
+    # ── 국내 보유 종목 (원장 기준) ──────────────────────────────
+    krx, us = krx_items(target), us_items(target)
+    krx_data = {item["ticker"]: collect_krx(item, start, tdate) for item in krx}
     if args.price_date:
         price_date = args.price_date
-    else:
+    elif krx_data:
         price_date = latest_date_with_data([d["quotes"].get("daum", {}) for d in krx_data.values()],
                                            target) or ""
+    else:
+        price_date = target   # 국내 보유 0 — 해외 종가로 날짜를 정한다
     if not price_date:
         print("[fail] 국내 종가 계열을 하나도 받지 못했습니다.", file=sys.stderr)
         return 2
@@ -409,7 +470,7 @@ def main() -> int:
         return 3
 
     print(f"[prices] 정산일 {target} · 종가 기준일 {price_date}")
-    for item in KRX:
+    for item in krx:
         data = krx_data[item["ticker"]]
         res = crosscheck(price_date, data["quotes"])
         err = {**data["errors"]}
@@ -435,8 +496,8 @@ def main() -> int:
         elif state == "single_source":
             rc = max(rc, 1)
 
-    # ── 해외 GOOGL ─────────────────────────────────────────────
-    for item in US:
+    # ── 해외 보유 종목 (원장 기준) ────────────────────────────────
+    for item in us:
         data = collect_us(item, start, tdate)
         if args.price_date:
             pdate = args.price_date

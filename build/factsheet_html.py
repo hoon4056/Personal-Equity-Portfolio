@@ -35,6 +35,7 @@ def render(d: dict, base: str = "") -> str:
     perf = d["performance"]
     seal = d["seal"]
     accounts = [a for a in d["accounts"] if a["total_krw"]]
+    dec = d["currency_decomposition"]
 
     tx = d.get("transactions", [])
     n_tx = len(tx)
@@ -109,13 +110,24 @@ def render(d: dict, base: str = "") -> str:
         f'</tr>' for a in accounts)
 
     # ── 보유 종목 ───────────────────────────────────────────────────────────
+    def _usd_cell(sec: dict) -> str:
+        """해외 종목 수익률 칸. 당일 체결분을 체결가로 평가한 날은 USD 수익률을 만들지 않는다."""
+        if sec["currency"] != "USD":
+            return (f'<td class="n {cls_of(sec["return_pct"])}">{C.pct(sec["return_pct"], 2)}%'
+                    f'<span class="cur">KRW</span></td>')
+        row = next((x for x in dec if x["ticker"] == sec["ticker"]), None)
+        local = row["return_local_pct"] if row else (sec["price_local"] / sec["avg_price_local"] - 1) * 100
+        if row and row.get("trade_date") == d["as_of"]:
+            label = "체결가 평가"
+        else:
+            label = f'{C.pct(local, 2)}%<span class="cur">USD</span>'
+        return (f'<td class="n {cls_of(sec["return_pct"])}">{label}'
+                f' · {C.pct(sec["return_pct"], 2)}%<span class="cur">KRW</span></td>')
+
     hold_rows = "".join(
         f'<tr><td>{esc(s["name"])}<span class="tk">{esc(s["ticker"])}</span></td>'
         f'<td class="n">{C.pct(s["weight_nav_pct"], 2, False)}%</td>'
-        + ((f'<td class="n {cls_of(s["return_pct"])}">'
-            f'{C.pct((s["price_local"] / s["avg_price_local"] - 1) * 100, 2)}%<span class="cur">USD</span>'
-            f' · {C.pct(s["return_pct"], 2)}%<span class="cur">KRW</span></td>') if s["currency"] == "USD" else
-           (f'<td class="n {cls_of(s["return_pct"])}">{C.pct(s["return_pct"], 2)}%<span class="cur">KRW</span></td>'))
+        + _usd_cell(s)
         + f'<td class="n {cls_of(s["contribution_pct"])}">{C.pct(s["contribution_pct"], 2)}%p</td>'
         f'</tr>' for s in d["securities"])
     hold_rows += (
@@ -148,21 +160,21 @@ def render(d: dict, base: str = "") -> str:
 
     # ── 원칙·검증 ───────────────────────────────────────────────────────────
     ips_version = esc(d["ips"]["version"])
-    cur = d["currency_decomposition"][0]
-    # 알파벳 A lot 별 주가·원화 수익률(기산 전 5주 · 11-30 매수 3주)
-    googl_sec = next((x for x in d["securities"] if x["ticker"] == "GOOGL"), {"cost_krw": 0, "pnl_krw": 0})
-    sec_cost = googl_sec["cost_krw"]
-    sec_pnl = googl_sec["pnl_krw"]
-    act_total = sum(x["total_effect_krw"] for x in d["currency_decomposition"])
+    # 해외(USD) 보유 — 종목별 통화 분해. 특정 종목에 기대지 않고 원장에서 나온 행을 그대로 쓴다.
+    dec = d["currency_decomposition"]
+    usd_secs = [s for s in d["securities"] if s["currency"] == "USD"]
+    cur = dec[0] if dec else None
+    sec_cost = sum(s["cost_krw"] for s in usd_secs)
+    sec_pnl = sum(s["pnl_krw"] for s in usd_secs)
     cur_split = " · ".join(
-        f"{x['qty']}주({'11-30' if x.get('trade_date') else '기산 전'}): 주가 {C.signed(x['price_effect_krw'])}"
+        f"{x['name']} {x['qty']}주({'체결 ' + x['trade_date'] if x.get('trade_date') else '기산 전'}): 주가 {C.signed(x['price_effect_krw'])}"
         f" · 환율 {C.signed(x['fx_effect_krw'])} = {C.signed(x['total_effect_krw'])}원(원화 {C.pct(x['return_krw_pct'], 2)}%)"
-        for x in d["currency_decomposition"]) or "—"
-    cur_mix = "알파벳 A " + " · ".join(
-        f"{x['qty']}주({'11-30 매수' if x.get('trade_date') else '기산 전'}): USD {C.pct(x['return_local_pct'], 2)}%, 원화 {C.pct(x['return_krw_pct'], 2)}%"
-        for x in d["currency_decomposition"]) + "."
+        for x in dec) or "해외 보유 없음"
+    cur_mix = (" · ".join(
+        f"{x['name']} {x['qty']}주({'체결 ' + x['trade_date'] if x.get('trade_date') else '기산 전'}): USD {C.pct(x['return_local_pct'], 2)}%, 원화 {C.pct(x['return_krw_pct'], 2)}%"
+        for x in dec) + ".") or "해외 보유 없음."
     cur_fx_txt = " · ".join(
-        f"{x['qty']}주 {C.num(x['fx_buy'], 2)}원" for x in d["currency_decomposition"]) or "—"
+        f"{x['ticker']} {C.num(x['fx_buy'], 2)}원" for x in dec) or "—"
     best = max(d["securities"], key=lambda x: x["contribution_pct"])
     worst = min(d["securities"], key=lambda x: x["contribution_pct"])
     isa_lot = next(p for p in d["positions"] if p["account"] == "ACCT_ISA" and p["ticker"] == "000660")
@@ -268,7 +280,7 @@ def render(d: dict, base: str = "") -> str:
         <h2>비용·세제 <span class="as">Fees · Tax</span></h2>
         <table class="fs-policy">
           <tr><td class="k">수익률 기준</td><td class="v">순보수(Net of Fees)·세전. 기산 체결 수수료 미기록. ISA 중개형 — 세후 관점은 실현 시점 과세</td></tr>
-          <tr><td class="k">거래·환율</td><td class="v">기산 이후 체결 {n_tx}건, 수수료·세금 {C.num(fees)}원 · 매매기준율 {d['fx']['rate']:,.2f}원 · 알파벳 A 매입환율 {esc(cur_fx_txt)}. 해외 양도세는 확정 전 추정하지 않음</td></tr>
+          <tr><td class="k">거래·환율</td><td class="v">기산 이후 체결 {n_tx}건, 수수료·세금 {C.num(fees)}원 · 매매기준율 {d['fx']['rate']:,.2f}원 · USD 매입환율 {esc(cur_fx_txt)}. 해외 양도세는 확정 전 추정하지 않음</td></tr>
         </table>
       </section>
 
@@ -316,7 +328,7 @@ def render(d: dict, base: str = "") -> str:
           <tr><td class="lab">KRW (국내 4종목 + 예수금)</td>
             <td class="bar"><span class="fs-bar"><i style="width:{krw_w:.2f}%;background:#2f5d7c"></i></span></td>
             <td class="val">{C.pct(krw_w, 2, False)}</td></tr>
-          <tr><td class="lab">USD (알파벳 A)</td>
+          <tr><td class="lab">USD (미국 주식)</td>
             <td class="bar"><span class="fs-bar"><i style="width:{usd_w:.2f}%;background:#8a6d8f"></i></span></td>
             <td class="val">{C.pct(usd_w, 2, False)}</td></tr>
           <tr class="sum"><td class="lab">합계</td><td class="bar"></td><td class="val">100.00</td></tr>
@@ -341,9 +353,9 @@ def render(d: dict, base: str = "") -> str:
       <p><span class="h">산출 기준</span>
       <b>1)</b> 수익률: 일별 연결 TWR(r = (NAV − CF) ÷ 전일NAV − 1). 12개월 미만 연율화 없음.
       <b>2)</b> 비중: 총 운용자산(현금 포함) 대비. 기여도·평가손익: 보유주식 매입원가 대비. 분모 상이. 수익률 열은 국내 KRW, 해외는 현지통화(USD)·원화 병기.
-      <b>3)</b> 가격: KRX·미국 정규장 종가 {d['price_date']}. 환율: {esc(d['fx'].get('source') or '기준환율')} {d['fx']['rate']:,.2f}원. 소스 불일치 시 '교차검증 대기'. 미국 정규장이 아직 마감 전인 날의 해외 보유분은 직전 정규장 종가로 평가한다(기산일 알파벳 A 는 2026-12-01 미국 종가).
-      <b>4)</b> 통화: (1+r_KRW) = (1+r_local) × (1+r_fx). {esc(cur_mix)} 주가효과 = (현재가−평단)×수량×기준환율, 환율효과 = 평단×수량×(기준환율−매입환율). 분해 — {esc(cur_split)}. 기여도·평가손익은 통합 종목 매입원가 {C.num(sec_cost)}원 기준이라 알파벳 평가손익 {C.signed(sec_pnl)}원(기여 {C.pct(sec_pnl / t['cost_krw'] * 100, 2)}%p)이다. 이 원가의 외화 부분은 기산 전 5주(1,436.48달러·A-6)와 11-30 3주(837.42달러·B-1)의 체결 단가를 더한 2,273.90달러이고, 표시 매입환율 {esc(cur_fx_txt)}는 잔고 화면의 원화매입금액{(' ' + C.num(sec_cost) + '원')}을 달러원가로 나누어 역산한 값이다. 환율효과는 기산 이후 변동분만 계산한다. 수익률 열: 국내 KRW, 해외 현지통화·원화 병기.
-      <b>5)</b> 한계: 기록 {perf['sample']['days']}일(기산일 이후), 기산 전 체결일 미기록, 해외 매입금액의 표시 환율 역산.
+      <b>3)</b> 가격: KRX·미국 정규장 종가 {d['price_date']}. 환율: {esc(d['fx'].get('source') or '기준환율')} {d['fx']['rate']:,.2f}원. 소스 불일치 시 '교차검증 대기'. 미국 정규장이 아직 마감 전인 날의 해외 보유분은 직전 정규장 종가로 평가하고, 그날 체결분은 체결가로 평가한다(시차가 만드는 인위적 손익 방지).
+      <b>4)</b> 통화: (1+r_KRW) = (1+r_local) × (1+r_fx). {esc(cur_mix)} 주가효과 = (현재가−평단)×수량×기준환율, 환율효과 = 평단×수량×(기준환율−매입환율). 분해 — {esc(cur_split)}. 기여도·평가손익은 통합 종목 매입원가 {C.num(sec_cost)}원 기준이라 해외 평가손익 {C.signed(sec_pnl)}원(기여 {C.pct(sec_pnl / t['cost_krw'] * 100, 2)}%p)이다. 매입환율은 {esc(cur_fx_txt)}이며, 개시 이후 체결분은 브로커 매매일환율을 그대로 쓰고 기산 전 보유분만 잔고 원화매입금액에서 역산한 표시값이다. 환율효과는 기산 이후 변동분만 계산한다. 당일 체결분을 체결가로 평가한 종목은 주가효과·환율효과·원화수익률이 모두 0으로 표시된다. 수익률 열: 국내 KRW, 해외 현지통화·원화 병기.
+      <b>5)</b> 한계: 기록 {perf['sample']['days']}일(기산일 이후), 기산 전 체결일 미기록, 기산 전 보유분의 매입환율은 잔고 원화매입금액에서 역산한 표시값.
       <b>6)</b> 봉인: 원장·스냅샷 sha256을 OpenTimestamps {len(seal.get('attestations', []))}개 캘린더에 제출(HTML 제외). 계좌번호 끝자리만 표기, 명세서 원본 비공개(sha256).
       <b>7)</b> 배당은 수령일 현금흐름으로 TWR 반영(재투자 가정 없음, 기산 이후 0건).{esc(adj_txt)} 환헤지 미실시(환노출 100%). {int(d['as_of'][5:7])}월은 부분 월(1일).
       <b>8)</b> 출범 전 기록: 기산 이전 계좌 통산 손익은 증권사 '내 투자수익' 화면값 {C.signed(life['amount_krw']) if life else '—'}원({C.pct(life['return_pct']) if life else '—'}%, 시간평잔)이다. {pre.get('period', {}).get('start', '—')}~{pre.get('period', {}).get('end', '—')} 매매 손익 내역 {pre_meta.get('rows', 0)}행은 원문 그대로 옮긴 참고 기록이며, 예수금·외화 잔액 증감이 섞여 있어 합계를 내지 않는다. 어느 쪽도 기산 NAV·TWR에 반영하지 않는다(별도 공시).
