@@ -19,5 +19,5 @@
   },
   "catalysts": [],
   "kill_switch": [],
-  "policy": "개시 이후 추가 매수부터 매수 집행 전에 3축과 Kill Switch를 쓰고 sha256을 원장에 남긴다."
+  "policy": "개시 이후 추가 매수부터 3축과 Kill Switch를 체결 후 24시간 안에 쓰고 sha256을 원장에 남긴다(IPS-5 v1.2)."
 }

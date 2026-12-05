@@ -772,7 +772,33 @@ def signals(inp: dict, agg: dict) -> dict:
                  or t.get("side") in ("margin_buy", "short_sell")]
 
     buys = [t for t in tx if t.get("side") == "buy"]
-    buys_without_thesis = [t for t in buys if not t.get("thesis_ref")]
+    # IPS-5 (v1.2): 매수 논리 기록은 체결 후 24시간 안이면 인정한다.
+    # 체결 시각(ts_kst)이 원장에 없어 날짜로 센다 — 체결일 또는 다음 날에 쓴 기록까지가 24시간 안이다.
+    as_of_day = date.fromisoformat(inp["as_of"])
+    thesis_state = {"on_time": [], "late": [], "missing": [], "pending": []}
+    for t in buys:
+        td = t.get("trade_date")
+        tid = t.get("trade_id") or f"{td}:{t.get('ticker')}"
+        if not td:
+            continue
+        th = (inp["theses"] or {}).get(t.get("ticker")) or {}
+        authored = th.get("authored_at")
+        try:
+            authored_day = date.fromisoformat(str(authored)[:10]) if authored else None
+        except ValueError:
+            authored_day = None
+        trade_day = date.fromisoformat(td)
+        if authored_day is None and t.get("thesis_ref"):
+            thesis_state["on_time"].append(tid)          # 시각 없는 참조 — 기록 있음으로 본다
+        elif authored_day is not None and authored_day <= trade_day + timedelta(days=1):
+            thesis_state["on_time"].append(tid)
+        elif authored_day is not None:
+            thesis_state["late"].append(tid)             # 기록은 있으나 24시간 초과
+        elif as_of_day > trade_day + timedelta(days=1):
+            thesis_state["missing"].append(tid)          # 24시간이 지나도 기록 없음
+        else:
+            thesis_state["pending"].append(tid)          # 기한 내 — 아직 쓸 수 있다
+    buys_without_thesis = thesis_state["late"] + thesis_state["missing"]
 
     late = []
     for t in tx:
@@ -805,6 +831,7 @@ def signals(inp: dict, agg: dict) -> dict:
         "leverage": leverage,
         "buys": len(buys),
         "buys_without_thesis": len(buys_without_thesis),
+        "thesis": thesis_state,
         "late_records": late,
         "minus25": minus25,
         "minus25_without_memo": [m["lot_id"] for m in minus25 if not m["memo_id"]],
@@ -824,12 +851,19 @@ def compliance(sig: dict, ips: dict, as_of: str, bench_cum: float | None,
 
     n_out, n_lev = len(sig["universe_out"]), len(sig["leverage"])
     hit, no_memo = sig["minus25"], sig["minus25_without_memo"]
+    th_state = sig["thesis"]
     if sig["buys"] == 0:
         thesis_status, thesis_note = "none", "개시 이후 매수 0건 — 점검할 체결이 없음"
-    elif sig["buys_without_thesis"]:
-        thesis_status, thesis_note = "warn", f"매수 {sig['buys']}건 중 사전 thesis 없음"
     else:
-        thesis_status, thesis_note = "ok", f"매수 {sig['buys']}건 전부 thesis 기록 있음"
+        note = f"매수 {sig['buys']}건 — 24시간 내 기록 {len(th_state['on_time'])}건"
+        if th_state["pending"]:
+            note += f" · 기한 내 대기 {len(th_state['pending'])}건({', '.join(th_state['pending'])})"
+        if th_state["late"]:
+            note += f" · 24시간 초과 기록 {len(th_state['late'])}건"
+        if th_state["missing"]:
+            note += f" · 미기록 {len(th_state['missing'])}건"
+        thesis_status = "warn" if sig["buys_without_thesis"] else "ok"
+        thesis_note = note
 
     if sig["transactions"] == 0:
         rec_status, rec_note = "none", "개시 이후 체결 0건 — 점검할 기록이 없음"
@@ -864,8 +898,8 @@ def compliance(sig: dict, ips: dict, as_of: str, bench_cum: float | None,
         row("IPS-4", "신용·미수·파생·레버리지", "원장 기록", n_lev, "건", "0건",
             "ok" if n_lev == 0 else "warn",
             "현물 100% — 신용·미수·레버리지 체결 0건" if n_lev == 0 else ", ".join(sig["leverage"])),
-        row("IPS-5", "사전 thesis 없는 매수", "체결", sig["buys_without_thesis"], "건", "0건",
-            thesis_status, thesis_note),
+        row("IPS-5", "체결 후 24시간 내 thesis 기록", "24시간 초과·미기록 매수",
+            sig["buys_without_thesis"], "건", "0건", thesis_status, thesis_note),
         row("IPS-6", "−25% 도달 종목의 가설 재검토", "도달 lot", len(hit), "건", "전부 메모",
             hit_status, hit_note),
         row("IPS-8", "체결 24시간 내 원장 기록", "미기록 체결", 0 if not sig["late_records"] else len(sig["late_records"]),

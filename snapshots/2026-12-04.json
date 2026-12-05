@@ -1,7 +1,7 @@
 {
   "snapshot_id": "snap_2026-12-04",
   "as_of": "2026-12-04",
-  "version": "v2",
+  "version": "v3",
   "valuation": {
     "price_date": "2026-12-04",
     "basis": "KRX 정규장 확정 종가 · 정규장 종가(해외) · 매매기준율(환율)",
@@ -18,16 +18,16 @@
   },
   "nav": {
     "equity_krw": 20305788.0,
-    "cash_krw": 295934,
-    "nav_krw": 20601722.0,
-    "nav_index": 946.2497446831984,
+    "cash_krw": 288855,
+    "nav_krw": 20594643.0,
+    "nav_index": 945.9246018653984,
     "cost_krw": 19492030,
     "pnl_krw": 813758.0,
     "return_pct_preinception": 4.174824274331612
   },
   "settlement": {
     "cash_flow_krw": 0,
-    "daily_return_pct": -6.907643653448481,
+    "daily_return_pct": -6.939631309168581,
     "prev_nav_krw": 22130412.0,
     "trade_count": 3
   },
@@ -37,8 +37,8 @@
       "label": "종합",
       "display_no": "종합 *-0",
       "equity_krw": 17799788.0,
-      "cash_krw": 199521,
-      "total_krw": 17999309.0,
+      "cash_krw": 192442,
+      "total_krw": 17992230.0,
       "cost_krw": 16492030,
       "pnl_krw": 1307758.0,
       "return_pct": 7.929636315238331
@@ -174,7 +174,7 @@
     "ledger/benchmarks/2026-12-02.jsonl": "1f60a54845f4d79754a7e0c194a8b052543839fc537edfd0b4374a237442ee48",
     "ledger/benchmarks/2026-12-03.jsonl": "b67853245edb6f30d03549c1ec0889864e6c0bb8706d083318a573fe8326a147",
     "ledger/benchmarks/2026-12-04.jsonl": "f0c50c0d3e82add75d53c1788e7e1e8c57a76a42e75aa719dc36b005485052f0",
-    "ledger/cash_flows.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ledger/cash_flows.jsonl": "937804ef4619299171981d0780accce6e80aaf6007faab9ee7c9126bb8bef9ca",
     "ledger/holdings_inception.jsonl": "5a8330e7ce66c70a3c3f586e51724b906edd6b76905406f2f8a1151dc8de60e7",
     "ledger/prices/2026-12-02.jsonl": "baeca3ce928a9c3b1985bbda6d8b3f44edcd4173523b44aaba849f54efb47111",
     "ledger/prices/2026-12-03.jsonl": "c51351b272e81c9285f729e4a413a4d8778e48eca2ccff423aa7a4585016630b",
@@ -185,11 +185,11 @@
   "prev_snapshot": "2026-12-03",
   "prev_hash": "0400335271f7fc7ca19e608636e760bd4e7d7bf8b1ccb8524a1bc5a2045943b4",
   "revision": {
-    "version": "v2",
+    "version": "v3",
     "resupersede": true,
-    "supersedes": "snapshots/superseded/2026-12-04-v1.json",
-    "supersedes_hash": "09dc9fca764404aaa5501ea394a38660a6befc179f8967d2b50da30203e6c507",
-    "reason": "2026-12-04 15:40 정산(봉인) 뒤에 같은 날 체결 3건이 접수됐다 — 알파벳 A 8주 전량 매도(tx_20261204_001·프리마켓), 클라우드플레이어 6주 신규 매수(tx_20261204_002·프리마켓), 동운아나텍 4주 시간외 추가 매수(tx_20261204_003). 원장·NET 가격·예수금을 반영해 12-04 스냅샷을 v2로 다시 계산한다. v1과 그 증명은 지우지 않고 superseded에 보존한다."
+    "supersedes": "snapshots/superseded/2026-12-04-v2.json",
+    "supersedes_hash": "d5f3eca2b188e47e5b06ee74eb9fbd4c671294dab442895f5608751fc5a1e758",
+    "reason": "2026-12-05 예수금 화면 대조(증빙 D-1·D-2)에서 12-04 클라우드플레이어 6주 매수의 정산 비용 7,079원이 원장에 빠져 있음을 확인했다. 현금 295,934원 → 288,855원(ISA 96,413 + 종합 192,442), NAV 20,601,722원 → 20,594,643원으로 정정하고, 같은 재봉인에서 IPS v1.2(IPS-5 체결 후 24시간 기록 허용) 문구를 반영해 12-04 스냅샷을 v3로 다시 봉인한다. v2 스냅샷과 증명은 superseded에 보존한다."
   },
-  "hash": "d5f3eca2b188e47e5b06ee74eb9fbd4c671294dab442895f5608751fc5a1e758"
+  "hash": "62cdcb37cfc7e273a4f2b6ff8b2f13f84c98af29aa9ad53a61a1972ed3e5cfa3"
 }

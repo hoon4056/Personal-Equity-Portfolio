@@ -417,7 +417,7 @@ def check_derived(v: V, R: dict, d: dict, snap: dict) -> None:
     comp = {c["id"]: c for c in d["compliance"]}
     v.ok(all(c["status"] != "breach" for c in d["compliance"]), "상한 초과(breach) 판정이 없다")
     v.ok(all("limit" not in c for c in d["compliance"]), "점검표에 정량 한도 필드가 없다")
-    v.ok(d["ips"]["version"] == "1.1" and d["ips"]["status"] == "confirmed", "IPS v1.1 확정 상태")
+    v.ok(d["ips"]["version"] == "1.2" and d["ips"]["status"] == "confirmed", "IPS v1.2 확정 상태")
     tx = C.read_jsonl(C.LEDGER / "transactions.jsonl")
     tx_asof = [t for t in tx if (t.get("trade_date") or "") <= d["as_of"]]
     allowed = {"KOSPI", "KOSDAQ", "NASDAQ", "NYSE"}
@@ -427,10 +427,30 @@ def check_derived(v: V, R: dict, d: dict, snap: dict) -> None:
         [t for t in tx_asof if t.get("instrument", "stock") != "stock" or t.get("credit")]
     v.eq(comp["IPS-4"]["actual"], len(lev), "레버리지·신용 기록 수")
     buys = [t for t in tx_asof if t.get("side") == "buy"]
-    v.eq(comp["IPS-5"]["actual"], len([t for t in buys if not t.get("thesis_ref")]),
-         "사전 thesis 없는 매수")
+    # IPS-5 v1.2 — 체결 후 24시간(체결일·다음 날 기록까지) 안의 thesis 기록은 인정한다.
+    theses = {p.stem: C.read_json(p) for p in sorted((C.META / "theses").glob("*.json"))}
+    as_of_day = date.fromisoformat(d["as_of"])
+    thesis_violations = []
+    for t in buys:
+        td = t.get("trade_date")
+        if not td:
+            continue
+        authored = (theses.get(t.get("ticker")) or {}).get("authored_at")
+        authored_day = date.fromisoformat(str(authored)[:10]) if authored else None
+        trade_day = date.fromisoformat(td)
+        if authored_day is None and t.get("thesis_ref"):
+            continue
+        if authored_day is not None and authored_day <= trade_day + timedelta(days=1):
+            continue
+        if authored_day is not None or as_of_day > trade_day + timedelta(days=1):
+            thesis_violations.append(t.get("trade_id"))
+    v.eq(comp["IPS-5"]["actual"], len(thesis_violations),
+         "24시간 초과·미기록 매수")
     v.eq(comp["IPS-5"]["status"], "none" if not buys else
          ("ok" if not comp["IPS-5"]["actual"] else "warn"), "thesis 점검 상태")
+    v.ok("24시간" in next(c for c in d["compliance"] if c["id"] == "IPS-5")["target"] or
+         "24시간" in next(c for c in d["compliance"] if c["id"] == "IPS-5")["label"],
+         "IPS-5 점검 행이 24시간 기준을 표기")
     hit = [p for p in R["pos"] if p["ret"] is not None and p["ret"] <= -25]
     v.eq(comp["IPS-6"]["actual"], len(hit), "−25% 도달 lot 수")
     memos = C.read_json(C.META / "journal.json")["postmortems"]
@@ -456,10 +476,14 @@ def check_derived(v: V, R: dict, d: dict, snap: dict) -> None:
     v.ok(any("레버리지" in r["text"] for r in ips["rules"] if r["id"] == "IPS-4"), "IPS-4 무레버리지")
     v.ok(any("−25%" in r["text"] and "재검토" in r["text"] for r in ips["rules"]), "−25% 가설 재검토 규칙")
     v.eq(d["ips_hash"], C.sha256_file(C.META / "ips.json"), "파생 ips_hash = 현재 파일")
-    v.eq(ips["supersedes"]["sha256"], C.sha256_file(C.META / "ips" / "ips-v1.0.json"),
-         "v1.0 보관본 해시")
-    v.eq((ips.get("history") or [{}])[0].get("sha256"), C.sha256_file(C.META / "ips" / "ips-v0.1.json"),
-         "v0.1 보관본 해시")
+    v.eq(ips["supersedes"]["sha256"], C.sha256_file(C.META / "ips" / "ips-v1.1.json"),
+         "v1.1 보관본 해시")
+    hist = {h["version"]: h for h in (ips.get("history") or [])}
+    for ver, fname in (("0.1", "ips-v0.1.json"), ("1.0", "ips-v1.0.json")):
+        v.ok(ver in hist, f"IPS 이력에 v{ver} 항목")
+        if ver in hist:
+            v.eq(hist[ver]["sha256"], C.sha256_file(C.META / "ips" / fname),
+                 f"v{ver} 보관본 해시")
 
 
 def check_performance(v: V, d: dict, R: dict, as_of: str) -> None:
@@ -1005,7 +1029,12 @@ def check_seal(v: V, d: dict, as_of: str, require_seal: bool = True) -> None:
     v.eq(len(names), len(set(names)), "스냅샷 봉인 항목 이름 중복 없음")
     # IPS 버전별 봉인
     ips_items = [i for i in items if str(i.get("name", "")).startswith("ips")]
-    v.ok(len(ips_items) >= 3, f"IPS 봉인 항목 수 {len(ips_items)} (v0.1·v1.0·v1.1)")
+    v.ok(len(ips_items) >= 4, f"IPS 봉인 항목 수 {len(ips_items)} (v0.1·v1.0·v1.1·v1.2)")
+    for i in ips_items:
+        f = C.ROOT / i["file"]
+        v.ok(f.exists(), f"{i['name']} 봉인 대상 파일 없음 {i['file']}")
+        if f.exists():
+            v.eq(C.sha256_file(f), i["digest"], f"{i['name']} 봉인 다이제스트 = 보관본")
     current = [i for i in ips_items if i.get("file") == "meta/ips.json"]
     v.eq(len(current), 1, "현재 IPS 파일을 가리키는 봉인 항목")
     if current:
@@ -1018,12 +1047,12 @@ def check_seal(v: V, d: dict, as_of: str, require_seal: bool = True) -> None:
              "v0.1 보관본 = 봉인 다이제스트")
         v.eq((d["ips"].get("history") or [{}])[0].get("sha256"), old["digest"],
              "history v0.1 해시 = 봉인 다이제스트")
-    prior = next((i for i in ips_items if i.get("file") == "meta/ips/ips-v1.0.json"), None)
-    v.ok(prior is not None, "v1.0 보관본 봉인 항목 없음")
+    prior = next((i for i in ips_items if i.get("file") == "meta/ips/ips-v1.1.json"), None)
+    v.ok(prior is not None, "v1.1 보관본 봉인 항목 없음")
     if prior:
-        v.eq(C.sha256_file(C.META / "ips" / "ips-v1.0.json"), prior["digest"],
-             "v1.0 보관본 = 봉인 다이제스트")
-        v.eq(d["ips"]["supersedes"]["sha256"], prior["digest"], "supersedes 해시 = v1.0 봉인 다이제스트")
+        v.eq(C.sha256_file(C.META / "ips" / "ips-v1.1.json"), prior["digest"],
+             "v1.1 보관본 = 봉인 다이제스트")
+        v.eq(d["ips"]["supersedes"]["sha256"], prior["digest"], "supersedes 해시 = v1.1 봉인 다이제스트")
     v.eq(d["ips_hash"], C.sha256_file(C.META / "ips.json"), "파생 ips_hash = 현재 파일")
     item = C.seal_item(as_of, man)
     v.eq(d["seal"]["ots_status"], item.get("status") if item else "not_submitted",

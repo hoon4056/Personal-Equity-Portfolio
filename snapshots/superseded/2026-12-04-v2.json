@@ -1,0 +1,195 @@
+{
+  "snapshot_id": "snap_2026-12-04",
+  "as_of": "2026-12-04",
+  "version": "v2",
+  "valuation": {
+    "price_date": "2026-12-04",
+    "basis": "KRX 정규장 확정 종가 · 정규장 종가(해외) · 매매기준율(환율)",
+    "market_note": "",
+    "fx": {
+      "pair": "USDKRW",
+      "rate": 1322.6,
+      "source": "naver 고시(하나은행)"
+    }
+  },
+  "inception": {
+    "date": "2026-12-02",
+    "nav_index_base": 1000.0
+  },
+  "nav": {
+    "equity_krw": 20305788.0,
+    "cash_krw": 295934,
+    "nav_krw": 20601722.0,
+    "nav_index": 946.2497446831984,
+    "cost_krw": 19492030,
+    "pnl_krw": 813758.0,
+    "return_pct_preinception": 4.174824274331612
+  },
+  "settlement": {
+    "cash_flow_krw": 0,
+    "daily_return_pct": -6.907643653448481,
+    "prev_nav_krw": 22130412.0,
+    "trade_count": 3
+  },
+  "accounts": [
+    {
+      "id": "ACCT_MAIN",
+      "label": "종합",
+      "display_no": "종합 *-0",
+      "equity_krw": 17799788.0,
+      "cash_krw": 199521,
+      "total_krw": 17999309.0,
+      "cost_krw": 16492030,
+      "pnl_krw": 1307758.0,
+      "return_pct": 7.929636315238331
+    },
+    {
+      "id": "ACCT_CMA",
+      "label": "CMA",
+      "display_no": "CMA *-1",
+      "equity_krw": 0,
+      "cash_krw": 0,
+      "total_krw": 0,
+      "cost_krw": 0,
+      "pnl_krw": 0,
+      "return_pct": null
+    },
+    {
+      "id": "ACCT_ISA",
+      "label": "ISA(중개형)",
+      "display_no": "ISA *-2",
+      "equity_krw": 2506000.0,
+      "cash_krw": 96413,
+      "total_krw": 2602413.0,
+      "cost_krw": 3000000,
+      "pnl_krw": -494000.0,
+      "return_pct": -16.466666666666665
+    },
+    {
+      "id": "ACCT_GOLD",
+      "label": "금현물",
+      "display_no": "금현물 *-3",
+      "equity_krw": 0,
+      "cash_krw": 0,
+      "total_krw": 0,
+      "cost_krw": 0,
+      "pnl_krw": 0,
+      "return_pct": null
+    }
+  ],
+  "positions": [
+    {
+      "lot_id": "L1",
+      "account": "ACCT_MAIN",
+      "ticker": "000660",
+      "qty": 3,
+      "avg_price_local": 927333.333333,
+      "currency": "KRW",
+      "cost_krw": 2782000,
+      "price_local": 1253000.0,
+      "value_krw": 3759000.0,
+      "pnl_krw": 977000.0,
+      "return_pct": 35.11861969805895
+    },
+    {
+      "lot_id": "L2",
+      "account": "ACCT_MAIN",
+      "ticker": "005930",
+      "qty": 16,
+      "avg_price_local": 164431.25,
+      "currency": "KRW",
+      "cost_krw": 2630900,
+      "price_local": 188800.0,
+      "value_krw": 3020800.0,
+      "pnl_krw": 389900.0,
+      "return_pct": 14.820023566080048
+    },
+    {
+      "lot_id": "L3",
+      "account": "ACCT_MAIN",
+      "ticker": "094170",
+      "qty": 203,
+      "avg_price_local": 23599.261084,
+      "currency": "KRW",
+      "cost_krw": 4790650,
+      "price_local": 19350.0,
+      "value_krw": 3928050.0,
+      "pnl_krw": -862600.0,
+      "return_pct": -18.005907340340038
+    },
+    {
+      "lot_id": "L4",
+      "account": "ACCT_MAIN",
+      "ticker": "178320",
+      "qty": 137,
+      "avg_price_local": 24329.19708,
+      "currency": "KRW",
+      "cost_krw": 3333100,
+      "price_local": 30200.0,
+      "value_krw": 4137400.0,
+      "pnl_krw": 804300.0,
+      "return_pct": 24.13068914824038
+    },
+    {
+      "lot_id": "L6",
+      "account": "ACCT_ISA",
+      "ticker": "000660",
+      "qty": 2,
+      "avg_price_local": 1500000.0,
+      "currency": "KRW",
+      "cost_krw": 3000000,
+      "price_local": 1253000.0,
+      "value_krw": 2506000.0,
+      "pnl_krw": -494000.0,
+      "return_pct": -16.466666666666665
+    },
+    {
+      "lot_id": "T1",
+      "account": "ACCT_MAIN",
+      "ticker": "NET",
+      "qty": 6,
+      "avg_price_local": 363.0,
+      "currency": "USD",
+      "cost_krw": 2877138,
+      "price_local": 373.65,
+      "value_krw": 2877138,
+      "pnl_krw": 0,
+      "return_pct": 0.0
+    },
+    {
+      "lot_id": "T2",
+      "account": "ACCT_MAIN",
+      "ticker": "094170",
+      "qty": 4,
+      "avg_price_local": 19560,
+      "currency": "KRW",
+      "cost_krw": 78242,
+      "price_local": 19350.0,
+      "value_krw": 77400.0,
+      "pnl_krw": -842.0,
+      "return_pct": -1.076148360215741
+    }
+  ],
+  "ledger_hashes": {
+    "ledger/benchmarks/2026-12-02.jsonl": "1f60a54845f4d79754a7e0c194a8b052543839fc537edfd0b4374a237442ee48",
+    "ledger/benchmarks/2026-12-03.jsonl": "b67853245edb6f30d03549c1ec0889864e6c0bb8706d083318a573fe8326a147",
+    "ledger/benchmarks/2026-12-04.jsonl": "f0c50c0d3e82add75d53c1788e7e1e8c57a76a42e75aa719dc36b005485052f0",
+    "ledger/cash_flows.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ledger/holdings_inception.jsonl": "5a8330e7ce66c70a3c3f586e51724b906edd6b76905406f2f8a1151dc8de60e7",
+    "ledger/prices/2026-12-02.jsonl": "baeca3ce928a9c3b1985bbda6d8b3f44edcd4173523b44aaba849f54efb47111",
+    "ledger/prices/2026-12-03.jsonl": "c51351b272e81c9285f729e4a413a4d8778e48eca2ccff423aa7a4585016630b",
+    "ledger/prices/2026-12-04.jsonl": "8b80f87502a7aaf9626e85407dba1fa493b66eeed92d1b3c6fd846ffb2faa4ef",
+    "ledger/transactions.jsonl": "f826f459be6321ca15015fe80b595e53f88efb7fe010ca85599d38d3ea729085"
+  },
+  "ledger_hash_method": "rows_at_or_before_date",
+  "prev_snapshot": "2026-12-03",
+  "prev_hash": "0400335271f7fc7ca19e608636e760bd4e7d7bf8b1ccb8524a1bc5a2045943b4",
+  "revision": {
+    "version": "v2",
+    "resupersede": true,
+    "supersedes": "snapshots/superseded/2026-12-04-v1.json",
+    "supersedes_hash": "09dc9fca764404aaa5501ea394a38660a6befc179f8967d2b50da30203e6c507",
+    "reason": "2026-12-04 15:40 정산(봉인) 뒤에 같은 날 체결 3건이 접수됐다 — 알파벳 A 8주 전량 매도(tx_20261204_001·프리마켓), 클라우드플레이어 6주 신규 매수(tx_20261204_002·프리마켓), 동운아나텍 4주 시간외 추가 매수(tx_20261204_003). 원장·NET 가격·예수금을 반영해 12-04 스냅샷을 v2로 다시 계산한다. v1과 그 증명은 지우지 않고 superseded에 보존한다."
+  },
+  "hash": "d5f3eca2b188e47e5b06ee74eb9fbd4c671294dab442895f5608751fc5a1e758"
+}

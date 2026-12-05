@@ -1,8 +1,8 @@
 {
   "as_of": "2026-12-04",
   "title": "2026-12-04 스냅샷 재봉인",
-  "recorded_at": "2026-12-04T20:11:48+09:00",
-  "reason": "2026-12-04 15:40 정산(봉인) 뒤에 같은 날 체결 3건이 접수됐다 — 알파벳 A 8주 전량 매도(tx_20261204_001·프리마켓), 클라우드플레이어 6주 신규 매수(tx_20261204_002·프리마켓), 동운아나텍 4주 시간외 추가 매수(tx_20261204_003). 원장·NET 가격·예수금을 반영해 12-04 스냅샷을 v2로 다시 계산한다. v1과 그 증명은 지우지 않고 superseded에 보존한다.",
+  "recorded_at": "2026-12-05T12:13:15+09:00",
+  "reason": "2026-12-05 예수금 화면 대조(증빙 D-1·D-2)에서 12-04 클라우드플레이어 6주 매수의 정산 비용 7,079원이 원장에 빠져 있음을 확인했다. 현금 295,934원 → 288,855원(ISA 96,413 + 종합 192,442), NAV 20,601,722원 → 20,594,643원으로 정정하고, 같은 재봉인에서 IPS v1.2(IPS-5 체결 후 24시간 기록 허용) 문구를 반영해 12-04 스냅샷을 v3로 다시 봉인한다. v2 스냅샷과 증명은 superseded에 보존한다.",
   "versions": [
     {
       "version": "v1",
@@ -20,54 +20,68 @@
     },
     {
       "version": "v2",
-      "snapshot_file": "snapshots/2026-12-04.json",
+      "snapshot_file": "snapshots/superseded/2026-12-04-v2.json",
       "snapshot_object_hash": "d5f3eca2b188e47e5b06ee74eb9fbd4c671294dab442895f5608751fc5a1e758",
       "snapshot_file_sha256": "adbd5fe4628c76f95b5dc0746d42bbefc610abcc4d3e8c734c3a9df1f83bf707",
-      "ots": null,
-      "bitcoin_block": null,
-      "submitted_at": null,
+      "ots": "audit/ots/superseded/2026-12-04-v2.ots",
+      "bitcoin_block": 978747,
+      "submitted_at": "2026-12-04T20:12:13+09:00",
       "nav_krw": 20601722.0,
       "equity_krw": 20305788.0,
       "cash_krw": 295934,
+      "numbers_changed": null,
+      "reason": "2026-12-05 예수금 화면 대조(증빙 D-1·D-2)에서 12-04 클라우드플레이어 6주 매수의 정산 비용 7,079원이 원장에 빠져 있음을 확인했다. 현금 295,934원 → 288,855원(ISA 96,413 + 종합 192,442), NAV 20,601,722원 → 20,594,643원으로 정정하고, 같은 재봉인에서 IPS v1.2(IPS-5 체결 후 24시간 기록 허용) 문구를 반영해 12-04 스냅샷을 v3로 다시 봉인한다. v2 스냅샷과 증명은 superseded에 보존한다."
+    },
+    {
+      "version": "v3",
+      "snapshot_file": "snapshots/2026-12-04.json",
+      "snapshot_object_hash": "62cdcb37cfc7e273a4f2b6ff8b2f13f84c98af29aa9ad53a61a1972ed3e5cfa3",
+      "snapshot_file_sha256": "0a9db4e3e70076e5eeb9672db0ddf845f956c378b29d89412127f6c9eda8c92a",
+      "ots": "audit/ots/2026-12-04.json.ots",
+      "bitcoin_block": null,
+      "submitted_at": "2026-12-05T12:13:27+09:00",
+      "nav_krw": 20594643.0,
+      "equity_krw": 20305788.0,
+      "cash_krw": 288855,
       "numbers_changed": true,
       "change": {
-        "nav_krw": -56836.0,
-        "nav_pct": -0.2751208482218362,
-        "equity_krw": -131987.0,
-        "cash_krw": 75151
+        "nav_krw": -7079.0,
+        "nav_pct": -0.034361205340019636,
+        "equity_krw": 0.0,
+        "cash_krw": -7079
       },
-      "reason": "2026-12-04 15:40 정산(봉인) 뒤에 같은 날 체결 3건이 접수됐다 — 알파벳 A 8주 전량 매도(tx_20261204_001·프리마켓), 클라우드플레이어 6주 신규 매수(tx_20261204_002·프리마켓), 동운아나텍 4주 시간외 추가 매수(tx_20261204_003). 원장·NET 가격·예수금을 반영해 12-04 스냅샷을 v2로 다시 계산한다. v1과 그 증명은 지우지 않고 superseded에 보존한다."
+      "reason": "2026-12-05 예수금 화면 대조(증빙 D-1·D-2)에서 12-04 클라우드플레이어 6주 매수의 정산 비용 7,079원이 원장에 빠져 있음을 확인했다. 현금 295,934원 → 288,855원(ISA 96,413 + 종합 192,442), NAV 20,601,722원 → 20,594,643원으로 정정하고, 같은 재봉인에서 IPS v1.2(IPS-5 체결 후 24시간 기록 허용) 문구를 반영해 12-04 스냅샷을 v3로 다시 봉인한다. v2 스냅샷과 증명은 superseded에 보존한다."
     }
   ],
   "current": {
-    "version": "v2",
+    "version": "v3",
     "snapshot_file": "snapshots/2026-12-04.json",
-    "supersedes": "snapshots/superseded/2026-12-04-v1.json",
-    "supersedes_hash": "09dc9fca764404aaa5501ea394a38660a6befc179f8967d2b50da30203e6c507",
-    "prev_hash": "09dc9fca764404aaa5501ea394a38660a6befc179f8967d2b50da30203e6c507",
-    "reason": "2026-12-04 15:40 정산(봉인) 뒤에 같은 날 체결 3건이 접수됐다 — 알파벳 A 8주 전량 매도(tx_20261204_001·프리마켓), 클라우드플레이어 6주 신규 매수(tx_20261204_002·프리마켓), 동운아나텍 4주 시간외 추가 매수(tx_20261204_003). 원장·NET 가격·예수금을 반영해 12-04 스냅샷을 v2로 다시 계산한다. v1과 그 증명은 지우지 않고 superseded에 보존한다.",
+    "supersedes": "snapshots/superseded/2026-12-04-v2.json",
+    "supersedes_hash": "d5f3eca2b188e47e5b06ee74eb9fbd4c671294dab442895f5608751fc5a1e758",
+    "prev_hash": "d5f3eca2b188e47e5b06ee74eb9fbd4c671294dab442895f5608751fc5a1e758",
+    "reason": "2026-12-05 예수금 화면 대조(증빙 D-1·D-2)에서 12-04 클라우드플레이어 6주 매수의 정산 비용 7,079원이 원장에 빠져 있음을 확인했다. 현금 295,934원 → 288,855원(ISA 96,413 + 종합 192,442), NAV 20,601,722원 → 20,594,643원으로 정정하고, 같은 재봉인에서 IPS v1.2(IPS-5 체결 후 24시간 기록 허용) 문구를 반영해 12-04 스냅샷을 v3로 다시 봉인한다. v2 스냅샷과 증명은 superseded에 보존한다.",
     "numbers_changed": true,
     "snapshot_fields": {
-      "version": "v2",
+      "version": "v3",
       "resupersede": true,
-      "supersedes": "snapshots/superseded/2026-12-04-v1.json",
-      "supersedes_hash": "09dc9fca764404aaa5501ea394a38660a6befc179f8967d2b50da30203e6c507",
-      "reason": "2026-12-04 15:40 정산(봉인) 뒤에 같은 날 체결 3건이 접수됐다 — 알파벳 A 8주 전량 매도(tx_20261204_001·프리마켓), 클라우드플레이어 6주 신규 매수(tx_20261204_002·프리마켓), 동운아나텍 4주 시간외 추가 매수(tx_20261204_003). 원장·NET 가격·예수금을 반영해 12-04 스냅샷을 v2로 다시 계산한다. v1과 그 증명은 지우지 않고 superseded에 보존한다."
+      "supersedes": "snapshots/superseded/2026-12-04-v2.json",
+      "supersedes_hash": "d5f3eca2b188e47e5b06ee74eb9fbd4c671294dab442895f5608751fc5a1e758",
+      "reason": "2026-12-05 예수금 화면 대조(증빙 D-1·D-2)에서 12-04 클라우드플레이어 6주 매수의 정산 비용 7,079원이 원장에 빠져 있음을 확인했다. 현금 295,934원 → 288,855원(ISA 96,413 + 종합 192,442), NAV 20,601,722원 → 20,594,643원으로 정정하고, 같은 재봉인에서 IPS v1.2(IPS-5 체결 후 24시간 기록 허용) 문구를 반영해 12-04 스냅샷을 v3로 다시 봉인한다. v2 스냅샷과 증명은 superseded에 보존한다."
     },
-    "snapshot_object_hash": "d5f3eca2b188e47e5b06ee74eb9fbd4c671294dab442895f5608751fc5a1e758",
-    "snapshot_file_sha256": "adbd5fe4628c76f95b5dc0746d42bbefc610abcc4d3e8c734c3a9df1f83bf707",
-    "nav_krw": 20601722.0,
+    "snapshot_object_hash": "62cdcb37cfc7e273a4f2b6ff8b2f13f84c98af29aa9ad53a61a1972ed3e5cfa3",
+    "snapshot_file_sha256": "0a9db4e3e70076e5eeb9672db0ddf845f956c378b29d89412127f6c9eda8c92a",
+    "nav_krw": 20594643.0,
     "equity_krw": 20305788.0,
-    "cash_krw": 295934,
+    "cash_krw": 288855,
     "change": {
-      "nav_krw": -56836.0,
-      "nav_pct": -0.2751208482218362,
-      "equity_krw": -131987.0,
-      "cash_krw": 75151
+      "nav_krw": -7079.0,
+      "nav_pct": -0.034361205340019636,
+      "equity_krw": 0.0,
+      "cash_krw": -7079
     },
-    "ots": null,
-    "digest": null,
+    "ots": "audit/ots/2026-12-04.json.ots",
+    "digest": "0a9db4e3e70076e5eeb9672db0ddf845f956c378b29d89412127f6c9eda8c92a",
     "bitcoin_block": null,
-    "submitted_at": null
+    "submitted_at": "2026-12-05T12:13:27+09:00"
   }
 }

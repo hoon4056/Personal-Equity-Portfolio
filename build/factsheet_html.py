@@ -235,7 +235,7 @@ def render(d: dict, base: str = "") -> str:
         <table class="fs-policy">
           <tr><td class="k">유니버스</td><td class="v">KOSPI·KOSDAQ, NYSE·Nasdaq 보통주 (레버리지·파생·가상자산·비상장 제외)</td></tr>
           <tr><td class="k">집중도</td><td class="v">단일·Top3·섹터 상한 없음 · 같은 종목 계좌 합산 · 집중도 매일 공시</td></tr>
-          <tr><td class="k">매매 규칙</td><td class="v">매수 전 thesis 3축·Kill Switch 기록 · −25%는 가설 재검토 · 현물 100%</td></tr>
+          <tr><td class="k">매매 규칙</td><td class="v">thesis 3축·Kill Switch 체결 후 24시간 내 기록 · −25%는 가설 재검토 · 현물 100%</td></tr>
           <tr><td class="k">운용 제약</td><td class="v">평일 11:30–21:30 접속 · 모바일 앱 매매 · 장중 대응 불가(저회전)</td></tr>
           <tr><td class="k">기록</td><td class="v">체결 24시간 내 원장 · 일별 스냅샷 해시 체인 · OpenTimestamps 봉인</td></tr>
         </table>

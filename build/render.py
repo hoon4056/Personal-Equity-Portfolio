@@ -1150,9 +1150,9 @@ def render_security(d: dict, sec: dict, base: str) -> str:
         badges.append('<span class="badge">개시 이후 체결</span>')
     if not th.get("authored_at"):
         badges.append('<span class="badge warn">thesis 미작성</span>')
-    elif th.get("status") == "authored_after_execution":
-        # 사전 문서가 아니라 체결 뒤에 정리한 논리 — 사전 기록으로 보이지 않게 배지로 구분한다.
-        badges.append('<span class="badge warn">사후 보완 논리 · 체결 후 작성</span>')
+    elif th.get("status") in ("authored_after_execution", "recorded_within_24h"):
+        # 체결 뒤에 정리한 논리 — IPS-5 v1.2는 체결 후 24시간 내 기록을 인정한다. 사실은 배지로 남긴다.
+        badges.append('<span class="badge">체결 후 작성 · 24시간 내</span>')
     lot_badges = "\n    ".join(badges)
 
     # 체결 이력: 원장(transactions)의 이 종목 행 + 기산 전 보유 잔량
@@ -1218,7 +1218,7 @@ def render_security(d: dict, sec: dict, base: str) -> str:
 </table></div>
 {cur_block}
 
-{section("투자 논리", "thesis 3축 · 매수 전 박제 원칙", f'''
+{section("투자 논리", "thesis 3축 · 체결 후 24시간 내 기록", f'''
 <div class="callout warn">
   <b>{esc(th.get('status_note', '작성 대기'))}</b>
   <div class="small" style="margin-top:6px">{esc(th.get('policy', ''))}</div>
@@ -1587,7 +1587,7 @@ def render_ips(d: dict, base: str) -> str:
 </div>
 
 <div class="callout" style="margin-top:16px">
-  <b>비중·섹터 상한 없음.</b> v{esc(ips['version'])}은 확신 있는 소수 종목 집중 투자를 원칙으로 한다.
+  <b>비중·섹터 상한 없음.</b> v{esc(ips['version'])} 판본은 확신 있는 소수 종목 집중 투자를 원칙으로 한다.
   단일 종목·Top3·섹터 비중에 인위적 한도를 두지 않는다. 집중도는 아래 '집중도 모니터링'에 매일 숫자로 공시한다.
   v0.1 초안의 정량 한도는 폐지했고, 그 사실과 초안 해시는 '규칙'과 개정 이력에 남겼다.
 </div>
@@ -1825,7 +1825,7 @@ def render_about(d: dict, base: str) -> str:
     <div class="prose about-prose">
       <p>성균관대학교 글로벌경영학과. 현재 공군에서 복무 중이며(2026.05–2028.02), 복무 기간을 운용 기록으로 남긴다.</p>
       <p>국내 반도체 밸류체인과 미국 플랫폼 기업에 집중하는 장기 보유 전략을 쓴다. 종목을 고른 이유와
-      반증 조건을 매수 전에 문서로 남기고, 그 문서를 지우지 않는 것을 원칙으로 삼는다.</p>
+      반증 조건을 체결 후 24시간 안에 문서로 남기고, 그 문서를 지우지 않는 것을 원칙으로 삼는다.</p>
       <p>기록의 목적은 성과 자랑이 아니라 검증이다. 매일의 평가액·현금흐름·가격 출처·원장 해시를 남기면,
       제3자가 숫자를 처음부터 다시 계산해 같은 결론에 도달할 수 있다.</p>
     </div>
@@ -1837,7 +1837,7 @@ def render_about(d: dict, base: str) -> str:
         <li><b>유니버스</b> 한국·미국 상장 보통주. 레버리지·파생·가상자산은 쓰지 않는다.</li>
         <li><b>집중</b> 비중·섹터 상한을 두지 않는다. 대신 집중도를 매일 숫자로 공시한다.</li>
         <li><b>무레버리지</b> 현물 100%. 신용·미수 없음.</li>
-        <li><b>매수</b> thesis 3축과 Kill Switch를 문서로 남긴 뒤에만.</li>
+        <li><b>매수</b> thesis 3축과 Kill Switch를 체결 후 24시간 안에 문서로 남긴다.</li>
         <li><b>−25%</b> 가격 손절이 아니라 가설 재검토의 신호로 읽는다.</li>
         <li><b>기록</b> 체결 24시간 내 원장, 일별 스냅샷 해시 체인, OpenTimestamps 봉인.</li>
       </ul>
