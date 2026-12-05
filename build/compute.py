@@ -1196,7 +1196,17 @@ def build(as_of: str | None = None, revision: dict | None = None) -> dict:
         derived["seal"]["prev_snapshot"] = snap.get("prev_snapshot")
         derived["seal"]["ledger_hashes"] = snap.get("ledger_hashes", {})
         derived["seal"]["snapshot_version"] = snap.get("version", "v1")
-        derived["seal"]["revision"] = snap.get("revision") or derived["seal"]["revision"]
+        # 정정 스냅샷이면 스냅샷의 revision(사유)과 manifest revision(기록 파일·요약)을 합쳐
+        # 화면의 '정정 이력' 줄이 비지 않게 한다(2026-12-05 — v2·v3 재봉인에서 '없음'으로 보이던 문제).
+        snap_rev = snap.get("revision")
+        if snap_rev:
+            merged = dict(derived["seal"].get("revision") or {})
+            merged.update({k: v for k, v in snap_rev.items() if k not in ("note", "record")})
+            merged["note"] = snap_rev.get("reason") or merged.get("note")
+            merged.setdefault("record", f"data/snapshot_revisions/{as_of}.json")
+            derived["seal"]["revision"] = merged
+        else:
+            derived["seal"]["revision"] = derived["seal"]["revision"]
 
     # 봉인 지연: 화면 캡처 시각 → OTS 제출 시각
     captured = inp.get("accounts_meta_at")
