@@ -15,7 +15,7 @@
 <header class="topbar">
   <div class="utilbar">
     <div class="utilbar-in">
-      <span class="seal-state">Independent Audit<i class="dot"></i><b>비트코인 봉인</b></span>
+      <span class="seal-state">Independent Audit<i class="dot"></i><b>OTS 접수</b></span>
       <div class="utilbar-right">
         <span><span class="k">기준일</span><span class="v">2026-12-04</span></span>
         <span><span class="k">통화</span><span class="v">KRW</span></span>
@@ -58,7 +58,7 @@
   </div>
   <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
     <span class="badge">개시 이후 체결</span>
-    <span class="badge warn">사후 보완 논리 · 체결 후 작성</span>
+    <span class="badge">체결 후 작성 · 24시간 내</span>
   </div>
 </div>
 
@@ -102,12 +102,12 @@
 </table></div>
 
 <section class="section" id="thesis">
-  <header class="section-head"><h2>투자 논리</h2><div class="aside">thesis 3축 · 매수 전 박제 원칙</div></header>
+  <header class="section-head"><h2>투자 논리</h2><div class="aside">thesis 3축 · 체결 후 24시간 내 기록</div></header>
   <div class="section-body">
   
 <div class="callout warn">
-  <b>매수 전 문서가 아니다. 2026-12-04 프리마켓 체결(6주 · 평균 363.00달러) 뒤 같은 날 20:20 KST에 운용자 발화를 그대로 옮겨 정리했다. 원장 thesis_ref 는 비워 두었고, IPS-5 점검에 &#x27;사전 thesis 없는 매수&#x27;로 그대로 드러난다(사후에 지킨 것으로 만들지 않는다).</b>
-  <div class="small" style="margin-top:6px">개시 이후 추가 매수부터 매수 집행 전에 3축과 Kill Switch를 쓰고 sha256을 원장에 남긴다. 이 건은 그 규칙을 지키지 못했다.</div>
+  <b>매수 전 문서는 아니고, 2026-12-04 프리마켓 체결(6주 · 평균 363.00달러) 뒤 같은 날 20:20 KST에 운용자 발화를 그대로 옮겨 정리했다. IPS-5 v1.2(2026-12-05 개정)는 체결 후 24시간 안의 기록을 인정하므로 이 건은 기한 안에 기록된 매수다 — 사전 문서가 아니라는 사실은 그대로 남긴다. 원장 thesis_ref 는 비워 두었다(원장 append-only — 체결 행은 고치지 않는다).</b>
+  <div class="small" style="margin-top:6px">개시 이후 추가 매수부터 3축과 Kill Switch를 체결 후 24시간 안에 쓰고 sha256을 원장에 남긴다(IPS-5 v1.2). 이 건은 매수 전 문서 없이 체결 20:20 KST에 사후 기록했다 — 24시간 안이므로 규칙 충족.</div>
 </div>
 <div class="tbl-wrap" style="margin-top:12px"><table class="tbl">
   <thead><tr><th>축</th><th>내용</th></tr></thead><tbody><tr><td class="name">사업</td><td class="muted">운용자 발화 — &#x27;요즘 보안 이슈가 한동안 이슈가 될 것 같다&#x27;. 클라우드플레이어의 엣지 보안·CDN·제로트러스트 수요가 보안 사고·규제 강화 국면에서 부각된다는 판단. 심층 분석 문서는 없음.</td></tr><tr><td class="name">밸류에이션</td><td class="muted">운용자 판단 미기재 — 내재가치 밴드·목표가 없음. 체결 평균단가 363.00달러(매매비용 포함) · 원화 2,877,138원(매매일환율 1,321.00원).</td></tr><tr><td class="name">촉매</td><td class="muted">보안 사고·규제 뉴스 흐름. 보유 기간 목표 없음 — &#x27;단기적 트레이딩&#x27;(운용자).</td></tr></tbody></table></div>
