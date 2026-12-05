@@ -90,13 +90,14 @@ clone한 직후에는 `python3 build/build.py`로 한 번 빌드하거나(Chromi
 ```
 ledger/            체결·기산 보유·가격·환율 (append-only)
   holdings_inception.jsonl   12-02 기산 보유 6개 lot (매입금액은 잔고 화면 값 · 체결일 미기록)
-  transactions.jsonl         기산 이후 체결 (현재 0행 — 12-02 기산)
-  cash_flows.jsonl           외부 입출금·배당·이자 + 계좌 간 내부 이체 (현재 2행 — CMA→종합 이체)
+  transactions.jsonl         기산 이후 체결 (현재 3행 — 12-04 매도 1·매수 2)
+  cash_flows.jsonl           외부 입출금·배당·이자·수수료·정정 + 계좌 간 내부 이체 (현재 1행 — 12-04 매수 정산 수수료)
   prices/{날짜}.jsonl        종가 4종 + GOOGL + USD/KRW (+ 직전 거래일 종가 = 당일 변동 기준)
   benchmarks/{날짜}.jsonl    KOSPI200 · NASDAQ100 · KOSPI · KOSDAQ · S&P500
-meta/              규칙(IPS v1.0)·벤치마크·계좌·thesis·회고·공시 문구·증빙 해시
-  ips.json                   현재 투자 원칙 v1.0 (비중·섹터 상한 없음)
+meta/              규칙(IPS v1.2)·벤치마크·계좌·thesis·회고·공시 문구·증빙 해시
+  ips.json                   현재 투자 원칙 v1.2 (비중·섹터 상한 없음 · thesis는 체결 후 24시간 내 기록)
   ips/ips-v0.1.json          v0.1 초안 보관본 (해시 그대로, OTS 증명 유지)
+  ips/ips-v1.0.json · ips-v1.1.json   이전 확정판 보관본 (해시 그대로, OTS 증명 유지)
 snapshots/         일별 스냅샷 (해시 체인, prev_hash로 연결)
 audit/ots/         OpenTimestamps 증명(.ots) + manifest (버전별 IPS 포함)
 audit/reviews/     제미나이 3회 크로스체크 회차 기록 (내부 검토문 — 공개 저장소에 넣지 않음)
