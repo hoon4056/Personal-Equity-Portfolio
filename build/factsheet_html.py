@@ -183,6 +183,18 @@ def render(d: dict, base: str = "") -> str:
     krw_w = 100.0 - usd_w
     snap = C.short_hash(seal.get("snapshot_hash"), 8)
     ips_hash = C.short_hash(d.get("ips_hash"), 8)
+    # 봉인 상태 문구는 manifest의 실제 상태를 따라간다(접수 → 비트코인 블록 확정).
+    _block = seal.get("bitcoin_block")
+    _ncal = len(seal.get("attestations", []))
+    if seal.get("ots_status") == "bitcoin" and _block:
+        seal_head = f"OpenTimestamps · 비트코인 블록 #{_block:,}"
+        seal_state = f"캘린더 {_ncal}곳 · 블록 #{_block:,} 확정"
+    elif seal.get("ots_status") == "pending":
+        seal_head = f"OpenTimestamps 접수 · 캘린더 {_ncal}곳"
+        seal_state = f"캘린더 {_ncal}곳 · 블록 대기"
+    else:
+        seal_head = "OpenTimestamps · 제출 없음"
+        seal_state = "미제출"
 
     return f"""<!doctype html>
 <html lang="ko" data-theme="light" data-colors="kr">
@@ -218,7 +230,7 @@ def render(d: dict, base: str = "") -> str:
     <span>통화 <b>KRW</b></span>
     <span>기준 <b>순보수 · 세전</b></span>
     <span>기산 <b>{d['inception']['date']} · NAV {C.num(d['inception']['nav_index_base'], 2)}</b></span>
-    <span>봉인 <b>OpenTimestamps 접수 · 캘린더 {len(seal.get('attestations', []))}곳</b></span>
+    <span>봉인 <b>{seal_head}</b></span>
   </div>
 
   <div class="fs-body">
@@ -340,7 +352,7 @@ def render(d: dict, base: str = "") -> str:
         <table class="fs-kv">
           <tr><td class="k">스냅샷 sha256</td><td class="n mono">{snap}</td></tr>
           <tr><td class="k">IPS v{ips_version} sha256</td><td class="n mono">{ips_hash}</td></tr>
-          <tr><td class="k">봉인 상태</td><td class="n">캘린더 {len(seal.get('attestations', []))}곳 · 블록 대기</td></tr>
+          <tr><td class="k">봉인 상태</td><td class="n">{seal_state}</td></tr>
           <tr><td class="k">재현</td><td class="n">원장·스냅샷 전 구간 재계산</td></tr>
         </table>
       </section>
