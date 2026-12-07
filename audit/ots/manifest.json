@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-07",
   "network": "OpenTimestamps (public calendars)",
-  "updated_at": "2026-12-07T18:46:43+09:00",
+  "updated_at": "2026-12-07T23:14:31+09:00",
   "relaunch": {
     "date": "2026-12-02",
     "prior_inception": "2026-11-29",
@@ -16,8 +16,8 @@
       "file": "snapshots/2026-12-07.json",
       "ots": "audit/ots/2026-12-07.json.ots",
       "digest": "83afa25045a26d712013b7b27427474b44989a14a940e86162c34ac289e5c0a0",
-      "status": "pending",
-      "bitcoin_block": null,
+      "status": "bitcoin",
+      "bitcoin_block": 979147,
       "calendars": [
         "https://alice.btc.calendar.opentimestamps.org",
         "https://bob.btc.calendar.opentimestamps.org",
@@ -35,9 +35,21 @@
           "commitment": "6b168082ab16e226f5082d6a971ec2fea1630b6896b9a8e4462c9158fc0265632f9aaf00e71a50d1220b8b6d"
         },
         {
+          "kind": "block",
+          "chain": "bitcoin",
+          "block_height": 979147,
+          "commitment": "3d47a81e5a54ef0bcfe95804022a72a21d71dc0668dba054ce74f13d7726d0da"
+        },
+        {
           "kind": "pending",
           "calendar": "https://alice.btc.calendar.opentimestamps.org",
           "commitment": "6b168080630a437c7f2090dbbb9f6a82c74c33896ab5eed947ff0be6d5ea3d20ed555fb917ce8dd3e631ddc7"
+        },
+        {
+          "kind": "block",
+          "chain": "bitcoin",
+          "block_height": 979147,
+          "commitment": "3d47a81e5a54ef0bcfe95804022a72a21d71dc0668dba054ce74f13d7726d0da"
         }
       ],
       "submitted_at": "2026-12-07T18:46:43+09:00"
@@ -922,9 +934,9 @@
   ],
   "snapshot": "snapshots/2026-12-07.json",
   "ots": "audit/ots/2026-12-07.json.ots",
-  "status": "pending",
+  "status": "bitcoin",
   "digest": "83afa25045a26d712013b7b27427474b44989a14a940e86162c34ac289e5c0a0",
-  "bitcoin_block": null,
+  "bitcoin_block": 979147,
   "submitted_at": "2026-12-07T18:46:43+09:00",
   "calendars": [
     "https://alice.btc.calendar.opentimestamps.org",
@@ -943,9 +955,21 @@
       "commitment": "6b168082ab16e226f5082d6a971ec2fea1630b6896b9a8e4462c9158fc0265632f9aaf00e71a50d1220b8b6d"
     },
     {
+      "kind": "block",
+      "chain": "bitcoin",
+      "block_height": 979147,
+      "commitment": "3d47a81e5a54ef0bcfe95804022a72a21d71dc0668dba054ce74f13d7726d0da"
+    },
+    {
       "kind": "pending",
       "calendar": "https://alice.btc.calendar.opentimestamps.org",
       "commitment": "6b168080630a437c7f2090dbbb9f6a82c74c33896ab5eed947ff0be6d5ea3d20ed555fb917ce8dd3e631ddc7"
+    },
+    {
+      "kind": "block",
+      "chain": "bitcoin",
+      "block_height": 979147,
+      "commitment": "3d47a81e5a54ef0bcfe95804022a72a21d71dc0668dba054ce74f13d7726d0da"
     }
   ],
   "snapshots": [
