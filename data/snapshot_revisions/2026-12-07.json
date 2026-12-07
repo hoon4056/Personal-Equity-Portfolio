@@ -1,0 +1,73 @@
+{
+  "as_of": "2026-12-07",
+  "title": "2026-12-07 스냅샷 재봉인",
+  "recorded_at": "2026-12-07T18:39:09+09:00",
+  "reason": "2026-12-07 18:33 KST 사용자가 종합_주식 계좌에서 루브릭(RBRK) 1주를 프리마켓에 매수했다(정산금액 161,764원 · 매매비용 0원 · 증빙 B-6). 15:40 정산(v1) 뒤에 접수된 체결이라 원장에 tx_20261207_001 로 넣고, RBRK 시세(12-04 정규장 종가 122.65달러 — 당일 체결분은 체결가로 평가)와 thesis(meta/theses/RBRK.json)를 함께 반영해 12-07 스냅샷을 v2 로 다시 계산·봉인한다. 매수는 현금→주식 대체라 NAV·지수·TWR 은 v1 과 같고, 현금 288,855 → 127,091원 · 주식 +161,764원 · 체결 0 → 1건으로 구성만 바뀐다. v1 스냅샷과 증명은 superseded 에 보존한다.",
+  "versions": [
+    {
+      "version": "v1",
+      "snapshot_file": "snapshots/superseded/2026-12-07-v1.json",
+      "snapshot_object_hash": "b69d7a7372f0f4a219b0429771ae929bdad7cb5cfe6539c30d409ff9bb67ab6d",
+      "snapshot_file_sha256": "f63416d6185060556fda95f6484591fea5a6e55704b79b4bbbfe1c4d8e91184a",
+      "ots": "audit/ots/superseded/2026-12-07-v1.ots",
+      "bitcoin_block": null,
+      "submitted_at": "2026-12-07T15:42:26+09:00",
+      "nav_krw": 20315399.0,
+      "equity_krw": 20026544.0,
+      "cash_krw": 288855,
+      "numbers_changed": null,
+      "reason": "2026-12-07 18:33 KST 사용자가 종합_주식 계좌에서 루브릭(RBRK) 1주를 프리마켓에 매수했다(정산금액 161,764원 · 매매비용 0원 · 증빙 B-6). 15:40 정산(v1) 뒤에 접수된 체결이라 원장에 tx_20261207_001 로 넣고, RBRK 시세(12-04 정규장 종가 122.65달러 — 당일 체결분은 체결가로 평가)와 thesis(meta/theses/RBRK.json)를 함께 반영해 12-07 스냅샷을 v2 로 다시 계산·봉인한다. 매수는 현금→주식 대체라 NAV·지수·TWR 은 v1 과 같고, 현금 288,855 → 127,091원 · 주식 +161,764원 · 체결 0 → 1건으로 구성만 바뀐다. v1 스냅샷과 증명은 superseded 에 보존한다."
+    },
+    {
+      "version": "v2",
+      "snapshot_file": "snapshots/2026-12-07.json",
+      "snapshot_object_hash": "437bb37f6e86d9a2f2d6cdc010bd1e0f15b1eedca046c1a1331449c7776519e3",
+      "snapshot_file_sha256": "83afa25045a26d712013b7b27427474b44989a14a940e86162c34ac289e5c0a0",
+      "ots": "audit/ots/2026-12-07.json.ots",
+      "bitcoin_block": null,
+      "submitted_at": "2026-12-07T18:46:43+09:00",
+      "nav_krw": 20315399.0,
+      "equity_krw": 20188308.0,
+      "cash_krw": 127091,
+      "numbers_changed": true,
+      "change": {
+        "nav_krw": 0.0,
+        "nav_pct": 0.0,
+        "equity_krw": 161764.0,
+        "cash_krw": -161764
+      },
+      "reason": "2026-12-07 18:33 KST 사용자가 종합_주식 계좌에서 루브릭(RBRK) 1주를 프리마켓에 매수했다(정산금액 161,764원 · 매매비용 0원 · 증빙 B-6). 15:40 정산(v1) 뒤에 접수된 체결이라 원장에 tx_20261207_001 로 넣고, RBRK 시세(12-04 정규장 종가 122.65달러 — 당일 체결분은 체결가로 평가)와 thesis(meta/theses/RBRK.json)를 함께 반영해 12-07 스냅샷을 v2 로 다시 계산·봉인한다. 매수는 현금→주식 대체라 NAV·지수·TWR 은 v1 과 같고, 현금 288,855 → 127,091원 · 주식 +161,764원 · 체결 0 → 1건으로 구성만 바뀐다. v1 스냅샷과 증명은 superseded 에 보존한다."
+    }
+  ],
+  "current": {
+    "version": "v2",
+    "snapshot_file": "snapshots/2026-12-07.json",
+    "supersedes": "snapshots/superseded/2026-12-07-v1.json",
+    "supersedes_hash": "b69d7a7372f0f4a219b0429771ae929bdad7cb5cfe6539c30d409ff9bb67ab6d",
+    "prev_hash": "b69d7a7372f0f4a219b0429771ae929bdad7cb5cfe6539c30d409ff9bb67ab6d",
+    "reason": "2026-12-07 18:33 KST 사용자가 종합_주식 계좌에서 루브릭(RBRK) 1주를 프리마켓에 매수했다(정산금액 161,764원 · 매매비용 0원 · 증빙 B-6). 15:40 정산(v1) 뒤에 접수된 체결이라 원장에 tx_20261207_001 로 넣고, RBRK 시세(12-04 정규장 종가 122.65달러 — 당일 체결분은 체결가로 평가)와 thesis(meta/theses/RBRK.json)를 함께 반영해 12-07 스냅샷을 v2 로 다시 계산·봉인한다. 매수는 현금→주식 대체라 NAV·지수·TWR 은 v1 과 같고, 현금 288,855 → 127,091원 · 주식 +161,764원 · 체결 0 → 1건으로 구성만 바뀐다. v1 스냅샷과 증명은 superseded 에 보존한다.",
+    "numbers_changed": true,
+    "snapshot_fields": {
+      "version": "v2",
+      "resupersede": true,
+      "supersedes": "snapshots/superseded/2026-12-07-v1.json",
+      "supersedes_hash": "b69d7a7372f0f4a219b0429771ae929bdad7cb5cfe6539c30d409ff9bb67ab6d",
+      "reason": "2026-12-07 18:33 KST 사용자가 종합_주식 계좌에서 루브릭(RBRK) 1주를 프리마켓에 매수했다(정산금액 161,764원 · 매매비용 0원 · 증빙 B-6). 15:40 정산(v1) 뒤에 접수된 체결이라 원장에 tx_20261207_001 로 넣고, RBRK 시세(12-04 정규장 종가 122.65달러 — 당일 체결분은 체결가로 평가)와 thesis(meta/theses/RBRK.json)를 함께 반영해 12-07 스냅샷을 v2 로 다시 계산·봉인한다. 매수는 현금→주식 대체라 NAV·지수·TWR 은 v1 과 같고, 현금 288,855 → 127,091원 · 주식 +161,764원 · 체결 0 → 1건으로 구성만 바뀐다. v1 스냅샷과 증명은 superseded 에 보존한다."
+    },
+    "snapshot_object_hash": "437bb37f6e86d9a2f2d6cdc010bd1e0f15b1eedca046c1a1331449c7776519e3",
+    "snapshot_file_sha256": "83afa25045a26d712013b7b27427474b44989a14a940e86162c34ac289e5c0a0",
+    "nav_krw": 20315399.0,
+    "equity_krw": 20188308.0,
+    "cash_krw": 127091,
+    "change": {
+      "nav_krw": 0.0,
+      "nav_pct": 0.0,
+      "equity_krw": 161764.0,
+      "cash_krw": -161764
+    },
+    "ots": "audit/ots/2026-12-07.json.ots",
+    "digest": "83afa25045a26d712013b7b27427474b44989a14a940e86162c34ac289e5c0a0",
+    "bitcoin_block": null,
+    "submitted_at": "2026-12-07T18:46:43+09:00"
+  }
+}

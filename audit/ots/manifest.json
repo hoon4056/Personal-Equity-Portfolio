@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-07",
   "network": "OpenTimestamps (public calendars)",
-  "updated_at": "2026-12-07T15:42:47+09:00",
+  "updated_at": "2026-12-07T18:46:43+09:00",
   "relaunch": {
     "date": "2026-12-02",
     "prior_inception": "2026-11-29",
@@ -9,13 +9,13 @@
     "archive": "snapshots/pilot-20261129/",
     "reason": "운용자 지시로 공식 기산일을 2026-12-02 로 새로 잡았다. 11-29~12-02 파일럿 사흘 기록은 지우지 않고 보존 폴더로 옮겼고, 출범 전 계좌 통산 손익은 별도 공시한다."
   },
-  "ledger_change_note": "2026-12-05 예수금 화면 대조로 클라우드플레이어 매수 정산 비용 7,079원을 원장에 추가(cf_20261204_001)하고, IPS v1.2(IPS-5 체결 후 24시간 기록 허용)를 반영해 12-04 스냅샷을 v3로 재봉인했다. 현금 295,934 → 288,855원, NAV 20,601,722 → 20,594,643원. 외부 입출금 0원(CF 0).",
+  "ledger_change_note": "2026-12-07 18:33 KST 종합_주식 계좌에서 루브릭(RBRK) 1주 프리마켓 매수(정산금액 161,764원 · 매매비용 0원, 증빙 B-6)를 원장(tx_20261207_001)에 반영하고 12-07 스냅샷을 v2로 재봉인했다. 현금 288,855 → 127,091원(종합 192,442 → 30,678 · ISA 96,413 유지), 주식 +161,764원, NAV 20,315,399원은 그대로다(현금→주식 대체, 외부 입출금 0원 · CF 0).",
   "items": [
     {
       "name": "snapshot:2026-12-07",
       "file": "snapshots/2026-12-07.json",
       "ots": "audit/ots/2026-12-07.json.ots",
-      "digest": "f63416d6185060556fda95f6484591fea5a6e55704b79b4bbbfe1c4d8e91184a",
+      "digest": "83afa25045a26d712013b7b27427474b44989a14a940e86162c34ac289e5c0a0",
       "status": "pending",
       "bitcoin_block": null,
       "calendars": [
@@ -27,20 +27,20 @@
         {
           "kind": "pending",
           "calendar": "https://btc.calendar.catallaxy.com",
-          "commitment": "6b1655525f7cf79228fb996a409dc8e80335fbbe2caa4087e25f16f76ce988acb33fac2c7053610b551ef95a"
+          "commitment": "6b168083f088b2fa43eb6ab0490b817fcdff3cff1934c1fef7a56aaf52743419026a0d418c691d918415f2a5"
         },
         {
           "kind": "pending",
           "calendar": "https://bob.btc.calendar.opentimestamps.org",
-          "commitment": "6b165551c389fe611813c2ca75896de55bf32df5cbe05f960ac9c1a688326e1431a179f2aed99972aab9fc39"
+          "commitment": "6b168082ab16e226f5082d6a971ec2fea1630b6896b9a8e4462c9158fc0265632f9aaf00e71a50d1220b8b6d"
         },
         {
           "kind": "pending",
           "calendar": "https://alice.btc.calendar.opentimestamps.org",
-          "commitment": "6b16555055d5c9253efa58be20d79cbe2f9ff32f9ffdbab7f260c85e9d308c20bcd722aff41e8d38a9cd0559"
+          "commitment": "6b168080630a437c7f2090dbbb9f6a82c74c33896ab5eed947ff0be6d5ea3d20ed555fb917ce8dd3e631ddc7"
         }
       ],
-      "submitted_at": "2026-12-07T15:42:26+09:00"
+      "submitted_at": "2026-12-07T18:46:43+09:00"
     },
     {
       "name": "ips-v1.2",
@@ -880,14 +880,52 @@
         "equity_krw": 0.0,
         "cash_krw": -7079
       }
+    },
+    {
+      "name": "snapshot 2026-12-07 v1",
+      "digest": "f63416d6185060556fda95f6484591fea5a6e55704b79b4bbbfe1c4d8e91184a",
+      "snapshot_object_hash": "b69d7a7372f0f4a219b0429771ae929bdad7cb5cfe6539c30d409ff9bb67ab6d",
+      "bitcoin_block": null,
+      "submitted_at": "2026-12-07T15:42:26+09:00",
+      "attestations": [
+        {
+          "kind": "pending",
+          "calendar": "https://btc.calendar.catallaxy.com",
+          "commitment": "6b1655525f7cf79228fb996a409dc8e80335fbbe2caa4087e25f16f76ce988acb33fac2c7053610b551ef95a"
+        },
+        {
+          "kind": "pending",
+          "calendar": "https://bob.btc.calendar.opentimestamps.org",
+          "commitment": "6b165551c389fe611813c2ca75896de55bf32df5cbe05f960ac9c1a688326e1431a179f2aed99972aab9fc39"
+        },
+        {
+          "kind": "pending",
+          "calendar": "https://alice.btc.calendar.opentimestamps.org",
+          "commitment": "6b16555055d5c9253efa58be20d79cbe2f9ff32f9ffdbab7f260c85e9d308c20bcd722aff41e8d38a9cd0559"
+        }
+      ],
+      "files": [
+        "snapshots/superseded/2026-12-07-v1.json",
+        "audit/ots/superseded/2026-12-07-v1.ots"
+      ],
+      "superseded_at": "2026-12-07T18:39:09+09:00",
+      "reason": "2026-12-07 18:33 KST 사용자가 종합_주식 계좌에서 루브릭(RBRK) 1주를 프리마켓에 매수했다(정산금액 161,764원 · 매매비용 0원 · 증빙 B-6). 15:40 정산(v1) 뒤에 접수된 체결이라 원장에 tx_20261207_001 로 넣고, RBRK 시세(12-04 정규장 종가 122.65달러 — 당일 체결분은 체결가로 평가)와 thesis(meta/theses/RBRK.json)를 함께 반영해 12-07 스냅샷을 v2 로 다시 계산·봉인한다. 매수는 현금→주식 대체라 NAV·지수·TWR 은 v1 과 같고, 현금 288,855 → 127,091원 · 주식 +161,764원 · 체결 0 → 1건으로 구성만 바뀐다. v1 스냅샷과 증명은 superseded 에 보존한다.",
+      "numbers_changed": true,
+      "record": "data/snapshot_revisions/2026-12-07.json",
+      "change": {
+        "nav_krw": 0.0,
+        "nav_pct": 0.0,
+        "equity_krw": 161764.0,
+        "cash_krw": -161764
+      }
     }
   ],
   "snapshot": "snapshots/2026-12-07.json",
   "ots": "audit/ots/2026-12-07.json.ots",
   "status": "pending",
-  "digest": "f63416d6185060556fda95f6484591fea5a6e55704b79b4bbbfe1c4d8e91184a",
+  "digest": "83afa25045a26d712013b7b27427474b44989a14a940e86162c34ac289e5c0a0",
   "bitcoin_block": null,
-  "submitted_at": "2026-12-07T15:42:26+09:00",
+  "submitted_at": "2026-12-07T18:46:43+09:00",
   "calendars": [
     "https://alice.btc.calendar.opentimestamps.org",
     "https://bob.btc.calendar.opentimestamps.org",
@@ -897,17 +935,17 @@
     {
       "kind": "pending",
       "calendar": "https://btc.calendar.catallaxy.com",
-      "commitment": "6b1655525f7cf79228fb996a409dc8e80335fbbe2caa4087e25f16f76ce988acb33fac2c7053610b551ef95a"
+      "commitment": "6b168083f088b2fa43eb6ab0490b817fcdff3cff1934c1fef7a56aaf52743419026a0d418c691d918415f2a5"
     },
     {
       "kind": "pending",
       "calendar": "https://bob.btc.calendar.opentimestamps.org",
-      "commitment": "6b165551c389fe611813c2ca75896de55bf32df5cbe05f960ac9c1a688326e1431a179f2aed99972aab9fc39"
+      "commitment": "6b168082ab16e226f5082d6a971ec2fea1630b6896b9a8e4462c9158fc0265632f9aaf00e71a50d1220b8b6d"
     },
     {
       "kind": "pending",
       "calendar": "https://alice.btc.calendar.opentimestamps.org",
-      "commitment": "6b16555055d5c9253efa58be20d79cbe2f9ff32f9ffdbab7f260c85e9d308c20bcd722aff41e8d38a9cd0559"
+      "commitment": "6b168080630a437c7f2090dbbb9f6a82c74c33896ab5eed947ff0be6d5ea3d20ed555fb917ce8dd3e631ddc7"
     }
   ],
   "snapshots": [
@@ -917,14 +955,13 @@
     "2026-12-07"
   ],
   "revision": {
-    "snapshot": "v3",
-    "as_of": "2026-12-04",
+    "snapshot": "v2",
+    "as_of": "2026-12-07",
     "versions": [
       "v1",
-      "v2",
-      "v3"
+      "v2"
     ],
-    "record": "data/snapshot_revisions/2026-12-04.json",
+    "record": "data/snapshot_revisions/2026-12-07.json",
     "note": "이전 버전 스냅샷·증명은 superseded 에 보존. prev_hash 로 이전 해시를 잇는다."
   }
 }

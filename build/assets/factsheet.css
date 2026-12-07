@@ -60,7 +60,7 @@ body.fs {
 .fs-col + .fs-col { border-left: 0.5pt solid #e2e0d8; padding-left: 6mm; }
 .fs-col { min-width: 0; }
 
-.fs-sec { margin-top: 1.8mm; }
+.fs-sec { margin-top: 1.25mm; }
 .fs-sec:first-child { margin-top: 2.4mm; }
 .fs-sec > h2 {
   display: flex; justify-content: space-between; align-items: baseline;
@@ -103,7 +103,7 @@ body.fs {
 
 /* 운용 방침 — 라벨/값 2열 */
 .fs-policy { width: 100%; border-collapse: collapse; font-size: 7.2pt; }
-.fs-policy td { padding: 0.56mm 0; border-bottom: 0.4pt solid #e2e0d8; vertical-align: top; }
+.fs-policy td { padding: 0.50mm 0; border-bottom: 0.4pt solid #e2e0d8; vertical-align: top; }
 .fs-policy tr:last-child td { border-bottom: none; }
 .fs-policy td.k { width: 21mm; color: #5c6169; font-size: 6.6pt; padding-right: 2mm; }
 .fs-policy td.v { color: #26292d; }
@@ -147,7 +147,7 @@ body.fs {
 .fs-foot { flex: 0 0 auto; margin-top: 2.2mm; border-top: 1pt solid #16181b; padding-top: 1.5mm; }
 .fs-notes {
   display: grid; grid-template-columns: 1.62fr 1fr; gap: 0 7mm;
-  font-size: 5.9pt; line-height: 1.38; color: #4a4f57;
+  font-size: 5.7pt; line-height: 1.31; color: #4a4f57;
 }
 .fs-notes p { margin: 0; }
 .fs-notes p + p { border-left: 0.4pt solid #d8d5cc; padding-left: 5mm; }
