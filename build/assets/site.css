@@ -1246,3 +1246,407 @@ code, kbd { font-family: var(--mono); font-size: 0.94em; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* ============================================================================
+   요약 탭 — 2026-12-07 승인 시안 A
+   정보 위계: 상태 → 성과(KPI·곡선) → 구성(배분·보유·집중도·리스크) → 무결성.
+   색은 손익에만 --up/--down(한국식·글로벌 토글)을 쓰고, 자산군은 --cls-*(에메랄드·
+   틸·앰버·슬레이트)로 분리한다. 다크·라이트 두 테마에서 같은 의미가 유지된다.
+   ========================================================================== */
+:root {
+  --cls-mem: #17795a;
+  --cls-eq: #157f78;
+  --cls-plat: #a9741f;
+  --cls-cash: #8b948d;
+}
+[data-theme="dark"] {
+  --cls-mem: #3fbf8f;
+  --cls-eq: #39a9a4;
+  --cls-plat: #e3a85c;
+  --cls-cash: #6b7a72;
+}
+
+.sum { padding-top: 22px; }
+.sum-title {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.cls-mem { background: var(--cls-mem); }
+.cls-eq { background: var(--cls-eq); }
+.cls-plat { background: var(--cls-plat); }
+.cls-cash { background: var(--cls-cash); }
+
+/* 메타 띠 */
+.sum-meta {
+  display: flex; align-items: center; gap: 4px 18px; flex-wrap: wrap;
+  padding: 0 0 16px; font-size: 11.5px; color: var(--text-3);
+  letter-spacing: 0.01em;
+}
+.sum-meta b { color: var(--text-2); font-weight: 500; }
+.sum-dday {
+  margin-left: auto; color: var(--brass); font-size: 10.5px; letter-spacing: 0.02em;
+  border: 1px solid color-mix(in srgb, var(--brass) 42%, transparent);
+  border-radius: 999px; padding: 2px 10px; white-space: nowrap;
+}
+
+/* KPI 4 */
+.sum-kpis {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+  background: var(--surface);
+}
+.sum-kpi {
+  padding: 15px 18px 14px; border-left: 1px solid var(--line);
+  display: flex; flex-direction: column; min-width: 0;
+}
+.sum-kpi:first-child { border-left: 0; }
+.sum-kpi-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 9px;
+}
+.sum-kpi-label { font-size: 12px; color: var(--text-2); }
+.sum-kpi-tag {
+  font-size: 9px; letter-spacing: 0.11em; text-transform: uppercase;
+  color: var(--text-3); white-space: nowrap;
+}
+.sum-kpi-value {
+  font-size: clamp(21px, 2.05vw, 28px); font-weight: 650; letter-spacing: -0.035em;
+  line-height: 1.04; white-space: nowrap; color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.sum-kpi-value .unit {
+  font-size: 0.5em; font-weight: 500; color: var(--text-2); margin-left: 3px; letter-spacing: 0;
+}
+.sum-kpi-sub {
+  margin-top: 6px; font-size: 11.5px; color: var(--text-3);
+  display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap;
+}
+.sum-kpi-sub b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.sum-kpi-note { margin-top: 3px; font-size: 10px; color: var(--text-3); }
+.sum-split {
+  display: flex; height: 4px; border-radius: 2px; overflow: hidden;
+  background: var(--surface-3); margin-top: 11px;
+}
+.sum-split i { display: block; height: 100%; }
+.sum-split i.eq { background: linear-gradient(90deg, var(--cls-mem), var(--cls-eq)); }
+.sum-split i.cash { background: var(--cls-cash); }
+.sum-split i.base { background: color-mix(in srgb, var(--text-3) 42%, transparent); }
+.sum-split i.up { background: var(--up); }
+.sum-split i.down { background: var(--down); }
+.sum-kpi-foot {
+  display: flex; justify-content: space-between; gap: 4px 8px; flex-wrap: wrap;
+  margin-top: 7px; font-size: 10px; color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+.sum-spark {
+  display: block; width: 100%; height: 26px; margin-top: auto; padding-top: 8px;
+  overflow: visible;
+}
+.sum-spark polyline { fill: none; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.sum-spark .sp-up { stroke: var(--up); }
+.sum-spark .sp-down { stroke: var(--down); }
+.sum-spark .sp-flat { stroke: var(--text-3); }
+.sum-spark .sp-bm { stroke: var(--text-3); stroke-width: 1.2; opacity: 0.8; }
+.sum-spark .sp-port { stroke: var(--c-port); }
+
+/* 행·카드 */
+.sum-row { display: grid; gap: 14px; margin-top: 14px; align-items: start; }
+.sum-row-a { grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); }
+.sum-row-b { grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); }
+.sum-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 15px 18px 16px; min-width: 0;
+}
+.sum-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.sum-card-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+  margin-bottom: 12px; flex-wrap: wrap;
+}
+.sum-card-head h2 {
+  margin: 0; font-size: 14px; font-weight: 600; letter-spacing: -0.02em; color: var(--text);
+  display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
+}
+.sum-h-sub { font-size: 11px; font-weight: 400; color: var(--text-3); letter-spacing: 0; }
+.sum-h-aside { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.sum-note { font-size: 10.5px; color: var(--text-3); }
+.sum-link { color: var(--text-2); font-size: 10.5px; white-space: nowrap; }
+.sum-link:hover { color: var(--brass); }
+
+/* 지수 토글 chips — 기존 .chip 을 알약형으로 덮는다 */
+.chips.sum-chips { border: 0; margin: 0; gap: 4px; padding: 0; }
+.sum-chips .chip {
+  font-size: 10.5px; letter-spacing: 0; padding: 3px 9px; min-height: 0;
+  border: 1px solid var(--line); border-bottom-width: 1px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 5px; color: var(--text-3);
+}
+.sum-chips .chip[aria-pressed="true"] {
+  color: var(--text); border-color: var(--line-2); background: var(--surface-2);
+}
+.sum-chips .chip:disabled { opacity: 0.55; cursor: default; }
+.sum-chips .chip-v { font-variant-numeric: tabular-nums; }
+
+/* 누적 수익률 */
+.sum-perf { display: grid; grid-template-columns: minmax(0, 1fr) 138px; gap: 16px; }
+.sum-chart { min-width: 0; }
+.sum-chart .chart-plot { --chart-h: 248px; }
+.sum-perf-side {
+  display: flex; flex-direction: column; gap: 9px; padding-left: 14px;
+  border-left: 1px solid var(--line);
+}
+.sum-perf-side .ps span { display: block; font-size: 10.5px; color: var(--text-3); }
+.sum-perf-side .ps b {
+  font-size: 16px; font-weight: 600; letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums; color: var(--text);
+}
+.sum-perf-side .ps em {
+  display: inline-block; font-style: normal; font-size: 11px; margin-left: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.sum-perf-side .ps.small b { font-size: 13px; }
+.sum-perf-side .ps.small em { display: block; margin: 2px 0 0; color: var(--text-3); font-size: 10px; }
+.sum-perf-side .sum-link { margin-top: auto; padding-top: 4px; }
+.sum-chart .legend { margin-top: 8px; }
+.sum-card .legend-chart { margin-top: 10px; }
+.sum-card .chart-note { margin-top: 10px; }
+
+/* 자산배분 */
+.sum-bars { display: flex; flex-direction: column; gap: 11px; }
+.sum-bar {
+  display: grid; grid-template-columns: 8px minmax(0, 1fr) 52px 58px;
+  align-items: center; gap: 9px;
+}
+.sum-dot { width: 8px; height: 8px; border-radius: 2px; flex: none; display: inline-block; }
+.sum-bar-mid { min-width: 0; }
+.sum-bar-name {
+  display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px;
+  color: var(--text-3); margin-bottom: 4px;
+}
+.sum-bar-name b { color: var(--text); font-weight: 500; font-size: 12px; }
+.sum-bar-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10.5px; }
+.sum-bar-track { height: 6px; border-radius: 3px; background: var(--surface-3); overflow: hidden; }
+.sum-bar-track i { display: block; height: 100%; border-radius: 3px; }
+.sum-bar-pct {
+  text-align: right; font-size: 12px; font-weight: 600; color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.sum-bar-con {
+  text-align: right; font-size: 10.5px; font-variant-numeric: tabular-nums;
+}
+.sum-mini { margin-top: 12px; padding-top: 11px; border-top: 1px solid var(--line); }
+.sum-mini-h {
+  display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  font-size: 10.5px; color: var(--text-3); margin-bottom: 6px;
+}
+.sum-mini-h b { color: var(--text-2); font-weight: 500; }
+.sum-stack { display: flex; height: 5px; border-radius: 3px; overflow: hidden; background: var(--surface-3); }
+.sum-stack i { display: block; height: 100%; }
+.sum-mini-foot { margin-top: 6px; font-size: 10px; color: var(--text-3); line-height: 1.5; }
+.sum-foot {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 8px 12px;
+  flex-wrap: wrap; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line);
+  font-size: 10px; color: var(--text-3);
+}
+
+/* 보유 종목 */
+.sum-hold { margin-top: 2px; }
+.sum-h-row {
+  display: grid; grid-template-columns: minmax(0, 1.55fr) 108px 64px 104px;
+  align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line);
+}
+.sum-h-row.head {
+  border-top: 0; padding: 0 0 6px; font-size: 10px; color: var(--text-3); letter-spacing: 0.02em;
+}
+.sum-h-row.head span:nth-child(n + 2) { text-align: right; }
+.sum-h-name { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.sum-h-name > div { min-width: 0; }
+.sum-h-name b {
+  display: block; font-size: 12.5px; font-weight: 550; color: var(--text);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sum-h-name span {
+  display: block; font-size: 9.5px; color: var(--text-3);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sum-h-w { display: flex; align-items: center; gap: 7px; justify-content: flex-end; }
+.sum-h-w b {
+  font-size: 11.5px; font-weight: 550; min-width: 42px; text-align: right;
+  font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap;
+}
+.sum-h-bar {
+  width: 34px; height: 4px; border-radius: 2px; background: var(--surface-3);
+  overflow: hidden; flex: none;
+}
+.sum-h-bar i { display: block; height: 100%; background: var(--text-3); border-radius: 2px; }
+.sum-h-ret {
+  text-align: right; font-size: 11.5px; font-weight: 550; font-variant-numeric: tabular-nums;
+}
+.sum-h-con { display: flex; align-items: center; justify-content: flex-end; gap: 7px; }
+.sum-h-con b {
+  font-size: 11.5px; font-weight: 550; min-width: 48px; text-align: right;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.sum-h-dv {
+  position: relative; width: 42px; height: 5px; border-radius: 3px;
+  background: var(--surface-3); overflow: hidden; flex: none;
+}
+.sum-h-dv::before {
+  content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px;
+  background: color-mix(in srgb, var(--text-3) 45%, transparent);
+}
+.sum-h-dv i { position: absolute; top: 0; bottom: 0; }
+.sum-h-dv i.pos { background: var(--up); }
+.sum-h-dv i.neg { background: var(--down); }
+.sum-exec { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.sum-exec-h {
+  display: flex; align-items: baseline; gap: 7px; font-size: 10.5px; color: var(--text-2);
+  margin-bottom: 4px;
+}
+.sum-exec-h .sum-link { margin-left: auto; }
+.sum-exec-row {
+  display: grid; grid-template-columns: 38px 30px minmax(0, 1fr) auto auto;
+  align-items: center; gap: 8px; padding: 5px 0; font-size: 11px;
+}
+.sum-exec-row .d { font-size: 9.5px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.sum-exec-row .tag {
+  font-size: 9px; text-align: center; padding: 1px 0; border-radius: 3px;
+  color: var(--up); border: 1px solid color-mix(in srgb, var(--up) 32%, transparent);
+  background: color-mix(in srgb, var(--up) 7%, transparent);
+}
+.sum-exec-row .tag.sell {
+  color: var(--down); border-color: color-mix(in srgb, var(--down) 32%, transparent);
+  background: color-mix(in srgb, var(--down) 7%, transparent);
+}
+.sum-exec-row b { font-weight: 500; color: var(--text); }
+.sum-exec-row .m { font-size: 10px; color: var(--text-3); }
+.sum-exec-row .v { color: var(--text-2); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+
+/* 집중도 */
+.sum-gauges { display: flex; flex-direction: column; gap: 12px; }
+.sum-g-top {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 11.5px; color: var(--text-2); margin-bottom: 5px;
+}
+.sum-g-top b { font-size: 13px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+.sum-g-track { height: 7px; border-radius: 4px; background: var(--surface-3); overflow: hidden; }
+.sum-g-track i { display: block; height: 100%; border-radius: 4px; }
+.sum-g-note { margin-top: 3px; font-size: 10px; color: var(--text-3); }
+.sum-card .sum-link { display: inline-block; margin-top: 12px; }
+
+/* 리스크 */
+.sum-risk-head { margin-bottom: 0; }
+.sum-risk-badge {
+  font-size: 9.5px; color: var(--text-3); border: 1px solid var(--line);
+  border-radius: 999px; padding: 3px 8px; white-space: nowrap;
+}
+.sum-risk-prog {
+  height: 3px; border-radius: 2px; background: var(--surface-3);
+  margin: 10px 0 12px; overflow: hidden;
+}
+.sum-risk-prog i { display: block; height: 100%; background: linear-gradient(90deg, var(--cls-eq), var(--cls-mem)); }
+.sum-risk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.sum-risk-cell {
+  border: 1px solid var(--line); border-radius: 7px; padding: 9px 10px;
+  background: color-mix(in srgb, var(--surface-2) 55%, transparent); min-width: 0;
+}
+.sum-risk-cell span { display: block; font-size: 9.5px; color: var(--text-3); }
+.sum-risk-cell b {
+  display: block; font-size: 15px; margin-top: 3px; font-weight: 600;
+  font-variant-numeric: tabular-nums; color: var(--text);
+}
+.sum-risk-cell b.na { color: var(--text-3); }
+.sum-risk-cell em { display: block; font-style: normal; font-size: 9px; color: var(--text-3); margin-top: 2px; }
+.sum-risk-live {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  margin-top: 11px; padding-top: 10px; border-top: 1px solid var(--line);
+  font-size: 11px; color: var(--text-2);
+}
+.sum-risk-live b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.dim { color: var(--text-3); font-weight: 400; font-size: 10px; }
+
+/* 무결성 · 출범 전 */
+.sum-strips { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); gap: 14px; margin-top: 14px; }
+.sum-seal { display: grid; grid-template-columns: 176px minmax(0, 1fr) auto; gap: 16px; align-items: center; }
+.sum-seal-badge { display: flex; align-items: center; gap: 9px; font-size: 12px; color: var(--brass); }
+.sum-seal-badge .ring {
+  width: 22px; height: 22px; border-radius: 50%; flex: none;
+  border: 1px solid color-mix(in srgb, var(--brass) 55%, transparent);
+  display: grid; place-items: center; font-size: 9px; color: var(--brass);
+}
+.sum-seal-badge em { display: block; font-style: normal; font-size: 9.5px; color: var(--text-3); margin-top: 1px; }
+.sum-hash {
+  font-family: var(--mono); font-size: 11.5px; color: var(--text-2);
+  letter-spacing: 0.02em; word-break: break-all;
+}
+.sum-hash .k {
+  font-family: var(--font); font-size: 9.5px; color: var(--text-3);
+  display: block; margin-bottom: 2px; letter-spacing: 0.04em;
+}
+.sum-seal-meta { text-align: right; font-size: 10px; color: var(--text-3); line-height: 1.6; }
+.sum-preinc { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sum-preinc-k { font-size: 11px; color: var(--text-3); }
+.sum-preinc-k span { color: var(--text-3); }
+.sum-preinc-v { font-size: 16px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.sum-preinc-p { font-size: 11px; margin-left: 6px; font-variant-numeric: tabular-nums; }
+.sum-preinc-n { font-size: 9.5px; color: var(--text-3); margin-top: 3px; }
+.sum-preinc .sum-link { margin-top: 0; }
+
+/* 반응형 */
+@media (max-width: 1080px) {
+  .sum-row-a, .sum-row-b, .sum-strips { grid-template-columns: 1fr; }
+  .sum-perf { grid-template-columns: minmax(0, 1fr) 128px; }
+}
+@media (max-width: 860px) {
+  .sum { padding-top: 16px; }
+  .sum-kpis { grid-template-columns: 1fr 1fr; }
+  .sum-kpi { padding: 13px 14px 12px; }
+  .sum-kpi:nth-child(odd) { border-left: 0; }
+  .sum-kpi:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .sum-kpi-value { font-size: 22px; }
+  .sum-meta { gap: 3px 12px; font-size: 10.5px; }
+  .sum-meta .h-sm { display: none; }
+  .sum-card { padding: 14px; }
+  .sum-perf { grid-template-columns: 1fr; gap: 10px; }
+  .sum-perf-side {
+    flex-direction: row; flex-wrap: wrap; gap: 8px 20px;
+    border-left: 0; border-top: 1px solid var(--line); padding: 10px 0 0;
+  }
+  .sum-perf-side .ps.small { display: none; }
+  .sum-perf-side .sum-link { margin-left: auto; margin-top: 0; align-self: center; }
+  .sum-chips .chip:nth-child(n + 4) { display: none; }
+  .sum-seal { grid-template-columns: 1fr; gap: 10px; }
+  .sum-seal-meta { text-align: left; }
+  .sum-bar-name span { display: none; }
+  .sum-h-row { grid-template-columns: minmax(0, 1.7fr) 66px 50px 78px; gap: 6px; padding: 8px 0; }
+  .sum-h-bar { width: 22px; }
+  .sum-h-w b { min-width: 34px; font-size: 11px; }
+  .sum-h-dv { width: 28px; }
+  .sum-h-con b { min-width: 40px; font-size: 11px; }
+  .sum-exec-row { grid-template-columns: 34px 28px minmax(0, 1fr) auto; }
+  .sum-exec-row .m { display: none; }
+}
+@media (max-width: 420px) {
+  .sum-kpi-value { font-size: 20px; }
+  .sum-kpi-sub { font-size: 10.5px; }
+  .sum-kpi-foot { font-size: 9.5px; }
+  .sum-chips { display: none; }
+  .sum-h-row { grid-template-columns: minmax(0, 1fr) 52px 46px 60px; gap: 5px; }
+  .sum-h-bar { display: none; }
+  .sum-h-w b { min-width: 0; font-size: 11px; }
+  .sum-h-ret { font-size: 10.5px; }
+  .sum-h-name b { font-size: 11.5px; }
+  .sum-h-name span { font-size: 9px; }
+  .sum-h-con { flex-direction: column; align-items: flex-end; gap: 3px; }
+  .sum-h-con b { min-width: 0; font-size: 10.5px; }
+  .sum-h-dv { width: 100%; max-width: 44px; }
+  .sum-risk-cell { padding: 8px; }
+  .sum-risk-cell b { font-size: 13px; }
+  .sum-risk-cell em { font-size: 8.5px; }
+}
+@media (max-width: 380px) {
+  /* 360px 급 화면 — 종목 부가 줄은 자르지 않고 두 줄로 접는다(정보 손실 없이) */
+  .sum-h-name span { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.3; }
+}
+@media (max-width: 340px) {
+  /* 아주 좁은 화면 — 종목명도 접어서 자르지 않는다 */
+  .sum-h-name b { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; }
+}

@@ -445,251 +445,84 @@ def meter(value: float, max_abs: float, negative: bool = False) -> str:
 
 
 # --------------------------------------------------------------------------- #
-# 요약 (/)
+# 요약 (/) — 2026-12-07 승인 시안 A
+#
+# 위계: 상태(메타 띠) → 성과(KPI·곡선) → 구성(자산배분·보유·집중도·리스크)
+#       → 무결성(봉인·출범 전). 시안 A 그대로 다만 숫자는 전부
+# build/derived/{기산일}.json 에서 문자열로만 옮긴다(화면은 계산하지 않는다).
+# 색은 손익에만 상승·하락 토큰(--up/--down)을 쓰고, 자산군은 별도 토큰
+# (--cls-*)으로 분리해 "색=손익" 혼동을 막는다. 줄글·상세 표는 하위 탭으로
+# 내리고(성과·리스크 → /ips#performance, 기여도 → /holdings#attribution,
+# 원장 변경 → /journal#ledger), 요약에는 그 탭으로 가는 링크만 남긴다.
 # --------------------------------------------------------------------------- #
-def render_index(d: dict, base: str) -> str:
+BUCKET_CLASS = {"memory_semis": "mem", "semi_equipment_parts": "eq",
+                "us_platform": "plat", "cash": "cash"}
+
+
+def sparkline(values: list, cls: str = "port", dash: bool = False) -> str:
+    """KPI 스파크라인 — 값만 정규화해 그린다(축·눈금 없음).
+
+    viewBox 0~100 + preserveAspectRatio=none 이라 어떤 폭에서도 카드 폭을 채우고,
+    선 굵기는 vector-effect 로 고정한다(좁은 화면에서 선이 사라지지 않게).
+    """
+    vals = [v for v in values if v is not None]
+    if len(vals) < 2:
+        return ""
+    lo, hi = min(vals), max(vals)
+    if hi - lo < 1e-9:
+        mid = (hi + lo) / 2
+        lo, hi = mid - 1, mid + 1
+    pad = (hi - lo) * 0.14
+    lo, hi = lo - pad, hi + pad
+    n = len(values)
+    pts = " ".join(f"{i / (n - 1) * 100:.2f},{(hi - v) / (hi - lo) * 100:.2f}"
+                   for i, v in enumerate(values) if v is not None)
+    dash_attr = ' stroke-dasharray="4 3"' if dash else ""
+    return (f'<svg class="sum-spark" viewBox="0 0 100 100" preserveAspectRatio="none" '
+            f'aria-hidden="true"><polyline class="sp-{cls}" points="{pts}"{dash_attr}/></svg>')
+
+
+def sparkline_multi(lines: list) -> str:
+    """여러 계열을 **같은 세로 눈금**으로 겹쳐 그린다.
+
+    계열마다 따로 정규화하면 두 선의 높이를 비교할 수 없다(같은 1,000 기준인데
+    한쪽만 확대되는 착시). 포트폴리오와 BM_A 를 한 SVG 안에서 같은 domain 으로 그린다.
+    """
+    vals = [v for vs, _, _ in lines for v in vs if v is not None]
+    if len(vals) < 2:
+        return ""
+    lo, hi = min(vals), max(vals)
+    if hi - lo < 1e-9:
+        mid = (hi + lo) / 2
+        lo, hi = mid - 1, mid + 1
+    pad = (hi - lo) * 0.14
+    lo, hi = lo - pad, hi + pad
+    out = []
+    for vs, cls, dash in lines:
+        n = len(vs)
+        pts = " ".join(f"{i / (n - 1) * 100:.2f},{(hi - v) / (hi - lo) * 100:.2f}"
+                       for i, v in enumerate(vs) if v is not None)
+        dash_attr = ' stroke-dasharray="4 3"' if dash else ""
+        out.append(f'<polyline class="sp-{cls}" points="{pts}"{dash_attr}/>')
+    return ('<svg class="sum-spark" viewBox="0 0 100 100" preserveAspectRatio="none" '
+            f'aria-hidden="true">{"".join(out)}</svg>')
+
+
+def card_head(title: str, sub: str = "", aside: str = "") -> str:
+    s = f'<span class="sum-h-sub">{esc(sub)}</span>' if sub else ""
+    a = f'<div class="sum-h-aside">{aside}</div>' if aside else ""
+    return f'<div class="sum-card-head"><h2>{title}{s}</h2>{a}</div>'
+
+
+def performance_inner(d: dict) -> str:
+    """성과 · 리스크 상세 — 요약에서 내린 기간표·채워지는 시점·각주·월별·리스크·낙폭.
+
+    /ips#performance 가 이 블록을 싣는다. 요약 탭의 곡선·KPI와 같은 파생 데이터를
+    쓰므로 두 화면의 숫자가 어긋날 수 없다.
+    """
     t = d["totals"]
-    con = d["concentration"]
     perf = d["performance"]
-    seal = d["seal"]
-    cls, label, note = ots_state(seal)
-    semis = next(b for b in d["buckets"] if b["key"] == "semi_equipment_parts")
-    memory = next(b for b in d["buckets"] if b["key"] == "memory_semis")
-    us = next(b for b in d["buckets"] if b["key"] == "us_platform")
-    top3 = sorted(d["securities"], key=lambda s: s["value_krw"], reverse=True)[:3]
-    latest_row = perf["series"][-1]
-    latest_twr = latest_row["twr_cum_pct"]
     day = d.get("day") or {}
-    kpi_pnl_note = ("기산 전 보유분 · 참고값" if perf["sample"]["days"] <= 1
-                    else f"전일 대비 {C.signed(day.get('pnl_krw') if day else None)}원 · 참고값")
-    if day.get("pnl_krw") is not None:
-        cls_day = "up" if day["pnl_krw"] > 0 else ("down" if day["pnl_krw"] < 0 else "flat")
-        day_label = "전일 대비" if perf["sample"]["days"] > 1 else "기산 전 변동(성과 아님)"
-        day_chip = (f'<div class="kpi-day"><span>{day_label}</span>'
-                    f'<b class="{cls_day}">{C.signed(day["pnl_krw"])}원 ({C.pct(day["pct"])}%)</b>'
-                    f'<span class="tiny">{esc(day.get("prev_price_date") or "—")} → {esc(day.get("price_date") or "—")} 종가'
-                    f'{" · 환율효과 제외" if d["currency_decomposition"] else ""}</span></div>')
-    else:
-        day_chip = ""
-    bench_cum = latest_row.get("bench_cum_pct")
-    bench_diff = (latest_twr - bench_cum) if bench_cum is not None else None
-    if perf["sample"]["days"] <= 1:
-        twr_sub = "기산일 · 기록 1일"
-    else:
-        day_txt = C.pct(latest_row["twr_daily_pct"]) if latest_row["twr_daily_pct"] is not None else "—"
-        twr_sub = f"전일 {day_txt}% · 기록 {perf['sample']['days']}일"
-    if bench_cum is None:
-        bench_sub = f"{perf['benchmark_first_expected'][5:]} 첫 종가부터 산출"
-    else:
-        bench_sub = f"포트 {C.pct(latest_twr)}% vs 벤치 {C.pct(bench_cum)}%"
-
-    # 현재 NAV 지수 — 기산 1,000.00 을 기준으로 한 지수값. 누적 TWR 과 같은 것을
-    # 두 가지로 표현한 수치라(지수 = 1,000 × (1 + TWR)) 히어로·KPI·차트 머리에 함께 쓴다.
-    nav_idx = d.get("nav_index") if d.get("nav_index") is not None else latest_row["nav_index"]
-    idx_delta = nav_idx - C.NAV_INDEX_BASE
-    prev_idx = perf["series"][-2]["nav_index"] if len(perf["series"]) >= 2 else None
-    idx_meta = (f"기산 대비 지수 {C.signed(idx_delta, 2)}"
-                + (f" · 전일 지수 {C.signed(nav_idx - prev_idx, 2)}" if prev_idx is not None else ""))
-
-    # 계좌 통산 손익(출범 전 포함) — 펀드 성과와 섞지 않고 배지로만 알린다.
-    pre = d.get("preinception") or {}
-    life = pre.get("broker_lifetime") or {}
-    preinc_badge = ""
-    if life:
-        preinc_badge = (
-            f'<a class="preinc" href="{base}preinception/index.html">'
-            f'<span class="k">계좌 통산 손익 <span>출범 전 포함</span></span>'
-            f'<b class="v">{C.signed(life["amount_krw"])}원</b>'
-            f'<b class="pct {pct_cls(life["return_pct"])}">{C.pct(life["return_pct"])}%</b>'
-            f'<span class="n">증권사 <b>내 투자수익</b> · 시간평잔 기준 · 기산 이후 성과와 별개 →</span></a>')
-
-    hero = f"""
-<section class="hero">
-  <div class="hero-in">
-    <div class="hero-top">
-      <div>
-        <p class="eyebrow">Public Record · {d['as_of']} 기준</p>
-        <h1>{SITE_NAME}</h1>
-        <div class="sub">{SITE_EN}</div>
-        <div class="hero-quote">
-          <div class="hq-k">NAV 지수 <span>Index · 기산 1,000.00</span></div>
-          <div class="hq-row">
-            <b class="hq-v">{C.num(nav_idx, 2)}</b>
-            <b class="pct {pct_cls(latest_twr)}">{C.pct(latest_twr)}%</b>
-            <span class="hq-m">{esc(idx_meta)}</span>
-          </div>
-        </div>
-        {preinc_badge}
-        <div class="doc-meta">
-          <span>기준일 <b>{d['as_of']}</b></span>
-          <span>가격 <b>{d['price_date']} 종가</b></span>
-          <span>통화 <b>KRW</b></span>
-          <span>기준 <b>순보수·세전</b></span>
-          <span>기산 <b>{d['inception']['date']} = 1,000.00</b></span>
-        </div>
-      </div>
-      <div class="hero-actions">
-        <a class="btn" href="{base}factsheet.pdf">A4 팩트시트 PDF</a>
-        <a class="seal-line" href="{base}ips/index.html#ots">
-          <span class="badge {cls}"><i class="dot"></i>{label}</span>
-          <span class="n">{esc(note)}<span class="h-sm"> · </span><span class="verify-link">검증 절차 →</span></span>
-        </a>
-      </div>
-    </div>
-    <div class="hero-ips">
-      <span><b>벤치마크</b> KOSPI200 50% + Nasdaq100 50% (원화) · 3년 초과 목표</span>
-      <span><b>집중</b> 단일·Top3·섹터 상한 없음 — Top3 {C.pct(con['top3_nav_pct'], signed=False)}%를 그대로 공시</span>
-      <span><b>현금</b> 목표 없음 — 현재 {C.pct(con['cash_weight_pct'], signed=False)}% · 무레버리지 현물 100%</span>
-    </div>
-    <div class="kpi-band">
-      <div class="kpi-col">
-        <div class="kpi-label">Net Asset Value <span class="kr">총 운용자산</span></div>
-        <div class="kpi-value">{C.num(t['nav_krw'])}<span class="unit">원</span></div>
-        <div class="kpi-sub">주식 평가 {C.num(t['equity_krw'])} ({C.pct(t['equity_weight_pct'], signed=False)}%) ·
-          현금성 자산 {C.num(t['cash_krw'])} ({C.pct(t['cash_weight_pct'], signed=False)}%)</div>
-        <div class="kpi-bar">
-          <i class="eq" style="width:{t['equity_weight_pct']:.2f}%"></i>
-          <i class="cash" style="width:{t['cash_weight_pct']:.2f}%"></i>
-        </div>
-        <div class="kpi-split"><span>주식 {C.pct(t['equity_weight_pct'], signed=False)}%</span>
-          <span>현금 {C.pct(t['cash_weight_pct'], signed=False)}%</span></div>
-        {day_chip}
-      </div>
-      <div class="kpi-col">
-        <div class="kpi-label">Unrealised P&amp;L <span class="kr">보유분 평가손익</span></div>
-        <div class="kpi-num">{signed_money_span(t['pnl_krw'])}<span class="unit">원</span></div>
-        <div class="kpi-sub">보유주식 매입원가 대비 {C.pct(t['return_pct'])}% · 현금 제외</div>
-        <div class="kpi-note">{esc(kpi_pnl_note)}</div>
-      </div>
-      <div class="kpi-col">
-        <div class="kpi-label">Cumulative TWR <span class="kr">누적 수익률</span></div>
-        <div class="kpi-num">{C.pct(latest_twr)}%</div>
-        <div class="kpi-idx"><span>NAV 지수</span> <b>{C.num(nav_idx, 2)}</b></div>
-        <div class="kpi-sub">{twr_sub}</div>
-      </div>
-      <div class="kpi-col">
-        <div class="kpi-label">vs Benchmark <span class="kr">벤치마크 대비</span></div>
-        <div class="kpi-num">{pp_span(bench_diff) if bench_diff is not None else '<span class="kpi-na">N/A</span>'}</div>
-        <div class="kpi-sub">{bench_sub}</div>
-        <div class="kpi-note">KOSPI200 50% + Nasdaq100 50%</div>
-      </div>
-    </div>
-  </div>
-</section>
-"""
-
-    best = max(d["securities"], key=lambda s: s["contribution_pct"])
-    worst = min(d["securities"], key=lambda s: s["contribution_pct"])
-    worst_pos = min((p for p in d["positions"] if p["return_pct"] is not None),
-                    key=lambda p: p["return_pct"])
-    worst_pos_name = f"{acct_label(d, worst_pos['account'])} {worst_pos['name']} {worst_pos['qty']}주"
-
-    misc_label = "개시 시점 요약" if perf["sample"]["days"] <= 1 else f"{d['change']['prev_date'] if d.get('change') else ''} 대비"
-    day_line = ""
-    if d.get("change"):
-        ch = d["change"]
-        day_line = (f" NAV {C.signed(ch['nav_krw'])}원({C.pct(ch['nav_pct'])}%) · 일별 TWR {C.pct(ch['twr_pct'])}%"
-                    f"{' · 현금흐름 ' + C.signed(ch['cash_flow_krw']) + '원' if ch['cash_flow_krw'] else ''}.")
-    misc = f"""
-<div class="callout" style="margin-top:12px">
-  <b>{esc(misc_label)}</b>{day_line}
-  최대 기여 {esc(best['name'])} <b class="num">{C.pct(best['contribution_pct'])}%p</b> · 최대 차감 {esc(worst['name'])} <b class="num">{C.pct(worst['contribution_pct'])}%p</b>
-  (총 <b class="num">{C.pct(t['return_pct'])}%</b>). 반도체·AI 하드웨어 <b class="num">{C.pct(con['semis_chain_nav_pct'], signed=False)}%</b>.
-  개별 포지션 최대 손실 {esc(worst_pos_name)} <b class="num">{C.pct(worst_pos['return_pct'])}%</b>.
-  <div class="tiny" style="margin-top:6px">기여도 = 보유주식 매입원가 대비 · 비중 = NAV 대비 (분모 상이)</div>
-</div>"""
-
-    traded = sum(abs(float(x.get("net_krw", 0))) for x in d["transactions"])
-    turnover = (traded / t["nav_krw"] * 100) if t["nav_krw"] else 0.0
-    stats = f"""
-<div class="stat-grid" style="margin-top:12px">
-  <div class="stat"><div class="k">통합 종목</div><div class="v">{con['securities']}</div><div class="n">포지션 {con['positions']}개 · 계좌 3</div></div>
-  <div class="stat"><div class="k">Top3 집중도</div><div class="v">{C.pct(con['top3_nav_pct'], signed=False)}%</div><div class="n">{esc(' · '.join(x['name'] for x in top3))}</div></div>
-  <div class="stat"><div class="k">반도체 밸류체인</div><div class="v">{C.pct(con['semis_chain_nav_pct'], signed=False)}%</div><div class="n">메모리 {C.pct(memory['weight_nav_pct'], signed=False)} + 장비·부품 {C.pct(semis['weight_nav_pct'], signed=False)}</div></div>
-  <div class="stat"><div class="k">회전율 (개시 이후)</div><div class="v">{C.pct(turnover, 2, signed=False)}%</div><div class="n">체결 {len(d['transactions'])}건 · NAV 대비 누적 체결금액</div></div>
-</div>"""
-
-    comp = d.get("comparison") or {"items": []}
-    comp_keys = [i["key"] for i in comp["items"]]
-    chips_live = perf["benchmark_points"] >= 2
-    idx_chips = "".join(
-        f'<button class="chip chip-line" type="button" data-series-toggle="{i["key"].lower()}" '
-        f'{"disabled" if not chips_live else ""} '
-        f'aria-pressed="{"true" if i["key"] in ("KOSPI",) and chips_live else "false"}">'
-        f'<i class="lg-ref series-{i["key"].lower()}"></i>{esc(i["label"])}'
-        f'<b class="chip-v {pct_cls(i["points"][-1]["cum_pct"] if i.get("points") else None)}">'
-        f'{C.pct(i["points"][-1]["cum_pct"]) if i.get("points") else "—"}%</b></button>'
-        for i in comp["items"] if i["key"] in ("KOSPI", "KOSDAQ", "SP500", "NASDAQ100"))
-    idx_note = ("비교선은 첫 일별 정산(두 번째 점)부터 그려집니다. 지금은 기준값만 있으므로 토글이 잠겨 있습니다."
-                if not chips_live else
-                "해외 지수는 그날 기준환율로 원화 환산했습니다. 판정은 BM_A 하나로만 합니다.")
-    bench_last = perf['series'][-1].get('bench_cum_pct')
-    chart = f"""
-<div class="card">
-  <div class="card-head chart-head">
-    <h3>누적 수익률 <span class="tiny">NAV 지수 · 기산 {d['inception']['date']} = 1,000.00</span></h3>
-    <div class="chart-now">
-      <span class="k">현재 NAV 지수</span>
-      <b>{C.num(nav_idx, 2)}</b>
-      <span class="pct {pct_cls(latest_twr)}">{C.pct(latest_twr)}%</span>
-    </div>
-  </div>
-  {chart_cumulative(perf['series'], comp)}
-  <div class="legend legend-chart">
-    <span><i class="lg-port"></i>포트폴리오 (일별 TWR) <span class="lg-v"><b class="num">{C.num(nav_idx, 2)}</b>
-      <span class="pct {pct_cls(latest_twr)}">{C.pct(latest_twr)}%</span></span></span>
-    <span><i class="lg-bm"></i>BM_A · KOSPI200 50% + Nasdaq100 50% <span class="lg-v"><b class="num">{C.num(perf['series'][-1].get('bench_index'), 2) if perf['series'][-1].get('bench_index') is not None else '—'}</b>
-      <span class="pct {pct_cls(bench_last)}">{C.pct(bench_last) if bench_last is not None else '—'}%</span></span></span>
-  </div>
-  <div class="legend legend-idx">{idx_chips}</div>
-  <div class="tiny chart-note">회색 점선은 판정 기준(BM_A)입니다. 지수 비교선은 해석용이며 성과 판정에 쓰지 않습니다.
-  {esc(idx_note)}</div>
-</div>"""
-
-    seal_card = f"""
-<div class="card" style="margin-top:12px">
-  <div class="card-head">
-    <h3>최근 봉인</h3>
-    <div class="aside">{d['as_of']} · OpenTimestamps</div>
-  </div>
-  <div class="seal-strip">
-    <div>
-      <span class="k">스냅샷 해시 (sha256)</span>
-      <span class="v mono">{esc(C.short_hash(seal.get('snapshot_hash'), 12))}</span>
-      <span class="n">원장 → 스냅샷 재계산 결과</span>
-    </div>
-    <div>
-      <span class="k">상태</span>
-      <span class="v"><span class="badge {cls}"><i class="dot"></i>{label}</span></span>
-      <span class="n">{esc(note)}</span>
-    </div>
-    <div>
-      <span class="k">원장 변경</span>
-      <span class="v">{esc(seal.get('ledger_change_note') or '—')}</span>
-      <span class="n">기산 스냅샷 대비</span>
-    </div>
-  </div>
-</div>"""
-
-    preinc_block = ""
-    if pre and life:
-        pm = pre.get("items_meta") or {}
-        preinc_block = section("출범 전 기록", "Pre-Inception · 기산 이전 계좌 통산", f'''
-<div class="stat-grid two">
-  <div class="stat"><div class="k">계좌 통산 손익 (출범 전 포함)</div>
-    <div class="v {pct_cls(life["return_pct"])}">{C.signed(life["amount_krw"])}원</div>
-    <div class="n">{C.pct(life["return_pct"])}% · 증권사 ‘내 투자수익’ · 시간평잔 기준 · 계좌 전체 이력</div></div>
-  <div class="stat"><div class="k">기산 이후 성과</div>
-    <div class="v">{C.pct(latest_twr)}%</div>
-    <div class="n">NAV 지수 {C.num(nav_idx, 2)} · 기산 {d["inception"]["date"]} = 1,000.00 · 표본 {perf["sample"]["days"]}일</div></div>
-</div>
-<div class="callout" style="margin-top:14px"><b>출범 전 손익은 화면 값 하나로 적습니다.</b>
-출범 전 계좌 통산 손익은 증권사 ‘내 투자수익’ 화면이 시간평잔으로 계산한 {C.signed(life["amount_krw"])}원({C.pct(life["return_pct"])}%)입니다.
-{pm.get("rows")}행의 개별 매매 손익 내역에는 예수금·외화 잔액 증감이 섞여 있어 단순 합을 손익으로 쓰지 않으며, 기산 NAV·TWR 에도 반영하지 않습니다.
-기산 이후 성과는 {d["inception"]["date"]} 종가를 NAV 지수 1,000.00 으로 놓고 일별 TWR 로 따로 이어 갑니다.
-<a href="{base}preinception/index.html" style="margin-left:6px">출범 전 기록 전문 →</a></div>
-''', "preinception")
-
     reached = [p["label"] for p in perf["periods"] if p["available"] and p["label"] != "개시 이후"]
     perf_note1 = (f"개시 이후 누적 {C.pct(perf['series'][-1]['twr_cum_pct'])}% "
                   f"(표본 {perf['sample']['days']}일). " +
@@ -706,7 +539,8 @@ def render_index(d: dict, base: str) -> str:
     period_rows = "\n".join(
         f"""<tr><td>{p['label']}</td>
         <td class="num">{C.pct(p['port_pct']) + '%' if p['available'] else '—'}</td>
-        <td class="num">—</td><td class="num">—</td>
+        <td class="num">{C.pct(p['bench_pct']) + '%' if p.get('bench_pct') is not None else '—'}</td>
+        <td class="num">{C.pct(p['diff_pp']) + '%p' if p.get('diff_pp') is not None else '—'}</td>
         <td class="muted small">{esc(p['note'])}</td></tr>"""
         for p in perf["periods"])
 
@@ -793,7 +627,6 @@ def render_index(d: dict, base: str) -> str:
 </table>
 </div>"""
 
-    # 이미 그려진 것(수익률 곡선·벤치마크)은 '아직 계산하지 않는 것' 표에서 빼야 문장이 맞는다.
     soon_curve_row = ("" if len(perf["series"]) >= 2 else
                       f'<tr><td class="name">누적 수익률 곡선 · 벤치마크</td>'
                       f'<td class="nowrap">{perf["benchmark_first_expected"][5:]}(월) 첫 종가부터</td>'
@@ -824,139 +657,368 @@ def render_index(d: dict, base: str) -> str:
 </div>"""
 
     if perf["sample"]["days"] < 20:
-        perf_body = soon + "<div class='subhead'><b>기간별 수익률</b><span>도달하지 않은 기간은 비웁니다</span></div>" + period_tbl
-    else:
-        perf_body = period_tbl + "<div class='subhead'><b>월별 수익률</b><span>3단 색 · 부분월 표시</span></div>" + heatmap
-        perf_body += "<div class='subhead'><b>월별 상세</b><span>현금흐름 포함</span></div>" + monthly_tbl
-        perf_body += "<div class='subhead'><b>리스크</b><span>표본 부족 라벨 고정</span></div>" + risk_tbl
-        perf_body += "<div class='subhead'><b>낙폭</b><span>고점 대비 · 일별</span></div><div class='card'>" + svg_drawdown(perf["drawdown"]) + "</div>"
+        return ("<div class='callout warn' style='margin-bottom:14px'><b>표본 "
+                f"{perf['sample']['days']}일.</b> 기간별 수익률은 도달한 기간만 적고, "
+                "나머지는 값을 만들지 않습니다. 월별·낙폭 표는 20거래일 뒤에 채웁니다.</div>"
+                + "<div class='subhead'><b>기간별 수익률</b><span>도달하지 않은 기간은 비웁니다</span></div>"
+                + period_tbl + soon + risk_tbl)
+    body = period_tbl + "<div class='subhead'><b>월별 수익률</b><span>3단 색 · 부분월 표시</span></div>" + heatmap
+    body += "<div class='subhead'><b>월별 상세</b><span>현금흐름 포함</span></div>" + monthly_tbl
+    body += "<div class='subhead'><b>리스크</b><span>표본 부족 라벨 고정</span></div>" + risk_tbl
+    body += ("<div class='subhead'><b>낙폭</b><span>고점 대비 · 일별</span></div>"
+             "<div class='card'>" + svg_drawdown(perf["drawdown"]) + "</div>")
+    return body
 
-    sk = next((x for x in d["securities"] if x["ticker"] == "000660"), None)
-    skhynix_note = "—"
-    if sk and len(sk.get("accounts", [])) > 1:
-        parts = []
-        for aid in sk["accounts"]:
-            lot_pnl = sum(p["pnl_krw"] for p in d["positions"] if p["ticker"] == sk["ticker"] and p["account"] == aid)
-            parts.append(f"{acct_label(d, aid)} {C.pct(lot_pnl / d['totals']['cost_krw'] * 100)}%p")
-        skhynix_note = (f"{sk['name']} 통합 {C.pct(sk['contribution_pct'])}%p는 "
-                        + "와 ".join(parts) + "의 합입니다. 같은 종목이라도 계좌가 만든 결과입니다.")
 
-    contrib_rows = "\n".join(
-        f"""<tr data-kind="hold"><td class="name">{esc(s['name'])}<span class="tk">{s['ticker']} · {esc(s['bucket_label'])}</span></td>
-        <td class="num">{C.pct(s['weight_nav_pct'], signed=False)}%</td>
-        <td class="num">{C.pct(s['return_pct'])}%</td>
-        <td style="min-width:150px">{meter(s['contribution_pct'], 6.8, s['contribution_pct'] < 0)}</td></tr>"""
-        for s in sorted(d["securities"], key=lambda x: x["contribution_pct"], reverse=True))
-
-    attr_sec = f"""
-<div class="tbl-wrap">
-<table class="tbl">
-  <caption>종목별 기여도 — (평가액 − 매입금액) ÷ 총매입금액. 모든 행의 합이 총수익률과 같아야 합니다.</caption>
-  <thead><tr><th>종목</th><th class="num">비중</th><th class="num">수익률</th><th>기여도</th></tr></thead>
-  <tbody>{contrib_rows}</tbody>
-  <tfoot><tr><td>합계</td><td class="num">—</td><td class="num">{C.pct(t['return_pct'])}%</td>
-  <td class="num">{C.pct(t['return_pct'])}%p</td></tr></tfoot>
-</table>
-</div>
-<ul class="notes">
-  <li><span class="n">1</span><span>{esc(skhynix_note)}</span></li>
-  <li><span class="n">2</span><span>비중은 NAV 대비, 기여도는 보유주식 매입원가 대비입니다. 비중 × 수익률로 기여도를 다시 계산하면 맞지 않습니다.</span></li>
-</ul>"""
-
-    bucket_rows = "\n".join(
-        f"""<tr><td class="name">{esc(b['label'])}</td>
-        <td class="num">{C.pct(b['weight_nav_pct'], signed=False)}%</td>
-        <td class="num">{C.pct(b['return_pct']) if b['return_pct'] is not None else '—'}%</td>
-        <td class="num">{C.pct(b['contribution_pct'])}%p</td>
-        <td class="muted small">{esc(b['desc'])}</td></tr>"""
-        for b in d["buckets"])
+def render_index(d: dict, base: str) -> str:
+    t = d["totals"]
+    con = d["concentration"]
+    perf = d["performance"]
+    seal = d["seal"]
+    www = "ips/index.html"
+    cls, label, note = ots_state(seal)
+    memory = next(b for b in d["buckets"] if b["key"] == "memory_semis")
+    semis = next(b for b in d["buckets"] if b["key"] == "semi_equipment_parts")
+    us = next(b for b in d["buckets"] if b["key"] == "us_platform")
     cash_b = d["cash_bucket"]
-    bucket_rows += (f"""<tr><td class="name">{esc(cash_b['label'])}</td>
-        <td class="num">{C.pct(cash_b['weight_nav_pct'], signed=False)}%</td><td class="num">—</td>
-        <td class="num">0.00%p</td><td class="muted small">예수금·CMA — 수익률 없음</td></tr>""")
+    series = perf["series"]
+    latest_row = series[-1]
+    latest_twr = latest_row["twr_cum_pct"]
+    nav_idx = d.get("nav_index") if d.get("nav_index") is not None else latest_row["nav_index"]
+    day = d.get("day") or {}
+    ch = d.get("change") or {}
+    bench_cum = latest_row.get("bench_cum_pct")
+    bench_idx = latest_row.get("bench_index")
+    bench_diff = (latest_twr - bench_cum) if bench_cum is not None else None
 
-    bucket_tbl = f"""
-<div class="tbl-wrap">
-<table class="tbl">
-  <caption>버킷 — 반도체 업황이 만든 몫과 종목 선택이 만든 몫을 나눠 보기 위한 <b>자체 분류</b>입니다(표준 업종분류 GICS·KRX와 다릅니다). 비중은 NAV(현금 포함) 대비.</caption>
-  <thead><tr><th>버킷</th><th class="num">비중</th><th class="num">수익률</th><th class="num">기여도</th><th>구성</th></tr></thead>
-  <tbody>{bucket_rows}</tbody>
-</table>
-</div>"""
+    # 고점 대비 — 일별 NAV 고점(지수) 대비 현재. 낙폭 시계열의 마지막 값과 같은 수다.
+    peak_idx = max(p["nav_index"] for p in series)
+    dd_last = perf["drawdown"][-1]["dd_pct"] if perf["drawdown"] else None
 
-    cur_rows = "\n".join(
-        f"""<tr><td class="name">{esc(c['name'])}<span class="tk">{c['ticker']} · {c['qty']}주{(' · ' + esc(c['trade_date'])) if c.get('trade_date') else ''}</span></td>
-        <td class="num">{C.pct(c['return_local_pct'])}%</td>
-        <td class="num">{signed_money_span(c['price_effect_krw'])}</td>
-        <td class="num">{signed_money_span(c['fx_effect_krw'])}</td>
-        <td class="num">{signed_money_span(c['total_effect_krw'])}</td>
-        <td class="num">{C.pct(c['return_krw_pct'])}%</td></tr>"""
-        for c in d["currency_decomposition"])
-    cur_lots = d["currency_decomposition"]
-    cur_last = cur_lots[0]["last_price_usd"] if cur_lots else 0.0
-    lot_txt = " · ".join(f"{c['qty']}주 평균 ${C.num(c['avg_price_usd'], 4)} (매입환율 {C.num(c['fx_buy'], 2)})"
-                        for c in cur_lots)
-    fx_txt = " · ".join(f"{c['qty']}주 {C.signed(c['fx_effect_krw'])}원" for c in cur_lots)
-    cur_tbl = f"""
-<div class="tbl-wrap">
-<table class="tbl">
-  <caption>통화 분해 — {esc(' · '.join(dict.fromkeys(c['name'] for c in d["currency_decomposition"])) or '해외 보유 없음')}. 단위 원. 증권사 앱의 수익률은 주가(USD) 기준이고, 실제 원화 수익은 환율효과를 포함합니다.</caption>
-  <thead><tr><th>종목</th><th class="num">주가수익률(USD)</th><th class="num">주가효과</th>
-  <th class="num">환율효과</th><th class="num">합계</th><th class="num">원화수익률</th></tr></thead>
-  <tbody>{cur_rows}</tbody>
-</table>
-</div>
-<ul class="notes">
-  <li><span class="n">1</span><span>{esc(lot_txt)} → 현재가 ${C.num(cur_last, 4)}, 기준환율 {C.num(d["fx"]["rate"], 2)}원.</span></li>
-  <li><span class="n">2</span><span>주가효과는 기준환율로 환산한 매입가 대비, 환율효과는 매입환율과 기준환율의 차이입니다. 이번 기간 환율효과 {esc(fx_txt)}.</span></li>
-  <li><span class="n">3</span><span>환율 {C.num(d["fx"]["rate"], 2)}원은 {esc(d["fx"].get("source") or "기준환율")} 값입니다. 해외 종목은 이 환율로 원화 환산하며, 환율 기준일과 주가 기준일이 다를 수 있습니다.</span></li>
-</ul>"""
+    # KPI 1 — 총 운용자산. 전일 대비는 NAV 변화(환율 포함)이고, 보유 종목만의 변동은
+    # 환율효과를 빼므로 아래 작은 줄에 따로 적는다(두 수의 의미가 다르다).
+    nav_day = ch.get("nav_krw")
+    nav_day_pct = ch.get("nav_pct")
+    nav_day_html = ""
+    if nav_day is not None:
+        arrow = "▲" if nav_day > 0 else ("▼" if nav_day < 0 else "·")
+        nav_day_html = (f'<span class="{pct_cls(nav_day)}">{arrow} {C.num(abs(nav_day))}</span>'
+                        f'<span class="{pct_cls(nav_day_pct)}">{C.pct(nav_day_pct)}%</span>'
+                        f'<span>전일</span>')
+    day_pnl_line = ""
+    if day.get("pnl_krw") is not None:
+        day_pnl_line = (f'<div class="sum-kpi-note">보유 종목 {C.signed(day["pnl_krw"])}원 '
+                        f'({C.pct(day.get("pct"))}%) · 환율효과 제외</div>')
 
-    acct_rows = "\n".join(
-        f"""<tr><td class="name">{esc(a['label'])}<span class="tk">{esc(a['display_no'])}</span></td>
-        <td class="num">{C.num(a['equity_krw'])}</td><td class="num">{C.num(a['cash_krw'])}</td>
-        <td class="num">{C.num(a['total_krw'])}</td>
-        <td class="num">{C.pct(a['return_pct']) if a['return_pct'] is not None else '—'}%</td></tr>"""
-        for a in d["accounts"])
-    acct_tbl = f"""
-<div class="tbl-wrap">
-<table class="tbl">
-  <caption>계좌 — 성과는 통합 기준입니다. 계좌는 태그일 뿐이고, 같은 종목이 두 계좌에 있어도 한 종목입니다.</caption>
-  <thead><tr><th>계좌</th><th class="num">주식 평가</th><th class="num">현금</th><th class="num">순자산</th><th class="num">주식 수익률</th></tr></thead>
-  <tbody>{acct_rows}</tbody>
-</table>
-</div>"""
+    # KPI 4 — 보유 평가손익. 막대는 매입원가 대비 손익 비율(부호 그대로).
+    pnl_share = (t["pnl_krw"] / t["equity_krw"] * 100) if t["equity_krw"] else 0.0
+    pnl_share = max(-100.0, min(100.0, pnl_share))
+    pnl_bar = (f'<i class="base" style="width:{100 - abs(pnl_share):.2f}%"></i>'
+               f'<i class="{pct_cls(t["pnl_krw"])}" style="width:{abs(pnl_share):.2f}%"></i>')
 
-    stone = f"""
-<div class="stone-band">
-  <div class="stone-in">
-    <span class="lbl">원금 대사 · Reconciliation</span>
-    <span class="r">보유주식 매입원가 <b>{C.num(t['cost_krw'])}</b> <span class="tiny">미실현 손익의 기준</span></span>
-    <span class="op">+</span>
-    <span class="r">평가손익 <b>{C.signed(t['pnl_krw'])}</b></span>
-    <span class="op">+</span>
-    <span class="r">현금성 자산 <b>{C.num(t['cash_krw'])}</b></span>
-    <span class="op">=</span>
-    <span class="r strong">총 운용자산 <b>{C.num(t['nav_krw'])}</b> <span class="tiny">NAV</span></span>
+    kpis = f"""
+<section class="sum-kpis" aria-label="핵심 지표">
+  <article class="sum-kpi">
+    <div class="sum-kpi-head"><span class="sum-kpi-label">총 운용자산</span><span class="sum-kpi-tag">NAV · KRW</span></div>
+    <div class="sum-kpi-value">{C.num(t['nav_krw'])}<span class="unit">원</span></div>
+    <div class="sum-kpi-sub">{nav_day_html}</div>
+    {day_pnl_line}
+    <div class="sum-split" aria-hidden="true">
+      <i class="eq" style="width:{t['equity_weight_pct']:.2f}%"></i>
+      <i class="cash" style="width:{t['cash_weight_pct']:.2f}%"></i>
+    </div>
+    <div class="sum-kpi-foot">
+      <span>주식 {C.num(t['equity_krw'])} ({C.pct(t['equity_weight_pct'], signed=False)}%)</span>
+      <span>현금 {C.num(t['cash_krw'])} ({C.pct(t['cash_weight_pct'], signed=False)}%)</span>
+    </div>
+  </article>
+
+  <article class="sum-kpi">
+    <div class="sum-kpi-head"><span class="sum-kpi-label">누적 TWR</span><span class="sum-kpi-tag">기산 1,000</span></div>
+    <div class="sum-kpi-value {pct_cls(latest_twr)}">{C.pct(latest_twr)}<span class="unit">%</span></div>
+    <div class="sum-kpi-sub"><span>NAV 지수</span><b>{C.num(nav_idx, 2)}</b>
+      <span>· 일 {C.pct(d['twr_daily_pct'])}%</span></div>
+    {sparkline([p["nav_index"] for p in series], pct_cls(latest_twr))}
+    <div class="sum-kpi-foot"><span>기산 {d['inception']['date']} = 1,000.00</span>
+      <span>표본 {perf['sample']['days']}일</span></div>
+  </article>
+
+  <article class="sum-kpi">
+    <div class="sum-kpi-head"><span class="sum-kpi-label">벤치마크 대비</span><span class="sum-kpi-tag">BM_A</span></div>
+    <div class="sum-kpi-value {pct_cls(bench_diff)}">{C.pct(bench_diff) if bench_diff is not None else '—'}<span class="unit">%p</span></div>
+    <div class="sum-kpi-sub"><span>포트 {C.pct(latest_twr)}%</span><span>·</span>
+      <span>BM {C.pct(bench_cum) if bench_cum is not None else '—'}%</span></div>
+    {sparkline_multi([([p.get("bench_cum_pct") for p in series], "bm", True),
+                      ([p["twr_cum_pct"] for p in series], pct_cls(bench_diff), False)])}
+    <div class="sum-kpi-foot"><span>KOSPI200 50% + Nasdaq100 50%</span><span>원화 환산</span></div>
+  </article>
+
+  <article class="sum-kpi">
+    <div class="sum-kpi-head"><span class="sum-kpi-label">보유 평가손익</span><span class="sum-kpi-tag">미실현</span></div>
+    <div class="sum-kpi-value {pct_cls(t['pnl_krw'])}">{C.signed(t['pnl_krw'])}<span class="unit">원</span></div>
+    <div class="sum-kpi-sub"><span class="{pct_cls(t['return_pct'])}">{C.pct(t['return_pct'])}%</span>
+      <span>· 매입원가 {C.num(t['cost_krw'])}</span></div>
+    <div class="sum-split" aria-hidden="true">{pnl_bar}</div>
+    <div class="sum-kpi-foot"><span>원가 {C.num(t['cost_krw'])}</span><span>평가 {C.num(t['equity_krw'])}</span></div>
+  </article>
+</section>"""
+
+    # ── 누적 수익률 곡선 + 사이드 값 ────────────────────────────────────────
+    comp = d.get("comparison") or {"items": []}
+    chips_live = perf["benchmark_points"] >= 2
+    idx_chips = "".join(
+        f'<button class="chip chip-line" type="button" data-series-toggle="{i["key"].lower()}" '
+        f'{"disabled" if not chips_live else ""} '
+        f'aria-pressed="{"true" if i["key"] in ("KOSPI",) and chips_live else "false"}">'
+        f'<i class="lg-ref series-{i["key"].lower()}"></i>{esc(i["label"])}'
+        f'<b class="chip-v {pct_cls(i["points"][-1]["cum_pct"] if i.get("points") else None)}">'
+        f'{C.pct(i["points"][-1]["cum_pct"]) if i.get("points") else "—"}%</b></button>'
+        for i in comp["items"] if i["key"] in ("KOSPI", "KOSDAQ", "SP500", "NASDAQ100"))
+
+    chart = f"""
+<article class="sum-card">
+  {card_head("누적 수익률",
+             f"NAV 지수 · 기산 {d['inception']['date']} = 1,000.00",
+             f'<div class="chips sum-chips">{idx_chips}</div>')}
+  <div class="sum-perf">
+    <div class="sum-chart">{chart_cumulative(series, comp)}</div>
+    <aside class="sum-perf-side">
+      <div class="ps"><span>포트폴리오</span><b>{C.num(nav_idx, 2)}</b>
+        <em class="{pct_cls(latest_twr)}">{C.pct(latest_twr)}%</em></div>
+      <div class="ps"><span>BM_A</span><b>{C.num(bench_idx, 2) if bench_idx is not None else '—'}</b>
+        <em class="{pct_cls(bench_cum)}">{C.pct(bench_cum) if bench_cum is not None else '—'}%</em></div>
+      <div class="ps"><span>초과</span><b class="{pct_cls(bench_diff)}">{C.pct(bench_diff) if bench_diff is not None else '—'}%p</b></div>
+      <div class="ps small"><span>고점 대비</span>
+        <b class="{pct_cls(dd_last)}">{C.pct(dd_last) if dd_last is not None else '—'}%</b>
+        <em>{C.num(peak_idx, 2)} → {C.num(nav_idx, 2)}</em></div>
+      <a class="sum-link" href="{base}{www}#performance">성과·리스크 상세 →</a>
+    </aside>
   </div>
-</div>"""
+  <div class="legend legend-chart">
+    <span><i class="lg-port"></i>포트폴리오 (일별 TWR)</span>
+    <span><i class="lg-bm"></i>BM_A · KOSPI200 50% + Nasdaq100 50%</span>
+    <span class="lg-note">판정은 BM_A 하나로 · 지수선은 해석용</span>
+  </div>
+  <div class="tiny chart-note">회색 점선이 판정 기준(BM_A)입니다. 칩으로 켜는 비교 지수는 해석용입니다.</div>
+</article>"""
+
+    # ── 자산배분 ────────────────────────────────────────────────────────────
+    bucket_rows = []
+    for b in d["buckets"]:
+        bucket_rows.append(f"""
+      <div class="sum-bar">
+        <span class="sum-dot cls-{BUCKET_CLASS[b['key']]}"></span>
+        <div class="sum-bar-mid">
+          <div class="sum-bar-name"><b>{esc(b['label'])}</b><span>{esc(b['desc'].split(',')[0])}</span></div>
+          <div class="sum-bar-track"><i class="cls-{BUCKET_CLASS[b['key']]}" style="width:{b['weight_nav_pct']:.2f}%"></i></div>
+        </div>
+        <span class="sum-bar-pct">{C.pct(b['weight_nav_pct'], signed=False)}%</span>
+        <span class="sum-bar-con {pct_cls(b['contribution_pct'])}">{C.pct(b['contribution_pct'])}%p</span>
+      </div>""")
+    bucket_rows.append(f"""
+      <div class="sum-bar">
+        <span class="sum-dot cls-cash"></span>
+        <div class="sum-bar-mid">
+          <div class="sum-bar-name"><b>{esc(cash_b['label'])}</b><span>{esc(cash_b['desc'])}</span></div>
+          <div class="sum-bar-track"><i class="cls-cash" style="width:{cash_b['weight_nav_pct']:.2f}%"></i></div>
+        </div>
+        <span class="sum-bar-pct">{C.pct(cash_b['weight_nav_pct'], signed=False)}%</span>
+        <span class="sum-bar-con flat">—</span>
+      </div>""")
+
+    # 통화 — 해외 보유의 원화 평가액 합계(파생 값 그대로). 환율효과·합계는 lot 별 값.
+    usd_value = sum(c["value_krw"] for c in d["currency_decomposition"])
+    usd_w = (usd_value / t["nav_krw"] * 100) if t["nav_krw"] else 0.0
+    krw_w = 100 - usd_w
+    fx_lots = " · ".join(
+        f"{esc(c['name'])} {c['qty']}주 환율효과 {C.signed(c['fx_effect_krw'])}원, 합계 {C.signed(c['total_effect_krw'])}원"
+        for c in d["currency_decomposition"])
+    acct_stack = "".join(
+        f'<i style="width:{a["weight_pct"]:.2f}%;background:var(--cls-{ "cash" if a["id"] == "ACCT_ISA" else "mem"})"></i>'
+        for a in d["accounts"] if a["total_krw"])
+    acct_legend = " · ".join(
+        f'{esc(a["label"])} {C.pct(a["weight_pct"], signed=False)}%'
+        for a in d["accounts"] if a["total_krw"])
+    alloc = f"""
+<article class="sum-card">
+  {card_head("자산배분", "버킷 · NAV 대비", '<span class="sum-note">기여도 = 매입원가 대비</span>')}
+  <div class="sum-bars">{''.join(bucket_rows)}</div>
+  <div class="sum-mini">
+    <div class="sum-mini-h"><span>통화</span><b>KRW {C.pct(krw_w, signed=False)}% · USD {C.pct(usd_w, signed=False)}%</b></div>
+    <div class="sum-stack"><i style="width:{krw_w:.2f}%;background:var(--cls-cash)"></i>
+      <i style="width:{usd_w:.2f}%;background:var(--cls-plat)"></i></div>
+    <div class="sum-mini-foot">USD {C.num(usd_value)}원 · {esc(fx_lots)}</div>
+  </div>
+  <div class="sum-mini">
+    <div class="sum-mini-h"><span>계좌</span><b>{acct_legend}</b></div>
+    <div class="sum-stack">{acct_stack}</div>
+  </div>
+  <div class="sum-foot">반도체 밸류체인 {C.pct(con['semis_chain_nav_pct'], signed=False)}% · 현금 {C.num(t['cash_krw'])}원 · 무레버리지 현물
+    <a class="sum-link" href="{base}holdings/index.html#attribution">기여도 상세 →</a></div>
+</article>"""
+
+    # ── 보유 종목 + 최근 체결 ───────────────────────────────────────────────
+    max_w = max(s["weight_nav_pct"] for s in d["securities"]) or 1
+    max_c = max(abs(s["contribution_pct"]) for s in d["securities"]) or 1
+    hold_rows = []
+    for s in d["securities"]:
+        accts = " · ".join(acct_label(d, a) for a in s["accounts"])
+        accts = "종합+ISA" if set(s["accounts"]) == {"ACCT_MAIN", "ACCT_ISA"} else accts
+        c = s["contribution_pct"]
+        half = abs(c) / max_c * 50
+        bar = (f'<i class="pos" style="left:50%;width:{half:.1f}%"></i>' if c > 0 else
+               (f'<i class="neg" style="right:50%;width:{half:.1f}%"></i>' if c < 0 else ""))
+        hold_rows.append(f"""
+      <div class="sum-h-row">
+        <div class="sum-h-name"><span class="sum-dot cls-{BUCKET_CLASS[s['bucket']]}"></span>
+          <div><b>{esc(s['name'])}</b><span>{esc(s['ticker'])} · {esc(s['bucket_label'])} · {esc(accts)}</span></div></div>
+        <div class="sum-h-w"><b>{C.pct(s['weight_nav_pct'], signed=False)}%</b>
+          <span class="sum-h-bar"><i style="width:{s['weight_nav_pct'] / max_w * 100:.1f}%"></i></span></div>
+        <div class="sum-h-ret {pct_cls(s['return_pct'])}">{C.pct(s['return_pct'])}%</div>
+        <div class="sum-h-con"><b class="{pct_cls(c)}">{C.pct(c)}%p</b>
+          <span class="sum-h-dv">{bar}</span></div>
+      </div>""")
+
+    recent = sorted(d["transactions"],
+                    key=lambda x: (x.get("trade_date") or "", x.get("trade_id") or ""), reverse=True)[:3]
+    exec_rows = "".join(
+        f"""<div class="sum-exec-row"><span class="d">{esc((x.get('trade_date') or '')[-5:])}</span>
+        <span class="tag {'sell' if x.get('side') == 'sell' else ''}">{'매도' if x.get('side') == 'sell' else '매수'}</span>
+        <b>{esc(x.get('name'))}</b>
+        <span class="m">{x.get('qty')}주 · {'$' + format(x.get('price_local') or 0, ',.2f') if x.get('currency') == 'USD' else C.num(x.get('price_local')) + '원'}</span>
+        <span class="v">{C.num(x.get('net_krw'))}원</span></div>"""
+        for x in recent)
+    holdings_card = f"""
+<article class="sum-card">
+  {card_head("보유 종목", "비중과 기여도",
+             f'<span class="sum-note">{con["securities"]}종목 · {con["positions"]}포지션</span>')}
+  <div class="sum-hold">
+    <div class="sum-h-row head"><span>종목</span><span>비중</span><span>수익률</span><span>기여도</span></div>
+    {''.join(hold_rows)}
+  </div>
+  <div class="sum-foot">비중 = NAV 대비 · 기여도 = 매입원가 대비 · 합계 {C.pct(t['return_pct'])}%p
+    <a class="sum-link" href="{base}holdings/index.html">전체 종목 →</a></div>
+  <div class="sum-exec">
+    <div class="sum-exec-h">최근 체결<a class="sum-link" href="{base}journal/index.html#exec">일지 →</a></div>
+    {exec_rows or '<div class="tiny">체결 기록 없음</div>'}
+  </div>
+</article>"""
+
+    # ── 집중도 ──────────────────────────────────────────────────────────────
+    top1_name = next(s["name"] for s in d["securities"] if s["ticker"] == con["top1_ticker"])
+    gauges = [
+        ("반도체 밸류체인", con["semis_chain_nav_pct"],
+         f"메모리 {C.pct(memory['weight_nav_pct'], signed=False)} + 장비·부품 {C.pct(semis['weight_nav_pct'], signed=False)}",
+         "linear-gradient(90deg,var(--cls-mem),var(--cls-eq))"),
+        ("Top 3", con["top3_nav_pct"],
+         esc(" · ".join(s["name"] for s in sorted(d["securities"], key=lambda s: s["weight_nav_pct"],
+                                                  reverse=True)[:3])),
+         "linear-gradient(90deg,var(--brass),var(--brass-soft))"),
+        ("Top 1", con["top1_nav_pct"], f"{esc(top1_name)} (종합 + ISA 합산)", "var(--brass)"),
+        ("현금", con["cash_weight_pct"], "목표 없음 · 무레버리지", "var(--cls-cash)"),
+    ]
+    g_html = "".join(f"""
+      <div class="sum-g">
+        <div class="sum-g-top"><span>{esc(name)}</span><b>{C.pct(v, signed=False)}%</b></div>
+        <div class="sum-g-track"><i style="width:{max(v, 0.6):.2f}%;background:{bg}"></i></div>
+        <div class="sum-g-note">{note}</div>
+      </div>""" for name, v, note, bg in gauges)
+    conc_card = f"""
+<article class="sum-card">
+  {card_head("집중도", "", '<span class="sum-note">상한 없음 · 그대로 공시</span>')}
+  <div class="sum-gauges">{g_html}</div>
+  <a class="sum-link" href="{base}holdings/index.html#concentration">집중도·구성 상세 →</a>
+</article>"""
+
+    # ── 리스크 ──────────────────────────────────────────────────────────────
+    risk = {r["key"]: r for r in perf["risk"]}
+    days = perf["sample"]["days"]
+    prog = min(100.0, days / 20 * 100)
+
+    def risk_val(key: str, label: str) -> str:
+        r = risk.get(key) or {}
+        if r.get("value") is None:
+            return f'<div class="sum-risk-cell"><span>{esc(label)}</span><b class="na">—</b><em>계산 전</em></div>'
+        return (f'<div class="sum-risk-cell"><span>{esc(label)}</span>'
+                f'<b class="{pct_cls(r["value"])}">{C.pct(r["value"])}{esc(r.get("unit") or "")}</b>'
+                f'<em>{esc((r.get("note") or "").split("·")[0].strip()[:14])}</em></div>')
+
+    traded = sum(abs(float(x.get("net_krw", 0))) for x in d["transactions"])
+    turnover = (traded / t["nav_krw"] * 100) if t["nav_krw"] else 0.0
+    risk_card = f"""
+<article class="sum-card">
+  <div class="sum-card-head sum-risk-head"><h2>리스크</h2>
+    <span class="sum-risk-badge">집계 중 {days} / 20 거래일</span></div>
+  <div class="sum-risk-prog"><i style="width:{prog:.1f}%"></i></div>
+  <div class="sum-risk-grid">
+    {risk_val("mdd", "MDD")}
+    {risk_val("vol", "변동성(일간)")}
+    {risk_val("beta", "베타")}
+  </div>
+  <div class="sum-risk-live"><span>회전율 <span class="dim">· 개시 이후</span></span>
+    <b>{C.pct(turnover, 2, False)}% <span class="dim">체결 {len(d['transactions'])}건</span></b></div>
+  <a class="sum-link" href="{base}ips/index.html#performance">리스크 지표 정의 →</a>
+</article>"""
+
+    # ── 무결성 · 출범 전 ────────────────────────────────────────────────────
+    rev = seal.get("revision") or {}
+    rev_badge = f' · {esc(rev.get("snapshot") or "")} 재봉인' if rev.get("snapshot") else ""
+    integrity = f"""
+<article class="sum-card">
+  <div class="sum-seal">
+    <div class="sum-seal-badge"><span class="ring">✓</span>
+      <span>{label}<em>{esc(note)}</em></span></div>
+    <div class="sum-hash"><span class="k">SNAPSHOT SHA-256{rev_badge}</span>{esc(C.short_hash(seal.get("snapshot_hash"), 12))}</div>
+    <div class="sum-seal-meta">{esc(kst(seal.get("submitted_at")))} KST 접수<br>
+      <a class="sum-link" href="{base}ips/index.html#ots">verify.py 재현 →</a></div>
+  </div>
+  <div class="tiny" style="margin-top:10px">봉인 대상은 원장과 일별 스냅샷뿐입니다. 원장 변경 서술은 <a class="sum-link" href="{base}journal/index.html#ledger">일지</a>에 있습니다.</div>
+</article>"""
+
+    pre = d.get("preinception") or {}
+    life = pre.get("broker_lifetime") or {}
+    preinc = ""
+    if life:
+        preinc = f"""
+<article class="sum-card">
+  <div class="sum-preinc">
+    <div>
+      <div class="sum-preinc-k">출범 전 계좌 통산 <span>· 기산 이전</span></div>
+      <div><span class="sum-preinc-v {pct_cls(life['return_pct'])}">{C.signed(life['amount_krw'])}원</span>
+        <span class="sum-preinc-p {pct_cls(life['return_pct'])}">{C.pct(life['return_pct'])}%</span></div>
+      <div class="sum-preinc-n">증권사 내 투자수익 · 기산 이후 성과와 별개</div>
+    </div>
+    <a class="sum-link" href="{base}preinception/index.html">기록 →</a>
+  </div>
+</article>"""
 
     body = f"""
-{stats}
-{misc}
-<div style="margin-top:30px">{chart}</div>
-{seal_card}
-{preinc_block}
-{section("성과 · 리스크", "일별 TWR · 순보수 · 12개월 미만 연율화 금지", perf_body, "performance")}
-{section("기여도", "종목 → 버킷 → 통화 → 계좌",
-  "<div class='subhead'><b>종목별</b><span>합계 = 총수익률</span></div>" + attr_sec +
-  "<div class='subhead'><b>버킷</b><span>업황 vs 종목선정</span></div>" + bucket_tbl +
-  "<div class='subhead'><b>통화</b><span>해외 종목</span></div>" + cur_tbl +
-  "<div class='subhead'><b>계좌</b><span>태그로서의 계좌</span></div>" + acct_tbl, "attribution")}
-"""
+<div class="sum">
+  <h1 class="sum-title">이동훈 · 개인 계좌 운용 기록 · {d['as_of']} 기준</h1>
+  <div class="sum-meta">
+    <span>기준일 <b>{d['as_of']}</b> 종가</span>
+    <span class="h-sm">통화 <b>KRW</b></span>
+    <span class="h-sm">기준 <b>순보수·세전</b></span>
+    <span>기산 <b>{d['inception']['date']} = 1,000.00</b></span>
+    <span class="sum-dday">표본 {perf['sample']['days']}일</span>
+  </div>
+  {kpis}
+  <div class="sum-row sum-row-a">
+    {chart}
+    {alloc}
+  </div>
+  <div class="sum-row sum-row-b">
+    {holdings_card}
+    <div class="sum-side">{conc_card}{risk_card}</div>
+  </div>
+  <div class="sum-strips">
+    {integrity}
+    {preinc}
+  </div>
+</div>"""
     return shell(d, base, f"{SITE_NAME} · {d['as_of']}",
                  "개인 계좌의 실제 운용 기록. 원장과 스냅샷을 OpenTimestamps로 봉인하고 verify.py로 전 구간을 재현합니다.",
-                 "index.html", body, hero=hero + stone)
+                 "index.html", body)
 
 
 # --------------------------------------------------------------------------- #
@@ -1031,6 +1093,112 @@ def render_holdings(d: dict, base: str) -> str:
         for aid in ("ACCT_MAIN", "ACCT_ISA")
         if aid in _acct and _acct[aid].get("return_pct") is not None)
 
+    # ── 기여도 4표: 요약 탭에서 이 페이지로 내린 상세(종목·버킷·통화·계좌) ─────
+    sk = next((x for x in d["securities"] if x["ticker"] == "000660"), None)
+    skhynix_note = "—"
+    if sk and len(sk.get("accounts", [])) > 1:
+        parts = []
+        for aid in sk["accounts"]:
+            lot_pnl = sum(p["pnl_krw"] for p in d["positions"]
+                          if p["ticker"] == sk["ticker"] and p["account"] == aid)
+            parts.append(f"{acct_label(d, aid)} {C.pct(lot_pnl / t['cost_krw'] * 100)}%p")
+        skhynix_note = (f"{sk['name']} 통합 {C.pct(sk['contribution_pct'])}%p는 "
+                        + "와 ".join(parts) + "의 합입니다. 같은 종목이라도 계좌가 만든 결과입니다.")
+
+    contrib_rows = "\n".join(
+        f"""<tr data-kind="hold"><td class="name">{esc(s['name'])}<span class="tk">{s['ticker']} · {esc(s['bucket_label'])}</span></td>
+        <td class="num">{C.pct(s['weight_nav_pct'], signed=False)}%</td>
+        <td class="num">{C.pct(s['return_pct'])}%</td>
+        <td style="min-width:150px">{meter(s['contribution_pct'], 6.8, s['contribution_pct'] < 0)}</td></tr>"""
+        for s in sorted(d["securities"], key=lambda x: x["contribution_pct"], reverse=True))
+
+    attr_sec = f"""
+<div class="tbl-wrap">
+<table class="tbl">
+  <caption>종목별 기여도 — (평가액 − 매입금액) ÷ 총매입금액. 모든 행의 합이 총수익률과 같아야 합니다.</caption>
+  <thead><tr><th>종목</th><th class="num">비중</th><th class="num">수익률</th><th>기여도</th></tr></thead>
+  <tbody>{contrib_rows}</tbody>
+  <tfoot><tr><td>합계</td><td class="num">—</td><td class="num">{C.pct(t['return_pct'])}%</td>
+  <td class="num">{C.pct(t['return_pct'])}%p</td></tr></tfoot>
+</table>
+</div>
+<ul class="notes">
+  <li><span class="n">1</span><span>{esc(skhynix_note)}</span></li>
+  <li><span class="n">2</span><span>비중은 NAV 대비, 기여도는 보유주식 매입원가 대비입니다. 비중 × 수익률로 기여도를 다시 계산하면 맞지 않습니다.</span></li>
+</ul>"""
+
+    bucket_rows = "\n".join(
+        f"""<tr><td class="name">{esc(b['label'])}</td>
+        <td class="num">{C.pct(b['weight_nav_pct'], signed=False)}%</td>
+        <td class="num">{C.pct(b['return_pct']) if b['return_pct'] is not None else '—'}%</td>
+        <td class="num">{C.pct(b['contribution_pct'])}%p</td>
+        <td class="muted small">{esc(b['desc'])}</td></tr>"""
+        for b in d["buckets"])
+    cash_b = d["cash_bucket"]
+    bucket_rows += (f"""<tr><td class="name">{esc(cash_b['label'])}</td>
+        <td class="num">{C.pct(cash_b['weight_nav_pct'], signed=False)}%</td><td class="num">—</td>
+        <td class="num">0.00%p</td><td class="muted small">예수금·CMA — 수익률 없음</td></tr>""")
+    bucket_tbl = f"""
+<div class="tbl-wrap">
+<table class="tbl">
+  <caption>버킷 — 반도체 업황이 만든 몫과 종목 선택이 만든 몫을 나눠 보기 위한 <b>자체 분류</b>입니다(표준 업종분류 GICS·KRX와 다릅니다). 비중은 NAV(현금 포함) 대비.</caption>
+  <thead><tr><th>버킷</th><th class="num">비중</th><th class="num">수익률</th><th class="num">기여도</th><th>구성</th></tr></thead>
+  <tbody>{bucket_rows}</tbody>
+</table>
+</div>"""
+
+    cur_rows = "\n".join(
+        f"""<tr><td class="name">{esc(c['name'])}<span class="tk">{c['ticker']} · {c['qty']}주{(' · ' + esc(c['trade_date'])) if c.get('trade_date') else ''}</span></td>
+        <td class="num">{C.pct(c['return_local_pct'])}%</td>
+        <td class="num">{signed_money_span(c['price_effect_krw'])}</td>
+        <td class="num">{signed_money_span(c['fx_effect_krw'])}</td>
+        <td class="num">{signed_money_span(c['total_effect_krw'])}</td>
+        <td class="num">{C.pct(c['return_krw_pct'])}%</td></tr>"""
+        for c in d["currency_decomposition"])
+    cur_lots = d["currency_decomposition"]
+    cur_last = cur_lots[0]["last_price_usd"] if cur_lots else 0.0
+    lot_txt = " · ".join(f"{c['qty']}주 평균 ${C.num(c['avg_price_usd'], 4)} (매입환율 {C.num(c['fx_buy'], 2)})"
+                        for c in cur_lots)
+    fx_txt = " · ".join(f"{c['qty']}주 {C.signed(c['fx_effect_krw'])}원" for c in cur_lots)
+    cur_tbl = f"""
+<div class="tbl-wrap">
+<table class="tbl">
+  <caption>통화 분해 — {esc(' · '.join(dict.fromkeys(c['name'] for c in d["currency_decomposition"])) or '해외 보유 없음')}. 단위 원. 증권사 앱의 수익률은 주가(USD) 기준이고, 실제 원화 수익은 환율효과를 포함합니다.</caption>
+  <thead><tr><th>종목</th><th class="num">주가수익률(USD)</th><th class="num">주가효과</th>
+  <th class="num">환율효과</th><th class="num">합계</th><th class="num">원화수익률</th></tr></thead>
+  <tbody>{cur_rows}</tbody>
+</table>
+</div>
+<ul class="notes">
+  <li><span class="n">1</span><span>{esc(lot_txt)} → 현재가 ${C.num(cur_last, 4)}, 기준환율 {C.num(d["fx"]["rate"], 2)}원.</span></li>
+  <li><span class="n">2</span><span>주가효과는 기준환율로 환산한 매입가 대비, 환율효과는 매입환율과 기준환율의 차이입니다. 이번 기간 환율효과 {esc(fx_txt)}.</span></li>
+  <li><span class="n">3</span><span>환율 {C.num(d["fx"]["rate"], 2)}원은 {esc(d["fx"].get("source") or "기준환율")} 값입니다. 해외 종목은 이 환율로 원화 환산하며, 환율 기준일과 주가 기준일이 다를 수 있습니다.</span></li>
+</ul>"""
+
+    # 계좌 — 손익이 어느 계좌에서 났는가(계좌는 성과 단위가 아니라 태그다)
+    acct_attr_rows = "".join(
+        f"""<tr><td class="name">{esc(a['label'])}<span class="tk">{esc(a['display_no'])}</span></td>
+        <td class="num">{C.num(a['equity_krw'])}</td>
+        <td class="num">{signed_money_span(a['pnl_krw'])}</td>
+        <td class="num">{pct_cell(a['return_pct'])}</td>
+        <td class="num">{C.pct(a['weight_pct'], signed=False)}%</td></tr>"""
+        for a in d["accounts"] if a["total_krw"])
+    acct_tbl = f"""
+<div class="tbl-wrap">
+<table class="tbl">
+  <caption>계좌 — 같은 종목이라도 계좌가 만들 결과는 다릅니다(태그로서의 계좌). 순자산 비중은 NAV 대비.</caption>
+  <thead><tr><th>계좌</th><th class="num">주식 평가</th><th class="num">평가손익</th><th class="num">주식 수익률</th><th class="num">순자산 비중</th></tr></thead>
+  <tbody>{acct_attr_rows}</tbody>
+</table>
+</div>"""
+
+    attribution = section("기여도", "종목 → 버킷 → 통화 → 계좌",
+                          "<div class='subhead'><b>종목별</b><span>합계 = 총수익률</span></div>" + attr_sec +
+                          "<div class='subhead'><b>버킷</b><span>업황 vs 종목선정</span></div>" + bucket_tbl +
+                          "<div class='subhead'><b>통화</b><span>해외 종목</span></div>" + cur_tbl +
+                          "<div class='subhead'><b>계좌</b><span>태그로서의 계좌</span></div>" + acct_tbl,
+                          "attribution")
+
     body = f"""
 <div class="doc-head">
   <div>
@@ -1045,7 +1213,7 @@ def render_holdings(d: dict, base: str) -> str:
   <span class="badge">기산 전 보유분</span>
 </div>
 
-<div class="card" style="margin-top:18px">
+<div class="card" id="concentration" style="margin-top:18px">
   <div class="card-head"><h3>구성</h3><div class="aside">비중 = 평가액 ÷ NAV</div></div>
   <div class="stackbar">{stack}</div>
   <div class="legend">{legend}</div>
@@ -1101,6 +1269,8 @@ def render_holdings(d: dict, base: str) -> str:
   <li><span class="n">3</span><span>보유주식 매입원가 {C.num(t['cost_krw'])}원 + 미실현 평가손익 {C.signed(t['pnl_krw'])}원 + 예수금 {C.num(t['cash_krw'])}원 = 총 순자산 {C.num(t['nav_krw'])}원. 매도로 실현손익이 생기면 이 '매입원가'는 줄고 현금이 늘어 등식은 유지되지만, 누적 투입원금(net contributed)과는 더 이상 같은 수가 아닙니다.</span></li>
   <li><span class="n">4</span><span>기산(2026-12-02) 브로커 화면에서 자산 요약 탭의 종합이 17,087,475원, 계좌 상세(KRX 시세)가 17,096,025원으로 8,550원 달랐습니다. 원장은 상세 값을 씁니다(방법론 각주).</span></li>
 </ul>''', "accounts")}
+
+{attribution}
 """
     return shell(d, base, f"보유 종목 · {d['as_of']}",
                  "통합 종목 기준 보유 표. 비중은 NAV 대비, 수익률은 평단 대비, 기여도는 보유주식 매입원가 대비.",
@@ -1374,7 +1544,17 @@ def render_journal(d: dict, base: str) -> str:
 
 <div class="stack">{''.join(pm_cards)}</div>
 
-<div class="subhead"><b>체결</b><span>개시 이후</span></div>
+<div class="subhead" id="ledger"><b>원장 변경</b><span>이번 봉인에서 무엇이 바뀌었나</span></div>
+<div class="callout">
+  <b>{esc((d['seal'].get('revision') or {}).get('snapshot') or 'v1')} 기준 — 원장은 지우지 않고 행을 더합니다.</b>
+  {esc(d['seal'].get('ledger_change_note') or '이번 봉인에서 원장 변경 없음.')}
+  <div class="tiny" style="margin-top:8px">{esc((d['seal'].get('revision') or {}).get('note') or '')}</div>
+</div>
+<ul class="notes">
+  {''.join(f'<li><span class="n">{i}</span><span>{esc(x)}</span></li>' for i, x in enumerate(d.get('state_notes') or [], 1))}
+</ul>
+
+<div class="subhead" id="exec"><b>체결</b><span>개시 이후</span></div>
 <div class="tbl-wrap hint">
 <table class="tbl stick">
   <caption>원장(ledger/transactions.jsonl)에서 그대로 읽은 행입니다. append-only이며 수정은 정정 행 추가로만 합니다.</caption>
@@ -1657,6 +1837,8 @@ def render_ips(d: dict, base: str) -> str:
 <div class="tiny" style="margin-top:8px">비중은 NAV(현금 포함) 대비입니다. 상한이 없으므로 '초과'라는 상태도 만들지 않습니다.
 값이 커지면 그 사실이 여기에 그대로 보이고, 줄일지는 thesis와 기회비용으로 판단합니다.</div>
 ''', "compliance")}
+
+{section("성과 · 리스크", "일별 TWR · 순보수 · 12개월 미만 연율화 금지", performance_inner(d), "performance")}
 
 {section("봉인 · 검증", "OpenTimestamps · 원장과 스냅샷만", f'''
 <div class="grid2">

@@ -1,0 +1,86 @@
+{
+ "index-desktop": {
+  "vw": 1280,
+  "scrollWidth": 1280,
+  "overflowX": false,
+  "outside": [],
+  "clipped": []
+ },
+ "index-mobile": {
+  "vw": 390,
+  "scrollWidth": 390,
+  "overflowX": false,
+  "outside": [],
+  "clipped": []
+ },
+ "holdings-desktop": {
+  "vw": 1280,
+  "scrollWidth": 1280,
+  "overflowX": false,
+  "outside": [],
+  "clipped": []
+ },
+ "holdings-mobile": {
+  "vw": 390,
+  "scrollWidth": 390,
+  "overflowX": false,
+  "outside": [],
+  "clipped": []
+ },
+ "journal-desktop": {
+  "vw": 1280,
+  "scrollWidth": 1280,
+  "overflowX": false,
+  "outside": [],
+  "clipped": []
+ },
+ "journal-mobile": {
+  "vw": 390,
+  "scrollWidth": 390,
+  "overflowX": false,
+  "outside": [],
+  "clipped": []
+ },
+ "ips-desktop": {
+  "vw": 1280,
+  "scrollWidth": 1280,
+  "overflowX": false,
+  "outside": [],
+  "clipped": []
+ },
+ "ips-mobile": {
+  "vw": 390,
+  "scrollWidth": 390,
+  "overflowX": false,
+  "outside": [],
+  "clipped": []
+ },
+ "preinception-desktop": {
+  "vw": 1280,
+  "scrollWidth": 1280,
+  "overflowX": false,
+  "outside": [],
+  "clipped": []
+ },
+ "preinception-mobile": {
+  "vw": 390,
+  "scrollWidth": 390,
+  "overflowX": false,
+  "outside": [],
+  "clipped": []
+ },
+ "index-desktop-dark": {
+  "vw": 1280,
+  "scrollWidth": 1280,
+  "overflowX": false,
+  "outside": [],
+  "clipped": []
+ },
+ "index-mobile-dark": {
+  "vw": 390,
+  "scrollWidth": 390,
+  "overflowX": false,
+  "outside": [],
+  "clipped": []
+ }
+}
