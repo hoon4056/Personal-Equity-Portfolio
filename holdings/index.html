@@ -57,7 +57,7 @@
   <span class="badge">기산 전 보유분</span>
 </div>
 
-<div class="card" style="margin-top:18px">
+<div class="card" id="concentration" style="margin-top:18px">
   <div class="card-head"><h3>구성</h3><div class="aside">비중 = 평가액 ÷ NAV</div></div>
   <div class="stackbar"><span style="width:45.0%;background:#1f4a3c"></span><span style="width:38.7%;background:#6b7a4e"></span><span style="width:15.7%;background:#7d6a86"></span><span style="width:0.6%;background:#bdb9a9"></span></div>
   <div class="legend"><span><i style="background:#1f4a3c"></i>메모리 44.98%</span><span><i style="background:#6b7a4e"></i>반도체 장비·부품 38.70%</span><span><i style="background:#7d6a86"></i>미국 플랫폼 15.70%</span><span><i style="background:#bdb9a9"></i>현금성 자산 0.63%</span></div>
@@ -246,6 +246,111 @@
   <li><span class="n">3</span><span>보유주식 매입원가 19,653,794원 + 미실현 평가손익 +534,514원 + 예수금 127,091원 = 총 순자산 20,315,399원. 매도로 실현손익이 생기면 이 '매입원가'는 줄고 현금이 늘어 등식은 유지되지만, 누적 투입원금(net contributed)과는 더 이상 같은 수가 아닙니다.</span></li>
   <li><span class="n">4</span><span>기산(2026-12-02) 브로커 화면에서 자산 요약 탭의 종합이 17,087,475원, 계좌 상세(KRX 시세)가 17,096,025원으로 8,550원 달랐습니다. 원장은 상세 값을 씁니다(방법론 각주).</span></li>
 </ul>
+  </div>
+</section>
+
+<section class="section" id="attribution">
+  <header class="section-head"><h2>기여도</h2><div class="aside">종목 → 버킷 → 통화 → 계좌</div></header>
+  <div class="section-body">
+  <div class='subhead'><b>종목별</b><span>합계 = 총수익률</span></div>
+<div class="tbl-wrap">
+<table class="tbl">
+  <caption>종목별 기여도 — (평가액 − 매입금액) ÷ 총매입금액. 모든 행의 합이 총수익률과 같아야 합니다.</caption>
+  <thead><tr><th>종목</th><th class="num">비중</th><th class="num">수익률</th><th>기여도</th></tr></thead>
+  <tbody><tr data-kind="hold"><td class="name">서진시스템<span class="tk">178320 · 반도체 장비·부품</span></td>
+        <td class="num">19.19%</td>
+        <td class="num">+16.94%</td>
+        <td style="min-width:150px"><div class="meter"><div class="meter-track dv"><i class="pos" style="left:50%;width:21.1%"></i></div><span class="meter-val up">+2.87%p</span></div></td></tr>
+<tr data-kind="hold"><td class="name">SK하이닉스<span class="tk">000660 · 메모리</span></td>
+        <td class="num">30.37%</td>
+        <td class="num">+6.71%</td>
+        <td style="min-width:150px"><div class="meter"><div class="meter-track dv"><i class="pos" style="left:50%;width:14.5%"></i></div><span class="meter-val up">+1.97%p</span></div></td></tr>
+<tr data-kind="hold"><td class="name">삼성전자<span class="tk">005930 · 메모리</span></td>
+        <td class="num">14.61%</td>
+        <td class="num">+12.81%</td>
+        <td style="min-width:150px"><div class="meter"><div class="meter-track dv"><i class="pos" style="left:50%;width:12.6%"></i></div><span class="meter-val up">+1.72%p</span></div></td></tr>
+<tr data-kind="hold"><td class="name">클라우드플레이어<span class="tk">NET · 미국 플랫폼</span></td>
+        <td class="num">14.90%</td>
+        <td class="num">+5.20%</td>
+        <td style="min-width:150px"><div class="meter"><div class="meter-track dv"><i class="pos" style="left:50%;width:5.6%"></i></div><span class="meter-val up">+0.76%p</span></div></td></tr>
+<tr data-kind="hold"><td class="name">루브릭<span class="tk">RBRK · 미국 플랫폼</span></td>
+        <td class="num">0.80%</td>
+        <td class="num">0.00%</td>
+        <td style="min-width:150px"><div class="meter"><div class="meter-track dv"><i class="pos" style="left:50%;width:0.0%"></i></div><span class="meter-val flat">0.00%p</span></div></td></tr>
+<tr data-kind="hold"><td class="name">동운아나텍<span class="tk">094170 · 반도체 장비·부품</span></td>
+        <td class="num">19.51%</td>
+        <td class="num">-18.58%</td>
+        <td style="min-width:150px"><div class="meter"><div class="meter-track dv"><i class="neg" style="right:50%;width:33.9%"></i></div><span class="meter-val down">-4.60%p</span></div></td></tr></tbody>
+  <tfoot><tr><td>합계</td><td class="num">—</td><td class="num">+2.72%</td>
+  <td class="num">+2.72%p</td></tr></tfoot>
+</table>
+</div>
+<ul class="notes">
+  <li><span class="n">1</span><span>SK하이닉스 통합 +1.97%p는 ISA(중개형) -2.71%p와 종합 +4.68%p의 합입니다. 같은 종목이라도 계좌가 만든 결과입니다.</span></li>
+  <li><span class="n">2</span><span>비중은 NAV 대비, 기여도는 보유주식 매입원가 대비입니다. 비중 × 수익률로 기여도를 다시 계산하면 맞지 않습니다.</span></li>
+</ul><div class='subhead'><b>버킷</b><span>업황 vs 종목선정</span></div>
+<div class="tbl-wrap">
+<table class="tbl">
+  <caption>버킷 — 반도체 업황이 만든 몫과 종목 선택이 만든 몫을 나눠 보기 위한 <b>자체 분류</b>입니다(표준 업종분류 GICS·KRX와 다릅니다). 비중은 NAV(현금 포함) 대비.</caption>
+  <thead><tr><th>버킷</th><th class="num">비중</th><th class="num">수익률</th><th class="num">기여도</th><th>구성</th></tr></thead>
+  <tbody><tr><td class="name">메모리</td>
+        <td class="num">44.98%</td>
+        <td class="num">+8.62%</td>
+        <td class="num">+3.69%p</td>
+        <td class="muted small">DRAM·HBM·낸드 등 메모리 반도체</td></tr>
+<tr><td class="name">반도체 장비·부품</td>
+        <td class="num">38.70%</td>
+        <td class="num">-4.15%</td>
+        <td class="num">-1.73%p</td>
+        <td class="muted small">장비·케이스·부품, 팹리스 IC</td></tr>
+<tr><td class="name">미국 플랫폼</td>
+        <td class="num">15.70%</td>
+        <td class="num">+4.93%</td>
+        <td class="num">+0.76%p</td>
+        <td class="muted small">미국 상장 플랫폼·광고</td></tr><tr><td class="name">현금성 자산</td>
+        <td class="num">0.63%</td><td class="num">—</td>
+        <td class="num">0.00%p</td><td class="muted small">예수금·CMA — 수익률 없음</td></tr></tbody>
+</table>
+</div><div class='subhead'><b>통화</b><span>해외 종목</span></div>
+<div class="tbl-wrap">
+<table class="tbl">
+  <caption>통화 분해 — 클라우드플레이어 · 루브릭. 단위 원. 증권사 앱의 수익률은 주가(USD) 기준이고, 실제 원화 수익은 환율효과를 포함합니다.</caption>
+  <thead><tr><th>종목</th><th class="num">주가수익률(USD)</th><th class="num">주가효과</th>
+  <th class="num">환율효과</th><th class="num">합계</th><th class="num">원화수익률</th></tr></thead>
+  <tbody><tr><td class="name">클라우드플레이어<span class="tk">NET · 6주 · 2026-12-04</span></td>
+        <td class="num">+5.79%</td>
+        <td class="num"><span class="up">+165,605</span></td>
+        <td class="num"><span class="down">-15,899</span></td>
+        <td class="num"><span class="up">+149,706</span></td>
+        <td class="num">+5.20%</td></tr>
+<tr><td class="name">루브릭<span class="tk">RBRK · 1주 · 2026-12-07</span></td>
+        <td class="num">0.00%</td>
+        <td class="num"><span class="flat">0</span></td>
+        <td class="num"><span class="flat">0</span></td>
+        <td class="num"><span class="flat">0</span></td>
+        <td class="num">0.00%</td></tr></tbody>
+</table>
+</div>
+<ul class="notes">
+  <li><span class="n">1</span><span>6주 평균 $363.0000 (매입환율 1,321.00) · 1주 평균 $123.1400 (매입환율 1,313.70) → 현재가 $384.0100, 기준환율 1,313.70원.</span></li>
+  <li><span class="n">2</span><span>주가효과는 기준환율로 환산한 매입가 대비, 환율효과는 매입환율과 기준환율의 차이입니다. 이번 기간 환율효과 6주 -15,899원 · 1주 0원.</span></li>
+  <li><span class="n">3</span><span>환율 1,313.70원은 naver 고시(하나은행) 값입니다. 해외 종목은 이 환율로 원화 환산하며, 환율 기준일과 주가 기준일이 다를 수 있습니다.</span></li>
+</ul><div class='subhead'><b>계좌</b><span>태그로서의 계좌</span></div>
+<div class="tbl-wrap">
+<table class="tbl">
+  <caption>계좌 — 같은 종목이라도 계좌가 만들 결과는 다릅니다(태그로서의 계좌). 순자산 비중은 NAV 대비.</caption>
+  <thead><tr><th>계좌</th><th class="num">주식 평가</th><th class="num">평가손익</th><th class="num">주식 수익률</th><th class="num">순자산 비중</th></tr></thead>
+  <tbody><tr><td class="name">종합<span class="tk">종합 *-0</span></td>
+        <td class="num">17,720,308</td>
+        <td class="num"><span class="up">+1,066,514</span></td>
+        <td class="num"><span class="up">+6.40%</span></td>
+        <td class="num">87.38%</td></tr><tr><td class="name">ISA(중개형)<span class="tk">ISA *-2</span></td>
+        <td class="num">2,468,000</td>
+        <td class="num"><span class="down">-532,000</span></td>
+        <td class="num"><span class="down">-17.73%</span></td>
+        <td class="num">12.62%</td></tr></tbody>
+</table>
+</div>
   </div>
 </section>
 

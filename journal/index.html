@@ -81,7 +81,17 @@
   </div>
 </article></div>
 
-<div class="subhead"><b>체결</b><span>개시 이후</span></div>
+<div class="subhead" id="ledger"><b>원장 변경</b><span>이번 봉인에서 무엇이 바뀌었나</span></div>
+<div class="callout">
+  <b>v2 기준 — 원장은 지우지 않고 행을 더합니다.</b>
+  2026-12-07 18:33 KST 종합_주식 계좌에서 루브릭(RBRK) 1주 프리마켓 매수(정산금액 161,764원 · 매매비용 0원, 증빙 B-6)를 원장(tx_20261207_001)에 반영하고 12-07 스냅샷을 v2로 재봉인했다. 현금 288,855 → 127,091원(종합 192,442 → 30,678 · ISA 96,413 유지), 주식 +161,764원, NAV 20,315,399원은 그대로다(현금→주식 대체, 외부 입출금 0원 · CF 0).
+  <div class="tiny" style="margin-top:8px">2026-12-07 18:33 KST 사용자가 종합_주식 계좌에서 루브릭(RBRK) 1주를 프리마켓에 매수했다(정산금액 161,764원 · 매매비용 0원 · 증빙 B-6). 15:40 정산(v1) 뒤에 접수된 체결이라 원장에 tx_20261207_001 로 넣고, RBRK 시세(12-04 정규장 종가 122.65달러 — 당일 체결분은 체결가로 평가)와 thesis(meta/theses/RBRK.json)를 함께 반영해 12-07 스냅샷을 v2 로 다시 계산·봉인한다. 매수는 현금→주식 대체라 NAV·지수·TWR 은 v1 과 같고, 현금 288,855 → 127,091원 · 주식 +161,764원 · 체결 0 → 1건으로 구성만 바뀐다. v1 스냅샷과 증명은 superseded 에 보존한다.</div>
+</div>
+<ul class="notes">
+  <li><span class="n">1</span><span>2026-12-04 ACCT_MAIN GOOGL 매도 8주 · 현금 +3,030,531원</span></li><li><span class="n">2</span><span>2026-12-04 ACCT_MAIN NET 매수 6주 · 현금 -2,877,138원</span></li><li><span class="n">3</span><span>2026-12-04 ACCT_MAIN 094170 매수 4주 · 현금 -78,242원</span></li><li><span class="n">4</span><span>2026-12-07 ACCT_MAIN RBRK 매수 1주 · 현금 -161,764원</span></li><li><span class="n">5</span><span>2026-12-04 ACCT_MAIN fee -7,079원</span></li>
+</ul>
+
+<div class="subhead" id="exec"><b>체결</b><span>개시 이후</span></div>
 <div class="tbl-wrap hint">
 <table class="tbl stick">
   <caption>원장(ledger/transactions.jsonl)에서 그대로 읽은 행입니다. append-only이며 수정은 정정 행 추가로만 합니다.</caption>
