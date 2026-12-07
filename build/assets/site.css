@@ -1650,3 +1650,6 @@ code, kbd { font-family: var(--mono); font-size: 0.94em; }
   /* 아주 좁은 화면 — 종목명도 접어서 자르지 않는다 */
   .sum-h-name b { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; }
 }
+
+/* 일지 필터 — .pm-card 는 display:block 이라 [hidden] 이 무시된다(회고 카드가 체결 필터에서도 남던 문제) */
+.pm-card[hidden] { display: none; }
