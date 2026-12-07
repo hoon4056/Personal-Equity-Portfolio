@@ -70,10 +70,20 @@ def load_ledger(v: V, as_of: str) -> dict:
     ids = [l["lot_id"] for l in lots]
     v.ok(len(ids) == len(set(ids)), "lot_id 중복")
     required = {"lot_id", "account", "ticker", "qty", "cost_krw", "currency", "evidence_ref"}
+    # 그날 평가에 가격이 필요한 종목 = 수량이 남아 있는 종목. 전량 매도된 종목은 평가하지 않으므로
+    # 시세 파일에 없어도 된다(2026-12-04 알파벳 A 전량 매도 이후 12-07 첫 정산에서 드러남).
+    remaining: dict[str, int] = {}
+    for l in lots:
+        remaining[l["ticker"]] = remaining.get(l["ticker"], 0) + int(l["qty"])
+    for t in tx:
+        if (t.get("trade_date") or "") > as_of or t.get("side") not in ("buy", "sell"):
+            continue
+        remaining[t["ticker"]] = remaining.get(t["ticker"], 0) + int(t["qty"]) * (1 if t["side"] == "buy" else -1)
     for l in lots:
         missing = required - set(l)
         v.ok(not missing, f"{l.get('lot_id')} 필수 필드 누락 {missing}")
-        v.ok(l["ticker"] in prices, f"{l['lot_id']} 가격 없음 {l['ticker']}")
+        if remaining.get(l["ticker"], 0) > 0:
+            v.ok(l["ticker"] in prices, f"{l['lot_id']} 가격 없음 {l['ticker']}")
         refs = [r.strip().removeprefix("증빙").strip() for r in l["evidence_ref"].split("·")]
         for r in refs:
             v.ok(r in evidence, f"{l['lot_id']} 증빙 참조 {r} 가 evidence.json 에 없음")

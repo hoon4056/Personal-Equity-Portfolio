@@ -1,0 +1,3964 @@
+{
+  "as_of": "2026-12-07",
+  "generated_at": "2026-12-07T15:42:29+09:00",
+  "inception": {
+    "date": "2026-12-02",
+    "nav_index_base": 1000.0
+  },
+  "currency": "KRW",
+  "fee_basis": "net_of_fees",
+  "price_date": "2026-12-07",
+  "valuation_basis": "KRX 정규장 확정 종가 (국내) · 정규장 종가 (해외) · 매매기준율 (환율)",
+  "totals": {
+    "equity_krw": 20026544.0,
+    "cash_krw": 288855,
+    "nav_krw": 20315399.0,
+    "cost_krw": 19492030,
+    "pnl_krw": 534514.0,
+    "return_pct": 2.742218229707219,
+    "equity_weight_pct": 98.5781475421674,
+    "cash_weight_pct": 1.4218524578326028,
+    "day_pnl_krw": -263345,
+    "day_pnl_pct": -1.2979124725620728,
+    "prev_equity_krw": 20289889.0
+  },
+  "nav_index": 933.098753438538,
+  "twr_cum_pct": -6.690124656146201,
+  "twr_daily_pct": -1.355905999438789,
+  "positions": [
+    {
+      "lot_id": "L1",
+      "account": "ACCT_MAIN",
+      "ticker": "000660",
+      "name": "SK하이닉스",
+      "market": "KOSPI",
+      "currency": "KRW",
+      "bucket": "memory_semis",
+      "qty": 3,
+      "cost_krw": 2782000,
+      "avg_price_local": 927333.333333,
+      "evidence_ref": "증빙 C-1",
+      "trade_date": null,
+      "opened_before_inception": true,
+      "price_local": 1234000.0,
+      "prev_close": 1253000.0,
+      "prev_close_date": "2026-12-04",
+      "day_change_pct": -1.5163607342378316,
+      "day_pnl_krw": -57000,
+      "price_date": "2026-12-07",
+      "price_source": "krx",
+      "price_crosscheck": "confirmed",
+      "value_usd": null,
+      "value_krw": 3702000.0,
+      "valued_at_cost": false,
+      "pnl_krw": 920000.0,
+      "return_pct": 33.069734004313446,
+      "weight_nav_pct": 18.222630035472108,
+      "weight_equity_pct": 18.485466089406142,
+      "contribution_pct": 4.719877816728171
+    },
+    {
+      "lot_id": "L2",
+      "account": "ACCT_MAIN",
+      "ticker": "005930",
+      "name": "삼성전자",
+      "market": "KOSPI",
+      "currency": "KRW",
+      "bucket": "memory_semis",
+      "qty": 16,
+      "cost_krw": 2630900,
+      "avg_price_local": 164431.25,
+      "evidence_ref": "증빙 C-1",
+      "trade_date": null,
+      "opened_before_inception": true,
+      "price_local": 185500.0,
+      "prev_close": 188800.0,
+      "prev_close_date": "2026-12-04",
+      "day_change_pct": -1.7478813559322015,
+      "day_pnl_krw": -52800,
+      "price_date": "2026-12-07",
+      "price_source": "daum+naver",
+      "price_crosscheck": "confirmed_majority",
+      "value_usd": null,
+      "value_krw": 2968000.0,
+      "valued_at_cost": false,
+      "pnl_krw": 337100.0,
+      "return_pct": 12.813105781291572,
+      "weight_nav_pct": 14.60960722454922,
+      "weight_equity_pct": 14.820330457416917,
+      "contribution_pct": 1.7294247956728979
+    },
+    {
+      "lot_id": "L3",
+      "account": "ACCT_MAIN",
+      "ticker": "094170",
+      "name": "동운아나텍",
+      "market": "KOSDAQ",
+      "currency": "KRW",
+      "bucket": "semi_equipment_parts",
+      "qty": 203,
+      "cost_krw": 4790650,
+      "avg_price_local": 23599.261084,
+      "evidence_ref": "증빙 C-1",
+      "trade_date": null,
+      "opened_before_inception": true,
+      "price_local": 19150.0,
+      "prev_close": 19350.0,
+      "prev_close_date": "2026-12-04",
+      "day_change_pct": -1.033591731266148,
+      "day_pnl_krw": -40600,
+      "price_date": "2026-12-07",
+      "price_source": "daum+naver",
+      "price_crosscheck": "confirmed_majority",
+      "value_usd": null,
+      "value_krw": 3887450.0,
+      "valued_at_cost": false,
+      "pnl_krw": -903200.0,
+      "return_pct": -18.85339150219699,
+      "weight_nav_pct": 19.135484368286342,
+      "weight_equity_pct": 19.411487074354916,
+      "contribution_pct": -4.633688743553134
+    },
+    {
+      "lot_id": "L4",
+      "account": "ACCT_MAIN",
+      "ticker": "178320",
+      "name": "서진시스템",
+      "market": "KOSDAQ",
+      "currency": "KRW",
+      "bucket": "semi_equipment_parts",
+      "qty": 137,
+      "cost_krw": 3333100,
+      "avg_price_local": 24329.19708,
+      "evidence_ref": "증빙 C-1",
+      "trade_date": null,
+      "opened_before_inception": true,
+      "price_local": 28450.0,
+      "prev_close": 30200.0,
+      "prev_close_date": "2026-12-04",
+      "day_change_pct": -5.794701986754969,
+      "day_pnl_krw": -239750,
+      "price_date": "2026-12-07",
+      "price_source": "daum+naver",
+      "price_crosscheck": "confirmed_majority",
+      "value_usd": null,
+      "value_krw": 3897650.0,
+      "valued_at_cost": false,
+      "pnl_krw": 564550.0,
+      "return_pct": 16.937685637994658,
+      "weight_nav_pct": 19.18569258718473,
+      "weight_equity_pct": 19.4624194768703,
+      "contribution_pct": 2.896311979819444
+    },
+    {
+      "lot_id": "L6",
+      "account": "ACCT_ISA",
+      "ticker": "000660",
+      "name": "SK하이닉스",
+      "market": "KOSPI",
+      "currency": "KRW",
+      "bucket": "memory_semis",
+      "qty": 2,
+      "cost_krw": 3000000,
+      "avg_price_local": 1500000.0,
+      "evidence_ref": "증빙 C-1",
+      "trade_date": null,
+      "opened_before_inception": true,
+      "price_local": 1234000.0,
+      "prev_close": 1253000.0,
+      "prev_close_date": "2026-12-04",
+      "day_change_pct": -1.5163607342378316,
+      "day_pnl_krw": -38000,
+      "price_date": "2026-12-07",
+      "price_source": "krx",
+      "price_crosscheck": "confirmed",
+      "value_usd": null,
+      "value_krw": 2468000.0,
+      "valued_at_cost": false,
+      "pnl_krw": -532000.0,
+      "return_pct": -17.733333333333334,
+      "weight_nav_pct": 12.148420023648072,
+      "weight_equity_pct": 12.323644059604092,
+      "contribution_pct": -2.7293206505428116
+    },
+    {
+      "lot_id": "T1",
+      "account": "ACCT_MAIN",
+      "ticker": "NET",
+      "name": "클라우드플레이어",
+      "market": "NYSE",
+      "currency": "USD",
+      "bucket": "us_platform",
+      "qty": 6,
+      "cost_krw": 2877138,
+      "avg_price_local": 363.0,
+      "evidence_ref": "B-4",
+      "trade_date": "2026-12-04",
+      "opened_before_inception": false,
+      "price_local": 384.01,
+      "prev_close": 373.65,
+      "prev_close_date": "2026-12-03",
+      "day_change_pct": 2.7726482001873443,
+      "day_pnl_krw": 165605,
+      "price_date": "2026-12-04",
+      "price_source": "yahoo",
+      "price_crosscheck": "confirmed",
+      "value_usd": 2304.06,
+      "value_krw": 3026844,
+      "valued_at_cost": false,
+      "pnl_krw": 149706,
+      "return_pct": 5.203295775176581,
+      "weight_nav_pct": 14.899259423848873,
+      "weight_equity_pct": 15.114160486202714,
+      "contribution_pct": 0.7680369874251168
+    },
+    {
+      "lot_id": "T2",
+      "account": "ACCT_MAIN",
+      "ticker": "094170",
+      "name": "동운아나텍",
+      "market": "KOSDAQ",
+      "currency": "KRW",
+      "bucket": "semi_equipment_parts",
+      "qty": 4,
+      "cost_krw": 78242,
+      "avg_price_local": 19560,
+      "evidence_ref": "B-5",
+      "trade_date": "2026-12-04",
+      "opened_before_inception": false,
+      "price_local": 19150.0,
+      "prev_close": 19350.0,
+      "prev_close_date": "2026-12-04",
+      "day_change_pct": -1.033591731266148,
+      "day_pnl_krw": -800,
+      "price_date": "2026-12-07",
+      "price_source": "daum+naver",
+      "price_crosscheck": "confirmed_majority",
+      "value_usd": null,
+      "value_krw": 76600.0,
+      "valued_at_cost": false,
+      "pnl_krw": -1642.0,
+      "return_pct": -2.0986171110145446,
+      "weight_nav_pct": 0.37705387917805605,
+      "weight_equity_pct": 0.3824923561449245,
+      "contribution_pct": -0.008423955842464843
+    }
+  ],
+  "securities": [
+    {
+      "ticker": "000660",
+      "name": "SK하이닉스",
+      "market": "KOSPI",
+      "currency": "KRW",
+      "bucket": "memory_semis",
+      "bucket_label": "메모리",
+      "qty": 5,
+      "cost_krw": 5782000,
+      "value_krw": 6170000.0,
+      "pnl_krw": 388000.0,
+      "return_pct": 6.710480802490487,
+      "avg_price_krw": 1156400.0,
+      "avg_price_local": 1156400.0,
+      "price_local": 1234000.0,
+      "price_date": "2026-12-07",
+      "prev_close": 1253000.0,
+      "prev_close_date": "2026-12-04",
+      "day_change_pct": -1.5163607342378316,
+      "day_pnl_krw": -95000,
+      "day_contribution_pct": -0.48737868759693065,
+      "weight_nav_pct": 30.37105005912018,
+      "weight_equity_pct": 30.809110149010234,
+      "contribution_pct": 1.990557166185359,
+      "accounts": [
+        "ACCT_ISA",
+        "ACCT_MAIN"
+      ],
+      "lots": [
+        "L1",
+        "L6"
+      ],
+      "opened_before_inception": true,
+      "price_crosscheck": "confirmed"
+    },
+    {
+      "ticker": "094170",
+      "name": "동운아나텍",
+      "market": "KOSDAQ",
+      "currency": "KRW",
+      "bucket": "semi_equipment_parts",
+      "bucket_label": "반도체 장비·부품",
+      "qty": 207,
+      "cost_krw": 4868892,
+      "value_krw": 3964050.0,
+      "pnl_krw": -904842.0,
+      "return_pct": -18.584146043904855,
+      "avg_price_krw": 23521.217391304348,
+      "avg_price_local": 23521.217391304348,
+      "price_local": 19150.0,
+      "price_date": "2026-12-07",
+      "prev_close": 19350.0,
+      "prev_close_date": "2026-12-04",
+      "day_change_pct": -1.033591731266148,
+      "day_pnl_krw": -41400,
+      "day_contribution_pct": -0.21239450175276767,
+      "weight_nav_pct": 19.5125382474644,
+      "weight_equity_pct": 19.793979430499842,
+      "contribution_pct": -4.642112699395599,
+      "accounts": [
+        "ACCT_MAIN"
+      ],
+      "lots": [
+        "L3",
+        "T2"
+      ],
+      "opened_before_inception": false,
+      "price_crosscheck": "confirmed_majority"
+    },
+    {
+      "ticker": "178320",
+      "name": "서진시스템",
+      "market": "KOSDAQ",
+      "currency": "KRW",
+      "bucket": "semi_equipment_parts",
+      "bucket_label": "반도체 장비·부품",
+      "qty": 137,
+      "cost_krw": 3333100,
+      "value_krw": 3897650.0,
+      "pnl_krw": 564550.0,
+      "return_pct": 16.937685637994658,
+      "avg_price_krw": 24329.19708029197,
+      "avg_price_local": 24329.19708029197,
+      "price_local": 28450.0,
+      "price_date": "2026-12-07",
+      "prev_close": 30200.0,
+      "prev_close_date": "2026-12-04",
+      "day_change_pct": -5.794701986754969,
+      "day_pnl_krw": -239750,
+      "day_contribution_pct": -1.2299898984354118,
+      "weight_nav_pct": 19.18569258718473,
+      "weight_equity_pct": 19.4624194768703,
+      "contribution_pct": 2.896311979819444,
+      "accounts": [
+        "ACCT_MAIN"
+      ],
+      "lots": [
+        "L4"
+      ],
+      "opened_before_inception": true,
+      "price_crosscheck": "confirmed_majority"
+    },
+    {
+      "ticker": "NET",
+      "name": "클라우드플레이어",
+      "market": "NYSE",
+      "currency": "USD",
+      "bucket": "us_platform",
+      "bucket_label": "미국 플랫폼",
+      "qty": 6,
+      "cost_krw": 2877138,
+      "value_krw": 3026844,
+      "pnl_krw": 149706,
+      "return_pct": 5.203295775176581,
+      "avg_price_krw": 479523.0,
+      "avg_price_local": 363.0,
+      "price_local": 384.01,
+      "price_date": "2026-12-04",
+      "prev_close": 373.65,
+      "prev_close_date": "2026-12-03",
+      "day_change_pct": 2.7726482001873443,
+      "day_pnl_krw": 165605,
+      "day_contribution_pct": 0.8496036585209442,
+      "weight_nav_pct": 14.899259423848873,
+      "weight_equity_pct": 15.114160486202714,
+      "contribution_pct": 0.7680369874251168,
+      "accounts": [
+        "ACCT_MAIN"
+      ],
+      "lots": [
+        "T1"
+      ],
+      "opened_before_inception": false,
+      "price_crosscheck": "confirmed"
+    },
+    {
+      "ticker": "005930",
+      "name": "삼성전자",
+      "market": "KOSPI",
+      "currency": "KRW",
+      "bucket": "memory_semis",
+      "bucket_label": "메모리",
+      "qty": 16,
+      "cost_krw": 2630900,
+      "value_krw": 2968000.0,
+      "pnl_krw": 337100.0,
+      "return_pct": 12.813105781291572,
+      "avg_price_krw": 164431.25,
+      "avg_price_local": 164431.25,
+      "price_local": 185500.0,
+      "price_date": "2026-12-07",
+      "prev_close": 188800.0,
+      "prev_close_date": "2026-12-04",
+      "day_change_pct": -1.7478813559322015,
+      "day_pnl_krw": -52800,
+      "day_contribution_pct": -0.2708799442643994,
+      "weight_nav_pct": 14.60960722454922,
+      "weight_equity_pct": 14.820330457416917,
+      "contribution_pct": 1.7294247956728979,
+      "accounts": [
+        "ACCT_MAIN"
+      ],
+      "lots": [
+        "L2"
+      ],
+      "opened_before_inception": true,
+      "price_crosscheck": "confirmed_majority"
+    }
+  ],
+  "accounts": [
+    {
+      "id": "ACCT_MAIN",
+      "label": "종합",
+      "kind": "brokerage",
+      "display_no": "종합 *-0",
+      "cash_kind": "주문가능금액",
+      "equity_krw": 17558544.0,
+      "cash_krw": 192442,
+      "total_krw": 17750986.0,
+      "cost_krw": 16492030,
+      "pnl_krw": 1066514.0,
+      "return_pct": 6.466844894170093,
+      "weight_pct": 87.37699909315097,
+      "positions": 6,
+      "evidence_ref": "증빙 A-2",
+      "note": "국내주식 + 해외주식"
+    },
+    {
+      "id": "ACCT_CMA",
+      "label": "CMA",
+      "kind": "cma",
+      "display_no": "CMA *-1",
+      "cash_kind": "예수금",
+      "equity_krw": 0,
+      "cash_krw": 0,
+      "total_krw": 0,
+      "cost_krw": 0,
+      "pnl_krw": 0,
+      "return_pct": null,
+      "weight_pct": 0.0,
+      "positions": 0,
+      "evidence_ref": "증빙 A-3",
+      "note": "2026-11-30 예수금 전액을 종합 계좌로 옮겨 0원 (CMA *-1)"
+    },
+    {
+      "id": "ACCT_ISA",
+      "label": "ISA(중개형)",
+      "kind": "isa",
+      "display_no": "ISA *-2",
+      "cash_kind": "주문가능금액",
+      "equity_krw": 2468000.0,
+      "cash_krw": 96413,
+      "total_krw": 2564413.0,
+      "cost_krw": 3000000,
+      "pnl_krw": -532000.0,
+      "return_pct": -17.733333333333334,
+      "weight_pct": 12.623000906849036,
+      "positions": 1,
+      "evidence_ref": "증빙 A-1",
+      "note": "세제 계좌"
+    },
+    {
+      "id": "ACCT_GOLD",
+      "label": "금현물",
+      "kind": "gold",
+      "display_no": "금현물 *-3",
+      "cash_kind": "-",
+      "equity_krw": 0,
+      "cash_krw": 0,
+      "total_krw": 0,
+      "cost_krw": 0,
+      "pnl_krw": 0,
+      "return_pct": null,
+      "weight_pct": 0.0,
+      "positions": 0,
+      "evidence_ref": "증빙 A-3",
+      "note": "0원 (잔고 없음)"
+    }
+  ],
+  "buckets": [
+    {
+      "key": "memory_semis",
+      "label": "메모리",
+      "desc": "DRAM·HBM·낸드 등 메모리 반도체",
+      "order": 1,
+      "value_krw": 9138000.0,
+      "cost_krw": 8412900,
+      "pnl_krw": 725100.0,
+      "return_pct": 8.618906679028635,
+      "weight_nav_pct": 44.980657283669395,
+      "weight_equity_pct": 45.62944060642715,
+      "contribution_pct": 3.719981961858257,
+      "tickers": [
+        "000660",
+        "005930",
+        "000660"
+      ]
+    },
+    {
+      "key": "semi_equipment_parts",
+      "label": "반도체 장비·부품",
+      "desc": "장비·케이스·부품, 팹리스 IC",
+      "order": 2,
+      "value_krw": 7861700.0,
+      "cost_krw": 8201992,
+      "pnl_krw": -340292.0,
+      "return_pct": -4.148894561223663,
+      "weight_nav_pct": 38.69823083464913,
+      "weight_equity_pct": 39.25639890737014,
+      "contribution_pct": -1.7458007195761551,
+      "tickers": [
+        "094170",
+        "178320",
+        "094170"
+      ]
+    },
+    {
+      "key": "us_platform",
+      "label": "미국 플랫폼",
+      "desc": "미국 상장 플랫폼·광고",
+      "order": 3,
+      "value_krw": 3026844,
+      "cost_krw": 2877138,
+      "pnl_krw": 149706,
+      "return_pct": 5.203295775176581,
+      "weight_nav_pct": 14.899259423848873,
+      "weight_equity_pct": 15.114160486202714,
+      "contribution_pct": 0.7680369874251168,
+      "tickers": [
+        "NET"
+      ]
+    }
+  ],
+  "cash_bucket": {
+    "key": "cash",
+    "label": "현금성 자산",
+    "desc": "종합·ISA 예수금",
+    "order": 4,
+    "value_krw": 288855,
+    "cost_krw": 288855,
+    "pnl_krw": 0,
+    "return_pct": null,
+    "weight_nav_pct": 1.4218524578326028,
+    "weight_equity_pct": null,
+    "contribution_pct": 0.0,
+    "tickers": []
+  },
+  "concentration": {
+    "positions": 7,
+    "securities": 5,
+    "top1_nav_pct": 30.37105005912018,
+    "top3_nav_pct": 69.0692808937693,
+    "top1_equity_pct": 30.809110149010234,
+    "top3_equity_pct": 70.06550905638038,
+    "top1_ticker": "000660",
+    "semis_chain_nav_pct": 83.67888811831851,
+    "semis_chain_equity_pct": 84.8858395137973,
+    "cash_weight_pct": 1.4218524578326028,
+    "equity_weight_pct": 98.5781475421674
+  },
+  "fx": {
+    "date": "2026-12-07",
+    "price_date": "2026-12-07",
+    "fx_pair": "USDKRW",
+    "rate": 1313.7,
+    "source": "naver 고시(하나은행)",
+    "crosscheck": "single_source",
+    "sources": {
+      "yahoo": 1313.55,
+      "naver": 1313.7
+    },
+    "source_dates": {
+      "yahoo": "2026-12-07",
+      "ecb": "2026-12-04",
+      "naver": "2026-12-07"
+    },
+    "spread_pct": 0.0114,
+    "fetch_errors": null,
+    "note": "확정 소스는 yahoo 1개 — 교차검증 미완료.",
+    "verified_at": "2026-12-07T15:41:26+09:00"
+  },
+  "currency_decomposition": [
+    {
+      "ticker": "NET",
+      "name": "클라우드플레이어",
+      "lot_id": "T1",
+      "qty": 6,
+      "avg_price_usd": 363.0,
+      "last_price_usd": 384.01,
+      "fx_buy": 1321.0,
+      "fx_base": 1313.7,
+      "cost_usd": 2178.0,
+      "value_usd": 2304.06,
+      "cost_krw_broker": 2861239,
+      "cost_krw_actual": 2877138,
+      "value_krw": 3026844,
+      "price_effect_krw": 165605,
+      "fx_effect_krw": -15899,
+      "total_effect_krw": 149706,
+      "return_local_pct": 5.787878787878786,
+      "return_fx_pct": -0.5526116578349671,
+      "return_krw_pct": 5.203295775176581,
+      "contribution_pct": 0.7680369874251168,
+      "trade_date": "2026-12-04",
+      "note": "개시 이후 매수분 — 매입환율이 실제 지출이므로 환율효과는 매입환율↔기준환율 차이"
+    }
+  ],
+  "performance": {
+    "series": [
+      {
+        "date": "2026-12-02",
+        "nav_krw": 21771971.0,
+        "nav_index": 1000.0,
+        "twr_cum_pct": 0.0,
+        "twr_daily_pct": null,
+        "cash_flow_krw": 0,
+        "price_date": "2026-12-02",
+        "bench_index": 1000.0,
+        "bench_cum_pct": 0.0
+      },
+      {
+        "date": "2026-12-03",
+        "nav_krw": 22130412.0,
+        "nav_index": 1016.4634152782952,
+        "twr_cum_pct": 1.6463415278295201,
+        "twr_daily_pct": 1.6463415278295201,
+        "cash_flow_krw": 0,
+        "price_date": "2026-12-03",
+        "bench_index": 1011.4530496438877,
+        "bench_cum_pct": 1.1453049643887603
+      },
+      {
+        "date": "2026-12-04",
+        "nav_krw": 20594643.0,
+        "nav_index": 945.9246018653984,
+        "twr_cum_pct": -5.40753981346016,
+        "twr_daily_pct": -6.939631309168581,
+        "cash_flow_krw": 0,
+        "price_date": "2026-12-04",
+        "bench_index": 989.7192014245423,
+        "bench_cum_pct": -1.0280798575457606
+      },
+      {
+        "date": "2026-12-07",
+        "nav_krw": 20315399.0,
+        "nav_index": 933.098753438538,
+        "twr_cum_pct": -6.690124656146201,
+        "twr_daily_pct": -1.355905999438789,
+        "cash_flow_krw": 0,
+        "price_date": "2026-12-07",
+        "bench_index": 970.3557325875798,
+        "bench_cum_pct": -2.964426741242021
+      }
+    ],
+    "periods": [
+      {
+        "label": "1개월",
+        "port_pct": null,
+        "bench_pct": null,
+        "diff_pp": null,
+        "available": false,
+        "note": "기간 미도달"
+      },
+      {
+        "label": "3개월",
+        "port_pct": null,
+        "bench_pct": null,
+        "diff_pp": null,
+        "available": false,
+        "note": "기간 미도달"
+      },
+      {
+        "label": "YTD",
+        "port_pct": -6.690124656146201,
+        "bench_pct": -2.964426741242021,
+        "diff_pp": -3.7256979149041802,
+        "available": true,
+        "note": "2026-12-02 기준"
+      },
+      {
+        "label": "1년",
+        "port_pct": null,
+        "bench_pct": null,
+        "diff_pp": null,
+        "available": false,
+        "note": "기간 미도달"
+      },
+      {
+        "label": "개시 이후",
+        "port_pct": -6.690124656146201,
+        "bench_pct": -2.964426741242021,
+        "diff_pp": -3.7256979149041802,
+        "available": true,
+        "note": "기록 4일 · 기산 2026-12-02"
+      }
+    ],
+    "monthly": [
+      {
+        "month": "2026-12",
+        "begin_nav": null,
+        "inflow": 0,
+        "outflow": 0,
+        "dividend": 0,
+        "end_nav": 20315399.0,
+        "twr_pct": -6.690124656146201,
+        "bench_pct": -2.964426741242021,
+        "excess_pp": -3.7256979149041802,
+        "trades": 3,
+        "partial": true,
+        "days": 4,
+        "ret_product": 0.933098753438538
+      }
+    ],
+    "drawdown": [
+      {
+        "date": "2026-12-02",
+        "dd_pct": 0.0
+      },
+      {
+        "date": "2026-12-03",
+        "dd_pct": 0.0
+      },
+      {
+        "date": "2026-12-04",
+        "dd_pct": -6.939631309168581
+      },
+      {
+        "date": "2026-12-07",
+        "dd_pct": -8.201442431347417
+      }
+    ],
+    "risk": [
+      {
+        "key": "mdd",
+        "label": "최대 낙폭 (MDD)",
+        "value": -8.201442431347417,
+        "unit": "%",
+        "note": "일별 NAV 고점 대비"
+      },
+      {
+        "key": "vol",
+        "label": "일간 변동성",
+        "value": 4.357185791065432,
+        "unit": "%",
+        "note": "일수익률 표준편차 (연율화 안 함)"
+      },
+      {
+        "key": "vol_ann",
+        "label": "연변동성",
+        "value": 69.16818011558024,
+        "unit": "%",
+        "note": "252거래일 미만 — 참고값"
+      },
+      {
+        "key": "downside",
+        "label": "하방편차",
+        "value": 3.9482900307928914,
+        "unit": "%",
+        "note": "기준 0% · 음의 일수익률만"
+      },
+      {
+        "key": "beta",
+        "label": "베타",
+        "value": null,
+        "unit": "",
+        "note": "복합 벤치마크 · 표본 3일 (20거래일 후 계산)"
+      },
+      {
+        "key": "te",
+        "label": "추적오차 (TE)",
+        "value": null,
+        "unit": "%",
+        "note": "20거래일 후 계산"
+      },
+      {
+        "key": "corr",
+        "label": "상관계수",
+        "value": null,
+        "unit": "",
+        "note": "20거래일 후 계산"
+      },
+      {
+        "key": "sharpe",
+        "label": "샤프",
+        "value": null,
+        "unit": "",
+        "note": "rf = 91일 CD · 12개월 미만 계산하지 않음"
+      },
+      {
+        "key": "sortino",
+        "label": "소르티노",
+        "value": null,
+        "unit": "",
+        "note": "하방 기준 0% · 12개월 미만 미산출"
+      },
+      {
+        "key": "ir",
+        "label": "정보비율 (IR)",
+        "value": null,
+        "unit": "",
+        "note": "12개월 미만 — 표시하지 않음"
+      },
+      {
+        "key": "win_month",
+        "label": "월 승률",
+        "value": null,
+        "unit": "",
+        "note": "완결 월 0개"
+      },
+      {
+        "key": "recovery",
+        "label": "최장 회복기간",
+        "value": null,
+        "unit": "일",
+        "note": "미회복(진행)"
+      }
+    ],
+    "sample": {
+      "days": 4,
+      "first": "2026-12-02",
+      "last": "2026-12-07",
+      "daily_returns": 3
+    },
+    "benchmark_status": "active",
+    "benchmark_first_expected": "2026-12-03",
+    "benchmark": {
+      "status": "active",
+      "base_date": "2026-12-02",
+      "base_closes": {
+        "KOSPI200": 831.29,
+        "NASDAQ100": 27523.77,
+        "USDKRW": 1326.0
+      },
+      "points": [
+        {
+          "date": "2026-12-02",
+          "index": 1000.0,
+          "daily_pct": null,
+          "kospi200": 831.29,
+          "ndx": 27523.77,
+          "fx": 1326.0
+        },
+        {
+          "date": "2026-12-03",
+          "index": 1011.4530496438877,
+          "daily_pct": 1.1453049643887492,
+          "kospi200_r": 3.1805988283270636,
+          "ndx_krw_r": -0.8899888995495653,
+          "kospi200": 857.73,
+          "ndx": 27367.56,
+          "fx": 1321.7
+        },
+        {
+          "date": "2026-12-04",
+          "index": 989.7192014245423,
+          "daily_pct": -2.148774797505176,
+          "kospi200_r": -5.255733156121389,
+          "ndx_krw_r": 0.9581835611110368,
+          "kospi200": 812.65,
+          "ndx": 27610.99,
+          "fx": 1322.6
+        },
+        {
+          "date": "2026-12-07",
+          "index": 970.3557325875798,
+          "daily_pct": -1.9564608637573033,
+          "kospi200_r": -0.6657232510920985,
+          "ndx_krw_r": -3.247198476422508,
+          "kospi200": 807.24,
+          "ndx": 26895.39,
+          "fx": 1313.7
+        }
+      ]
+    },
+    "secondary_status": "pending",
+    "benchmark_points": 4
+  },
+  "day": {
+    "price_date": "2026-12-07",
+    "prev_price_date": "2026-12-04",
+    "pnl_krw": -263345,
+    "pct": -1.2979124725620728
+  },
+  "comparison": {
+    "base_date": "2026-12-02",
+    "items": [
+      {
+        "key": "KOSPI",
+        "label": "코스피",
+        "currency": "KRW",
+        "base_date": "2026-12-02",
+        "base_value": 5348.86,
+        "points": [
+          {
+            "date": "2026-12-02",
+            "index": 1000.0000000000001,
+            "cum_pct": 2.220446049250313e-14,
+            "daily_pct": null
+          },
+          {
+            "date": "2026-12-03",
+            "index": 1031.6721693968434,
+            "cum_pct": 3.1672169396843364,
+            "daily_pct": 3.1672169396843586
+          },
+          {
+            "date": "2026-12-04",
+            "index": 979.9377811346717,
+            "cum_pct": -2.006221886532833,
+            "daily_pct": -5.0146150876995925
+          },
+          {
+            "date": "2026-12-07",
+            "index": 976.6454908148653,
+            "cum_pct": -2.335450918513471,
+            "daily_pct": -0.33596932205169905
+          }
+        ],
+        "cum_pct": -2.335450918513471
+      },
+      {
+        "key": "KOSDAQ",
+        "label": "코스닥",
+        "currency": "KRW",
+        "base_date": "2026-12-02",
+        "base_value": 732.2,
+        "points": [
+          {
+            "date": "2026-12-02",
+            "index": 999.9999999999999,
+            "cum_pct": -1.1102230246251565e-14,
+            "daily_pct": null
+          },
+          {
+            "date": "2026-12-03",
+            "index": 1032.6823272329964,
+            "cum_pct": 3.2682327232996355,
+            "daily_pct": 3.2682327232996355
+          },
+          {
+            "date": "2026-12-04",
+            "index": 971.5788036055721,
+            "cum_pct": -2.842119639442786,
+            "daily_pct": -5.91697194926798
+          },
+          {
+            "date": "2026-12-07",
+            "index": 965.9519257033597,
+            "cum_pct": -3.404807429664025,
+            "daily_pct": -0.5791478654465165
+          }
+        ],
+        "cum_pct": -3.404807429664025
+      },
+      {
+        "key": "SP500",
+        "label": "S&P500",
+        "currency": "USD→KRW",
+        "base_date": "2026-12-02",
+        "base_value": 9817969.2,
+        "points": [
+          {
+            "date": "2026-12-02",
+            "index": 1000.0000000000001,
+            "cum_pct": 2.220446049250313e-14,
+            "daily_pct": null
+          },
+          {
+            "date": "2026-12-03",
+            "index": 996.3613801110723,
+            "cum_pct": -0.36386198889276633,
+            "daily_pct": -0.36386198889276633
+          },
+          {
+            "date": "2026-12-04",
+            "index": 997.675685110114,
+            "cum_pct": -0.23243148898859367,
+            "daily_pct": 0.13191047197105288
+          },
+          {
+            "date": "2026-12-07",
+            "index": 976.3893798933491,
+            "cum_pct": -2.3610620106650937,
+            "daily_pct": -2.133589655882584
+          }
+        ],
+        "cum_pct": -2.3610620106650937
+      },
+      {
+        "key": "NASDAQ100",
+        "label": "나스닥100",
+        "currency": "USD→KRW",
+        "base_date": "2026-12-02",
+        "base_value": 36496519.02,
+        "points": [
+          {
+            "date": "2026-12-02",
+            "index": 999.9999999999999,
+            "cum_pct": -1.1102230246251565e-14,
+            "daily_pct": null
+          },
+          {
+            "date": "2026-12-03",
+            "index": 991.1001110045041,
+            "cum_pct": -0.8899888995495875,
+            "daily_pct": -0.8899888995495875
+          },
+          {
+            "date": "2026-12-04",
+            "index": 1000.5966693423026,
+            "cum_pct": 0.05966693423025138,
+            "daily_pct": 0.9581835611110368
+          },
+          {
+            "date": "2026-12-07",
+            "index": 968.1053095402849,
+            "cum_pct": -3.1894690459715047,
+            "daily_pct": -3.247198476422497
+          }
+        ],
+        "cum_pct": -3.1894690459715047
+      },
+      {
+        "key": "KOSPI200",
+        "label": "코스피200",
+        "currency": "KRW",
+        "base_date": "2026-12-02",
+        "base_value": 831.29,
+        "points": [
+          {
+            "date": "2026-12-02",
+            "index": 1000.0,
+            "cum_pct": 0.0,
+            "daily_pct": null
+          },
+          {
+            "date": "2026-12-03",
+            "index": 1031.8059882832706,
+            "cum_pct": 3.1805988283270636,
+            "daily_pct": 3.1805988283270636
+          },
+          {
+            "date": "2026-12-04",
+            "index": 977.5770188502208,
+            "cum_pct": -2.242298114977914,
+            "daily_pct": -5.255733156121389
+          },
+          {
+            "date": "2026-12-07",
+            "index": 971.0690613384018,
+            "cum_pct": -2.893093866159824,
+            "daily_pct": -0.6657232510920985
+          }
+        ],
+        "cum_pct": -2.893093866159824
+      }
+    ]
+  },
+  "state_notes": [
+    "2026-12-04 ACCT_MAIN GOOGL 매도 8주 · 현금 +3,030,531원",
+    "2026-12-04 ACCT_MAIN NET 매수 6주 · 현금 -2,877,138원",
+    "2026-12-04 ACCT_MAIN 094170 매수 4주 · 현금 -78,242원",
+    "2026-12-04 ACCT_MAIN fee -7,079원"
+  ],
+  "signals": {
+    "universe_out": [],
+    "leverage": [],
+    "buys": 2,
+    "buys_without_thesis": 1,
+    "thesis": {
+      "on_time": [
+        "tx_20261204_002"
+      ],
+      "late": [],
+      "missing": [
+        "tx_20261204_003"
+      ],
+      "pending": []
+    },
+    "late_records": [],
+    "minus25": [],
+    "minus25_without_memo": [],
+    "transactions": 3,
+    "cash_flows": 1
+  },
+  "compliance": [
+    {
+      "id": "IPS-2",
+      "label": "유니버스 밖 자산",
+      "metric": "보유 lot",
+      "actual": 0,
+      "unit": "건",
+      "target": "0건",
+      "status": "ok",
+      "basis": "confirmed",
+      "note": "ETF·파생·가상자산·비상장 없음"
+    },
+    {
+      "id": "IPS-4",
+      "label": "신용·미수·파생·레버리지",
+      "metric": "원장 기록",
+      "actual": 0,
+      "unit": "건",
+      "target": "0건",
+      "status": "ok",
+      "basis": "confirmed",
+      "note": "현물 100% — 신용·미수·레버리지 체결 0건"
+    },
+    {
+      "id": "IPS-5",
+      "label": "체결 후 24시간 내 thesis 기록",
+      "metric": "24시간 초과·미기록 매수",
+      "actual": 1,
+      "unit": "건",
+      "target": "0건",
+      "status": "warn",
+      "basis": "confirmed",
+      "note": "매수 2건 — 24시간 내 기록 1건 · 미기록 1건"
+    },
+    {
+      "id": "IPS-6",
+      "label": "−25% 도달 종목의 가설 재검토",
+      "metric": "도달 lot",
+      "actual": 0,
+      "unit": "건",
+      "target": "전부 메모",
+      "status": "none",
+      "basis": "confirmed",
+      "note": "−25% 도달 종목 없음"
+    },
+    {
+      "id": "IPS-8",
+      "label": "체결 24시간 내 원장 기록",
+      "metric": "미기록 체결",
+      "actual": 0,
+      "unit": "건",
+      "target": "0건",
+      "status": "ok",
+      "basis": "confirmed",
+      "note": "체결 3건 전부 24시간 안에 기록"
+    },
+    {
+      "id": "IPS-9",
+      "label": "기산점 고정",
+      "metric": "NAV 지수",
+      "actual": 1000.0,
+      "unit": "",
+      "target": "1,000.00",
+      "status": "ok",
+      "basis": "confirmed",
+      "note": "2026-12-02 종가 = 1,000.00"
+    },
+    {
+      "id": "IPS-1",
+      "label": "벤치마크 초과 (개시 이후)",
+      "metric": "초과수익",
+      "actual": -3.7256979149041802,
+      "unit": "%p",
+      "target": "기준선 0%p",
+      "status": "pending",
+      "basis": "confirmed",
+      "note": "3년 목표 — 표본 부족, 참고값 (포트 -6.69% vs 벤치 -2.96%)"
+    }
+  ],
+  "monitoring": [
+    {
+      "key": "top1",
+      "label": "Top1",
+      "value": 30.37105005912018,
+      "unit": "%",
+      "note": "SK하이닉스 · 상한 없음"
+    },
+    {
+      "key": "top3",
+      "label": "Top3 합계",
+      "value": 69.0692808937693,
+      "unit": "%",
+      "note": "상한 없음"
+    },
+    {
+      "key": "semis",
+      "label": "반도체·AI 하드웨어",
+      "value": 83.67888811831851,
+      "unit": "%",
+      "note": "메모리 + 장비·부품 · 상한 없음"
+    },
+    {
+      "key": "cash",
+      "label": "현금성 자산",
+      "value": 1.4218524578326028,
+      "unit": "%",
+      "note": "목표·범위 없음"
+    }
+  ],
+  "ips_hash": "6a528a06ed85f5adb03f7b585a4f26fa1b519f1d789040357310e093bc9369e4",
+  "ips_file": "meta/ips.json",
+  "prices": {
+    "000660": {
+      "date": "2026-12-07",
+      "price_date": "2026-12-07",
+      "ticker": "000660",
+      "name": "SK하이닉스",
+      "market": "KOSPI",
+      "currency": "KRW",
+      "close": 1234000.0,
+      "source": "krx",
+      "crosscheck": "confirmed",
+      "prev_close": 1253000.0,
+      "prev_close_date": "2026-12-04",
+      "change_pct": -1.5163607342378316,
+      "sources": {
+        "daum": 1234000.0,
+        "yahoo": 1234000.0,
+        "naver": 1234000.0
+      },
+      "spread_pct": 0,
+      "fetch_errors": null,
+      "note": "정규장 계열 일치",
+      "verified_at": "2026-12-07T15:41:26+09:00"
+    },
+    "005930": {
+      "date": "2026-12-07",
+      "price_date": "2026-12-07",
+      "ticker": "005930",
+      "name": "삼성전자",
+      "market": "KOSPI",
+      "currency": "KRW",
+      "close": 185500.0,
+      "source": "daum+naver",
+      "crosscheck": "confirmed_majority",
+      "prev_close": 188800.0,
+      "prev_close_date": "2026-12-04",
+      "change_pct": -1.7478813559322015,
+      "sources": {
+        "daum": 185500.0,
+        "yahoo": 185800.0,
+        "naver": 185500.0
+      },
+      "spread_pct": 0.1617,
+      "fetch_errors": null,
+      "note": "소스 불일치 — 다수결 채택: daum·naver 185,500.00 (불일치: yahoo 185,800.00) · 종가 반영 지연으로 본다.",
+      "verified_at": "2026-12-07T15:41:26+09:00"
+    },
+    "094170": {
+      "date": "2026-12-07",
+      "price_date": "2026-12-07",
+      "ticker": "094170",
+      "name": "동운아나텍",
+      "market": "KOSDAQ",
+      "currency": "KRW",
+      "close": 19150.0,
+      "source": "daum+naver",
+      "crosscheck": "confirmed_majority",
+      "prev_close": 19350.0,
+      "prev_close_date": "2026-12-04",
+      "change_pct": -1.033591731266148,
+      "sources": {
+        "daum": 19150.0,
+        "yahoo": 19200.0,
+        "naver": 19150.0
+      },
+      "spread_pct": 0.2611,
+      "fetch_errors": null,
+      "note": "소스 불일치 — 다수결 채택: daum·naver 19,150.00 (불일치: yahoo 19,200.00) · 종가 반영 지연으로 본다.",
+      "verified_at": "2026-12-07T15:41:26+09:00"
+    },
+    "178320": {
+      "date": "2026-12-07",
+      "price_date": "2026-12-07",
+      "ticker": "178320",
+      "name": "서진시스템",
+      "market": "KOSDAQ",
+      "currency": "KRW",
+      "close": 28450.0,
+      "source": "daum+naver",
+      "crosscheck": "confirmed_majority",
+      "prev_close": 30200.0,
+      "prev_close_date": "2026-12-04",
+      "change_pct": -5.794701986754969,
+      "sources": {
+        "daum": 28450.0,
+        "yahoo": 28500.0,
+        "naver": 28450.0
+      },
+      "spread_pct": 0.1757,
+      "fetch_errors": null,
+      "note": "소스 불일치 — 다수결 채택: daum·naver 28,450.00 (불일치: yahoo 28,500.00) · 종가 반영 지연으로 본다.",
+      "verified_at": "2026-12-07T15:41:26+09:00"
+    },
+    "NET": {
+      "date": "2026-12-07",
+      "price_date": "2026-12-04",
+      "ticker": "NET",
+      "name": "클라우드플레이어",
+      "market": "NYSE",
+      "currency": "USD",
+      "close": 384.01,
+      "source": "yahoo",
+      "crosscheck": "confirmed",
+      "prev_close": 373.65,
+      "prev_close_date": "2026-12-03",
+      "change_pct": 2.7726482001873443,
+      "sources": {
+        "yahoo": 384.01,
+        "naver": 384.01
+      },
+      "spread_pct": 0,
+      "fetch_errors": null,
+      "note": "정규장 종가 일치(프리·애프터 제외)",
+      "verified_at": "2026-12-07T15:41:26+09:00"
+    }
+  },
+  "transactions": [
+    {
+      "trade_id": "tx_20261204_001",
+      "trade_date": "2026-12-04",
+      "ts_kst": null,
+      "session": "premarket",
+      "account": "ACCT_MAIN",
+      "ticker": "GOOGL",
+      "name": "알파벳 A",
+      "market": "NASDAQ",
+      "currency": "USD",
+      "bucket": "us_platform",
+      "side": "sell",
+      "qty": 8,
+      "price_local": 287.5,
+      "fx_rate": 1321.0,
+      "gross_krw": 3038300,
+      "fee_krw": 7769,
+      "tax_krw": 0,
+      "net_krw": 3030531,
+      "thesis_ref": null,
+      "recorded_at": "2026-12-04T20:20:00+09:00",
+      "source": "broker_screen",
+      "evidence": "B-3",
+      "note": "2026-12-04 미국 프리마켓 전량 매도(잔고 0). 브로커 표기 — 수량 8, 평균단가 287.5000달러(매매비용 포함), 매도금액 2,300.00달러, 원화매도금액 3,038,300원(매매일환율 1,321.00원), 매매비용(원) 7,769원. 수수료 5.75달러·세금 0.05달러를 브로커가 매입평균환율 1,339.53원으로 환산한 값이 7,769원이므로 입금액은 3,038,300 − 7,769 = 3,030,531원으로 본다(예수금 화면 캡처는 아직 없어 다음 잔고 화면으로 대조 필요). 브로커 화면의 원화 손익 -15,426원(-0.51%)은 매입평균환율 1,339.53원을 적용한 값이고, 이 원장의 알파벳 A 원화 원가는 12-02 기산 잔고 화면값 3,012,235원(역산 표시환율 1,324.70원)이라 이 매도로 +18,296원이 실현된다. 두 값의 차이는 매입환율과 기산 표시환율의 차이뿐이며, 12-02 기산 NAV가 이미 1,324.70원으로 평가했기 때문에 생긴다. 매도 사유(운용자): 단기 트레이딩 — 차트."
+    },
+    {
+      "trade_id": "tx_20261204_002",
+      "trade_date": "2026-12-04",
+      "ts_kst": null,
+      "session": "premarket",
+      "account": "ACCT_MAIN",
+      "ticker": "NET",
+      "name": "클라우드플레이어",
+      "market": "NYSE",
+      "currency": "USD",
+      "bucket": "us_platform",
+      "side": "buy",
+      "qty": 6,
+      "price_local": 363.0,
+      "fx_rate": 1321.0,
+      "gross_krw": 2877138,
+      "fee_krw": 0,
+      "tax_krw": 0,
+      "net_krw": 2877138,
+      "lot_id": "T1",
+      "thesis_ref": null,
+      "recorded_at": "2026-12-04T20:20:00+09:00",
+      "source": "broker_screen",
+      "evidence": "B-4",
+      "note": "2026-12-04 미국 프리마켓 신규 매수(체결 후 잔고 6주). 브로커 표기 — 수량 6, 평균단가 363.0000달러(매매비용 포함), 매수금액 2,178.00달러, 원화매수금액 2,877,138원(매매일환율 1,321.00원). 매수 화면에 수수료·세금 칸이 없어 비용은 평균단가에 포함된 것으로 본다(알파벳 A 11-30 매수와 같은 처리). 대금은 같은 날 알파벳 A 매도대금에서 나갔다(외부 입출금 아님, CF 0). 매수 전 thesis 문서는 없다 — 체결 후 같은 날 운용자 발화(보안 이슈·단기 트레이딩)로 정리한 기록만 있고, 원장 thesis_ref 는 비워 두어 IPS-5 점검에 그대로 드러나게 했다."
+    },
+    {
+      "trade_id": "tx_20261204_003",
+      "trade_date": "2026-12-04",
+      "ts_kst": null,
+      "session": "after_hours",
+      "account": "ACCT_MAIN",
+      "ticker": "094170",
+      "name": "동운아나텍",
+      "market": "KOSDAQ",
+      "currency": "KRW",
+      "bucket": "semi_equipment_parts",
+      "side": "buy",
+      "qty": 4,
+      "price_local": 19560,
+      "fx_rate": null,
+      "gross_krw": 78240,
+      "fee_krw": 2,
+      "tax_krw": 0,
+      "net_krw": 78242,
+      "lot_id": "T2",
+      "thesis_ref": null,
+      "recorded_at": "2026-12-04T20:20:00+09:00",
+      "source": "broker_screen",
+      "evidence": "B-5",
+      "note": "2026-12-04 정규장 마감 후 시간외(NXT) 추가 매수 — 화면 현재가 19,580원(KRX 시세 기준), 체결 평균단가 19,560원, 매수금액 78,240원 + 수수료 2원 = 78,242원을 종합 계좌 원화 예수금에서 차감(외부 입출금 아님, CF 0). 체결 후 잔고 207주·앱 평균단가 23,521원 = 원장 (203주 4,790,650원 + 4주 78,242원) ÷ 207주. 평가는 12-04 KRX 확정 종가 19,350원 기준을 유지한다(시간외 체결가와 종가가 다르므로 수량만 늘리고 평가는 종가). 매수 전 thesis 문서 없음 — 사유·3축을 통보받지 않아 소급 작성하지 않는다(IPS-5 점검에 그대로 드러남)."
+    }
+  ],
+  "cash_flows": [
+    {
+      "id": "cf_20261204_001",
+      "date": "2026-12-04",
+      "account": "ACCT_MAIN",
+      "kind": "fee",
+      "amount_krw": -7079,
+      "correction_of": "tx_20261204_002",
+      "note": "2026-12-04 클라우드플레이어 6주 매수(tx_20261204_002)의 정산 비용 7,079원. 매수 화면(B-4)에는 수수료 칸이 비어 있어 비용 0으로 적었으나, 2026-12-05 12:06 주식예수금 화면(D-2)의 D+2 추정현금성자산 192,442원과 대조하면 124,370 + (3,038,300 − 7,769) − 2,877,138 − 78,242 − 7,079 = 192,442 로 매수 쪽에서 7,079원이 더 빠져야 맞는다. 매도 화면(B-3)이 적은 매매비용 7,769원은 그대로 적용했으므로 차액은 매수 정산분이다. 화면에 항목명·산식이 없어 수수료 성격으로 분류하되, 원장 append-only 규칙에 따라 체결 행은 고치지 않고 correction_of 로 이 행을 덧붙인다. 외부 입출금이 아니므로 CF(외부 현금흐름) 0, NAV에서는 비용으로 차감된다. lot 원가는 브로커 표기 원화매수금액 2,877,138원 그대로이고 이 7,079원은 현금흐름에 남는다.",
+      "evidence_ref": "D-2",
+      "recorded_at": "2026-12-05T12:14:00+09:00"
+    }
+  ],
+  "journal": {
+    "_doc": "매매일지·회고. 체결은 ledger/transactions.jsonl이 원장이고, 이 파일은 그 위의 서사(회고·사건)만 담는다. 회고는 3단(진입 가설 → 무엇이 틀렸나 → 바꾼 규칙) 고정 구조이며, 규칙 개정으로 이어지지 않은 회고는 쓰지 않는다.",
+    "postmortems": [
+      {
+        "id": "pm_000660_isa",
+        "ticker": "000660",
+        "account": "ACCT_ISA",
+        "period": "2026 Q4 (기산 전)",
+        "title": "ISA SK하이닉스 2주 — 계좌가 다르다고 리스크가 나뉘지는 않는다",
+        "status": "초안",
+        "entry_hypothesis": "기산 전, HBM 공급 병목이 이어질 것으로 보고 중개형 ISA에서 SK하이닉스 2주를 평단 1,500,000원(3,000,000원)에 샀다. 같은 종목 3주(평단 927,333원)를 이미 종합 계좌에 갖고 있었다.",
+        "what_went_wrong": [
+          {
+            "kind": "가격",
+            "text": "수요 판단과 별개로, 진입 단가가 현재가보다 35.0% 높다. 지금 평가손실은 -778,000원(-25.93%)이다."
+          },
+          {
+            "kind": "크기",
+            "text": "계좌가 다르다는 이유로 같은 종목의 노출을 따로 셌다. 통합하면 5주·27.21%(NAV 기준)까지 커졌고, 이 2주가 전체 수익률을 -4.21%p 깎았다."
+          }
+        ],
+        "rule_changed": "같은 종목은 계좌와 무관하게 합산해서 본다. 손실 종목에 더 살 때는 직전 매수가 대비 안전마진과 thesis 유지를 먼저 확인한다. (v0.1의 합산 상한은 2026-11-29 IPS v1.0에서 폐지 — 크기를 상한으로 막지 않고, 이 회고처럼 가설 재검토로 판단한다.)",
+        "linked_ips_rule": "IPS-3",
+        "computed": {
+          "qty": 2,
+          "avg_price_krw": 1500000,
+          "cost_krw": 3000000,
+          "market_value_krw": 2222000,
+          "pnl_krw": -778000,
+          "return_pct": -25.93,
+          "contribution_pct": -4.21,
+          "premium_to_current_pct": 35.0
+        },
+        "computed_as_of": "2026-11-29"
+      }
+    ],
+    "events": [
+      {
+        "date": "2026-11-29",
+        "type": "inception",
+        "title": "기산 — NAV 1,000.00",
+        "text": "2026-11-29 종가(직전 거래일 11-27 종가)를 기준으로 총 운용자산 20,415,393원을 NAV 1,000.00으로 고정했다. 이후 모든 수익률은 이 점에서 시작한다."
+      },
+      {
+        "date": "2026-11-29",
+        "type": "seal",
+        "title": "원장 개시 · 첫 스냅샷 봉인",
+        "text": "기산 스냅샷을 sha256으로 고정하고 OpenTimestamps 캘린더에 제출했다. 봉인 대상은 원장과 스냅샷이며, 화면(HTML)은 대상이 아니다."
+      },
+      {
+        "date": "2026-11-29",
+        "type": "ips",
+        "title": "IPS v0.1 초안 박제",
+        "text": "정량 한도는 확정 전 제안값임을 명시한 채로 초안 해시를 남겼다. 운용자 확정 시 v1.0으로 개정 이력을 남긴다."
+      },
+      {
+        "date": "2026-11-29",
+        "type": "ips",
+        "title": "IPS v1.0 확정 — 비중·섹터 상한 폐지",
+        "text": "운용자 결정으로 단일 35%·Top3 70%·반도체 80%·현금 0~10% 상한과 '초과' 판정을 폐지했다. 집중 투자(상한 없음)·무레버리지·사전 thesis·−25% 가설 재검토를 규칙으로 확정했다. 초안은 meta/ips/ips-v0.1.json으로 해시 그대로 보관하고, v1.0은 별도 OpenTimestamps 증명으로 봉인했다."
+      },
+      {
+        "date": "2026-11-30",
+        "type": "revision",
+        "title": "기산 스냅샷 정정 · v1 → v2 (KRX 정규장 확정 종가)",
+        "text": "기산 스냅샷의 국내 3종목 가격이 화면값(NXT 시간외 혼입)과 KRX 정규장 확정 종가에서 갈렸다. 일별 정산을 KRX 종가 단일 기준으로 통일하기로 정하고, 기산 스냅샷을 v2로 다시 봉인했다. v1과 그 증명은 지우지 않고 superseded 로 보존했으며, v2의 prev_hash 가 v1 해시를 잇는다. 항목별 차이는 data/snapshot_revisions/2026-11-29.json."
+      },
+      {
+        "date": "2026-11-30",
+        "type": "engine",
+        "title": "일별 정산 엔진 · settle.py",
+        "text": "compute·verify·render·seal 이 기준일을 인자로 받도록 개조했다. tools/prices.py 로 그날 종가·환율·벤치마크를 수집·교차검증하고, build/settle.py 한 번으로 원장 갱신 → TWR·NAV 산출 → verify → 스냅샷 해시 체인 → OTS 제출까지 돈다. 휴장일은 직전 영업일 종가로 넘기거나 skip 한다."
+      },
+      {
+        "date": "2026-11-30",
+        "type": "trade",
+        "title": "알파벳 A 3주 매수 (프리마켓)",
+        "text": "프리마켓에서 알파벳 A 3주를 평단 279.14달러(매매비용 포함, 총 837.42달러 · 원화 1,123,063원)에 샀다. 대금은 CMA 예수금 전액 1,000,955원을 종합 계좌로 옮기고, 종합 계좌 예수금에서 나머지를 채웠다. 체결 후 알파벳 A 보유는 8주(기산 전 5주 + 3주). 이 체결은 2026-12-02 운용자 신고로 원장에 반영했으며, 매수 전 thesis 기록은 남아 있지 않다."
+      },
+      {
+        "date": "2026-12-02",
+        "type": "revision",
+        "title": "11-30 체결 소급 반영 · 11-29·11-30·12-01 스냅샷 재봉인",
+        "text": "11-30 프리마켓 매수와 CMA→종합 계좌 내부 이체를 원장에 추가하고, 그 원장을 쓰지 않았던 11-29·11-30·12-01 스냅샷을 순서대로 다시 계산해 재봉인했다. 이전 스냅샷과 .ots 증명은 지우지 않고 superseded/에 보존했으며, 새 스냅샷의 prev_hash가 이전 버전 해시를 잇는다. 11-30·12-01의 NAV·TWR은 이 체결을 반영해 바뀌었고, 같은 날짜의 이전 봉인(11-30 v1·12-01 v1)은 사유와 함께 교체 기록에 남겼다."
+      },
+      {
+        "date": "2026-12-02",
+        "type": "adjust",
+        "title": "계좌 현금 정산 차액 +4,847원",
+        "text": "브로커 화면(계좌 평가 금액 상세 · KRX 시세, 12-02 14:34)의 종합 계좌 출금가능·주문가능금액 124,370원이 원장 계산 119,523원(기산 241,631 + 내부 이체 1,000,955 − 11-30 매수 1,123,063)보다 4,847원 많았다. 11-30 해외주식 원화주문의 가환전 정산 차액 환급으로 보이나 원인은 확정하지 못했다(CMA 잔액 0이라 이자 가능성은 낮다). 원인을 특정하지 못한 계좌 내 증감은 cash_flows.jsonl kind=adjustment 로 적고 외부 현금흐름에서 빼지 않아 수익으로 반영한다. 발생일을 알 수 없어 확인한 12-02로 기록했고, 증빙은 sha256만 공개한다(B-2)."
+      },
+      {
+        "date": "2026-12-02",
+        "type": "relaunch",
+        "title": "공식 기산 리셋 — 2026-12-02 = NAV 1,000.00",
+        "text": "운용자 지시로 공식 기산일을 2026-12-02 로 옮겼다. 11-29~12-02 파일럿 사흘 기록은 지우지 않고 snapshots/pilot-20261129/ 에 보존했고(스냅샷 4건·OTS 증명 4건·그때의 원장 사본), 새 기산 스냅샷의 prev_hash 가 파일럿 마지막 스냅샷 해시를 잇는다. 11-30 알파벳 A 3주 매수와 CMA 내부 이체는 기산 보유 8주·현금 220,783원으로 통합되어 기산 이후 체결 0건·IPS-5·IPS-8 경고 0건으로 시작한다."
+      },
+      {
+        "date": "2026-12-02",
+        "type": "ips",
+        "title": "IPS v1.1 — 기산일 문구만 개정",
+        "text": "규칙 내용은 v1.0 그대로 두고 IPS-9(기산점 고정)의 날짜만 2026-12-02 로 바꿨다. v1.0 파일(meta/ips/ips-v1.0.json)과 그 증명은 지우지 않고 보관하며, v1.1을 새 증명으로 봉인했다."
+      },
+      {
+        "date": "2026-12-02",
+        "type": "disclosure",
+        "title": "출범 전 기록 공시 — 계좌 통산 -509,993원",
+        "text": "기산 이전 계좌 손익을 별도 기록으로 공시한다. 증권사 '내 투자수익' 화면(시간평잔) 기준 -509,993원(-5.22%)이 출범 전 계좌 손익의 단일 값이며, 2025.12.02~2026.12.01 매매 손익 내역 58행은 원문 그대로 옮긴 참고 기록으로만 둔다. 예수금·외화 잔액 증감이 섞여 있어 항목 합계는 내지 않는다. 어느 쪽도 기산 NAV·TWR에 넣지 않는다."
+      },
+      {
+        "date": "2026-12-02",
+        "type": "disclosure",
+        "title": "출범 전 기록 문구 정정 — 내역 합계 표기 삭제",
+        "text": "운용자가 출범 전 기록 페이지의 내역 합계 숫자를 지적해 표기를 고쳤다. 항목에는 매매 손익이 아닌 예수금·외화 잔액 증감이 섞여 있어 단순 합이 계좌 손익이 아니고, 그 숫자가 계좌 손실로 오해될 수 있었다. 사이트·팩트시트·일지에서 내역 합계와 구분별 합계 표를 빼고, 출범 전 계좌 손익은 증권사 화면값 -509,993원(-5.22%, 시간평잔) 하나로 적는다. 원문 58행과 원장·NAV·TWR 값은 바뀌지 않았다."
+      },
+      {
+        "date": "2026-12-04",
+        "type": "trade",
+        "title": "알파벳 A 8주 전량 매도 — 차트 보고 정리 (프리마켓)",
+        "text": "2026-12-04 프리마켓에서 알파벳 A 8주를 평균 287.50달러(매매비용 포함 · 매도금액 2,300.00달러 · 원화매도금액 3,038,300원)에 전량 매도했다. 매매비용 7,769원을 빼고 3,030,531원이 들어왔다. 원장 원가 3,012,235원 대비 +18,296원 실현. 증권사 화면의 원화 손익이 -15,426원(-0.51%)인 것은 매입평균환율 1,339.53원을 적용한 값이고, 기산 NAV는 12-02 표시환율 1,324.70원으로 평가해 두었기 때문에 두 숫자가 다르다(환차손익 -42,618원). 사유는 차트 흐름에 따른 단기 트레이딩(운용자 발화). 매매비용 7,769원은 브로커가 외화 수수료 5.80달러를 매입평균환율 1,339.53원으로 환산해 표기한 원화값이다(매도일 환율 1,321.00원으로 환산하면 7,662원, 차액 107원). 예수금 대사(3,038,300 − 7,769 = 3,030,531원)를 위해 브로커 표기 원화금액을 우선 적용한다."
+      },
+      {
+        "date": "2026-12-04",
+        "type": "trade",
+        "title": "클라우드플레이어 6주 신규 매수 (프리마켓)",
+        "text": "같은 프리마켓에서 클라우드플레이어 6주를 평균 363.00달러(매수금액 2,178.00달러 · 원화 2,877,138원 · 매매일환율 1,321.00원)에 샀다. 대금은 알파벳 매도대금에서 나갔다(외부 입출금 0). 사유는 '보안 이슈가 한동안 이슈가 될 것'이라는 판단의 단기 트레이딩(운용자 발화). 매수 전 thesis 문서는 없다 — 원장 thesis_ref 를 비워 두었고, 당시 IPS-5(v1.1) 기준으로는 '사전 thesis 없는 매수'로 표시됐다. (2026-12-05 IPS v1.2 개정으로 기준이 '체결 후 24시간 내 기록'으로 바뀌어, 같은 날 20:20 KST에 남긴 이 기록은 기한 안에 기록된 매수가 됐다 — 12-05 항목 참조.) 12-04에는 미국 정규장이 아직 마감 전이라 12-03 종가(373.65달러)와 무관하게 체결가로 평가한다(평가손익 0)."
+      },
+      {
+        "date": "2026-12-04",
+        "type": "trade",
+        "title": "동운아나텍 4주 추가 매수 (시간외)",
+        "text": "정규장 마감 뒤 시간외에서 동운아나텍 4주를 19,560원(매수금액 78,240원 + 수수료 2원)에 더 샀다. 잔고는 203주에서 207주, 앱 평균단가 23,521원. 평가는 12-04 KRX 확정 종가 19,350원으로 유지해 4주분 -840원이 잡힌다. 매수 전 thesis 문서와 매수 사유는 통보받지 않았다 — IPS-5에 그대로 남긴다."
+      },
+      {
+        "date": "2026-12-04",
+        "type": "revision",
+        "title": "12-04 스냅샷 재봉인 — v1 → v2 (장 마감 후 체결 3건)",
+        "text": "15:40 정산으로 봉인한 12-04 스냅샷에 같은 날 체결 3건이 빠져 있어 v2로 다시 계산했다. v1과 그 증명은 snapshots/superseded·audit/ots/superseded 에 보존하고, v2의 prev_hash 는 12-03 스냅샷 해시를 잇는다. NAV 20,658,558원 → 20,601,722원(-56,836원), 일별 TWR -6.65% → -6.91%, 지수 948.86 → 946.25. 차이는 알파벳 A를 종가(291.71달러)로 평가하던 자리를 실제 매도대금(3,030,531원)으로 바꾼 -55,994원과 동운아나텍 4주 체결분 평가 -842원이다."
+      },
+      {
+        "date": "2026-12-05",
+        "type": "adjust",
+        "title": "12-04 예수금 1원 대조 — 클라우드플레이어 매수 정산 비용 7,079원",
+        "text": "운용자가 보낸 M-STOCK 주식예수금 화면 2장(2026-12-05 12:06, 증빙 D-1·D-2)으로 12-04 현금을 대조했다. ISA 96,413원, 종합 D+2 추정현금성자산 192,442원(매매정산금 −78,242원 포함) — 합계 288,855원인데 원장은 295,934원이어서 7,079원이 많았다. 항등식은 124,370 + (3,038,300 − 7,769) − 2,877,138 − 78,242 − 7,079 = 192,442 로, 차이는 클라우드플레이어 6주 매수에서 정산 때 추가로 빠진 7,079원이다. 매도 화면(B-3)이 적은 매매비용 7,769원을 그대로 적용했으므로 남는 차액은 매수 쪽이고, 매수 화면(B-4)에는 수수료 칸이 비어 있었다. 원장은 append-only이므로 체결 행을 고치지 않고 cf_20261204_001(fee, correction_of tx_20261204_002)로 덧붙였다. 외부 입출금이 아니므로 CF 0이며, 현금은 ISA 96,413 + 종합 192,442 = 288,855원으로 화면과 1원까지 맞는다."
+      },
+      {
+        "date": "2026-12-05",
+        "type": "revision",
+        "title": "12-04 스냅샷 재봉인 — v2 → v3 (매수 정산 비용 7,079원 반영)",
+        "text": "수수료 보정으로 12-04 현금이 295,934원 → 288,855원, NAV가 20,601,722원 → 20,594,643원(−7,079원)이 된다. 일별 TWR −6.9076% → −6.9396%, 지수 946.25 → 945.92. 주식 평가액은 그대로이고 v3의 prev_hash는 12-03 스냅샷 해시를 잇는다. v2와 그 증명은 snapshots/superseded·audit/ots/superseded 에 보존한다. 같은 재봉인에서 IPS v1.2 문구도 반영한다."
+      },
+      {
+        "date": "2026-12-05",
+        "type": "ips",
+        "title": "IPS v1.2 — 매수 논리 기록을 체결 후 24시간까지 허용",
+        "text": "운용자 지시('ips는 그냥 24시간 해')로 IPS-5를 개정했다. 매수 논리(thesis 3축·내재가치 추정 밴드·Kill Switch)는 매수 전에 쓰는 것이 원칙이고, 체결 뒤에 적더라도 체결 후 24시간 안이면 규칙을 지킨 것으로 본다. 24시간이 지나도록 기록이 없는 매수는 위반으로 표시하고 지우지 않는다. 나머지 8개 규칙은 v1.1 그대로다. v1.1 파일은 meta/ips/ips-v1.1.json 으로 해시 그대로 보관하고 v1.2를 별도 OpenTimestamps 증명으로 봉인한다. 12-04 클라우드플레이어 매수(체결 당일 20:20 기록)는 이 기준으로 기한 안에 기록된 매수가 됐고, 동운아나텍 4주(12-04 시간외)는 기한(12-05) 안에 사유를 받으면 기록한다."
+      }
+    ],
+    "filters": [
+      "전체",
+      "체결",
+      "회고",
+      "리밸런싱",
+      "봉인"
+    ]
+  },
+  "theses": {
+    "000660": {
+      "ticker": "000660",
+      "name": "SK하이닉스",
+      "status": "not_authored_pre_inception",
+      "status_note": "기산(2026-11-29) 전 보유분이라 매수 시점의 문서가 없다. 지난 시점을 되짚어 쓰는 thesis는 검증 가치가 없으므로 소급 작성하지 않는다.",
+      "authored_at": null,
+      "sha256": null,
+      "thesis": {
+        "axis_business": null,
+        "axis_valuation": null,
+        "axis_catalyst": null,
+        "one_line": null
+      },
+      "valuation": {
+        "basis_period": null,
+        "assumptions": null,
+        "fair_value_band_krw": null,
+        "upside_pct": null
+      },
+      "catalysts": [],
+      "kill_switch": [],
+      "policy": "개시 이후 추가 매수부터 3축과 Kill Switch를 체결 후 24시간 안에 쓰고 sha256을 원장에 남긴다(IPS-5 v1.2)."
+    },
+    "005930": {
+      "ticker": "005930",
+      "name": "삼성전자",
+      "status": "not_authored_pre_inception",
+      "status_note": "기산(2026-11-29) 전 보유분이라 매수 시점의 문서가 없다. 지난 시점을 되짚어 쓰는 thesis는 검증 가치가 없으므로 소급 작성하지 않는다.",
+      "authored_at": null,
+      "sha256": null,
+      "thesis": {
+        "axis_business": null,
+        "axis_valuation": null,
+        "axis_catalyst": null,
+        "one_line": null
+      },
+      "valuation": {
+        "basis_period": null,
+        "assumptions": null,
+        "fair_value_band_krw": null,
+        "upside_pct": null
+      },
+      "catalysts": [],
+      "kill_switch": [],
+      "policy": "개시 이후 추가 매수부터 3축과 Kill Switch를 체결 후 24시간 안에 쓰고 sha256을 원장에 남긴다(IPS-5 v1.2)."
+    },
+    "094170": {
+      "ticker": "094170",
+      "name": "동운아나텍",
+      "status": "not_authored_pre_inception",
+      "status_note": "기산(2026-12-02) 전 보유분이라 매수 시점의 문서가 없고, 2026-12-04 시간외 4주 추가 매수도 매수 사유·3축을 통보받지 않아 thesis 가 없다. IPS-5 v1.2는 체결 후 24시간 안의 기록을 인정하므로 2026-12-05까지가 기한이다 — 그 안에 사유를 받으면 기록하고, 지나면 원장 점검이 위반으로 표시한다. 지난 시점을 되짚어 쓰는 thesis 는 검증 가치가 없으므로 기산 전 보유분은 소급 작성하지 않고 thesis_ref 를 비워 둔다.",
+      "authored_at": null,
+      "sha256": null,
+      "thesis": {
+        "axis_business": null,
+        "axis_valuation": null,
+        "axis_catalyst": null,
+        "one_line": null
+      },
+      "valuation": {
+        "basis_period": null,
+        "assumptions": null,
+        "fair_value_band_krw": null,
+        "upside_pct": null
+      },
+      "catalysts": [],
+      "kill_switch": [],
+      "policy": "개시 이후 추가 매수부터 3축과 Kill Switch를 체결 후 24시간 안에 쓰고 sha256을 원장에 남긴다(IPS-5 v1.2). 2026-12-04 시간외 매수분은 기한(2026-12-05) 안에 사유를 받으면 기록한다."
+    },
+    "178320": {
+      "ticker": "178320",
+      "name": "서진시스템",
+      "status": "not_authored_pre_inception",
+      "status_note": "기산(2026-11-29) 전 보유분이라 매수 시점의 문서가 없다. 지난 시점을 되짚어 쓰는 thesis는 검증 가치가 없으므로 소급 작성하지 않는다.",
+      "authored_at": null,
+      "sha256": null,
+      "thesis": {
+        "axis_business": null,
+        "axis_valuation": null,
+        "axis_catalyst": null,
+        "one_line": null
+      },
+      "valuation": {
+        "basis_period": null,
+        "assumptions": null,
+        "fair_value_band_krw": null,
+        "upside_pct": null
+      },
+      "catalysts": [],
+      "kill_switch": [],
+      "policy": "개시 이후 추가 매수부터 3축과 Kill Switch를 체결 후 24시간 안에 쓰고 sha256을 원장에 남긴다(IPS-5 v1.2)."
+    },
+    "GOOGL": {
+      "ticker": "GOOGL",
+      "name": "알파벳 A",
+      "status": "not_authored_pre_inception",
+      "status_note": "기산(2026-11-29) 전 보유분이라 매수 시점의 문서가 없다. 지난 시점을 되짚어 쓰는 thesis는 검증 가치가 없으므로 소급 작성하지 않는다.",
+      "authored_at": null,
+      "sha256": null,
+      "thesis": {
+        "axis_business": null,
+        "axis_valuation": null,
+        "axis_catalyst": null,
+        "one_line": null
+      },
+      "valuation": {
+        "basis_period": null,
+        "assumptions": null,
+        "fair_value_band_krw": null,
+        "upside_pct": null
+      },
+      "catalysts": [],
+      "kill_switch": [],
+      "policy": "개시 이후 추가 매수부터 3축과 Kill Switch를 체결 후 24시간 안에 쓰고 sha256을 원장에 남긴다(IPS-5 v1.2)."
+    },
+    "NET": {
+      "ticker": "NET",
+      "name": "클라우드플레이어",
+      "status": "recorded_within_24h",
+      "status_note": "매수 전 문서는 아니고, 2026-12-04 프리마켓 체결(6주 · 평균 363.00달러) 뒤 같은 날 20:20 KST에 운용자 발화를 그대로 옮겨 정리했다. IPS-5 v1.2(2026-12-05 개정)는 체결 후 24시간 안의 기록을 인정하므로 이 건은 기한 안에 기록된 매수다 — 사전 문서가 아니라는 사실은 그대로 남긴다. 원장 thesis_ref 는 비워 두었다(원장 append-only — 체결 행은 고치지 않는다).",
+      "authored_at": "2026-12-04T20:20:00+09:00",
+      "authored_before_execution": false,
+      "sha256": null,
+      "thesis": {
+        "axis_business": "운용자 발화 — '요즘 보안 이슈가 한동안 이슈가 될 것 같다'. 클라우드플레이어의 엣지 보안·CDN·제로트러스트 수요가 보안 사고·규제 강화 국면에서 부각된다는 판단. 심층 분석 문서는 없음.",
+        "axis_valuation": "운용자 판단 미기재 — 내재가치 밴드·목표가 없음. 체결 평균단가 363.00달러(매매비용 포함) · 원화 2,877,138원(매매일환율 1,321.00원).",
+        "axis_catalyst": "보안 사고·규제 뉴스 흐름. 보유 기간 목표 없음 — '단기적 트레이딩'(운용자).",
+        "one_line": "보안 이슈 국면의 단기 트레이딩 — 매수 전 문서 없이 체결 후 정리."
+      },
+      "valuation": {
+        "basis_period": null,
+        "assumptions": null,
+        "fair_value_band_krw": null,
+        "upside_pct": null
+      },
+      "catalysts": [],
+      "kill_switch": [],
+      "policy": "개시 이후 추가 매수부터 3축과 Kill Switch를 체결 후 24시간 안에 쓰고 sha256을 원장에 남긴다(IPS-5 v1.2). 이 건은 매수 전 문서 없이 체결 20:20 KST에 사후 기록했다 — 24시간 안이므로 규칙 충족."
+    }
+  },
+  "ips": {
+    "_doc": "투자 원칙(IPS) v1.2 — 2026-11-29 운용자 확정(v1.0), 2026-12-02 기산일 이동(v1.1), 2026-12-05 IPS-5 개정(v1.2). 비중·섹터에 인위적인 상한을 두지 않는다(집중 투자). 각 규칙은 basis 필드로 확정/사실을 구분한다.",
+    "version": "1.2",
+    "status": "confirmed",
+    "status_note": "v1.2 — IPS-5만 개정. 매수 논리(thesis 3축·밸류 밴드·Kill Switch) 기록을 '매수 전 사전 기록'에서 '체결 후 24시간 안 기록'까지 허용한다(운용자 지시). 다른 8개 규칙은 v1.0·v1.1 그대로.",
+    "effective_from": "2026-12-05",
+    "effective_note": "IPS-9 기산일은 2026-12-02 그대로다. 이 날짜는 v1.2(IPS-5 개정)의 발효일이다.",
+    "review_cycle": "연 1회(연초) 검토, 변경은 Changelog + 해시로만",
+    "supersedes": {
+      "version": "1.1",
+      "file": "meta/ips/ips-v1.1.json",
+      "sha256": "cbac79c026ee0c183d88ca9997e27c280c13cc8cc4d30b023be04fbeb3256933",
+      "ots": "audit/ots/ips-v1.1.json.ots",
+      "note": "v1.1 파일은 지우지 않고 해시 그대로 보관한다. v1.2는 IPS-5 문구만 바꾼 판본이다."
+    },
+    "rules": [
+      {
+        "id": "IPS-1",
+        "section": "목적",
+        "basis": "confirmed",
+        "text": "한국·미국 상장 주식에 장기 집중 투자해 KOSPI200 50% + Nasdaq100(원화 환산) 50% 복합 벤치마크를 3년 초과하는 것을 목표로 한다. 단기 절대수익 목표는 두지 않는다."
+      },
+      {
+        "id": "IPS-2",
+        "section": "유니버스",
+        "basis": "confirmed",
+        "text": "국내 KOSPI·KOSDAQ 상장 보통주, 미국 NYSE·Nasdaq 상장 보통주. 제외: 레버리지·인버스 ETF, 파생상품, 가상자산, 비상장 주식."
+      },
+      {
+        "id": "IPS-3",
+        "section": "집중 투자",
+        "basis": "confirmed",
+        "text": "확신 있는 소수 종목에 집중 투자한다. 단일 종목·Top3·섹터 비중에 인위적인 상한을 두지 않는다. 계좌가 달라도 같은 종목은 합산해 센다. Top1·Top3·반도체 밸류체인·현금 비중은 제한이 아니라 리스크 모니터링 지표로 매일 공시한다."
+      },
+      {
+        "id": "IPS-4",
+        "section": "무레버리지",
+        "basis": "confirmed",
+        "text": "현물 100%로 운용한다. 신용융자·미수·파생상품·레버리지 ETF를 쓰지 않는다."
+      },
+      {
+        "id": "IPS-5",
+        "section": "매수",
+        "basis": "confirmed",
+        "text": "신규 매수는 thesis 3축(사업·밸류·촉매), 내재가치 추정 밴드, Kill Switch를 문서로 남긴다. 매수 전에 쓰는 것이 원칙이고, 체결 뒤에 적더라도 체결 후 24시간 안에 남긴다. 24시간이 지나도록 기록이 없는 매수는 규칙 위반으로 표시하고 지우지 않는다."
+      },
+      {
+        "id": "IPS-6",
+        "section": "매도·손절",
+        "basis": "confirmed",
+        "text": "가격 손절은 두지 않는다. 매도는 목표 밴드 도달, Kill Switch 확인, 더 나은 대안과의 기회비용 비교 중 하나로 한다. 개별 종목이 매입가 대비 −25%에 닿으면 강제 매도가 아니라 '가설 재검토' 메모를 쓴다 — 무엇이 틀렸고 thesis를 유지할 근거가 있는지. 메모 없이 손실을 이어 가지 않는다."
+      },
+      {
+        "id": "IPS-7",
+        "section": "운용 제약",
+        "basis": "fact",
+        "text": "평일 11:30~21:30(KST)에만 접속할 수 있고, 매매는 모바일 앱으로만 한다. 장중 대응이 불가능해 회전율이 낮아지고 판단이 느려진다. 이 제약의 단점(장중 대응 불가)과 장점(강제된 장기 시야)을 함께 기록한다."
+      },
+      {
+        "id": "IPS-8",
+        "section": "기록·공개",
+        "basis": "confirmed",
+        "text": "모든 신규 체결·현금흐름은 24시간 안에 원장에 남기고 OpenTimestamps로 봉인한다. 수익률은 일별 TWR, 순보수 기준으로 계산한다. 손실·규칙 위반도 지우지 않는다. 계좌번호는 끝자리만, 휴대폰 번호는 어떤 형태로도 공개하지 않는다."
+      },
+      {
+        "id": "IPS-9",
+        "section": "기산일",
+        "basis": "confirmed",
+        "text": "2026-12-02 종가를 NAV 1,000.00으로 두고 공식 트랙레코드를 시작한다. 기산 전 보유분은 평단·수량만 공개하고 수익률 곡선에는 넣지 않는다. 기산 이전 계좌 손익은 별도 기록으로 공시하되 NAV·TWR에는 넣지 않는다."
+      }
+    ],
+    "retired": [
+      {
+        "id": "v0.1-IPS-3",
+        "former": "단일 종목 최대 35% · Top3 합계 최대 70% · 반도체·AI 하드웨어 최대 80% · 종목 수 3~10개",
+        "retired_on": "2026-11-29",
+        "reason": "운용자 결정 — 인위적인 비중·섹터 상한을 두지 않는다. 집중도는 모니터링 지표로만 공시한다."
+      },
+      {
+        "id": "v0.1-IPS-6",
+        "former": "현금 비중 0~10% 범위, 한도 초과는 다음 거래일에 정리",
+        "retired_on": "2026-11-29",
+        "reason": "위 상한과 함께 폐지. 현금 비중도 목표·범위 없이 상태로만 기록한다."
+      }
+    ],
+    "changelog": [
+      {
+        "version": "0.1",
+        "date": "2026-11-29",
+        "change": "초안 작성. 기산일·공개 범위·기록 원칙은 확정, 정량 한도는 제안.",
+        "hash_recorded": true
+      },
+      {
+        "version": "1.0",
+        "date": "2026-11-29",
+        "change": "운용자 확정. 단일 35%·Top3 70%·반도체 80%·현금 0~10% 상한과 '초과' 판정을 폐지하고, 집중 투자(상한 없음)·무레버리지·사전 thesis·−25% 가설 재검토를 규칙으로 확정. 집중도는 모니터링 지표로 공시.",
+        "hash_recorded": true
+      },
+      {
+        "version": "1.1",
+        "date": "2026-12-02",
+        "change": "공식 기산일을 2026-11-29 → 2026-12-02 로 옮김(운용자 지시). 11-29~12-02 파일럿 기록은 보존하고, 출범 전 계좌 통산 손익은 별도 공시로 분리. 규칙·상한·기록 원칙은 변경 없음.",
+        "hash_recorded": true
+      },
+      {
+        "version": "1.2",
+        "date": "2026-12-05",
+        "change": "IPS-5 개정(운용자 지시 'ips는 그냥 24시간 해') — 매수 논리 기록을 '매수 전 사전 기록'에서 '체결 후 24시간 안 기록'까지 허용. 24시간이 지나도 기록이 없는 매수는 위반으로 표시하고 지우지 않는다. 나머지 규칙은 v1.1 그대로.",
+        "hash_recorded": true
+      }
+    ],
+    "history": [
+      {
+        "version": "0.1",
+        "file": "meta/ips/ips-v0.1.json",
+        "sha256": "e8aafdce2ae495d5c900d84417d49511a196d945ed0cec469f06c40ad69fbfd9",
+        "note": "초안. v1.0에서 정량 한도를 폐지했다."
+      },
+      {
+        "version": "1.0",
+        "file": "meta/ips/ips-v1.0.json",
+        "sha256": "5eb3e1bd2df4dca932156237e64d473f5677f69807bd6f220d24354ea0de828d",
+        "note": "첫 확정판. 정량 상한을 폐지하고 집중 투자·무레버리지·사전 thesis·−25% 가설 재검토를 확정했다."
+      }
+    ]
+  },
+  "benchmarks": {
+    "_doc": "벤치마크 정의. 구성은 IPS에 사전 고정하고, 연 1회(연초)에만 검토한다. 구성 변경 시 변경 전/후 시계열을 함께 남기고 과거 성과를 다시 쓰지 않는다.",
+    "as_of": "2026-12-02",
+    "currency": "KRW",
+    "primary": {
+      "id": "BM_A",
+      "name": "KOSPI200 50% + Nasdaq100 50%",
+      "role": "성과 판정 기준",
+      "components": [
+        {
+          "index": "KOSPI200",
+          "weight_pct": 50,
+          "return_type": "total_return",
+          "currency": "KRW"
+        },
+        {
+          "index": "NASDAQ100",
+          "weight_pct": 50,
+          "return_type": "total_return",
+          "currency": "USD",
+          "converted_to": "KRW",
+          "fx_note": "일별 기준환율로 원화 환산"
+        }
+      ],
+      "rationale": "규칙이 한 줄로 설명된다. 보유가 바뀌어도 기준이 흔들리지 않으며, '개별주를 고르지 않고 지수를 샀다면'이라는 기회비용을 잰다.",
+      "fixed_on": "2026-11-29",
+      "rebalance": "일별 가중 복원(매일 50:50으로 재설정한 것과 같은 방식)"
+    },
+    "secondary": {
+      "id": "BM_S",
+      "name": "KRX 반도체 50% + SOX 50%",
+      "role": "해석용 보조선 — 성과 판정에 쓰지 않는다",
+      "components": [
+        {
+          "index": "KRX 반도체",
+          "weight_pct": 50,
+          "currency": "KRW"
+        },
+        {
+          "index": "PHLX Semiconductor (SOX)",
+          "weight_pct": 50,
+          "currency": "USD",
+          "converted_to": "KRW"
+        }
+      ],
+      "use": "종목선정 추정 = 포트폴리오 수익률 - 섹터 기준선 수익률 (추정치 라벨 필수)"
+    },
+    "hurdle": {
+      "id": "BM_C",
+      "name": "KOSPI200 100%",
+      "role": "리포트에 한 줄 병기하는 허들",
+      "components": [
+        {
+          "index": "KOSPI200",
+          "weight_pct": 100,
+          "currency": "KRW"
+        }
+      ]
+    },
+    "series": {
+      "status": "active",
+      "first_expected_date": "2026-12-03",
+      "note": "2026-12-02 기산 스냅샷 종가를 기준값(1,000)으로 삼고, 그 다음 거래일 종가부터 일별로 연결한다. 기산 이전 시세는 성과 계산에 쓰지 않는다."
+    },
+    "comparison": {
+      "_doc": "대표 지수 비교 — 성과 판정이 아니라 '같은 기간 시장이 어디까지 갔는가'를 보여주는 참고선이다. 모두 기산 가격 기준일 종가를 1,000으로 맞추고, 해외 지수는 그날 기준환율로 원화 환산한다.",
+      "as_of": "2026-12-02",
+      "indices": [
+        {
+          "index": "KOSPI",
+          "label": "코스피",
+          "currency": "KRW",
+          "source": "네이버/야후"
+        },
+        {
+          "index": "KOSDAQ",
+          "label": "코스닥",
+          "currency": "KRW",
+          "source": "네이버/야후"
+        },
+        {
+          "index": "SP500",
+          "label": "S&P500",
+          "currency": "USD",
+          "converted_to": "KRW"
+        },
+        {
+          "index": "NASDAQ100",
+          "label": "나스닥100",
+          "currency": "USD",
+          "converted_to": "KRW"
+        },
+        {
+          "index": "KOSPI200",
+          "label": "코스피200",
+          "currency": "KRW",
+          "role": "BM_A 구성"
+        }
+      ],
+      "default_visible": [
+        "BM_A",
+        "KOSPI"
+      ],
+      "note": "판정 기준은 BM_A(KOSPI200 50 + Nasdaq100 50) 하나다. 비교선은 해석용이며 토글로 켜고 끈다. 모두 기산 가격 기준일(2026-12-02) 종가를 1,000으로 맞춘다."
+    }
+  },
+  "evidence": {
+    "_doc": "원장 각 행의 증빙. 원본 스크린샷은 계좌 헤더에 휴대폰 번호가 찍혀 있어 공개하지 않고 sha256만 공개한다. 증명하려는 사람은 원본을 받아 해시를 대조할 수 있다.",
+    "privacy": "원본 비공개 · sha256 공개 · 요청 시 대조 가능",
+    "as_of": "2026-12-04",
+    "items": [
+      {
+        "ref": "A-1",
+        "desc": "ISA 계좌 평가 상세 (KRX 시세)",
+        "file_name": "1000022077-dfbf5b3497d340dfb60af304be7e69ae.jpg",
+        "sha256": "e3a3c1c8132ea1ffb4a45a61b9581b27ab8c6f974004838f8fe374baf6362856",
+        "bytes": 113678,
+        "content": "현금 96,413 / 평가 2,222,000 / 순자산 2,318,413",
+        "notes": [
+          "숫자 확인"
+        ],
+        "contains": "phone_number_in_account_header",
+        "public": false
+      },
+      {
+        "ref": "A-2",
+        "desc": "종합 계좌 평가 상세 (KRX 시세)",
+        "file_name": "1000022079-01f0726908ba4e5abf1f57bb9f7aba53.jpg",
+        "sha256": "f5e2dd6cbaaeb5a19ba18ca14bc1e16a9429626dd0857c536d1c8034777a288a",
+        "bytes": 114887,
+        "content": "현금 241,631 / 평가 16,854,394 / 순자산 17,096,025",
+        "notes": [
+          "숫자 확인"
+        ],
+        "contains": "phone_number_in_account_header",
+        "public": false
+      },
+      {
+        "ref": "A-3",
+        "desc": "MY자산 계좌 목록",
+        "file_name": "1000022081-4132d0c4268a4c3f9fdc151f1b546645.jpg",
+        "sha256": "c643f8a5c00c22292e2ee2bb11f32eb64167c355a90ba93e9cf5ff3fa9951d85",
+        "bytes": 157100,
+        "content": "종합 17,087,475 / CMA 1,000,955(+308) / ISA 2,318,413 / 금현물 0",
+        "notes": [
+          "요약 탭 값 - 상세와 8,550원 차이"
+        ],
+        "contains": "phone_number_in_account_header",
+        "public": false
+      },
+      {
+        "ref": "A-4",
+        "desc": "종합 국내주식 보유",
+        "file_name": "1000022063-81cccee6d79047f3b4fe5388472fb093.jpg",
+        "sha256": "6f0c5496f318750ff90bc6d3583c1c26ffd50a13b4faf9b8e00419ccb9d703be",
+        "bytes": 205343,
+        "content": "SK하이닉스 3 · 삼성전자 16 · 동운아나텍 203 · 서진시스템 137 (매매비용 토글 켜짐)",
+        "notes": [],
+        "contains": "phone_number_in_account_header",
+        "public": false
+      },
+      {
+        "ref": "A-5",
+        "desc": "ISA 국내주식 보유",
+        "file_name": "1000022067-4ee719d826cf45ed8762404a5f3dc4e6.jpg",
+        "sha256": "463f4106ad5f27509b263aef695523c702bad9c573e2e7013d44828b185d5a73",
+        "bytes": 144927,
+        "content": "SK하이닉스 2 · 평단 1,500,000 · -25.93%",
+        "notes": [],
+        "contains": "phone_number_in_account_header",
+        "public": false
+      },
+      {
+        "ref": "A-6",
+        "desc": "종합 해외주식 평가",
+        "file_name": "1000022069-e1dde7795de94baa94f87834ff6fb081.jpg",
+        "sha256": "d59e17d3a2a2656307e442b0bb2160ab24f1eb79ebac61217ef568efdae14d30",
+        "bytes": 136183,
+        "content": "알파벳 A 5 · 원화매입 1,928,762 · 평가 1,845,944 · -4.29%",
+        "notes": [],
+        "contains": "phone_number_in_account_header",
+        "public": false
+      },
+      {
+        "ref": "A-7",
+        "desc": "해외주식 환차손익잔고",
+        "file_name": "1000022073-2c6e7b7b879e4d9fb3fb876cc9ba53bb.jpg",
+        "sha256": "802af73620d9112763076d7345df6650c9d153e5bcf84a42cac3be2e39074b70",
+        "bytes": 98379,
+        "content": "차손익 5,861 · 기준환율 1,342.70 · 매입환율 1,338.62",
+        "notes": [],
+        "contains": "none",
+        "public": false
+      },
+      {
+        "ref": "B-1",
+        "desc": "해외주식매매일지 상세 — 알파벳 A 3주 매수",
+        "file_name": "1000022125-3fcfef9b14464b25b7bbcc85e77a46f1.jpg",
+        "sha256": "955d7a89f2f3e47998e7a4f74862e5e4437dbd3f34bf2531ed79b7ad71a96b1c",
+        "bytes": 128800,
+        "content": "알파벳 A(GOOGL) 매수 3주 · 평균단가 279.1400 · 매수금액 837.42 · 원화매수금액 1,123,063 · 매도 0 · 잔고수량 8 (평균단가 매매비용 포함)",
+        "notes": [
+          "숫자 확인 — 원장 tx_20261130_001 과 1:1"
+        ],
+        "contains": "phone_number_in_account_header",
+        "public": false,
+        "registered_at": "2026-12-02"
+      },
+      {
+        "ref": "B-2",
+        "desc": "종합 계좌 평가 금액 상세 (KRX 시세) — 2026-12-02 14:34 화면",
+        "file_name": "1000022127-9818a635e3064a7bb577dcbd92cab8d0.jpg",
+        "sha256": "71d3476b09eb2667451556b650007c7a2b2af0f60743c5bbcc43e5f36100f9ef",
+        "bytes": 111088,
+        "content": "출금가능금액·주문가능금액 124,370 / 순자산총액 19,347,785 / 총매입금액 16,548,885 / 총평가금액 19,223,415 / 총평가손익 2,674,530 / 총평가수익률 16.16%",
+        "notes": [
+          "원장 현금 계산 119,523원(241,631 + 1,000,955 − 1,123,063)과 +4,847원 차이 → cf_20261202_001(adjustment)로 기록",
+          "화면 시각 14:34 KST — 장중 평가액이라 종가 기준 검증 대상이 아니다(현금 항목만 대조)"
+        ],
+        "contains": "phone_number_in_account_header",
+        "public": false,
+        "registered_at": "2026-12-02"
+      },
+      {
+        "ref": "C-1",
+        "desc": "2026-12-02 자산 현황·현재 잔고·투자수익 내역 (사용자 직접 전달)",
+        "file_name": "broker_trading_history_20251202_20261201.md",
+        "sha256": "809bf9271f741b845dc5ca39af8e094c148b425782b89faaadc1338656729b2f",
+        "bytes": 3387,
+        "content": "총 순자산 21,472,729 · 보유 평가 21,251,946 · 예수금 220,783(종합 124,370 + ISA 96,413) · 잔고 6건 · 투자수익 내역 58행(2025.12.02~2026.12.01)",
+        "notes": [
+          "원문은 data/ 에 그대로 보존하며 공개 저장소에 함께 올린다 — 계좌번호·전화번호 없음",
+          "항목 줄 58행은 build/preinception.py 가 meta/preinception.json 으로 옮긴다"
+        ],
+        "contains": "none",
+        "public": true,
+        "registered_at": "2026-12-02"
+      },
+      {
+        "ref": "C-2",
+        "desc": "증권사 앱 '내 투자수익' 화면 — 계좌 통산 수익",
+        "file_name": "1000022133-aae7303c01894490b17539a5b48b180e.jpg",
+        "sha256": "3679d043d4943e4defddd754824efcb38840ac04d4d71652092a57c2c7dd448e",
+        "bytes": 109636,
+        "content": "내 투자수익 -509,993원 · -5.22% · 시간평잔 기준 · 수익금액 그래프 축 2011년부터 · 상단 기간 표기는 상태바에 일부 가려짐",
+        "notes": [
+          "원본 비공개(휴대폰 상태바가 함께 찍힘) — sha256 만 공개",
+          "이 화면값(시간평잔)을 출범 전 계좌 손익의 단일 값으로 쓴다",
+          "매매내역 58행은 예수금·외화 잔액 증감이 섞여 있어 합계를 내지 않는다"
+        ],
+        "contains": "phone_status_bar",
+        "public": false,
+        "registered_at": "2026-12-02"
+      },
+      {
+        "ref": "B-3",
+        "desc": "해외주식매매일지 상세 — 알파벳 A 8주 전량 매도",
+        "file_name": "1000022171-79148594eec0440b9cc2db4f1e103fe0.jpg",
+        "sha256": "77deea96505400ecafed66807587e90d139ec8f4dfc4b138e9883aa852dacfa3",
+        "bytes": 151116,
+        "content": "알파벳 A(GOOGL) 매도 8주 · 평균단가 287.5000 · 매도금액 2,300.00 · 원화매도금액 3,038,300 · 원화총평가손익 -15,426 · 원화수익률 -0.51 · 수익률 +0.89 · 매매비용(원) 7,769 · 환차손익 -42,618 · 수수료 5.75 · 세금 0.05 · 매입평균환율 1,339.53 · 매매일환율 1,321.00 · 현재가 286.8500(-1.67%)",
+        "notes": [
+          "숫자 확인 — 원장 tx_20261204_001 과 1:1",
+          "같은 화면의 매수/잔고 탭(별도 파일)에서 잔고수량 0 확인"
+        ],
+        "companion": {
+          "file_name": "1000022169-1ba2bee1544942afb52a80ac89e8813f.jpg",
+          "sha256": "41de744d1a8e5aacf0e8dfb848596687d1cd073283352c6ba9c089a4b143c048",
+          "bytes": 129429
+        },
+        "contains": "phone_number_in_account_header",
+        "public": false,
+        "registered_at": "2026-12-04"
+      },
+      {
+        "ref": "B-4",
+        "desc": "해외주식매매일지 상세 — 클라우드플레이어 6주 신규 매수",
+        "file_name": "1000022165-261a83959f2347ad964fb655db9eeba1.jpg",
+        "sha256": "3b82aec8752aeccc133619bafd1d131d4913c4123693a4aa8cadbc4dbe21ba85",
+        "bytes": 129544,
+        "content": "클라우드플레이어(NET) 매수 6주 · 잔고수량 6 · 평균단가 363.0000 · 매수금액 2,178.00 · 원화매수금액 2,877,138 · 매매일환율 1,321.00 · 현재가 361.0000(-3.39%, 프리마켓) · 매도 0",
+        "notes": [
+          "숫자 확인 — 원장 tx_20261204_002 와 1:1",
+          "매수 화면에 수수료 칸 없음 — 비용은 평균단가에 포함된 것으로 처리"
+        ],
+        "companion": {
+          "file_name": "1000022167-f681e4b1f26d477a90857e616a6b6ee1.jpg",
+          "sha256": "fee221ddf65352aca54076cc4f2018a54188ea974a5022da664281ab98aea39b",
+          "bytes": 138903
+        },
+        "contains": "phone_number_in_account_header",
+        "public": false,
+        "registered_at": "2026-12-04"
+      },
+      {
+        "ref": "B-5",
+        "desc": "국내주식매매일지 상세 — 동운아나텍 4주 추가 매수",
+        "file_name": "1000022173-0a67455556cf48f79f79aa4f976868a9.jpg",
+        "sha256": "4759e0bbf16809b64ea43069ae1b90933ec1a5a0438ed159bd2ca299ab7154ad",
+        "bytes": 114888,
+        "content": "동운아나텍 매수 4주 · 평균단가 19,560 · 매수금액 78,240 · 수수료 2 · 매매비용 0 · 잔고수량 207 · 평균단가 23,521 · 현재가 19,580(-5.64%, KRX 시세 기준)",
+        "notes": [
+          "숫자 확인 — 원장 tx_20261204_003 과 1:1",
+          "체결 후 앱 평균단가 23,521원 = 원장 (203주 4,790,650 + 4주 78,242) ÷ 207주"
+        ],
+        "contains": "phone_number_in_account_header",
+        "public": false,
+        "registered_at": "2026-12-04"
+      },
+      {
+        "ref": "D-1",
+        "desc": "M-STOCK 주식예수금 — ISA(중개형) (2026-12-05 12:06 화면)",
+        "file_name": "1000022181-d864f18ac1e84cd084f89f1fdd41f333.jpg",
+        "sha256": "eb92f0a8e41a0d5300e696bbad3579cb4cb228e7d58aa7998c68a0dce4db6aac",
+        "bytes": 128304,
+        "content": "ISA(중개형) *-2 · 추정현금성자산 D+1 96,413 · D+2 96,413 · 매매정산금 0 · 출금가능금액 91,462 · D 현금성자산 96,413 · +예수금 96,413 · CMA세후평가 0 · 외화예수금 0 · 미수금및연체이자 0 · 비저축예수금 0 · 대주매각대금 0",
+        "notes": [
+          "ISA 현금 96,413원 = 기산 이후 변동 0 — 원장과 1:1",
+          "출금가능금액 91,462원은 4,951원이 출금 제한된 표시값(추정현금성자산과 다른 칸) — 현금 대조에는 추정현금성자산을 쓴다"
+        ],
+        "contains": "phone_number_in_account_header",
+        "public": false,
+        "registered_at": "2026-12-05"
+      },
+      {
+        "ref": "D-2",
+        "desc": "M-STOCK 주식예수금 — [종합_주식] (2026-12-05 12:06 화면)",
+        "file_name": "1000022179-31c1ec9d98474fb9bd7f5ea686628c0f.jpg",
+        "sha256": "a56defdaebda1b04dbd23bbb42e37930f1c9063fdcd7de0f1ce86baa16f636e5",
+        "bytes": 130427,
+        "content": "[종합_주식] *-0 · 추정현금성자산 D+1 124,370 · D+2 192,442 · 매매정산금 D+1 0 · D+2 -78,242 · 출금가능금액 124,370 · D 현금성자산 124,370 · +예수금 124,370 · CMA세후평가 0 · 외화예수금(평가액) 0 · 미수금및연체이자 0 · 비저축예수금 0 · 대주매각대금 0",
+        "notes": [
+          "D+2 192,442원 = 124,370 + (3,038,300 − 7,769) − 2,877,138 − 78,242 − 7,079 — 매도 화면(B-3)의 매매비용 7,769원을 그대로 적용하면 매수 쪽에서 7,079원이 더 빠져야 맞는다(매수 화면 수수료 칸은 공란, 항목명은 화면에 없음)",
+          "원장 보정: 누락된 매수 정산 비용 7,079원을 cf_20261204_001(fee, correction_of tx_20261204_002)로 기록",
+          "ISA 96,413 + 종합 192,442 = 288,855원 — 기산 현금 220,783원 대비 +68,072원(체결 3건 순현금효과, 외부 입출금 0)"
+        ],
+        "contains": "phone_number_in_account_header",
+        "public": false,
+        "registered_at": "2026-12-05"
+      }
+    ]
+  },
+  "disclosures": {
+    "disclaimer_footer": "본 페이지는 개인 계좌의 운용 기록이며 투자 권유가 아닙니다. 수익률은 일별 종가 기준 시간가중수익률(TWR), 순보수 기준입니다. 모든 원장과 일별 스냅샷은 OpenTimestamps로 시점이 기록되어 사후 수정이 불가능하며, 계산 전 과정은 `verify.py`로 재현할 수 있습니다.",
+    "disclaimer_long": "이 사이트는 한 개인의 실제 계좌 기록입니다. 종목·수량·금액은 공개하지만, 계좌번호는 끝자리만 표시하고 휴대폰 번호와 증권사 명세서 원본은 공개하지 않습니다. 어떤 종목도 매수·매도 권유가 아니며, 내재가치 추정 밴드는 운용자 개인의 가정입니다. 과거 성과는 미래 수익을 보장하지 않습니다. 운용 기간이 짧아 대부분의 연율 지표는 아직 계산하지 않습니다.",
+    "gips": "이 기록은 GIPS(Global Investment Performance Standards)를 준수한다고 주장하지 않습니다. 개인 단일 계좌로는 복합(composite) 구성과 제3자 검증이 불가능하고, 운용 기간이 5년에 미치지 않기 때문입니다. 다만 GIPS의 정신에 따라 시간가중수익률, 기준일·통화·순보수 표기, 벤치마크 설명, 기간 전체 제시를 따릅니다.",
+    "data_limits": "1. 트랙레코드는 2026-12-02 기산일부터 시작합니다. 기산 전 보유분의 평단과 미실현손익은 참고값이며, 공식 수익률 곡선에는 들어가지 않습니다.\n2. 기산 이전 계좌 손익은 별도 기록으로 공시합니다. 증권사 ‘내 투자수익’ 화면(시간평잔 기준)의 통산 손익과 2025.12.02~2026.12.01 매매 손익 내역은 산식이 달라 합산하지 않으며, 어느 쪽도 기산 NAV·TWR에 넣지 않습니다.\n3. 2026-12-02 기산 잔고 화면의 평가액(21,251,946원, 18:51 캡처)과 사이트의 KRX 정규장 확정 종가 평가액은 299,242원 차이가 납니다. 사이트는 종가로 다시 평가하며, 차이는 종목별로 남깁니다.\n4. 해외 종목의 원화매입금액은 잔고 화면 값입니다. 8주 알파벳 A의 외화 원가는 기산 전 5주와 11-30 3주의 체결 단가를 더해 2,273.90달러로 두고, 표시 매입환율은 원화매입금액을 달러원가로 나누어 역산합니다. 기산 이후 환율효과만 분해합니다.\n5. 매수 평균단가는 원 단위로 반올림되어 표시됩니다. 원장의 권위 값은 매입금액이며, 평단은 파생 표시값입니다.\n6. 2026-11-29~12-02 파일럿 기록(스냅샷 4건·OTS 증명·그때의 원장 사본)은 지우지 않고 `snapshots/pilot-20261129/` 에 보존합니다. 당시의 원장 해시는 파일 전체 해시였고, 12-02 기산부터는 기준일까지의 행으로 계산하는 방식으로 바꿨습니다.",
+    "method_returns": "수익률은 일별 연결 시간가중수익률(Daily-Linked TWR)입니다. 현금흐름이 없는 날은 `r = NAV_t / NAV_{t-1} - 1`, 입출금이 있는 날은 `r = (NAV_t - CF_t) / NAV_{t-1} - 1`로 계산하고, 누적은 `R = Π(1 + r) - 1`입니다. NAV는 평가액 + 예수금(+미수금)이며 예수금은 필수 입력입니다. 배당은 재투자 가정 없이 수령일 현금흐름으로 처리합니다. 12개월 미만 구간은 연율화하지 않고 누적값만 표기합니다.",
+    "method_contribution": "종목 기여도는 `(평가액_i - 매입금액_i) / 총매입금액`이며, 모든 종목의 합이 총수익률과 같아야 합니다. 화면의 비중은 총 운용자산(현금 포함) 대비이고, 기여도는 투입원금 대비입니다. 두 값의 분모가 다르므로 비중 × 수익률로 기여도를 다시 계산하면 맞지 않습니다.",
+    "method_currency": "해외 종목은 `(1 + r_KRW) = (1 + r_local) × (1 + r_fx)`로 분해합니다. 2026-12-02 기산 시점 알파벳 A 8주: 매입원가 3,012,235원(2,273.90달러 · 표시 매입환율 1,324.70원), 기산 종가 299.98달러 · 기준환율 1,326.00원 → 평가 3,182,188원. 주가효과 +169,953원(USD +5.54%), 환율효과 0원(원가는 잔고 화면의 원화금액 그대로), 원화 수익률 +5.64%입니다. 브로커가 표시하는 수익률은 주가(USD) 기준이고, 원화 수익은 환율효과를 포함합니다.",
+    "method_fees": "기본 수익률은 순보수(Net of Fees) 기준입니다. 기산 시점에는 개별 체결의 수수료·세금이 원장에 없어 브로커 표시값을 그대로 씁니다. 개시 이후 체결은 `fee_krw`·`tax_krw`를 분리 기록하고 총보수를 각주로 병기합니다.",
+    "snapshot_revision": "2026-11-29 파일럿 기산 스냅샷은 세 번 봉인되었습니다(v1 화면값 → v2·v3 KRX 정규장 확정 종가). 2026-12-02 공식 기산 리셋으로 그 기록은 `snapshots/pilot-20261129/` 에 보존했고, 새 기산 스냅샷(2026-12-02)은 파일럿 마지막 스냅샷 해시를 `prev_hash` 로 이어 받습니다. 아래는 파일럿 기산 스냅샷의 정정 기록입니다. v1은 증권사 앱 화면값(대체거래소 시간외 체결가 포함)으로 평가했고, v2는 같은 시점을 KRX 정규장 확정 종가로 다시 평가한 것입니다. v1 스냅샷 파일과 그 OpenTimestamps 증명은 삭제하지 않고 `snapshots/superseded/`·`audit/ots/superseded/`에 보존했으며, v2 스냅샷의 `prev_hash`가 v1의 객체 해시를 가리킵니다. 종목별 종가·평가액 차이와 사유는 `data/snapshot_revisions/2026-11-29.json`에, 봉인 이력은 `audit/ots/manifest.json`의 `superseded` 항목에 남겼습니다. v2 이후 모든 일별 정산은 KRX 정규장 확정 종가 단일 기준을 씁니다.",
+    "method_timing": "일별 평가 시점. 국내 종목은 당일 KRX 정규장 종가(15:30 KST), 해외 종목은 정산 시각(23:00 KST)에 이미 마감된 직전 미국 정규장 종가(한국시간 06:00 마감), 환율은 서울외환시장 매매기준율(15:30 고시)을 쓴다. 정산이 23:00이므로 미국 정규장은 그 시점에 아직 마감 전이고, 해외 종목에는 최대 한 거래일의 시차가 남는다(현재 가중 9% 수준). 이 시차는 매일 같은 규칙으로 적용하며, 해외 비중이 커지면 정산 시각을 07:00 KST로 옮겨 시차를 없앤다. 그날 체결한 종목의 종가가 아직 없으면 그 포지션은 **체결가(장부가)로 평가**해, 시차가 만드는 인위적 손익이 수익률에 섞이지 않게 한다. 같은 이유로 2026-12-02 기산일의 알파벳 A 종가는 직전 미국 정규장인 12-01 종가다."
+  },
+  "accounts_meta": [
+    {
+      "id": "ACCT_MAIN",
+      "label": "종합",
+      "kind": "brokerage",
+      "display_no": "종합 *-0",
+      "cash_krw": 192442,
+      "cash_kind": "주문가능금액",
+      "note": "국내주식 + 해외주식",
+      "evidence_ref": "증빙 A-2"
+    },
+    {
+      "id": "ACCT_CMA",
+      "label": "CMA",
+      "kind": "cma",
+      "display_no": "CMA *-1",
+      "cash_krw": 0,
+      "cash_kind": "예수금",
+      "note": "2026-11-30 예수금 전액을 종합 계좌로 옮겨 0원 (CMA *-1)",
+      "evidence_ref": "증빙 A-3"
+    },
+    {
+      "id": "ACCT_ISA",
+      "label": "ISA(중개형)",
+      "kind": "isa",
+      "display_no": "ISA *-2",
+      "cash_krw": 96413,
+      "cash_kind": "주문가능금액",
+      "note": "세제 계좌",
+      "evidence_ref": "증빙 A-1"
+    },
+    {
+      "id": "ACCT_GOLD",
+      "label": "금현물",
+      "kind": "gold",
+      "display_no": "금현물 *-3",
+      "cash_krw": 0,
+      "cash_kind": "-",
+      "note": "0원 (잔고 없음)",
+      "evidence_ref": "증빙 A-3"
+    }
+  ],
+  "accounts_meta_at": "2026-12-02T18:51:00+09:00",
+  "revision_record": null,
+  "relaunch": {
+    "_doc": "공식 기산일 리셋 결정 기록. 새 12-02 스냅샷의 epoch 블록이 이 파일을 가리킨다.",
+    "relaunch_date": "2026-12-02",
+    "prior_inception": "2026-11-29",
+    "reason": "운용자 지시(2026-12-02): 11/29~12/02 파일럿을 출범 전 기록으로 넘기고 오늘(12-02) 종가를 새 기산(NAV 1,000.00)으로 삼는다. 기산 이후 체결 0건 상태로 시작해 IPS-5·IPS-8 확인 필요 경고를 남기지 않는다.",
+    "pilot": {
+      "archive": "snapshots/pilot-20261129/",
+      "dates": [
+        "2026-11-29",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02"
+      ],
+      "snapshots": [
+        {
+          "as_of": "2026-11-29",
+          "version": "v3",
+          "object_hash": "7366aff8470b4ff47f0f74ae1951caaff7909e53e89fcc8ac2c6599db8652206",
+          "file_sha256": "f6d0f36d4c5dd2923cb58ea3d40a82fcaf3f7e78fb4bc8d91494714c67ece413",
+          "nav_krw": 20436293,
+          "nav_index": 1000.0,
+          "file": "snapshots/pilot-20261129/snapshots/2026-11-29.json"
+        },
+        {
+          "as_of": "2026-11-30",
+          "version": "v2",
+          "object_hash": "e1a5d61e26a9e7bc7530f904cf8e6f084f3b3b1c4b2de971748f72c3b8032e35",
+          "file_sha256": "f090797ceffebac60abf47fe1245c7bf49fcca3724561f51dd53f6b589733831",
+          "nav_krw": 21506821.0,
+          "nav_index": 1052.3836686036946,
+          "file": "snapshots/pilot-20261129/snapshots/2026-11-30.json"
+        },
+        {
+          "as_of": "2026-12-01",
+          "version": "v2",
+          "object_hash": "3360e7fe94e8b2499afecbf6bd29596c6993ca9b820e5c361609dd4200bb7336",
+          "file_sha256": "c5eb57ada2a8734c9a3afb672c14ae4451bb1dcffb27dd6cbdc2a6d066449919",
+          "nav_krw": 21699654.0,
+          "nav_index": 1061.8194796874366,
+          "file": "snapshots/pilot-20261129/snapshots/2026-12-01.json"
+        },
+        {
+          "as_of": "2026-12-02",
+          "version": "v1",
+          "object_hash": "5e5f5afa60637d9bd8e235da156ed8275c79a38b685e04767c6a6e08b1aa82dc",
+          "file_sha256": "944f7bc03b4b0adfb8122f23fb957e2e148e900feefbf3714f6b6d6d58679290",
+          "nav_krw": 21771970.0,
+          "nav_index": 1065.3580862243462,
+          "file": "snapshots/pilot-20261129/snapshots/2026-12-02.json"
+        }
+      ],
+      "last_object_hash": "5e5f5afa60637d9bd8e235da156ed8275c79a38b685e04767c6a6e08b1aa82dc",
+      "last_file_sha256": "944f7bc03b4b0adfb8122f23fb957e2e148e900feefbf3714f6b6d6d58679290",
+      "bitcoin_blocks": {
+        "2026-11-29": 978433,
+        "2026-11-30": 978433,
+        "2026-12-01": 978433
+      }
+    },
+    "archived_files": [
+      {
+        "from": "snapshots/2026-11-29.json",
+        "to": "snapshots/pilot-20261129/snapshots/2026-11-29.json",
+        "sha256": "f6d0f36d4c5dd2923cb58ea3d40a82fcaf3f7e78fb4bc8d91494714c67ece413",
+        "bytes": 6651
+      },
+      {
+        "from": "audit/ots/2026-11-29.json.ots",
+        "to": "snapshots/pilot-20261129/ots/2026-11-29.json.ots",
+        "sha256": "e5e363c8894b369a39b5c745e21882ba9131f8d91d881f972dfc0e49353986ad",
+        "bytes": 1805
+      },
+      {
+        "from": "snapshots/2026-11-30.json",
+        "to": "snapshots/pilot-20261129/snapshots/2026-11-30.json",
+        "sha256": "f090797ceffebac60abf47fe1245c7bf49fcca3724561f51dd53f6b589733831",
+        "bytes": 5788
+      },
+      {
+        "from": "audit/ots/2026-11-30.json.ots",
+        "to": "snapshots/pilot-20261129/ots/2026-11-30.json.ots",
+        "sha256": "5eddbc3b9f5671c258bc8bc962fada5366965b4f1c183085f9df11046f9351eb",
+        "bytes": 1805
+      },
+      {
+        "from": "snapshots/2026-12-01.json",
+        "to": "snapshots/pilot-20261129/snapshots/2026-12-01.json",
+        "sha256": "c5eb57ada2a8734c9a3afb672c14ae4451bb1dcffb27dd6cbdc2a6d066449919",
+        "bytes": 5732
+      },
+      {
+        "from": "audit/ots/2026-12-01.json.ots",
+        "to": "snapshots/pilot-20261129/ots/2026-12-01.json.ots",
+        "sha256": "24e713daf98b235aea36b332f759e1153aa4aae04dc785813a1cac61bae20406",
+        "bytes": 1665
+      },
+      {
+        "from": "snapshots/2026-12-02.json",
+        "to": "snapshots/pilot-20261129/snapshots/2026-12-02.json",
+        "sha256": "944f7bc03b4b0adfb8122f23fb957e2e148e900feefbf3714f6b6d6d58679290",
+        "bytes": 5503
+      },
+      {
+        "from": "audit/ots/2026-12-02.json.ots",
+        "to": "snapshots/pilot-20261129/ots/2026-12-02.json.ots",
+        "sha256": "ea54fa7631504970600cbe634856294fa9fcf68177ebebb1f2bf93b1ee6a0178",
+        "bytes": 769
+      },
+      {
+        "from": "ledger/holdings_inception.jsonl",
+        "to": "snapshots/pilot-20261129/ledger/holdings_inception.jsonl",
+        "sha256": "42d4754e2460ee4630b49ca9fb6bb19c61dbc0c886f3c9bca8fd9eea4a135d5b",
+        "bytes": 2292
+      },
+      {
+        "from": "ledger/transactions.jsonl",
+        "to": "snapshots/pilot-20261129/ledger/transactions.jsonl",
+        "sha256": "673d70d3f53b853ca1c135603f082705b8ebc7cc3c6674dad02480db913fcd61",
+        "bytes": 729
+      },
+      {
+        "from": "ledger/cash_flows.jsonl",
+        "to": "snapshots/pilot-20261129/ledger/cash_flows.jsonl",
+        "sha256": "55a0215218acef5ed49cc79f4eab3d76d407abd147b56cc101cd48f347227052",
+        "bytes": 1576
+      },
+      {
+        "from": "ledger/prices/2026-11-29.jsonl",
+        "to": "snapshots/pilot-20261129/ledger/prices/2026-11-29.jsonl",
+        "sha256": "e4ae4d3e0020ad8587d183f7a3d719d37d4df9d614889d698c84368e2364e174",
+        "bytes": 3892
+      },
+      {
+        "from": "ledger/prices/2026-11-30.jsonl",
+        "to": "snapshots/pilot-20261129/ledger/prices/2026-11-30.jsonl",
+        "sha256": "c743f158f652b358c4d89c4d144993616fb6838491a6cc0d8e42e21302f422c2",
+        "bytes": 2805
+      },
+      {
+        "from": "ledger/prices/2026-12-01.jsonl",
+        "to": "snapshots/pilot-20261129/ledger/prices/2026-12-01.jsonl",
+        "sha256": "8c3932e08393a290405c5ec9b1cecc6c74a087f9046dd8224322f87a9d03436b",
+        "bytes": 3078
+      },
+      {
+        "from": "ledger/prices/2026-12-02.jsonl",
+        "to": "snapshots/pilot-20261129/ledger/prices/2026-12-02.jsonl",
+        "sha256": "83f0685a0e9de96d1928bcbed5e53101dcd1284de06979187edb55af9ed77871",
+        "bytes": 3333
+      },
+      {
+        "from": "ledger/benchmarks/2026-11-29.jsonl",
+        "to": "snapshots/pilot-20261129/ledger/benchmarks/2026-11-29.jsonl",
+        "sha256": "5ee19b323e8522e2e95d1b9b80f62c371d7c047875175452188b6e4cfb6ebe3d",
+        "bytes": 2575
+      },
+      {
+        "from": "ledger/benchmarks/2026-11-30.jsonl",
+        "to": "snapshots/pilot-20261129/ledger/benchmarks/2026-11-30.jsonl",
+        "sha256": "64c9f92f8b46413d3a9da36b4b1492eb654995108f3955f53a21797850304c45",
+        "bytes": 2475
+      },
+      {
+        "from": "ledger/benchmarks/2026-12-01.jsonl",
+        "to": "snapshots/pilot-20261129/ledger/benchmarks/2026-12-01.jsonl",
+        "sha256": "1b933906d5d7ca7664724f59a023e538eb9e35618371374ff93e123a3ebff018",
+        "bytes": 2719
+      },
+      {
+        "from": "ledger/benchmarks/2026-12-02.jsonl",
+        "to": "snapshots/pilot-20261129/ledger/benchmarks/2026-12-02.jsonl",
+        "sha256": "40c94a88f40cb28dadd6dd834c2bf8d3ecb954b1343d202d841cf9bca671ba13",
+        "bytes": 2719
+      },
+      {
+        "from": "audit/ots/manifest.json",
+        "to": "snapshots/pilot-20261129/manifest.json",
+        "sha256": "fcb9de0bca7a8d5cec35264ed4166c29241f06fe3b55e083067e3720a678b072",
+        "bytes": 23611
+      }
+    ],
+    "inception_holdings": [
+      {
+        "lot_id": "L1",
+        "account": "ACCT_MAIN",
+        "ticker": "000660",
+        "name": "SK하이닉스",
+        "market": "KOSPI",
+        "currency": "KRW",
+        "bucket": "memory_semis",
+        "qty": 3,
+        "avg_price_local": 927333.333333,
+        "cost_krw": 2782000,
+        "cost_basis": "broker_balance_20261202",
+        "opened_before_inception": true,
+        "evidence_ref": "증빙 C-1",
+        "note": "2026-12-02 기산 보유분 — 같은 날 사용자가 전달한 잔고 화면 값(수량·매입금액). 체결 일시는 원장에 없다(소급하지 않음)."
+      },
+      {
+        "lot_id": "L2",
+        "account": "ACCT_MAIN",
+        "ticker": "005930",
+        "name": "삼성전자",
+        "market": "KOSPI",
+        "currency": "KRW",
+        "bucket": "memory_semis",
+        "qty": 16,
+        "avg_price_local": 164431.25,
+        "cost_krw": 2630900,
+        "cost_basis": "broker_balance_20261202",
+        "opened_before_inception": true,
+        "evidence_ref": "증빙 C-1",
+        "note": "2026-12-02 기산 보유분 — 같은 날 사용자가 전달한 잔고 화면 값(수량·매입금액). 체결 일시는 원장에 없다(소급하지 않음)."
+      },
+      {
+        "lot_id": "L3",
+        "account": "ACCT_MAIN",
+        "ticker": "094170",
+        "name": "동운아나텍",
+        "market": "KOSDAQ",
+        "currency": "KRW",
+        "bucket": "semi_equipment_parts",
+        "qty": 203,
+        "avg_price_local": 23599.261084,
+        "cost_krw": 4790650,
+        "cost_basis": "broker_balance_20261202",
+        "opened_before_inception": true,
+        "evidence_ref": "증빙 C-1",
+        "note": "2026-12-02 기산 보유분 — 같은 날 사용자가 전달한 잔고 화면 값(수량·매입금액). 체결 일시는 원장에 없다(소급하지 않음)."
+      },
+      {
+        "lot_id": "L4",
+        "account": "ACCT_MAIN",
+        "ticker": "178320",
+        "name": "서진시스템",
+        "market": "KOSDAQ",
+        "currency": "KRW",
+        "bucket": "semi_equipment_parts",
+        "qty": 137,
+        "avg_price_local": 24329.19708,
+        "cost_krw": 3333100,
+        "cost_basis": "broker_balance_20261202",
+        "opened_before_inception": true,
+        "evidence_ref": "증빙 C-1",
+        "note": "2026-12-02 기산 보유분 — 같은 날 사용자가 전달한 잔고 화면 값(수량·매입금액). 체결 일시는 원장에 없다(소급하지 않음)."
+      },
+      {
+        "lot_id": "L5",
+        "account": "ACCT_MAIN",
+        "ticker": "GOOGL",
+        "name": "알파벳 A",
+        "market": "NASDAQ",
+        "currency": "USD",
+        "bucket": "us_platform",
+        "qty": 8,
+        "avg_price_local": 284.2375,
+        "cost_krw": 3012235,
+        "cost_basis": "broker_balance_20261202_usd_legs",
+        "opened_before_inception": true,
+        "evidence_ref": "증빙 C-1",
+        "note": "2026-12-02 기산 보유분 8주. 원화매입금액은 잔고 화면 값(3,012,235원)이고, 달러 원가는 기산 전 5주(A-6)와 11-30 3주(B-1)의 체결 단가를 더해 2,273.90달러로 둔다. fx_buy 는 원화매입금액÷달러원가로 역산한 표시 환율(1,324.70원) — 개별 매입환율은 기산 잔고 화면에 없다. 환율효과는 기산 이후 변동분만 계산한다.",
+        "cost_usd": 2273.9,
+        "fx_buy": 1324.7,
+        "cost_krw_actual": 3012235
+      },
+      {
+        "lot_id": "L6",
+        "account": "ACCT_ISA",
+        "ticker": "000660",
+        "name": "SK하이닉스",
+        "market": "KOSPI",
+        "currency": "KRW",
+        "bucket": "memory_semis",
+        "qty": 2,
+        "avg_price_local": 1500000.0,
+        "cost_krw": 3000000,
+        "cost_basis": "broker_balance_20261202",
+        "opened_before_inception": true,
+        "evidence_ref": "증빙 C-1",
+        "note": "2026-12-02 기산 보유분 — 같은 날 사용자가 전달한 잔고 화면 값(수량·매입금액). 체결 일시는 원장에 없다(소급하지 않음)."
+      }
+    ],
+    "accounts": [
+      {
+        "id": "ACCT_MAIN",
+        "label": "종합",
+        "display_no": "종합 *-0",
+        "cash_krw": 124370
+      },
+      {
+        "id": "ACCT_CMA",
+        "label": "CMA",
+        "display_no": "CMA *-1",
+        "cash_krw": 0
+      },
+      {
+        "id": "ACCT_ISA",
+        "label": "ISA(중개형)",
+        "display_no": "ISA *-2",
+        "cash_krw": 96413
+      },
+      {
+        "id": "ACCT_GOLD",
+        "label": "금현물",
+        "display_no": "금현물 *-3",
+        "cash_krw": 0
+      }
+    ],
+    "inception_nav": {
+      "equity_krw": 19548885,
+      "cash_krw": 220783
+    },
+    "screen_vs_krx": {
+      "screen_holdings_value_krw": 21251946,
+      "note": "화면 평가액(18:51 캡처)과 KRX 정규장 확정 종가 평가액의 차이는 사이트가 종가를 쓰기 때문에 생긴다."
+    },
+    "googl_usd_legs": [
+      {
+        "qty": 5,
+        "avg_usd": 287.296,
+        "usd": 1436.48,
+        "evidence_ref": "A-6",
+        "desc": "기산 전 5주 — 종합 해외주식 평가 캡처(2026-11-29)"
+      },
+      {
+        "qty": 3,
+        "avg_usd": 279.14,
+        "usd": 837.42,
+        "evidence_ref": "B-1",
+        "desc": "2026-11-30 프리마켓 3주 — 해외주식매매일지 상세"
+      }
+    ],
+    "disclosure": "출범 전 손익은 기산 NAV에 반영하지 않는다. 기산 이후 성과(TWR)는 2026-12-02 = 1,000.00 에서 시작한다."
+  },
+  "preinception": {
+    "_doc": "출범 전(2026-12-02 기산 이전) 계좌의 매매 손익 내역. 원문은 사용자가 2026-12-02 18:51 KST에 직접 전달한 M-STOCK 조회 내역이며, 이 파일은 그 항목 줄을 그대로 옮긴 사본이다. 항목 단순 합은 계좌 손익이 아니어서 합계를 계산하지 않는다(items_meta.note). 사이트·팩트시트의 출범 전 숫자는 이 파일에서만 나온다.",
+    "inception_date": "2026-12-02",
+    "period": {
+      "start": "2025-12-02",
+      "end": "2026-12-01"
+    },
+    "source": {
+      "file": "data/broker_trading_history_20251202_20261201.md",
+      "sha256": "809bf9271f741b845dc5ca39af8e094c148b425782b89faaadc1338656729b2f",
+      "bytes": 3387,
+      "delivered_at": "2026-12-02 18:51 KST",
+      "from": "사용자 직접 전달 (증권사 앱 조회 내역)"
+    },
+    "broker_lifetime": {
+      "amount_krw": -509993,
+      "return_pct": -5.22,
+      "basis": "시간평잔 기준 — 증권사 앱 '내 투자수익' 화면",
+      "as_of": "2026-12-02",
+      "evidence_ref": "C-2",
+      "screen_note": "화면 상단 기간 표기는 상태바에 일부 가려짐 · 수익금액 그래프 축은 2011년부터 시작"
+    },
+    "balance_screen": {
+      "total_net_assets_krw": 21472729,
+      "holdings_value_krw": 21251946,
+      "cash_krw": 220783,
+      "cash_main_krw": 124370,
+      "cash_isa_krw": 96413,
+      "holdings": [
+        {
+          "account": "종합",
+          "kind": "주식",
+          "name": "SK하이닉스",
+          "qty": 3,
+          "cost_krw": 2782000,
+          "value_krw": 3804000
+        },
+        {
+          "account": "종합",
+          "kind": "주식",
+          "name": "삼성전자",
+          "qty": 16,
+          "cost_krw": 2630900,
+          "value_krw": 3083200
+        },
+        {
+          "account": "종합",
+          "kind": "주식",
+          "name": "동운아나텍",
+          "qty": 203,
+          "cost_krw": 4790650,
+          "value_krw": 4029550
+        },
+        {
+          "account": "종합",
+          "kind": "주식",
+          "name": "서진시스템",
+          "qty": 137,
+          "cost_krw": 3333100,
+          "value_krw": 4664850
+        },
+        {
+          "account": "종합",
+          "kind": "해외주식",
+          "name": "알파벳 A",
+          "qty": 8,
+          "cost_krw": 3012235,
+          "value_krw": 3134346
+        },
+        {
+          "account": "ISA",
+          "kind": "주식",
+          "name": "SK하이닉스",
+          "qty": 2,
+          "cost_krw": 3000000,
+          "value_krw": 2536000
+        }
+      ],
+      "as_of": "2026-12-02 18:51 KST",
+      "evidence_ref": "C-1"
+    },
+    "items": [
+      {
+        "i": 1,
+        "category": "주식",
+        "name": "SK하이닉스",
+        "amount_krw": 1683639
+      },
+      {
+        "i": 2,
+        "category": "주식",
+        "name": "현대건설",
+        "amount_krw": 10848
+      },
+      {
+        "i": 3,
+        "category": "주식",
+        "name": "현대차",
+        "amount_krw": -37913
+      },
+      {
+        "i": 4,
+        "category": "주식",
+        "name": "삼성전자",
+        "amount_krw": 534444
+      },
+      {
+        "i": 5,
+        "category": "주식",
+        "name": "이수페타시스",
+        "amount_krw": -181957
+      },
+      {
+        "i": 6,
+        "category": "주식",
+        "name": "LS ELECTRIC",
+        "amount_krw": -31874
+      },
+      {
+        "i": 7,
+        "category": "주식",
+        "name": "두산에너빌리티",
+        "amount_krw": -1432366
+      },
+      {
+        "i": 8,
+        "category": "주식",
+        "name": "리노공업",
+        "amount_krw": -5804
+      },
+      {
+        "i": 9,
+        "category": "주식",
+        "name": "현대글로비스",
+        "amount_krw": -71321
+      },
+      {
+        "i": 10,
+        "category": "주식",
+        "name": "동운아나텍",
+        "amount_krw": -2515916
+      },
+      {
+        "i": 11,
+        "category": "주식",
+        "name": "지씨셀",
+        "amount_krw": -530838
+      },
+      {
+        "i": 12,
+        "category": "주식",
+        "name": "아톤",
+        "amount_krw": -87777
+      },
+      {
+        "i": 13,
+        "category": "주식",
+        "name": "서진시스템",
+        "amount_krw": 1207445
+      },
+      {
+        "i": 14,
+        "category": "주식",
+        "name": "HK이노엔",
+        "amount_krw": -70833
+      },
+      {
+        "i": 15,
+        "category": "주식",
+        "name": "HD현대일렉트릭",
+        "amount_krw": -16804
+      },
+      {
+        "i": 16,
+        "category": "주식",
+        "name": "두산로보틱스",
+        "amount_krw": 381147
+      },
+      {
+        "i": 17,
+        "category": "해외주식",
+        "name": "어버브 푸드 인그리디언츠",
+        "amount_krw": -1343
+      },
+      {
+        "i": 18,
+        "category": "해외주식",
+        "name": "브로드컴",
+        "amount_krw": -124287
+      },
+      {
+        "i": 19,
+        "category": "해외주식",
+        "name": "코인베이스 글로벌",
+        "amount_krw": -1033694
+      },
+      {
+        "i": 20,
+        "category": "해외주식",
+        "name": "그래닛셰어즈 코인베이스(COIN) -2X",
+        "amount_krw": -46708
+      },
+      {
+        "i": 21,
+        "category": "해외주식",
+        "name": "YIELDMAX COIN OPTION INCOME STRATEGY",
+        "amount_krw": -233492
+      },
+      {
+        "i": 22,
+        "category": "해외주식",
+        "name": "서클 인터넷 그룹",
+        "amount_krw": 53922
+      },
+      {
+        "i": 23,
+        "category": "해외주식",
+        "name": "데어 바이오사이언스",
+        "amount_krw": -364
+      },
+      {
+        "i": 24,
+        "category": "해외주식",
+        "name": "알파벳 A",
+        "amount_krw": 97879
+      },
+      {
+        "i": 25,
+        "category": "해외주식",
+        "name": "허싸이 그룹(ADR)",
+        "amount_krw": 171169
+      },
+      {
+        "i": 26,
+        "category": "해외주식",
+        "name": "머크",
+        "amount_krw": -44071
+      },
+      {
+        "i": 27,
+        "category": "해외주식",
+        "name": "엔비디아",
+        "amount_krw": -14777
+      },
+      {
+        "i": 28,
+        "category": "해외주식",
+        "name": "디렉시온 엔비디아(NVDA) -1X",
+        "amount_krw": -1598
+      },
+      {
+        "i": 29,
+        "category": "해외주식",
+        "name": "포니 AI(ADR)",
+        "amount_krw": 8599
+      },
+      {
+        "i": 30,
+        "category": "해외주식",
+        "name": "로빈 에너지",
+        "amount_krw": -3574
+      },
+      {
+        "i": 31,
+        "category": "해외주식",
+        "name": "템퍼스 AI",
+        "amount_krw": -90052
+      },
+      {
+        "i": 32,
+        "category": "해외주식",
+        "name": "테슬라",
+        "amount_krw": -17497
+      },
+      {
+        "i": 33,
+        "category": "해외주식",
+        "name": "USA 레어 어스",
+        "amount_krw": -5868
+      },
+      {
+        "i": 34,
+        "category": "외화",
+        "name": "미국달러",
+        "amount_krw": -71122
+      },
+      {
+        "i": 35,
+        "category": "예수금",
+        "name": "예수금",
+        "amount_krw": 132633
+      },
+      {
+        "i": 36,
+        "category": "주식",
+        "name": "SK하이닉스",
+        "amount_krw": -480108
+      },
+      {
+        "i": 37,
+        "category": "주식",
+        "name": "현대건설",
+        "amount_krw": 74180
+      },
+      {
+        "i": 38,
+        "category": "주식",
+        "name": "현대차",
+        "amount_krw": 28843
+      },
+      {
+        "i": 39,
+        "category": "주식",
+        "name": "삼성전자",
+        "amount_krw": -429633
+      },
+      {
+        "i": 40,
+        "category": "주식",
+        "name": "GS건설",
+        "amount_krw": -9117
+      },
+      {
+        "i": 41,
+        "category": "주식",
+        "name": "현대위아",
+        "amount_krw": -81351
+      },
+      {
+        "i": 42,
+        "category": "주식",
+        "name": "현대모비스",
+        "amount_krw": 99659
+      },
+      {
+        "i": 43,
+        "category": "주식",
+        "name": "두산에너빌리티",
+        "amount_krw": 14623
+      },
+      {
+        "i": 44,
+        "category": "주식",
+        "name": "한화오션",
+        "amount_krw": 127479
+      },
+      {
+        "i": 45,
+        "category": "주식",
+        "name": "산일전기",
+        "amount_krw": -50268
+      },
+      {
+        "i": 46,
+        "category": "주식",
+        "name": "현대글로비스",
+        "amount_krw": -866117
+      },
+      {
+        "i": 47,
+        "category": "주식",
+        "name": "테크윙",
+        "amount_krw": -6396
+      },
+      {
+        "i": 48,
+        "category": "주식",
+        "name": "엑시콘",
+        "amount_krw": 157006
+      },
+      {
+        "i": 49,
+        "category": "주식",
+        "name": "HL만도",
+        "amount_krw": -5119
+      },
+      {
+        "i": 50,
+        "category": "주식",
+        "name": "원익IPS",
+        "amount_krw": -1171213
+      },
+      {
+        "i": 51,
+        "category": "주식",
+        "name": "솔브레인",
+        "amount_krw": -154063
+      },
+      {
+        "i": 52,
+        "category": "주식",
+        "name": "DL이앤씨",
+        "amount_krw": -168890
+      },
+      {
+        "i": 53,
+        "category": "주식",
+        "name": "컨텍",
+        "amount_krw": -44860
+      },
+      {
+        "i": 54,
+        "category": "주식",
+        "name": "두산로보틱스",
+        "amount_krw": 218145
+      },
+      {
+        "i": 55,
+        "category": "주식",
+        "name": "루미르",
+        "amount_krw": 5966
+      },
+      {
+        "i": 56,
+        "category": "예수금",
+        "name": "예수금",
+        "amount_krw": 5237
+      },
+      {
+        "i": 57,
+        "category": "CMA/RP",
+        "name": "CMA RP_개인",
+        "amount_krw": 679
+      },
+      {
+        "i": 58,
+        "category": "예수금",
+        "name": "예수금",
+        "amount_krw": 7
+      }
+    ],
+    "items_meta": {
+      "rows": 58,
+      "total_disclosed": false,
+      "note": "항목에는 매매 손익 외에 예수금·외화 잔액의 증감이 섞여 있어 단순 합은 계좌 손익이 아니다. 그래서 합계를 계산해 공시하지 않는다. 출범 전 계좌 손익은 증권사 '내 투자수익' 화면값(broker_lifetime, 시간평잔) 하나로만 공시한다."
+    },
+    "disclosure": {
+      "included_in_nav": false,
+      "note": "출범 전 손익은 기산 NAV(2026-12-02, 1,000.00)에 반영하지 않는다. 기산 전에 발생한 손익을 기산 이후 성과(TWR)에 섞으면 펀드 성과의 분모가 달라지기 때문이다. 기산 이후 성과와 출범 전 계좌 통산 기록을 나란히 공시한다."
+    }
+  },
+  "change": {
+    "prev_date": "2026-12-04",
+    "nav_krw": -279244.0,
+    "nav_pct": -1.355905999438786,
+    "twr_pct": -1.355905999438789,
+    "cash_flow_krw": 0
+  },
+  "seal": {
+    "snapshot_path": "snapshots/2026-12-07.json",
+    "snapshot_hash": "f63416d6185060556fda95f6484591fea5a6e55704b79b4bbbfe1c4d8e91184a",
+    "ots_file": "audit/ots/2026-12-07.json.ots",
+    "ots_status": "pending",
+    "attestations": [
+      {
+        "kind": "pending",
+        "calendar": "https://btc.calendar.catallaxy.com",
+        "commitment": "6b1655525f7cf79228fb996a409dc8e80335fbbe2caa4087e25f16f76ce988acb33fac2c7053610b551ef95a"
+      },
+      {
+        "kind": "pending",
+        "calendar": "https://bob.btc.calendar.opentimestamps.org",
+        "commitment": "6b165551c389fe611813c2ca75896de55bf32df5cbe05f960ac9c1a688326e1431a179f2aed99972aab9fc39"
+      },
+      {
+        "kind": "pending",
+        "calendar": "https://alice.btc.calendar.opentimestamps.org",
+        "commitment": "6b16555055d5c9253efa58be20d79cbe2f9ff32f9ffdbab7f260c85e9d308c20bcd722aff41e8d38a9cd0559"
+      }
+    ],
+    "submitted_at": "2026-12-07T15:42:26+09:00",
+    "bitcoin_block": null,
+    "digest": "f63416d6185060556fda95f6484591fea5a6e55704b79b4bbbfe1c4d8e91184a",
+    "ledger_change_note": "2026-12-05 예수금 화면 대조로 클라우드플레이어 매수 정산 비용 7,079원을 원장에 추가(cf_20261204_001)하고, IPS v1.2(IPS-5 체결 후 24시간 기록 허용)를 반영해 12-04 스냅샷을 v3로 재봉인했다. 현금 295,934 → 288,855원, NAV 20,601,722 → 20,594,643원. 외부 입출금 0원(CF 0).",
+    "superseded": [
+      {
+        "digest": "a8b4a58106f4b2881e61dcb7cd9322ecf9b9955e70717c62e6b9e132c9a373b2",
+        "submitted_at": "2026-11-29T18:59:41+09:00",
+        "files": [
+          "audit/ots/superseded/2026-11-29.first-submission.json",
+          "audit/ots/superseded/2026-11-29.first-submission.ots"
+        ],
+        "reason": "스냅샷 메타데이터에 증권사 앱명이 들어 있어, 비트코인 블록 확정 전에 같은 숫자로 다시 봉인했다.",
+        "numbers_changed": false
+      },
+      {
+        "name": "snapshot 2026-11-29 v1",
+        "digest": "c31eb2368a33252e8a4554805b8c2d72719e0202d5d4246e7618a2ba7a2660dc",
+        "snapshot_object_hash": "27ce3332f82a14458498482fa5e2fe518067fe3bb7e4947e0dee3abecb81cb8f",
+        "bitcoin_block": 978059,
+        "submitted_at": "2026-11-29T19:21:26+09:00",
+        "attestations": [
+          {
+            "kind": "pending",
+            "calendar": "https://btc.calendar.catallaxy.com",
+            "commitment": "6b0bfca609e7dac3884f516750f700f1b5d4ec5322c8b06135720eb4d5fe5b1817d31e76b3f3d9cb9ffdc869"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://alice.btc.calendar.opentimestamps.org",
+            "commitment": "6b0bfca3266bd8c816abea49066ca1acc9fcab2082345181b29fd986ba3a5279e041453c732828728d3e3836"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978059,
+            "commitment": "b6b6376845e48fec878bc019e7d55634e441a968e84de248c05e17b56aa82411"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://bob.btc.calendar.opentimestamps.org",
+            "commitment": "6b0bfca5814c0dc93a58f08f598b93aaace3aecac5e751068d59c9265a58df29f8e58420e45efa1ecb1dca41"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978059,
+            "commitment": "b6b6376845e48fec878bc019e7d55634e441a968e84de248c05e17b56aa82411"
+          }
+        ],
+        "files": [
+          "snapshots/superseded/2026-11-29-v1.json",
+          "audit/ots/superseded/2026-11-29-v1.ots"
+        ],
+        "superseded_at": "2026-11-30T14:05:06+09:00",
+        "reason": "기산 스냅샷 v1 은 증권사 앱 MY자산 화면값으로 평가됐고, 국내 4종목 중 3종목이 공개 소스의 KRX 정규장 확정 종가와 달랐다. 화면값에는 대체거래소(NXT) 시간외 체결가가 섞여 있어 재현·검증이 되지 않는다. 일별 정산을 KRX 종가 단일 기준으로 통일하면 첫날 수익률에 화면값→KRX 사이의 인위적 점프가 섞이므로, 같은 시점의 평가를 KRX 확정 종가로 다시 봉인하고 이후 일별 정산도 같은 기준을 쓴다.",
+        "numbers_changed": true,
+        "change": {
+          "nav_krw": 20900,
+          "nav_pct": 0.10237373338833106,
+          "equity_krw": 20900,
+          "cash_krw": 0
+        },
+        "record": "data/snapshot_revisions/2026-11-29.json"
+      },
+      {
+        "name": "snapshot 2026-11-29 v2 (1차 제출)",
+        "digest": "658f244f59412cb23c9aebca7239070a24bcdcec3aff80a2f6b90e03246ae1e5",
+        "snapshot_object_hash": "a2402d46a89b29d7556c1c171a9bbbdc7a20f4d3c3c2f04a9de8ee1b773525c8",
+        "bitcoin_block": null,
+        "submitted_at": "2026-11-30T14:05:28+09:00",
+        "attestations": [
+          {
+            "kind": "pending",
+            "calendar": "https://btc.calendar.catallaxy.com",
+            "commitment": "6b0d041767027d238990d40e4d83d9329e2953719575904a8e498efbca752ebf25bb121fed4ff6e66804768c"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://alice.btc.calendar.opentimestamps.org",
+            "commitment": "6b0d041522d0e95c0fa514d064fa8017a1e576db0ff88b60f7a991a19645c3bdddc98cc5bc11c3fa0be9587f"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://bob.btc.calendar.opentimestamps.org",
+            "commitment": "6b0d041691b6d89f8b4180962f8b6a31b1a0e1b607b087c0c24cceb6a10a13eb9498c5497a35788b994ef625"
+          }
+        ],
+        "files": [
+          "snapshots/superseded/2026-11-29-v2a.json",
+          "audit/ots/superseded/2026-11-29-v2a.ots"
+        ],
+        "superseded_at": "2026-11-30T14:25:24+09:00",
+        "reason": "같은 평가액(v2)으로 제출했으나, 그 뒤 종목별 '당일 변동'(전일 종가) 필드를 가격 원장에 추가하면서 원장 해시가 바뀌었다. 평가 숫자는 그대로이고 원장 파일만 확장됐으므로, 새 원장 해시로 다시 봉인했다.",
+        "numbers_changed": false,
+        "change": {
+          "equity_krw": 0,
+          "nav_krw": 0,
+          "nav_pct": 0.0
+        },
+        "record": "data/snapshot_revisions/2026-11-29.json"
+      },
+      {
+        "name": "snapshot 2026-11-29 v2",
+        "digest": "ee6eedd9c8fc6b1e28d3fdbe475d2a1a9394870f91fa00df98f7110cf7fccae5",
+        "snapshot_object_hash": "e732d8905be0e68aea46f71bc2cdf1b79e56eda916afac2a60fdf13f341887dd",
+        "bitcoin_block": 978159,
+        "submitted_at": "2026-11-30T14:25:28+09:00",
+        "attestations": [
+          {
+            "kind": "pending",
+            "calendar": "https://bob.btc.calendar.opentimestamps.org",
+            "commitment": "6b0d08c7a0b3e2c2e77d7fa95141ec514a33fdb6e3d3f53e2b81c419321b0679eb3322819539e7367bdccaf8"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978159,
+            "commitment": "82da4406a4436591db10bc4bf16f3973ceddbce38367a94f84b52060424d7ee0"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://btc.calendar.catallaxy.com",
+            "commitment": "6b0d08c809c5ae4d81573164889c39e2ea743291739f71677e0c46c1e2458d5ec3ff66c0d118356fa8b01661"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978174,
+            "commitment": "b6b5708fb005ce4aaa1293d376402de61560f05a1e14c39f7d98889c32d9727d"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://alice.btc.calendar.opentimestamps.org",
+            "commitment": "6b0d08c5070242230f9f0066f412947c11f213d1aab533ec9e75b61957825a26bd1a24ef51abc4e567efae70"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978159,
+            "commitment": "82da4406a4436591db10bc4bf16f3973ceddbce38367a94f84b52060424d7ee0"
+          }
+        ],
+        "files": [
+          "snapshots/superseded/2026-11-29-v2.json",
+          "audit/ots/superseded/2026-11-29-v2.ots"
+        ],
+        "superseded_at": "2026-12-02T13:48:42+09:00",
+        "reason": "원장 확장 — 11-30 알파벳 A 3주 매수와 CMA→종합 계좌 내부 이체 행이 transactions.jsonl·cash_flows.jsonl 에 추가되어, 기산 스냅샷이 봉인한 원장 파일 해시가 더 이상 현재 파일과 같지 않다. 평가 숫자는 그대로이고 원장 파일만 확장됐으므로 새 원장 해시로 다시 봉인했다. 이전 v2 봉인과 비트코인 블록은 보존한다.",
+        "numbers_changed": false,
+        "record": "data/snapshot_revisions/2026-11-29.json",
+        "change": {
+          "nav_krw": 0,
+          "nav_pct": 0.0,
+          "equity_krw": 0,
+          "cash_krw": 0
+        }
+      },
+      {
+        "name": "snapshot 2026-11-30 v1",
+        "digest": "54bbdba883df21258559e8779e9c92fee0892f8d3bd84295c3b42d7709bc34ea",
+        "snapshot_object_hash": "b8fd59153037211d8d37286d9d1748e0a11a1755ca0bcb164eff281fc6af77b9",
+        "bitcoin_block": 978172,
+        "submitted_at": "2026-11-30T15:55:07+09:00",
+        "attestations": [
+          {
+            "kind": "pending",
+            "calendar": "https://bob.btc.calendar.opentimestamps.org",
+            "commitment": "6b0d1dc92edd052009233769254b3e571db78dca65d95f0bea57b2b0891f5cc84a54b35ec519c01d2871e43e"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978172,
+            "commitment": "a545e51ab7305f780fdefdd0b6ccaeab27d014fadecae424bfcaf84fccde02eb"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://btc.calendar.catallaxy.com",
+            "commitment": "6b0d1dcb2477f25be976e65216e293ada1b0d3eb70aef6a3062352a29c5c0d7a0eb3beef2d0845938b1b16e9"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978174,
+            "commitment": "b6b5708fb005ce4aaa1293d376402de61560f05a1e14c39f7d98889c32d9727d"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://alice.btc.calendar.opentimestamps.org",
+            "commitment": "6b0d1dc8fac22c010e1efae19466fe9a5199fc9e7e8dd88d21e9e313b0540a5c3dabedc5f57641a329822f8b"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978171,
+            "commitment": "9866d0984dc720b345c98fbc519e17fa42f56abb7f65e058040432a994af282d"
+          }
+        ],
+        "files": [
+          "snapshots/superseded/2026-11-30-v1.json",
+          "audit/ots/superseded/2026-11-30-v1.ots"
+        ],
+        "superseded_at": "2026-12-02T13:48:46+09:00",
+        "reason": "11-30 프리마켓 알파벳 A 3주 매수(tx_20261130_001)와 CMA→종합 계좌 내부 이체(cf_20261130_001·002)를 원장에 반영해 NAV·현금·포지션이 바뀌었다. 그 원장으로 다시 계산해 재봉인하며, 이전 v1 봉인과 증명은 superseded 에 보존한다.",
+        "numbers_changed": true,
+        "record": "data/snapshot_revisions/2026-11-30.json",
+        "change": {
+          "nav_krw": 0.0,
+          "nav_pct": 0.0,
+          "equity_krw": 1123063.0,
+          "cash_krw": -1123063
+        }
+      },
+      {
+        "name": "snapshot 2026-12-01 v1",
+        "digest": "a6eb050bd5578a46482a984682a113c59c616bde54f221a3a91d42362417b973",
+        "snapshot_object_hash": "c9266e12cf0627e780103bee7a7f0be54430b6b4fa0b21089b18301b0985d73a",
+        "bitcoin_block": 978298,
+        "submitted_at": "2026-12-01T15:41:26+09:00",
+        "attestations": [
+          {
+            "kind": "pending",
+            "calendar": "https://alice.btc.calendar.opentimestamps.org",
+            "commitment": "6b0e6c148e3062fb8f6e34874399570b0abadd10ab61c421bc6c0b2a4bb7b4e1c23e4f9f34c67523cf269800"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978298,
+            "commitment": "d21acb956d4026c704c2c5bfeb2e8db0d69042d52c9099e976ed3a069f5eae9d"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://bob.btc.calendar.opentimestamps.org",
+            "commitment": "6b0e6c15ed92ce691d641cbc346594cdccc62b8c7dac8b2fce1b3f30ea2e7a00891cb8dbd071664b9a2db06b"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978298,
+            "commitment": "d21acb956d4026c704c2c5bfeb2e8db0d69042d52c9099e976ed3a069f5eae9d"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://btc.calendar.catallaxy.com",
+            "commitment": "6b0e6c168ccbea2751e40bb3f898f67bfc915998944130952031bc274e95f4b97cc0076c56ea7425348b5a25"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978307,
+            "commitment": "52770916dc29a9ff7fa8c55f157d16671943c692df96e4f5c4ce3bdd5f8ea8d3"
+          }
+        ],
+        "files": [
+          "snapshots/superseded/2026-12-01-v1.json",
+          "audit/ots/superseded/2026-12-01-v1.ots"
+        ],
+        "superseded_at": "2026-12-02T13:48:48+09:00",
+        "reason": "11-30 체결·내부 이체를 반영한 새 11-30 스냅샷으로 해시 체인을 다시 잇기 위해 재계산·재봉인했다. 알파벳 A 8주 평가와 일별 TWR이 바뀌며, 이전 v1 봉인과 증명은 superseded 에 보존한다.",
+        "numbers_changed": true,
+        "record": "data/snapshot_revisions/2026-12-01.json",
+        "change": {
+          "nav_krw": 50375.0,
+          "nav_pct": 0.23268673289304462,
+          "equity_krw": 1173438.0,
+          "cash_krw": -1123063
+        }
+      },
+      {
+        "name": "snapshot 2026-12-04 v1",
+        "digest": "d5e504b92e7e2a2f1ecdfcad7cebac1e51dfe5740a50c51d33b2c721006c11d3",
+        "snapshot_object_hash": "09dc9fca764404aaa5501ea394a38660a6befc179f8967d2b50da30203e6c507",
+        "bitcoin_block": null,
+        "submitted_at": "2026-12-04T15:41:34+09:00",
+        "attestations": [
+          {
+            "kind": "pending",
+            "calendar": "https://bob.btc.calendar.opentimestamps.org",
+            "commitment": "6b12609a7226fb7fadc0fe1b1eb1ae6f44cacc522144990b56b867bcc3d5104e338fd55eaaef0057699ab7d8"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://alice.btc.calendar.opentimestamps.org",
+            "commitment": "6b1260991d3f5e06c8e49373c0bb117a456f5d9f027c4350f052f71d2cd96164c3792d055a829ad652770585"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://btc.calendar.catallaxy.com",
+            "commitment": "6b12609d3166ded2fbd4006e3d51e1e1473b650cc48406235fddd84e0963cabea8f900e3917d9bc504ed0749"
+          }
+        ],
+        "files": [
+          "snapshots/superseded/2026-12-04-v1.json",
+          "audit/ots/superseded/2026-12-04-v1.ots"
+        ],
+        "superseded_at": "2026-12-04T20:11:48+09:00",
+        "reason": "2026-12-04 15:40 정산(봉인) 뒤에 같은 날 체결 3건이 접수됐다 — 알파벳 A 8주 전량 매도(tx_20261204_001·프리마켓), 클라우드플레이어 6주 신규 매수(tx_20261204_002·프리마켓), 동운아나텍 4주 시간외 추가 매수(tx_20261204_003). 원장·NET 가격·예수금을 반영해 12-04 스냅샷을 v2로 다시 계산한다. v1과 그 증명은 지우지 않고 superseded에 보존한다.",
+        "numbers_changed": true,
+        "record": "data/snapshot_revisions/2026-12-04.json",
+        "change": {
+          "nav_krw": -56836.0,
+          "nav_pct": -0.2751208482218362,
+          "equity_krw": -131987.0,
+          "cash_krw": 75151
+        }
+      },
+      {
+        "name": "snapshot 2026-12-04 v2",
+        "digest": "adbd5fe4628c76f95b5dc0746d42bbefc610abcc4d3e8c734c3a9df1f83bf707",
+        "snapshot_object_hash": "d5f3eca2b188e47e5b06ee74eb9fbd4c671294dab442895f5608751fc5a1e758",
+        "bitcoin_block": 978747,
+        "submitted_at": "2026-12-04T20:12:13+09:00",
+        "attestations": [
+          {
+            "kind": "pending",
+            "calendar": "https://bob.btc.calendar.opentimestamps.org",
+            "commitment": "6b12a00cff6685b6bd99019b5095c6f48d370974b10c5cdf89267f867bb359d2f57d3452bd6f5754cc390740"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978747,
+            "commitment": "3f19ae73fb497dbaf90f75adbd35dd64a0ff582b6d1c8983a2253c64821a2f3b"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://btc.calendar.catallaxy.com",
+            "commitment": "6b12a00d8a2e27c9f1bdcf101d59a5fcb98deb101b0fab20d06de50b65611fead068baec83b5e9a379a3151f"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978746,
+            "commitment": "ae85bc93b9206d76b79d910cd5bae0bdfbca598c364cb293ba120662446bfa71"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://alice.btc.calendar.opentimestamps.org",
+            "commitment": "6b12a00a48ae30c6f04731db1861f1a8bc61a8309b321997c57ba942fb4cdad486d908ee94130a1e0be5b3cb"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978750,
+            "commitment": "666e16b974952be63f3880a6cecc4158377d16d8f9981bb5f0d370cb2e95425c"
+          }
+        ],
+        "files": [
+          "snapshots/superseded/2026-12-04-v2.json",
+          "audit/ots/superseded/2026-12-04-v2.ots"
+        ],
+        "superseded_at": "2026-12-05T12:13:15+09:00",
+        "reason": "2026-12-05 예수금 화면 대조(증빙 D-1·D-2)에서 12-04 클라우드플레이어 6주 매수의 정산 비용 7,079원이 원장에 빠져 있음을 확인했다. 현금 295,934원 → 288,855원(ISA 96,413 + 종합 192,442), NAV 20,601,722원 → 20,594,643원으로 정정하고, 같은 재봉인에서 IPS v1.2(IPS-5 체결 후 24시간 기록 허용) 문구를 반영해 12-04 스냅샷을 v3로 다시 봉인한다. v2 스냅샷과 증명은 superseded에 보존한다.",
+        "numbers_changed": true,
+        "record": "data/snapshot_revisions/2026-12-04.json",
+        "change": {
+          "nav_krw": -7079.0,
+          "nav_pct": -0.034361205340019636,
+          "equity_krw": 0.0,
+          "cash_krw": -7079
+        }
+      }
+    ],
+    "revision": {
+      "snapshot": "v3",
+      "as_of": "2026-12-04",
+      "versions": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "record": "data/snapshot_revisions/2026-12-04.json",
+      "note": "이전 버전 스냅샷·증명은 superseded 에 보존. prev_hash 로 이전 해시를 잇는다."
+    },
+    "ips_items": [
+      {
+        "name": "ips-v1.2",
+        "file": "meta/ips.json",
+        "ots": "audit/ots/ips-v1.2.json.ots",
+        "digest": "6a528a06ed85f5adb03f7b585a4f26fa1b519f1d789040357310e093bc9369e4",
+        "status": "bitcoin",
+        "bitcoin_block": 978843,
+        "calendars": [
+          "https://alice.btc.calendar.opentimestamps.org",
+          "https://bob.btc.calendar.opentimestamps.org",
+          "https://btc.calendar.catallaxy.com"
+        ],
+        "attestations": [
+          {
+            "kind": "pending",
+            "calendar": "https://alice.btc.calendar.opentimestamps.org",
+            "commitment": "6b138158ed4e1a4fcb8437cb2ac5e8507eda81f813d4683b66f5aabbf40a37c3b2897281f1368093850d1ff1"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978843,
+            "commitment": "f82d24e6b01be43630eed1f9e10a05142a3e68a67a5134875470d7448fffa0e0"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://btc.calendar.catallaxy.com",
+            "commitment": "6b13815a62981c95465356be40f407a0800ee3592f35b3c20c669034c5e9cdac628ae3a42951b3e8c3c580e3"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978834,
+            "commitment": "723c95c8ca92cf60bce4a0e17fad187e97dd750a673239c29b7f519c3f12336f"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://bob.btc.calendar.opentimestamps.org",
+            "commitment": "6b13815a21406e5f39ceb235e5ddb26d29a338574852b5cbc300d5b294b78fc4d1397e151325ad0434405074"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978844,
+            "commitment": "5f149fea2e4eafa5adfabc13e8e893131d814b6be168d5709067a6637663fee4"
+          }
+        ],
+        "submitted_at": "2026-12-05T12:13:30+09:00"
+      },
+      {
+        "name": "ips-v1.1",
+        "file": "meta/ips/ips-v1.1.json",
+        "ots": "audit/ots/ips-v1.1.json.ots",
+        "digest": "cbac79c026ee0c183d88ca9997e27c280c13cc8cc4d30b023be04fbeb3256933",
+        "status": "bitcoin",
+        "bitcoin_block": 978480,
+        "calendars": [
+          "https://alice.btc.calendar.opentimestamps.org",
+          "https://bob.btc.calendar.opentimestamps.org",
+          "https://btc.calendar.catallaxy.com"
+        ],
+        "attestations": [
+          {
+            "kind": "pending",
+            "calendar": "https://btc.calendar.catallaxy.com",
+            "commitment": "6b0ff6486945fbf784b4df5b0ae1b2875726155aefc9239d7883ffe414231561c2b8e859349e297bc76f97f3"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978480,
+            "commitment": "15bb5e36e501bd4443079fbfa537681de5ff6d32e99f868ad8f293d5a123f054"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://bob.btc.calendar.opentimestamps.org",
+            "commitment": "6b0ff6476cdeda502048715a28ad7fc39ed8da13f2bdfbe22f2cd59d5a2effa053d937c3ef80dc55293c4a24"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978464,
+            "commitment": "038e08a435f8acb283d7539840e0c88afe3e5729c6b08dcec028d540df8806d4"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://alice.btc.calendar.opentimestamps.org",
+            "commitment": "6b0ff646b5445ef9d21ab2bf46d20a7718642f721379d5c887f794a26f35a6b951c3b918324381dc6183a960"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978463,
+            "commitment": "7afca5b3c302c95ce04cb394e312ec673b15ee4908fdb177acd0af9ac0945085"
+          }
+        ],
+        "submitted_at": "2026-12-02T19:43:20+09:00",
+        "note": "v1.1 판본은 meta/ips/ips-v1.1.json 으로 옮겨 보관한다. 증명은 그 파일의 다이제스트에 대한 것이다."
+      },
+      {
+        "name": "ips-v0.1",
+        "file": "meta/ips/ips-v0.1.json",
+        "ots": "audit/ots/ips-v0.1.json.ots",
+        "digest": "e8aafdce2ae495d5c900d84417d49511a196d945ed0cec469f06c40ad69fbfd9",
+        "status": "bitcoin",
+        "bitcoin_block": 978059,
+        "calendars": [
+          "https://alice.btc.calendar.opentimestamps.org",
+          "https://bob.btc.calendar.opentimestamps.org",
+          "https://btc.calendar.catallaxy.com"
+        ],
+        "attestations": [
+          {
+            "kind": "pending",
+            "calendar": "https://bob.btc.calendar.opentimestamps.org",
+            "commitment": "6b0bfca92ae90876fc5c5422861ca8b23b61daffc8c682617b0ead5a7ff375c7a9207e18413a699bbfb188f6"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978059,
+            "commitment": "b6b6376845e48fec878bc019e7d55634e441a968e84de248c05e17b56aa82411"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://alice.btc.calendar.opentimestamps.org",
+            "commitment": "6b0bfca7b24a819f558844b98efbdc85b40326ef583f8c89d3491ca674cfbe91bb1dd7550cb1d1590462bd10"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978059,
+            "commitment": "b6b6376845e48fec878bc019e7d55634e441a968e84de248c05e17b56aa82411"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://btc.calendar.catallaxy.com",
+            "commitment": "6b0bfca930b4a746788483de2ac2805656063f81b7019029b15edb40d31b2fdd84d9bbe4821900549aa4dfbb"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978094,
+            "commitment": "b94edd0579f9bb35365f3cf37653d60c62ef53a32c183f45cec7e87af9f600fc"
+          }
+        ],
+        "submitted_at": "2026-11-29T19:21:29+09:00",
+        "archived_note": "v0.1 초안. v1.0 확정 시 해시 그대로 보관."
+      },
+      {
+        "name": "ips-v1.0",
+        "file": "meta/ips/ips-v1.0.json",
+        "ots": "audit/ots/ips-v1.0.json.ots",
+        "digest": "5eb3e1bd2df4dca932156237e64d473f5677f69807bd6f220d24354ea0de828d",
+        "status": "bitcoin",
+        "bitcoin_block": 978094,
+        "calendars": [
+          "https://alice.btc.calendar.opentimestamps.org",
+          "https://bob.btc.calendar.opentimestamps.org",
+          "https://btc.calendar.catallaxy.com"
+        ],
+        "attestations": [
+          {
+            "kind": "pending",
+            "calendar": "https://btc.calendar.catallaxy.com",
+            "commitment": "6b0bff17d275248860f19c8cb6a9540e6869ddaa9c625eebb70d494f3b210baf82a5f1560e2f79567198a006"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978094,
+            "commitment": "b94edd0579f9bb35365f3cf37653d60c62ef53a32c183f45cec7e87af9f600fc"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://bob.btc.calendar.opentimestamps.org",
+            "commitment": "6b0bff17b7a45da1063cdd1555ed223871f55ae94e2270276dd21a6f50b5504478186c57881ff327a19a51e6"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978062,
+            "commitment": "40efea1e1a18a526990b9c352a15e8527a7e501e63404397718f1ce3c60a97d6"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://alice.btc.calendar.opentimestamps.org",
+            "commitment": "6b0bff15fa4b7972e74d19fd917122fa208d7ee03ede893c4c467afd9b03a65d8f652d6b5527346fdb307b44"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978061,
+            "commitment": "0efba8fa32959de402543d0febf07e8f9d3eecd5f3544dce029a6c344c50ee7d"
+          }
+        ],
+        "submitted_at": "2026-11-29T23:20:00+09:00",
+        "note": "v1.0 판본 보관 — v1.1 로 올리면서 meta/ips.json 자리를 비웠다. 같은 내용의 증명을 그대로 쓴다."
+      }
+    ],
+    "snapshot_items": [
+      {
+        "name": "snapshot:2026-12-07",
+        "file": "snapshots/2026-12-07.json",
+        "ots": "audit/ots/2026-12-07.json.ots",
+        "digest": "f63416d6185060556fda95f6484591fea5a6e55704b79b4bbbfe1c4d8e91184a",
+        "status": "pending",
+        "bitcoin_block": null,
+        "calendars": [
+          "https://alice.btc.calendar.opentimestamps.org",
+          "https://bob.btc.calendar.opentimestamps.org",
+          "https://btc.calendar.catallaxy.com"
+        ],
+        "attestations": [
+          {
+            "kind": "pending",
+            "calendar": "https://btc.calendar.catallaxy.com",
+            "commitment": "6b1655525f7cf79228fb996a409dc8e80335fbbe2caa4087e25f16f76ce988acb33fac2c7053610b551ef95a"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://bob.btc.calendar.opentimestamps.org",
+            "commitment": "6b165551c389fe611813c2ca75896de55bf32df5cbe05f960ac9c1a688326e1431a179f2aed99972aab9fc39"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://alice.btc.calendar.opentimestamps.org",
+            "commitment": "6b16555055d5c9253efa58be20d79cbe2f9ff32f9ffdbab7f260c85e9d308c20bcd722aff41e8d38a9cd0559"
+          }
+        ],
+        "submitted_at": "2026-12-07T15:42:26+09:00"
+      },
+      {
+        "name": "snapshot:2026-12-04",
+        "file": "snapshots/2026-12-04.json",
+        "ots": "audit/ots/2026-12-04.json.ots",
+        "digest": "0a9db4e3e70076e5eeb9672db0ddf845f956c378b29d89412127f6c9eda8c92a",
+        "status": "bitcoin",
+        "bitcoin_block": 978843,
+        "calendars": [
+          "https://alice.btc.calendar.opentimestamps.org",
+          "https://bob.btc.calendar.opentimestamps.org",
+          "https://btc.calendar.catallaxy.com"
+        ],
+        "attestations": [
+          {
+            "kind": "pending",
+            "calendar": "https://alice.btc.calendar.opentimestamps.org",
+            "commitment": "6b138154231858e5c0540cad3f5563e858926f6dcad6a62760134805a168c2f0e1a83c5b35b0b79b7ef9b739"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978843,
+            "commitment": "f82d24e6b01be43630eed1f9e10a05142a3e68a67a5134875470d7448fffa0e0"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://bob.btc.calendar.opentimestamps.org",
+            "commitment": "6b138156b88eba6404a5d50c255202fc0da4abbd4e33500d704a6d42a6878f107d1a48c0aa6895eb6776b35a"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978844,
+            "commitment": "5f149fea2e4eafa5adfabc13e8e893131d814b6be168d5709067a6637663fee4"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://btc.calendar.catallaxy.com",
+            "commitment": "6b13815740168b970e10af671541b51bbf7a74ef84b4b2efe8c9d1f695ce54f6d905947f31dbe221ec47b137"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978834,
+            "commitment": "723c95c8ca92cf60bce4a0e17fad187e97dd750a673239c29b7f519c3f12336f"
+          }
+        ],
+        "submitted_at": "2026-12-05T12:13:27+09:00"
+      },
+      {
+        "name": "snapshot:2026-12-03",
+        "file": "snapshots/2026-12-03.json",
+        "ots": "audit/ots/2026-12-03.json.ots",
+        "digest": "3f1846ac2df4256fb7efb74808bff111783ec1881307ef19255353c6656555ba",
+        "status": "bitcoin",
+        "bitcoin_block": 978608,
+        "calendars": [
+          "https://alice.btc.calendar.opentimestamps.org",
+          "https://bob.btc.calendar.opentimestamps.org",
+          "https://btc.calendar.catallaxy.com"
+        ],
+        "attestations": [
+          {
+            "kind": "pending",
+            "calendar": "https://btc.calendar.catallaxy.com",
+            "commitment": "6b110f18a30dcdfa567b4a1343e11287974af23b79985ffbe7a5afea9fdc3772236e3caa03a9e80c87b38095"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978608,
+            "commitment": "9b54fd7354d03f717c3cbec9b05ec3496b2182b1736e774b8e82f49af325bb61"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://bob.btc.calendar.opentimestamps.org",
+            "commitment": "6b110f18b0e8ceac7011dfdfd388132ea3e9507cd5ce83bf171dba52b21f81c0edcc0a3ff9666b7dee0c7f71"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978598,
+            "commitment": "d8b4dec4df2a3a6e33e8750913e6fe40c77172b3aca3bdaa72539b1de9091468"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://alice.btc.calendar.opentimestamps.org",
+            "commitment": "6b110f17692eb5fd15a1246c4a390513de5a285bbeaba00b7ae7298be20359b8b9933b51698d2e971e1e96e3"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978595,
+            "commitment": "93e75df71ddacf0591605b1288f3c3e337a772107f905740b7188648191708e7"
+          }
+        ],
+        "submitted_at": "2026-12-03T15:41:28+09:00"
+      },
+      {
+        "name": "snapshot:2026-12-02",
+        "file": "snapshots/2026-12-02.json",
+        "ots": "audit/ots/2026-12-02.json.ots",
+        "digest": "a6b6880616d40cd55fca98e93292e9342dc83459895b313de9f2c32ae884f56a",
+        "status": "bitcoin",
+        "bitcoin_block": 978463,
+        "calendars": [
+          "https://alice.btc.calendar.opentimestamps.org",
+          "https://bob.btc.calendar.opentimestamps.org",
+          "https://btc.calendar.catallaxy.com"
+        ],
+        "attestations": [
+          {
+            "kind": "pending",
+            "calendar": "https://alice.btc.calendar.opentimestamps.org",
+            "commitment": "6b0ff6433af3d12d22bb41c60b159e5d50ba13e022dedf40ca7fb2ac5c7aa7cb3e8e2f78367ec4cd5b58611f"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978463,
+            "commitment": "7afca5b3c302c95ce04cb394e312ec673b15ee4908fdb177acd0af9ac0945085"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://bob.btc.calendar.opentimestamps.org",
+            "commitment": "6b0ff64413bbd6a5f6b9103888abdfb8015e7e207ae2bd05d84e6a4054a589553336feb97463573afa864730"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978464,
+            "commitment": "038e08a435f8acb283d7539840e0c88afe3e5729c6b08dcec028d540df8806d4"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://btc.calendar.catallaxy.com",
+            "commitment": "6b0ff64444f5118baa3731ecc27539ef4b4fe134d4ed12f1deca108a8a02a8362fa97eea20555114e815f270"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978480,
+            "commitment": "15bb5e36e501bd4443079fbfa537681de5ff6d32e99f868ad8f293d5a123f054"
+          }
+        ],
+        "submitted_at": "2026-12-02T19:43:16+09:00"
+      }
+    ],
+    "archived_items": [
+      {
+        "name": "snapshot:2026-12-02",
+        "file": "snapshots/pilot-20261129/snapshots/2026-12-02.json",
+        "ots": "snapshots/pilot-20261129/ots/2026-12-02.json.ots",
+        "digest": "944f7bc03b4b0adfb8122f23fb957e2e148e900feefbf3714f6b6d6d58679290",
+        "bitcoin_block": null,
+        "status": "pending",
+        "submitted_at": "2026-12-02T15:46:32+09:00",
+        "attestations": [
+          {
+            "kind": "pending",
+            "calendar": "https://btc.calendar.catallaxy.com",
+            "commitment": "6b0fbec8ded0375785b0d12606fc2d466c9ea6b75ff962fb4e2309c682ab02f897e75305c9eab5793e17b198"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://bob.btc.calendar.opentimestamps.org",
+            "commitment": "6b0fbec714d2ffb43e51fddf05dd8355befa365b3abcd6bf6c945e7e04b4c44fcd5957f69d03c41044a4e54b"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://alice.btc.calendar.opentimestamps.org",
+            "commitment": "6b0fbec6ec3953074d9c06fae11e782fa9a4538bb31f9e94f0d9a5b4a4e3e6ba17f1042076ef95e41be6aaa7"
+          }
+        ],
+        "snapshot_object_hash": "5e5f5afa60637d9bd8e235da156ed8275c79a38b685e04767c6a6e08b1aa82dc",
+        "reason": "2026-12-02 공식 기산 리셋 — 11-29~12-02 파일럿 기록. 봉인 증명은 그대로 유효하다."
+      },
+      {
+        "name": "snapshot:2026-12-01",
+        "file": "snapshots/pilot-20261129/snapshots/2026-12-01.json",
+        "ots": "snapshots/pilot-20261129/ots/2026-12-01.json.ots",
+        "digest": "c5eb57ada2a8734c9a3afb672c14ae4451bb1dcffb27dd6cbdc2a6d066449919",
+        "bitcoin_block": 978433,
+        "status": "bitcoin",
+        "submitted_at": "2026-12-02T13:49:06+09:00",
+        "attestations": [
+          {
+            "kind": "pending",
+            "calendar": "https://bob.btc.calendar.opentimestamps.org",
+            "commitment": "6b0fa341c569d0f4c17e28c69046b71772a6534c90172b9577eb6dac9271a2fdd5ec28bee5072f9d931cd791"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://btc.calendar.catallaxy.com",
+            "commitment": "6b0fa3420ad71b5c225f82bfeb0058bd4672bdc1f3e7fb340a41353390d69537cbe09dbb77e5e53bf53b95e9"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978433,
+            "commitment": "f42e081222580ec1aa09e497bd9a008b4915bd8e1e69b6e18386272800f42109"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://alice.btc.calendar.opentimestamps.org",
+            "commitment": "6b0fa34044edcb34373b073de21241ac8e91ef5195d9a4c7ed223152e1d0e8bed3f8094294232445ce735c80"
+          }
+        ],
+        "snapshot_object_hash": "3360e7fe94e8b2499afecbf6bd29596c6993ca9b820e5c361609dd4200bb7336",
+        "reason": "2026-12-02 공식 기산 리셋 — 11-29~12-02 파일럿 기록. 봉인 증명은 그대로 유효하다."
+      },
+      {
+        "name": "snapshot:2026-11-30",
+        "file": "snapshots/pilot-20261129/snapshots/2026-11-30.json",
+        "ots": "snapshots/pilot-20261129/ots/2026-11-30.json.ots",
+        "digest": "f090797ceffebac60abf47fe1245c7bf49fcca3724561f51dd53f6b589733831",
+        "bitcoin_block": 978433,
+        "status": "bitcoin",
+        "submitted_at": "2026-12-02T13:49:03+09:00",
+        "attestations": [
+          {
+            "kind": "pending",
+            "calendar": "https://bob.btc.calendar.opentimestamps.org",
+            "commitment": "6b0fa33d7517f70a2549b79328e890d0a14006b03d5d598c82b10a33212db70a8df59230116d9a5fc8b7e155"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://alice.btc.calendar.opentimestamps.org",
+            "commitment": "6b0fa33cc89373aa2696718f51cf467ac4b353ca1f591792371140be518a58c18bcc9c12db456f6dc127f442"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://btc.calendar.catallaxy.com",
+            "commitment": "6b0fa33fa05f71ca4da563ab9d392c8c68b3b60e580bc0a4a2394363feb9a85c25749018b3464258c709a561"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978433,
+            "commitment": "f42e081222580ec1aa09e497bd9a008b4915bd8e1e69b6e18386272800f42109"
+          }
+        ],
+        "snapshot_object_hash": "e1a5d61e26a9e7bc7530f904cf8e6f084f3b3b1c4b2de971748f72c3b8032e35",
+        "reason": "2026-12-02 공식 기산 리셋 — 11-29~12-02 파일럿 기록. 봉인 증명은 그대로 유효하다."
+      },
+      {
+        "name": "snapshot:2026-11-29",
+        "file": "snapshots/pilot-20261129/snapshots/2026-11-29.json",
+        "ots": "snapshots/pilot-20261129/ots/2026-11-29.json.ots",
+        "digest": "f6d0f36d4c5dd2923cb58ea3d40a82fcaf3f7e78fb4bc8d91494714c67ece413",
+        "bitcoin_block": 978433,
+        "status": "bitcoin",
+        "submitted_at": "2026-12-02T13:48:57+09:00",
+        "attestations": [
+          {
+            "kind": "pending",
+            "calendar": "https://btc.calendar.catallaxy.com",
+            "commitment": "6b0fa339426b0660094da0890b6749fbb6d5c1434fdb3f35f2d92d5635c8a384952e5a90fe2159c3b6496562"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 978433,
+            "commitment": "f42e081222580ec1aa09e497bd9a008b4915bd8e1e69b6e18386272800f42109"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://bob.btc.calendar.opentimestamps.org",
+            "commitment": "6b0fa338129edf2aeb3e5caa9f487641b7e99df708f73277408304be9d7b740dd6ebd78fdd6b64db1ca7a268"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://alice.btc.calendar.opentimestamps.org",
+            "commitment": "6b0fa336150e82c6c21fb34e600d4d2ff11ca33d8a8c459541dc75ce21d4f94d98d04fd0e2951b5e3ba90ba1"
+          }
+        ],
+        "snapshot_object_hash": "7366aff8470b4ff47f0f74ae1951caaff7909e53e89fcc8ac2c6599db8652206",
+        "reason": "2026-12-02 공식 기산 리셋 — 11-29~12-02 파일럿 기록. 봉인 증명은 그대로 유효하다."
+      }
+    ],
+    "manifest_relaunch": {
+      "date": "2026-12-02",
+      "prior_inception": "2026-11-29",
+      "prior_last_object_hash": "5e5f5afa60637d9bd8e235da156ed8275c79a38b685e04767c6a6e08b1aa82dc",
+      "archive": "snapshots/pilot-20261129/",
+      "reason": "운용자 지시로 공식 기산일을 2026-12-02 로 새로 잡았다. 11-29~12-02 파일럿 사흘 기록은 지우지 않고 보존 폴더로 옮겼고, 출범 전 계좌 통산 손익은 별도 공시한다."
+    },
+    "snapshot_object_hash": "b69d7a7372f0f4a219b0429771ae929bdad7cb5cfe6539c30d409ff9bb67ab6d",
+    "prev_hash": "62cdcb37cfc7e273a4f2b6ff8b2f13f84c98af29aa9ad53a61a1972ed3e5cfa3",
+    "prev_snapshot": "2026-12-04",
+    "ledger_hashes": {
+      "ledger/benchmarks/2026-12-02.jsonl": "1f60a54845f4d79754a7e0c194a8b052543839fc537edfd0b4374a237442ee48",
+      "ledger/benchmarks/2026-12-03.jsonl": "b67853245edb6f30d03549c1ec0889864e6c0bb8706d083318a573fe8326a147",
+      "ledger/benchmarks/2026-12-04.jsonl": "f0c50c0d3e82add75d53c1788e7e1e8c57a76a42e75aa719dc36b005485052f0",
+      "ledger/benchmarks/2026-12-07.jsonl": "3301f61e728f0729695f0581c3784441652e27c04db76e2c01e19f5dd7e2cb09",
+      "ledger/cash_flows.jsonl": "937804ef4619299171981d0780accce6e80aaf6007faab9ee7c9126bb8bef9ca",
+      "ledger/holdings_inception.jsonl": "5a8330e7ce66c70a3c3f586e51724b906edd6b76905406f2f8a1151dc8de60e7",
+      "ledger/prices/2026-12-02.jsonl": "baeca3ce928a9c3b1985bbda6d8b3f44edcd4173523b44aaba849f54efb47111",
+      "ledger/prices/2026-12-03.jsonl": "c51351b272e81c9285f729e4a413a4d8778e48eca2ccff423aa7a4585016630b",
+      "ledger/prices/2026-12-04.jsonl": "8b80f87502a7aaf9626e85407dba1fa493b66eeed92d1b3c6fd846ffb2faa4ef",
+      "ledger/prices/2026-12-07.jsonl": "7bf161df7df50ac88bdd98f6f9b5b38302c7b4450938dc839aac838f80e06fc9",
+      "ledger/transactions.jsonl": "f826f459be6321ca15015fe80b595e53f88efb7fe010ca85599d38d3ea729085"
+    },
+    "snapshot_version": "v1",
+    "valuation_captured_at": "2026-12-02T18:51:00+09:00",
+    "seal_lag_minutes": 7011
+  },
+  "valuation_captured_at": "2026-12-02T18:51:00+09:00"
+}
