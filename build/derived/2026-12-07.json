@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-07",
-  "generated_at": "2026-12-07T18:47:29+09:00",
+  "generated_at": "2026-12-07T23:15:32+09:00",
   "inception": {
     "date": "2026-12-02",
     "nav_index_base": 1000.0
@@ -3235,7 +3235,7 @@
     "snapshot_path": "snapshots/2026-12-07.json",
     "snapshot_hash": "83afa25045a26d712013b7b27427474b44989a14a940e86162c34ac289e5c0a0",
     "ots_file": "audit/ots/2026-12-07.json.ots",
-    "ots_status": "pending",
+    "ots_status": "bitcoin",
     "attestations": [
       {
         "kind": "pending",
@@ -3248,13 +3248,25 @@
         "commitment": "6b168082ab16e226f5082d6a971ec2fea1630b6896b9a8e4462c9158fc0265632f9aaf00e71a50d1220b8b6d"
       },
       {
+        "kind": "block",
+        "chain": "bitcoin",
+        "block_height": 979147,
+        "commitment": "3d47a81e5a54ef0bcfe95804022a72a21d71dc0668dba054ce74f13d7726d0da"
+      },
+      {
         "kind": "pending",
         "calendar": "https://alice.btc.calendar.opentimestamps.org",
         "commitment": "6b168080630a437c7f2090dbbb9f6a82c74c33896ab5eed947ff0be6d5ea3d20ed555fb917ce8dd3e631ddc7"
+      },
+      {
+        "kind": "block",
+        "chain": "bitcoin",
+        "block_height": 979147,
+        "commitment": "3d47a81e5a54ef0bcfe95804022a72a21d71dc0668dba054ce74f13d7726d0da"
       }
     ],
     "submitted_at": "2026-12-07T18:46:43+09:00",
-    "bitcoin_block": null,
+    "bitcoin_block": 979147,
     "digest": "83afa25045a26d712013b7b27427474b44989a14a940e86162c34ac289e5c0a0",
     "ledger_change_note": "2026-12-07 18:33 KST 종합_주식 계좌에서 루브릭(RBRK) 1주 프리마켓 매수(정산금액 161,764원 · 매매비용 0원, 증빙 B-6)를 원장(tx_20261207_001)에 반영하고 12-07 스냅샷을 v2로 재봉인했다. 현금 288,855 → 127,091원(종합 192,442 → 30,678 · ISA 96,413 유지), 주식 +161,764원, NAV 20,315,399원은 그대로다(현금→주식 대체, 외부 입출금 0원 · CF 0).",
     "superseded": [
@@ -3878,8 +3890,8 @@
         "file": "snapshots/2026-12-07.json",
         "ots": "audit/ots/2026-12-07.json.ots",
         "digest": "83afa25045a26d712013b7b27427474b44989a14a940e86162c34ac289e5c0a0",
-        "status": "pending",
-        "bitcoin_block": null,
+        "status": "bitcoin",
+        "bitcoin_block": 979147,
         "calendars": [
           "https://alice.btc.calendar.opentimestamps.org",
           "https://bob.btc.calendar.opentimestamps.org",
@@ -3897,9 +3909,21 @@
             "commitment": "6b168082ab16e226f5082d6a971ec2fea1630b6896b9a8e4462c9158fc0265632f9aaf00e71a50d1220b8b6d"
           },
           {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 979147,
+            "commitment": "3d47a81e5a54ef0bcfe95804022a72a21d71dc0668dba054ce74f13d7726d0da"
+          },
+          {
             "kind": "pending",
             "calendar": "https://alice.btc.calendar.opentimestamps.org",
             "commitment": "6b168080630a437c7f2090dbbb9f6a82c74c33896ab5eed947ff0be6d5ea3d20ed555fb917ce8dd3e631ddc7"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 979147,
+            "commitment": "3d47a81e5a54ef0bcfe95804022a72a21d71dc0668dba054ce74f13d7726d0da"
           }
         ],
         "submitted_at": "2026-12-07T18:46:43+09:00"
