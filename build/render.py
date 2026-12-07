@@ -1020,6 +1020,12 @@ def render_holdings(d: dict, base: str) -> str:
   <td class="num h-sm">{signed_money_span(a['pnl_krw'])}</td>
   <td class="num">{pct_cell(a['return_pct'])}</td>
   <td class="num h-sm">{a['positions']}</td></tr>""" for a in d["accounts"])
+    # 계좌 주식 수익률은 원장에서 계산된 값을 그대로 문장에 쓴다(숫자를 손으로 적지 않는다).
+    _acct = {a["id"]: a for a in d["accounts"]}
+    acct_return_txt = " / ".join(
+        f"{_acct[aid]['label']} {C.pct(_acct[aid]['return_pct'])}%"
+        for aid in ("ACCT_MAIN", "ACCT_ISA")
+        if aid in _acct and _acct[aid].get("return_pct") is not None)
 
     body = f"""
 <div class="doc-head">
@@ -1086,10 +1092,10 @@ def render_holdings(d: dict, base: str) -> str:
 </table>
 </div>
 <ul class="notes">
-  <li><span class="n">1</span><span>종합 +8.98% / ISA −25.93%는 주식 평가 기준입니다. 현금은 수익률 계산에서 빠지고 순자산에만 더해집니다.</span></li>
+  <li><span class="n">1</span><span>{acct_return_txt}는 주식 평가 기준입니다. 현금은 수익률 계산에서 빠지고 순자산에만 더해집니다.</span></li>
   <li><span class="n">2</span><span>금현물 계좌는 0원(잔고 없음)이지만 화면에 있던 그대로 표에 남깁니다.</span></li>
   <li><span class="n">3</span><span>보유주식 매입원가 {C.num(t['cost_krw'])}원 + 미실현 평가손익 {C.signed(t['pnl_krw'])}원 + 예수금 {C.num(t['cash_krw'])}원 = 총 순자산 {C.num(t['nav_krw'])}원. 매도로 실현손익이 생기면 이 '매입원가'는 줄고 현금이 늘어 등식은 유지되지만, 누적 투입원금(net contributed)과는 더 이상 같은 수가 아닙니다.</span></li>
-  <li><span class="n">4</span><span>증권사 앱의 자산 요약 탭은 종합 17,087,475원, 계좌 상세(KRX 시세)는 17,096,025원으로 8,550원 다릅니다. 원장은 상세 값을 씁니다(방법론 각주).</span></li>
+  <li><span class="n">4</span><span>기산(2026-12-02) 브로커 화면에서 자산 요약 탭의 종합이 17,087,475원, 계좌 상세(KRX 시세)가 17,096,025원으로 8,550원 달랐습니다. 원장은 상세 값을 씁니다(방법론 각주).</span></li>
 </ul>''', "accounts")}
 """
     return shell(d, base, f"보유 종목 · {d['as_of']}",
@@ -1181,6 +1187,51 @@ def render_security(d: dict, sec: dict, base: str) -> str:
         f"""<tr><td class="name">{k}</td><td class="muted">{esc(v) if v else '<span class="warn">작성 대기</span>'}</td></tr>"""
         for k, v in thesis_axes)
 
+    # 내재가치 밴드·촉매·Kill Switch — thesis 에 적혀 있으면 그대로 싣고, 없으면 '미설정'으로 공시한다.
+    val = th.get("valuation") or {}
+    band = val.get("fair_value_band_krw") or []
+    if len(band) == 2:
+        band_note = (f'<div class="tiny" style="margin-top:8px">{esc(val.get("fair_value_band_note") or "")}</div>'
+                     if val.get("fair_value_band_note") else "")
+        band_block = f"""<div class="tbl-wrap"><table class="tbl">
+  <thead><tr><th>기준 기간</th><th>핵심 가정</th><th class="num">밴드 (원)</th><th class="num">상승여력</th></tr></thead>
+  <tbody><tr><td>{esc(val.get('basis_period') or '—')}</td><td class="muted small">{esc(val.get('assumptions') or '—')}</td>
+  <td class="num">{C.num(band[0])} ~ {C.num(band[1])}</td>
+  <td class="num">{C.pct(val.get('upside_pct')) + '%' if val.get('upside_pct') is not None else '—'}</td></tr></tbody>
+</table></div>{band_note}"""
+    else:
+        band_block = f"""<div class="tbl-wrap"><table class="tbl">
+  <thead><tr><th>기준 기간</th><th>핵심 가정</th><th class="num">밴드 (원)</th><th class="num">상승여력</th></tr></thead>
+  <tbody><tr><td>미설정</td><td class="muted">—</td><td class="num">—</td><td class="num">—</td></tr></tbody>
+</table></div>"""
+
+    cats = th.get("catalysts") or []
+    if cats:
+        cat_block = """<div class="tbl-wrap"><table class="tbl">
+  <thead><tr><th>항목</th><th>상태</th><th>예정 시점</th><th>확인 지표</th></tr></thead><tbody>""" + "".join(
+            f'<tr><td>{esc(c.get("event") or "—")}</td><td><span class="badge">예정</span></td>'
+            f'<td class="nowrap">{esc(c.get("date") or "—")}</td>'
+            f'<td class="muted small">{esc(c.get("note") or "—")}</td></tr>'
+            for c in cats) + "</tbody></table></div>"
+    else:
+        cat_block = """<div class="tbl-wrap"><table class="tbl">
+  <thead><tr><th>항목</th><th>상태</th><th>예정 시점</th><th>확인 지표</th></tr></thead>
+  <tbody><tr><td class="muted">등록된 촉매 없음</td><td><span class="badge">미등록</span></td><td>—</td><td>—</td></tr></tbody>
+</table></div>"""
+
+    ks = th.get("kill_switch") or []
+    ks_items = [(k if isinstance(k, str) else str(k.get("condition") or "")) for k in ks]
+    if ks_items:
+        ks_block = """<div class="tbl-wrap"><table class="tbl">
+  <thead><tr><th>반증 조건</th><th>판정</th></tr></thead><tbody>""" + "".join(
+            f'<tr><td>{esc(x)}</td><td><span class="badge">미발동</span></td></tr>' for x in ks_items if x) \
+            + "</tbody></table></div>"
+    else:
+        ks_block = """<div class="tbl-wrap"><table class="tbl">
+  <thead><tr><th>반증 조건</th><th>확인 방법</th><th>판정</th></tr></thead>
+  <tbody><tr><td class="muted">미설정</td><td>—</td><td><span class="badge">미설정</span></td></tr></tbody>
+</table></div>"""
+
     body = f"""
 <div class="doc-head">
   <div>
@@ -1226,20 +1277,11 @@ def render_security(d: dict, sec: dict, base: str) -> str:
 <div class="tbl-wrap" style="margin-top:12px"><table class="tbl">
   <thead><tr><th>축</th><th>내용</th></tr></thead><tbody>{thesis_rows}</tbody></table></div>
 <div class="subhead"><b>내재가치 추정 밴드</b><span>목표가 아님 · 가정 공개</span></div>
-<div class="tbl-wrap"><table class="tbl">
-  <thead><tr><th>기준 기간</th><th>핵심 가정</th><th class="num">밴드 (원)</th><th class="num">상승여력</th></tr></thead>
-  <tbody><tr><td>미설정</td><td class="muted">—</td><td class="num">—</td><td class="num">—</td></tr></tbody>
-</table></div>
+{band_block}
 <div class="subhead"><b>촉매</b><span>상태 라벨만 · 확률 % 없음</span></div>
-<div class="tbl-wrap"><table class="tbl">
-  <thead><tr><th>항목</th><th>상태</th><th>예정 시점</th><th>확인 지표</th></tr></thead>
-  <tbody><tr><td class="muted">등록된 촉매 없음</td><td><span class="badge">미등록</span></td><td>—</td><td>—</td></tr></tbody>
-</table></div>
+{cat_block}
 <div class="subhead"><b>Kill Switch</b><span>이게 확인되면 thesis 폐기</span></div>
-<div class="tbl-wrap"><table class="tbl">
-  <thead><tr><th>반증 조건</th><th>확인 방법</th><th>판정</th></tr></thead>
-  <tbody><tr><td class="muted">미설정</td><td>—</td><td><span class="badge">미설정</span></td></tr></tbody>
-</table></div>
+{ks_block}
 ''', "thesis")}
 
 {section("체결 이력", "원장 · append-only", f'''
