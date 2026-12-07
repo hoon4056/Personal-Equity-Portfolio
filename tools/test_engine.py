@@ -157,6 +157,15 @@ def main() -> int:
         for p in sorted((repo / "ledger" / "benchmarks").glob("*.jsonl")):
             if p.stem != INCEPTION:
                 p.unlink()
+        # 실제 체결·현금흐름을 걷어낸다 — 이 테스트는 기산 보유분만 놓고 손으로 계산한 값과 대조하므로,
+        # 기산 이후 실제 원장 행이 섞이면 기대값이 성립하지 않는다(2026-12-04 실전 체결 3건 기록 뒤 테스트 중단).
+        for name, key in (("transactions.jsonl", "trade_date"), ("cash_flows.jsonl", "date")):
+            path = repo / "ledger" / name
+            if path.exists():
+                rows = [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
+                keep = [r for r in rows if (r.get(key) or "") <= INCEPTION]
+                path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in keep),
+                                encoding="utf-8")
         snaps = sorted(p.stem for p in (repo / "snapshots").glob("*.json"))
         t.eq(len(snaps), 1, "복사본 기산 스냅샷 1건")
 

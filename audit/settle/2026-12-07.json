@@ -1,6 +1,16 @@
 {
   "date": "2026-12-07",
-  "at": "2026-12-07T15:41:57+09:00",
-  "result": "fail",
-  "stage": "verify"
+  "at": "2026-12-07T15:43:34+09:00",
+  "result": "settled",
+  "price_date": "2026-12-07",
+  "nav_krw": 20315399.0,
+  "nav_index": 933.098753438538,
+  "twr_cum_pct": -6.690124656146201,
+  "twr_daily_pct": -1.355905999438789,
+  "cash_flow_krw": 0,
+  "snapshot_hash": "b69d7a7372f0f4a219b0429771ae929bdad7cb5cfe6539c30d409ff9bb67ab6d",
+  "prev_hash": "62cdcb37cfc7e273a4f2b6ff8b2f13f84c98af29aa9ad53a61a1972ed3e5cfa3",
+  "ots": "submitted",
+  "published": true,
+  "note": "15:41 첫 verify에서 L5 '가격 없음 GOOGL' 1건 실패 — 12-04 알파벳 A 전량 매도로 시세 수집 대상에서 빠진 종목의 가격을 verify가 계속 요구하는 검사 버그였다. verify.py를 '수량이 남은 종목에만 가격 요구'로 고친 뒤 15:42 재검증 886건 0실패, OTS 제출·봉인 후 891건 0실패. 스냅샷·원장 수치는 첫 실행과 같다."
 }
