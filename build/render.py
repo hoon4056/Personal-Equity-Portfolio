@@ -793,6 +793,12 @@ def render_index(d: dict, base: str) -> str:
 </table>
 </div>"""
 
+    # 이미 그려진 것(수익률 곡선·벤치마크)은 '아직 계산하지 않는 것' 표에서 빼야 문장이 맞는다.
+    soon_curve_row = ("" if len(perf["series"]) >= 2 else
+                      f'<tr><td class="name">누적 수익률 곡선 · 벤치마크</td>'
+                      f'<td class="nowrap">{perf["benchmark_first_expected"][5:]}(월) 첫 종가부터</td>'
+                      f'<td class="muted small">일별 TWR · 포트 / 주 벤치마크 / 섹터 보조선</td></tr>')
+    inception_month = int(d["inception"]["date"][5:7])
     soon = f"""
 <div class="callout warn" style="margin-bottom:14px">
   <b>표본 {perf['sample']['days']}일 — 아직 계산하지 않는 것.</b>
@@ -803,11 +809,9 @@ def render_index(d: dict, base: str) -> str:
   <caption>표가 비어 있는 항목과, 그 항목이 채워지는 시점입니다. 값은 채우지 않고 시점만 적습니다.</caption>
   <thead><tr><th>항목</th><th>시작</th><th>조건</th></tr></thead>
   <tbody>
-    <tr><td class="name">누적 수익률 곡선 · 벤치마크</td>
-      <td class="nowrap">{perf['benchmark_first_expected'][5:]}(월) 첫 종가부터</td>
-      <td class="muted small">일별 TWR · 포트 / 주 벤치마크 / 섹터 보조선</td></tr>
+    {soon_curve_row}
     <tr><td class="name">월별 수익률 · 월별 상세</td>
-      <td class="nowrap">11월 마감 이후</td>
+      <td class="nowrap">{inception_month}월 마감 이후</td>
       <td class="muted small">기초NAV · 현금흐름 · 기말NAV가 갖춰질 때</td></tr>
     <tr><td class="name">리스크 (MDD · 변동성 · 베타)</td>
       <td class="nowrap">20거래일 뒤</td>
