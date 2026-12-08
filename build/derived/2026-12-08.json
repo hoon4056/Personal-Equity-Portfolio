@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-08",
-  "generated_at": "2026-12-08T15:43:18+09:00",
+  "generated_at": "2026-12-08T23:07:37+09:00",
   "inception": {
     "date": "2026-12-02",
     "nav_index_base": 1000.0
@@ -3355,7 +3355,7 @@
     "snapshot_path": "snapshots/2026-12-08.json",
     "snapshot_hash": "b4334b6d243fb71a2fa6ba3f5e4bd71b5454d5371ba6f63a7f00a38d88ccb275",
     "ots_file": "audit/ots/2026-12-08.json.ots",
-    "ots_status": "pending",
+    "ots_status": "bitcoin",
     "attestations": [
       {
         "kind": "pending",
@@ -3363,18 +3363,36 @@
         "commitment": "6b17a69b96bbd03ce3cee75e655f4ef75c6870e63f44a929c5e6e89b7de3ab45c92f5b3087f81f67dadfd13d"
       },
       {
+        "kind": "block",
+        "chain": "bitcoin",
+        "block_height": 979251,
+        "commitment": "fe4b229e44cfda310615688f45eda6b72daa9714e44d30bed7afdafa2b01d03d"
+      },
+      {
         "kind": "pending",
         "calendar": "https://btc.calendar.catallaxy.com",
         "commitment": "6b17a6a1365d83327188d6e19f888bdcb43b91d4f0e0c84750a022df811b809c0d1076ec96dcbfd2ceefb67c"
       },
       {
+        "kind": "block",
+        "chain": "bitcoin",
+        "block_height": 979253,
+        "commitment": "bab46db4af6f82e89f8557a67f2292814eea32a003d85ab7dc38401595d613e2"
+      },
+      {
         "kind": "pending",
         "calendar": "https://alice.btc.calendar.opentimestamps.org",
         "commitment": "6b17a69a2280228f271d88f38ee5988697ba7a8de06d607f576717743fb97e13da055d1e39a5fde4e45d5d7b"
+      },
+      {
+        "kind": "block",
+        "chain": "bitcoin",
+        "block_height": 979250,
+        "commitment": "ce04613fa858d57cc2813ef104526f0eb7006cb4b9bc1ad8e99f80eaf04d9dc1"
       }
     ],
     "submitted_at": "2026-12-08T15:41:37+09:00",
-    "bitcoin_block": null,
+    "bitcoin_block": 979251,
     "digest": "b4334b6d243fb71a2fa6ba3f5e4bd71b5454d5371ba6f63a7f00a38d88ccb275",
     "ledger_change_note": "2026-12-07 장 마감 뒤 접수된 체결 2건(NET 6주 전량 매도 · RBRK 18주 추가 매수, 19주 합계)을 원장에 넣고 12-07 스냅샷을 v3로 재계산·재봉인. 원장 행: tx_20261207_002(매도, 입금 2,986,785원) · tx_20261207_003(매수 18주, 2,968,667원).",
     "superseded": [
@@ -4044,8 +4062,8 @@
         "file": "snapshots/2026-12-08.json",
         "ots": "audit/ots/2026-12-08.json.ots",
         "digest": "b4334b6d243fb71a2fa6ba3f5e4bd71b5454d5371ba6f63a7f00a38d88ccb275",
-        "status": "pending",
-        "bitcoin_block": null,
+        "status": "bitcoin",
+        "bitcoin_block": 979251,
         "calendars": [
           "https://alice.btc.calendar.opentimestamps.org",
           "https://bob.btc.calendar.opentimestamps.org",
@@ -4058,14 +4076,32 @@
             "commitment": "6b17a69b96bbd03ce3cee75e655f4ef75c6870e63f44a929c5e6e89b7de3ab45c92f5b3087f81f67dadfd13d"
           },
           {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 979251,
+            "commitment": "fe4b229e44cfda310615688f45eda6b72daa9714e44d30bed7afdafa2b01d03d"
+          },
+          {
             "kind": "pending",
             "calendar": "https://btc.calendar.catallaxy.com",
             "commitment": "6b17a6a1365d83327188d6e19f888bdcb43b91d4f0e0c84750a022df811b809c0d1076ec96dcbfd2ceefb67c"
           },
           {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 979253,
+            "commitment": "bab46db4af6f82e89f8557a67f2292814eea32a003d85ab7dc38401595d613e2"
+          },
+          {
             "kind": "pending",
             "calendar": "https://alice.btc.calendar.opentimestamps.org",
             "commitment": "6b17a69a2280228f271d88f38ee5988697ba7a8de06d607f576717743fb97e13da055d1e39a5fde4e45d5d7b"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 979250,
+            "commitment": "ce04613fa858d57cc2813ef104526f0eb7006cb4b9bc1ad8e99f80eaf04d9dc1"
           }
         ],
         "submitted_at": "2026-12-08T15:41:37+09:00"
@@ -4109,6 +4145,12 @@
             "kind": "pending",
             "calendar": "https://btc.calendar.catallaxy.com",
             "commitment": "6b17832acad8fce0936a5e5ebbf0014c25f9d63ed69d64471299b4e16131e2deb17c67da03896b92b0d73ad9"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 979253,
+            "commitment": "bab46db4af6f82e89f8557a67f2292814eea32a003d85ab7dc38401595d613e2"
           }
         ],
         "submitted_at": "2026-12-08T13:10:18+09:00"
