@@ -1,0 +1,210 @@
+{
+  "snapshot_id": "snap_2026-12-07",
+  "as_of": "2026-12-07",
+  "version": "v2",
+  "valuation": {
+    "price_date": "2026-12-07",
+    "basis": "KRX 정규장 확정 종가 · 정규장 종가(해외) · 매매기준율(환율)",
+    "market_note": "",
+    "fx": {
+      "pair": "USDKRW",
+      "rate": 1313.7,
+      "source": "naver 고시(하나은행)"
+    }
+  },
+  "inception": {
+    "date": "2026-12-02",
+    "nav_index_base": 1000.0
+  },
+  "nav": {
+    "equity_krw": 20188308.0,
+    "cash_krw": 127091,
+    "nav_krw": 20315399.0,
+    "nav_index": 933.098753438538,
+    "cost_krw": 19653794,
+    "pnl_krw": 534514.0,
+    "return_pct_preinception": 2.7196479214140536
+  },
+  "settlement": {
+    "cash_flow_krw": 0,
+    "daily_return_pct": -1.355905999438789,
+    "prev_nav_krw": 20594643.0,
+    "trade_count": 1
+  },
+  "accounts": [
+    {
+      "id": "ACCT_MAIN",
+      "label": "종합",
+      "display_no": "종합 *-0",
+      "equity_krw": 17720308.0,
+      "cash_krw": 30678,
+      "total_krw": 17750986.0,
+      "cost_krw": 16653794,
+      "pnl_krw": 1066514.0,
+      "return_pct": 6.404030216778231
+    },
+    {
+      "id": "ACCT_CMA",
+      "label": "CMA",
+      "display_no": "CMA *-1",
+      "equity_krw": 0,
+      "cash_krw": 0,
+      "total_krw": 0,
+      "cost_krw": 0,
+      "pnl_krw": 0,
+      "return_pct": null
+    },
+    {
+      "id": "ACCT_ISA",
+      "label": "ISA(중개형)",
+      "display_no": "ISA *-2",
+      "equity_krw": 2468000.0,
+      "cash_krw": 96413,
+      "total_krw": 2564413.0,
+      "cost_krw": 3000000,
+      "pnl_krw": -532000.0,
+      "return_pct": -17.733333333333334
+    },
+    {
+      "id": "ACCT_GOLD",
+      "label": "금현물",
+      "display_no": "금현물 *-3",
+      "equity_krw": 0,
+      "cash_krw": 0,
+      "total_krw": 0,
+      "cost_krw": 0,
+      "pnl_krw": 0,
+      "return_pct": null
+    }
+  ],
+  "positions": [
+    {
+      "lot_id": "L1",
+      "account": "ACCT_MAIN",
+      "ticker": "000660",
+      "qty": 3,
+      "avg_price_local": 927333.333333,
+      "currency": "KRW",
+      "cost_krw": 2782000,
+      "price_local": 1234000.0,
+      "value_krw": 3702000.0,
+      "pnl_krw": 920000.0,
+      "return_pct": 33.069734004313446
+    },
+    {
+      "lot_id": "L2",
+      "account": "ACCT_MAIN",
+      "ticker": "005930",
+      "qty": 16,
+      "avg_price_local": 164431.25,
+      "currency": "KRW",
+      "cost_krw": 2630900,
+      "price_local": 185500.0,
+      "value_krw": 2968000.0,
+      "pnl_krw": 337100.0,
+      "return_pct": 12.813105781291572
+    },
+    {
+      "lot_id": "L3",
+      "account": "ACCT_MAIN",
+      "ticker": "094170",
+      "qty": 203,
+      "avg_price_local": 23599.261084,
+      "currency": "KRW",
+      "cost_krw": 4790650,
+      "price_local": 19150.0,
+      "value_krw": 3887450.0,
+      "pnl_krw": -903200.0,
+      "return_pct": -18.85339150219699
+    },
+    {
+      "lot_id": "L4",
+      "account": "ACCT_MAIN",
+      "ticker": "178320",
+      "qty": 137,
+      "avg_price_local": 24329.19708,
+      "currency": "KRW",
+      "cost_krw": 3333100,
+      "price_local": 28450.0,
+      "value_krw": 3897650.0,
+      "pnl_krw": 564550.0,
+      "return_pct": 16.937685637994658
+    },
+    {
+      "lot_id": "L6",
+      "account": "ACCT_ISA",
+      "ticker": "000660",
+      "qty": 2,
+      "avg_price_local": 1500000.0,
+      "currency": "KRW",
+      "cost_krw": 3000000,
+      "price_local": 1234000.0,
+      "value_krw": 2468000.0,
+      "pnl_krw": -532000.0,
+      "return_pct": -17.733333333333334
+    },
+    {
+      "lot_id": "T1",
+      "account": "ACCT_MAIN",
+      "ticker": "NET",
+      "qty": 6,
+      "avg_price_local": 363.0,
+      "currency": "USD",
+      "cost_krw": 2877138,
+      "price_local": 384.01,
+      "value_krw": 3026844,
+      "pnl_krw": 149706,
+      "return_pct": 5.203295775176581
+    },
+    {
+      "lot_id": "T2",
+      "account": "ACCT_MAIN",
+      "ticker": "094170",
+      "qty": 4,
+      "avg_price_local": 19560,
+      "currency": "KRW",
+      "cost_krw": 78242,
+      "price_local": 19150.0,
+      "value_krw": 76600.0,
+      "pnl_krw": -1642.0,
+      "return_pct": -2.0986171110145446
+    },
+    {
+      "lot_id": "T3",
+      "account": "ACCT_MAIN",
+      "ticker": "RBRK",
+      "qty": 1,
+      "avg_price_local": 123.14,
+      "currency": "USD",
+      "cost_krw": 161764,
+      "price_local": 122.65,
+      "value_krw": 161764,
+      "pnl_krw": 0,
+      "return_pct": 0.0
+    }
+  ],
+  "ledger_hashes": {
+    "ledger/benchmarks/2026-12-02.jsonl": "1f60a54845f4d79754a7e0c194a8b052543839fc537edfd0b4374a237442ee48",
+    "ledger/benchmarks/2026-12-03.jsonl": "b67853245edb6f30d03549c1ec0889864e6c0bb8706d083318a573fe8326a147",
+    "ledger/benchmarks/2026-12-04.jsonl": "f0c50c0d3e82add75d53c1788e7e1e8c57a76a42e75aa719dc36b005485052f0",
+    "ledger/benchmarks/2026-12-07.jsonl": "3301f61e728f0729695f0581c3784441652e27c04db76e2c01e19f5dd7e2cb09",
+    "ledger/cash_flows.jsonl": "937804ef4619299171981d0780accce6e80aaf6007faab9ee7c9126bb8bef9ca",
+    "ledger/holdings_inception.jsonl": "5a8330e7ce66c70a3c3f586e51724b906edd6b76905406f2f8a1151dc8de60e7",
+    "ledger/prices/2026-12-02.jsonl": "baeca3ce928a9c3b1985bbda6d8b3f44edcd4173523b44aaba849f54efb47111",
+    "ledger/prices/2026-12-03.jsonl": "c51351b272e81c9285f729e4a413a4d8778e48eca2ccff423aa7a4585016630b",
+    "ledger/prices/2026-12-04.jsonl": "8b80f87502a7aaf9626e85407dba1fa493b66eeed92d1b3c6fd846ffb2faa4ef",
+    "ledger/prices/2026-12-07.jsonl": "e34065dabc8b915269520773a71b59adec2e52f2bb3d8e6ffd693382beb6697f",
+    "ledger/transactions.jsonl": "e2d6c642e59e3ad6c0f95f415d6c0f5992450e342a0d1fc983797330d2dc3cd7"
+  },
+  "ledger_hash_method": "rows_at_or_before_date",
+  "prev_snapshot": "2026-12-04",
+  "prev_hash": "62cdcb37cfc7e273a4f2b6ff8b2f13f84c98af29aa9ad53a61a1972ed3e5cfa3",
+  "revision": {
+    "version": "v2",
+    "resupersede": true,
+    "supersedes": "snapshots/superseded/2026-12-07-v1.json",
+    "supersedes_hash": "b69d7a7372f0f4a219b0429771ae929bdad7cb5cfe6539c30d409ff9bb67ab6d",
+    "reason": "2026-12-07 18:33 KST 사용자가 종합_주식 계좌에서 루브릭(RBRK) 1주를 프리마켓에 매수했다(정산금액 161,764원 · 매매비용 0원 · 증빙 B-6). 15:40 정산(v1) 뒤에 접수된 체결이라 원장에 tx_20261207_001 로 넣고, RBRK 시세(12-04 정규장 종가 122.65달러 — 당일 체결분은 체결가로 평가)와 thesis(meta/theses/RBRK.json)를 함께 반영해 12-07 스냅샷을 v2 로 다시 계산·봉인한다. 매수는 현금→주식 대체라 NAV·지수·TWR 은 v1 과 같고, 현금 288,855 → 127,091원 · 주식 +161,764원 · 체결 0 → 1건으로 구성만 바뀐다. v1 스냅샷과 증명은 superseded 에 보존한다."
+  },
+  "hash": "437bb37f6e86d9a2f2d6cdc010bd1e0f15b1eedca046c1a1331449c7776519e3"
+}

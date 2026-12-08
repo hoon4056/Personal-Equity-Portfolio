@@ -809,7 +809,17 @@ def signals(inp: dict, agg: dict) -> dict:
             rec_dt = datetime.fromisoformat(rec)
             if rec_dt.tzinfo is not None:  # 기록 시각은 KST 오프셋, 거래일은 날짜 — 벽시계로 비교
                 rec_dt = rec_dt.replace(tzinfo=None)
-            gap = (rec_dt - datetime.fromisoformat(td)).total_seconds() / 3600
+            ts = t.get("ts_kst")
+            if ts:
+                anchor = datetime.fromisoformat(str(ts))
+                if anchor.tzinfo is not None:
+                    anchor = anchor.replace(tzinfo=None)
+                gap = (rec_dt - anchor).total_seconds() / 3600
+            else:
+                # 체결 시각이 원장에 없으면 날짜로 센다 — IPS-5 와 같은 기준(체결일 또는 다음 날 기록까지).
+                # 자정을 24시간의 기점으로 삼으면 체결 다음 날 오후에 적은 기록이 실제 24시간 안인데도
+                # 위반으로 잡히므로(2026-12-07 NET 매도·RBRK 18주), 시각이 없는 행은 날짜 단위로 본다.
+                gap = (rec_dt.date() - (date.fromisoformat(td) + timedelta(days=1))).days * 24
         except ValueError:
             continue
         if gap > 24:

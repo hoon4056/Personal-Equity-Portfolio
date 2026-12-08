@@ -1,7 +1,7 @@
 {
   "snapshot_id": "snap_2026-12-07",
   "as_of": "2026-12-07",
-  "version": "v2",
+  "version": "v3",
   "valuation": {
     "price_date": "2026-12-07",
     "basis": "KRX 정규장 확정 종가 · 정규장 종가(해외) · 매매기준율(환율)",
@@ -17,31 +17,31 @@
     "nav_index_base": 1000.0
   },
   "nav": {
-    "equity_krw": 20188308.0,
-    "cash_krw": 127091,
-    "nav_krw": 20315399.0,
-    "nav_index": 933.098753438538,
-    "cost_krw": 19653794,
-    "pnl_krw": 534514.0,
-    "return_pct_preinception": 2.7196479214140536
+    "equity_krw": 20130131.0,
+    "cash_krw": 145209,
+    "nav_krw": 20275340.0,
+    "nav_index": 931.2588189649894,
+    "cost_krw": 19745323,
+    "pnl_krw": 384808.0,
+    "return_pct_preinception": 1.948856445650446
   },
   "settlement": {
     "cash_flow_krw": 0,
-    "daily_return_pct": -1.355905999438789,
+    "daily_return_pct": -1.550417746984012,
     "prev_nav_krw": 20594643.0,
-    "trade_count": 1
+    "trade_count": 3
   },
   "accounts": [
     {
       "id": "ACCT_MAIN",
       "label": "종합",
       "display_no": "종합 *-0",
-      "equity_krw": 17720308.0,
-      "cash_krw": 30678,
-      "total_krw": 17750986.0,
-      "cost_krw": 16653794,
-      "pnl_krw": 1066514.0,
-      "return_pct": 6.404030216778231
+      "equity_krw": 17662131.0,
+      "cash_krw": 48796,
+      "total_krw": 17710927.0,
+      "cost_krw": 16745323,
+      "pnl_krw": 916808.0,
+      "return_pct": 5.475009350372042
     },
     {
       "id": "ACCT_CMA",
@@ -144,19 +144,6 @@
       "return_pct": -17.733333333333334
     },
     {
-      "lot_id": "T1",
-      "account": "ACCT_MAIN",
-      "ticker": "NET",
-      "qty": 6,
-      "avg_price_local": 363.0,
-      "currency": "USD",
-      "cost_krw": 2877138,
-      "price_local": 384.01,
-      "value_krw": 3026844,
-      "pnl_krw": 149706,
-      "return_pct": 5.203295775176581
-    },
-    {
       "lot_id": "T2",
       "account": "ACCT_MAIN",
       "ticker": "094170",
@@ -181,6 +168,19 @@
       "value_krw": 161764,
       "pnl_krw": 0,
       "return_pct": 0.0
+    },
+    {
+      "lot_id": "T4",
+      "account": "ACCT_MAIN",
+      "ticker": "RBRK",
+      "qty": 18,
+      "avg_price_local": 125.1811,
+      "currency": "USD",
+      "cost_krw": 2968667,
+      "price_local": 122.65,
+      "value_krw": 2968667,
+      "pnl_krw": 0,
+      "return_pct": 0.0
     }
   ],
   "ledger_hashes": {
@@ -194,17 +194,17 @@
     "ledger/prices/2026-12-03.jsonl": "c51351b272e81c9285f729e4a413a4d8778e48eca2ccff423aa7a4585016630b",
     "ledger/prices/2026-12-04.jsonl": "8b80f87502a7aaf9626e85407dba1fa493b66eeed92d1b3c6fd846ffb2faa4ef",
     "ledger/prices/2026-12-07.jsonl": "e34065dabc8b915269520773a71b59adec2e52f2bb3d8e6ffd693382beb6697f",
-    "ledger/transactions.jsonl": "e2d6c642e59e3ad6c0f95f415d6c0f5992450e342a0d1fc983797330d2dc3cd7"
+    "ledger/transactions.jsonl": "9485efed44db8fdf827902beca86b980f936a44344e2f08d9f1b560de3b89b94"
   },
   "ledger_hash_method": "rows_at_or_before_date",
   "prev_snapshot": "2026-12-04",
   "prev_hash": "62cdcb37cfc7e273a4f2b6ff8b2f13f84c98af29aa9ad53a61a1972ed3e5cfa3",
   "revision": {
-    "version": "v2",
+    "version": "v3",
     "resupersede": true,
-    "supersedes": "snapshots/superseded/2026-12-07-v1.json",
-    "supersedes_hash": "b69d7a7372f0f4a219b0429771ae929bdad7cb5cfe6539c30d409ff9bb67ab6d",
-    "reason": "2026-12-07 18:33 KST 사용자가 종합_주식 계좌에서 루브릭(RBRK) 1주를 프리마켓에 매수했다(정산금액 161,764원 · 매매비용 0원 · 증빙 B-6). 15:40 정산(v1) 뒤에 접수된 체결이라 원장에 tx_20261207_001 로 넣고, RBRK 시세(12-04 정규장 종가 122.65달러 — 당일 체결분은 체결가로 평가)와 thesis(meta/theses/RBRK.json)를 함께 반영해 12-07 스냅샷을 v2 로 다시 계산·봉인한다. 매수는 현금→주식 대체라 NAV·지수·TWR 은 v1 과 같고, 현금 288,855 → 127,091원 · 주식 +161,764원 · 체결 0 → 1건으로 구성만 바뀐다. v1 스냅샷과 증명은 superseded 에 보존한다."
+    "supersedes": "snapshots/superseded/2026-12-07-v2.json",
+    "supersedes_hash": "437bb37f6e86d9a2f2d6cdc010bd1e0f15b1eedca046c1a1331449c7776519e3",
+    "reason": "2026-12-08 12:54~12:57 KST 운용자가 M-STOCK 해외주식매매일지 상세 2장(증빙 B-7·B-8)을 보냈다 — 12-07 클라우드플레이어(NET) 6주 전량 매도(평균 378.85달러 · 원화매도금액 2,994,354원 · 매매비용 7,569원 · 실현 +109,647원)와 루브릭(RBRK) 12-07 일별 누적 매수 19주(평균 125.0737달러 · 2,376.40달러 · 원화 3,130,431원 · 매매일환율 1,317.30원). 15:40 정산(v1)·18:33 1주 매수(v2) 뒤에 접수된 체결이라 원장에 tx_20261207_002(매도 6주, 입금 2,986,785원)와 tx_20261207_003(잔여 18주, 2,968,667원)을 넣고 12-07 스냅샷을 v3로 다시 계산·봉인한다. NAV 20,315,399 → 20,275,340원(−40,059원 · −0.1972%), 주식 20,188,308 → 20,130,131원, 현금 127,091 → 145,209원. 매도대금 2,986,785 = 2,994,354 − 7,569(수수료 5.68+세금 0.05달러 × 매입평균환율 1,321.00원), 루브릭 잔여 18주 = 3,130,431 − 161,764. v2 스냅샷·증명은 superseded 에 보존한다."
   },
-  "hash": "437bb37f6e86d9a2f2d6cdc010bd1e0f15b1eedca046c1a1331449c7776519e3"
+  "hash": "ddb259b7d0b334ed756831c65b122331a7bdba70403f47613ca21f796c2ce72a"
 }
