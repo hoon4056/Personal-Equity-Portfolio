@@ -90,7 +90,7 @@ clone한 직후에는 `python3 build/build.py`로 한 번 빌드하거나(Chromi
 ```
 ledger/            체결·기산 보유·가격·환율 (append-only)
   holdings_inception.jsonl   12-02 기산 보유 6개 lot (매입금액은 잔고 화면 값 · 체결일 미기록)
-  transactions.jsonl         기산 이후 체결 (현재 3행 — 12-04 매도 1·매수 2)
+  transactions.jsonl         기산 이후 체결 (현재 6행 — 12-04 매도 1·매수 2 · 12-07 매수 1·매도 1·매수 1)
   cash_flows.jsonl           외부 입출금·배당·이자·수수료·정정 + 계좌 간 내부 이체 (현재 1행 — 12-04 매수 정산 수수료)
   prices/{날짜}.jsonl        종가 4종 + GOOGL + USD/KRW (+ 직전 거래일 종가 = 당일 변동 기준)
   benchmarks/{날짜}.jsonl    KOSPI200 · NASDAQ100 · KOSPI · KOSDAQ · S&P500
