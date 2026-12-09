@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-09",
+  "at": "2026-12-09T15:42:10+09:00",
+  "result": "settled",
+  "price_date": "2026-12-09",
+  "nav_krw": 20379211.0,
+  "nav_index": 936.0296777907704,
+  "twr_cum_pct": -6.39703222092296,
+  "twr_daily_pct": -0.7514303694654001,
+  "cash_flow_krw": 0,
+  "snapshot_hash": "6db0dc4c9794288131add2f0abb7cc771600e0c1997d64427a95274b7b458d6a",
+  "prev_hash": "6d9226229342244c1457d6272acdccee0e7084254d4f67c32102b4764f7e6117",
+  "ots": "submitted",
+  "published": true
+}
