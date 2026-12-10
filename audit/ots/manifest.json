@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-10",
   "network": "OpenTimestamps (public calendars)",
-  "updated_at": "2026-12-10T15:41:14+09:00",
+  "updated_at": "2026-12-10T15:42:37+09:00",
   "relaunch": {
     "date": "2026-12-02",
     "prior_inception": "2026-11-29",
@@ -130,6 +130,12 @@
           "kind": "pending",
           "calendar": "https://btc.calendar.catallaxy.com",
           "commitment": "6b18f8180f9775689aa903bf457fc86d00113da75563034e100ce05b7444572790ca45895a18e16df3245082"
+        },
+        {
+          "kind": "block",
+          "chain": "bitcoin",
+          "block_height": 979441,
+          "commitment": "3dc55ccbef59a9f3a0b5f852d7aa6cc826264189ee7caa92875079fb9b546588"
         }
       ],
       "submitted_at": "2026-12-09T15:41:28+09:00"
