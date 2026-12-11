@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>운용자 · 운용 제약 · 2026-12-10</title>
+<title>운용자 · 운용 제약 · 2026-12-11</title>
 <meta name="description" content="운용자 소개, 운용 원칙·제약(접속 시간·모바일·저회전), 공개 범위와 재현 방법.">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="../assets/site.css">
@@ -15,9 +15,9 @@
 <header class="topbar">
   <div class="utilbar">
     <div class="utilbar-in">
-      <span class="seal-state">Independent Audit<i class="dot"></i><b>비트코인 봉인</b></span>
+      <span class="seal-state">Independent Audit<i class="dot"></i><b>OTS 접수</b></span>
       <div class="utilbar-right">
-        <span><span class="k">기준일</span><span class="v">2026-12-10</span></span>
+        <span><span class="k">기준일</span><span class="v">2026-12-11</span></span>
         <span><span class="k">통화</span><span class="v">KRW</span></span>
         <span><span class="k">기준</span><span class="v">순보수·세전</span></span>
       </div>
@@ -51,7 +51,7 @@
     <div class="sub">개인 계좌 운용 기록 — 2026년 12월 개시 · KRW · 순보수 기준</div>
     <div class="doc-meta">
       <span>기산 <b>2026-12-02</b></span>
-      <span>기록 <b>7일</b></span>
+      <span>기록 <b>8일</b></span>
       <span>체결 <b>6건</b></span>
       <span>봉인 <b>OpenTimestamps</b></span>
     </div>
@@ -97,7 +97,7 @@
 <div class="stat-grid" style="margin-top:4px">
   <div class="stat"><div class="k">접속 가능 시간</div><div class="v">11:30–21:30</div><div class="n">평일(KST) · 부대 일과 기준</div></div>
   <div class="stat"><div class="k">주문 수단</div><div class="v">모바일</div><div class="n">장중 호가 확인 불가</div></div>
-  <div class="stat"><div class="k">기록 일수</div><div class="v">7일</div><div class="n">기산 2026-12-02 이후</div></div>
+  <div class="stat"><div class="k">기록 일수</div><div class="v">8일</div><div class="n">기산 2026-12-02 이후</div></div>
   <div class="stat"><div class="k">체결</div><div class="v">6건</div><div class="n">저회전 · 원장 기록</div></div>
 </div>
 
@@ -132,8 +132,8 @@
   <p>화면의 모든 숫자는 <span class="mono">ledger/</span>의 원장에서 스크립트로 다시 계산된다. 화면은 계산하지 않고
   계산 결과를 문자열로 옮기기만 한다. 손으로 입력한 숫자는 0개다.</p>
 </div>
-<div class="card"><pre class="mono" style="margin:0;white-space:pre-wrap;font-size:11.5px;line-height:1.75">python3 build/settle.py --date 2026-12-10   # 시세 수집 → 정산 → 검증 → 해시 체인 → OTS
-python3 verify.py --as-of 2026-12-10      # 원장 → 스냅샷 → 화면 전 구간 재계산 대조
+<div class="card"><pre class="mono" style="margin:0;white-space:pre-wrap;font-size:11.5px;line-height:1.75">python3 build/settle.py --date 2026-12-11   # 시세 수집 → 정산 → 검증 → 해시 체인 → OTS
+python3 verify.py --as-of 2026-12-11      # 원장 → 스냅샷 → 화면 전 구간 재계산 대조
 python3 tools/verify_baseline.py            # 브로커 화면 캡처와 1원 대조</pre></div>
 <div class="notes" style="margin-top:12px">
   <li><span class="n">1</span><span>저장소는 모의펀드 기록과 코드·데이터·커밋 이력을 공유하지 않는다.</span></li>
