@@ -1199,3 +1199,54 @@ render → fonts → factsheet 순서로 돌지만, 수동 빌드에서 fonts �
 `https://hoon4056.github.io/Personal-Equity-Portfolio/` HTTP 200 · 새 요약 탭(`sum-kpis`, `집계 중 4 / 20`)
 ·폰트·PDF 모두 200 확인. 검수본: `downloads/실전포트폴리오-적용-데스크톱.png`·`-모바일.png`,
 `shots/live-summary-desktop.png`·`-mobile.png`.
+
+## 28. 애플 디자인 기본기 이식 — 타입·대비·터치·모서리·모션 (2026-12-14)
+
+사용자 지시: **"걍 기본기야. 괜히 막 썼다가 애플 디자인 베꼈다는 소리 들을걸. 그래도 한번 테스트는 해보자.
+우리 포트폴리오 관리하는 거 있잖아. 그 중 내 개인 포트 있지? 그거 디자인을 이걸 적용해서 해줄래? 다른 기능은 그대로 하고."**
+학습한 기준은 `work/design-references/apple-design-skills-summary.md`(HIG 5수치 · Fluid Interfaces 스펙 · 동심 모서리·
+엣지 페이드 · 3단계 검수 게이트 · WebView 함정 2건).
+
+### 28-1. 적용 경계
+
+- **새 파일 하나로 격리했다**: `build/assets/design-basics.css`를 `site.css` 뒤에 링크. 기존 1655줄은 토큰·글자 크기만 손댔다.
+  **팩트시트(`factsheet_html.py`)에는 링크하지 않았다** — A4 1장 계산·조판에 영향 0(빌드 전후 PDF 407,488B·297.1mm 동일).
+- 데이터·계산·원장·스냅샷·OTS·정렬·필터·차트·테마 동작은 그대로. 회귀 18항목으로 확인했다.
+
+### 28-2. 바꾼 수치
+
+| 축 | 이전 | 이후 | 근거 |
+|---|---|---|---|
+| 본문(360px) | 13.5px | 15px/1.55 | HIG 17/22의 종이 밀도판(Muse: 15 유지, 14 회귀 금지) |
+| 라벨 하한 | 8.5~10.5px(91곳) | 11px | HIG 최소 11px |
+| 보조 회색 | `--text-3` #6f7973 (bg 4.17:1) | #545c58 (6.37:1 · 웜스톤 5.83:1) | 11px은 6:1(Muse) |
+| 브라스(작은 글자) | #8a6a30 (웜스톤 4.25:1) | #7d5f28 (5.03:1) | 4.5:1 |
+| 다크 보조 | #7b8681 (5.27:1) | #909a95 (5.90:1) | 동일 |
+| 탭바 번호 | line-2 (1.8:1) | text-3 (6.4:1) | 글자다 |
+| 360px 여백 | 18px | 20px(콘텐츠 320px) | HIG 16~20 |
+| 카드 반경 | 10px + 내부 7px | 10px + 내부 6px + 칩 2px | 동심 −4, Muse "12/8은 소비자 핀테크" |
+| 카드 여백(모바일) | 15/16 | 14/16 + 행 10 | Muse: 글자 아니라 간격을 조임 |
+| 터치 | 칩 26~34px·링크 17px | 보이는 크기 유지 + `::after`로 44×44 | HIG(히트 영역 분리) |
+| 헤더 높이 | 고정 34/66/58/54 | `min-height` | 200% 확대 대응 |
+| 헤더·탭바 페이드 | 없음(1px 선만) | 10px/8px, 0.88→0.55(60%)→0 + 경계 헤어라인 | Muse |
+| 표 가장자리 | 없음 | 마스크 24px(끝 12px 투명), `-webkit-` 병기 | 가로 스크롤 표 5개 |
+| 눌림 | 없음(click) | pointerdown 즉시 색 + scale 0.97(τ45ms), 복귀 90ms | Fluid Interfaces |
+
+### 28-3. 모션 구현 (중단 가능)
+
+`pressState{el,current,target,raf,last}` 하나로 rAF에서 지수감쇠(τ 45/90ms, 오버슈트 없음)만 계산한다.
+프레임마다 `getComputedStyle`·`getBoundingClientRect`를 읽지 않는다(WebView 강제 재계산 회피).
+`pointerup`·`pointercancel`·`pointerleave`·`scroll`(캡처)·`blur` 모두에서 원복하고, 같은 요소를 복귀 중에 다시 누르면
+`current`를 1로 리셋하지 않고 이어간다. 다른 요소를 누르면 이전 요소는 `pressClear()`로 즉시 정리한다.
+`prefers-reduced-motion`에서는 transform을 만들지 않고 색 변화만 남긴다.
+
+### 28-4. 검수
+
+- **Gemini Pro 2회전**: ① 조건부 ② 미통과 ③ 조건부(8건) → 5건 수정, 1건 오판정(`-webkit-mask-image`는 원래 병기),
+  2건 해당 없음 → 3회전 **GO**. 기록 `audit/reviews/2026-12-14-design-basics-gemini.md`.
+- **Muse 1회전**: 밀도·반경·페이드 3판정 전부 반영(위 표).
+- **기계 검증**: `tools/audit_design.py`(360×800 라이트/다크 14화면: 넘침·잘림·11px 미만·대비·터치 0건),
+  `tools/test_design.py`(18항목), `tools/qa_summary.py`(12화면), `verify.py` 1059건 실패 0, PDF 1장.
+- **라이브**: `https://hoon4056.github.io/Personal-Equity-Portfolio/` 200 · `assets/design-basics.css` 200 ·
+  body 15px · 카드 10px · 페이드 적용 확인. main `d275a48` / gh-pages `5b1c511`.
+- 검수본: `shots/design-2026-12-14/`(전후 360·1280, 다크, 보유·원칙·일지), `downloads/실전포트폴리오-디자인-*.png`.
