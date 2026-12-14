@@ -2141,6 +2141,12 @@ def build(active: str | None = None) -> None:
     for f in ASSETS.iterdir():
         if f.is_file():
             shutil.copy2(f, out / "assets" / f.name)
+    # 웹폰트 서브셋(build/fonts.py 산출)은 site/ 를 지울 때 함께 사라진다.
+    # 지운 채로 팩트시트 PDF를 인쇄하면 폴백 서체로 넓게 조판돼 1장을 넘는다(2026-12-14).
+    font_subset = ASSETS / "fonts" / "pretendard.generated.woff2"
+    if font_subset.exists():
+        (out / "assets" / "fonts").mkdir(parents=True, exist_ok=True)
+        shutil.copy2(font_subset, out / "assets" / "fonts" / "pretendard.woff2")
 
     pages = {
         "index.html": render_index(d, ""),

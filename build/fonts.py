@@ -18,6 +18,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "build" / "assets" / "fonts" / "PretendardVariable.woff2"
 OUT_DIR = ROOT / "site" / "assets" / "fonts"
 OUT = OUT_DIR / "pretendard.woff2"
+# render.py 는 site/ 를 통째로 지우고 다시 그린다(그 뒤에 이 단계가 도는 순서).
+# 그래서 마지막 서브셋을 build 쪽에 복사해 두고, render 가 지운 자리에 되돌려 놓는다.
+CACHE = ROOT / "build" / "assets" / "fonts" / "pretendard.generated.woff2"
 
 # 화면에 아직 없어도 앞으로 쓸 글자(기호·통화·화살표·원문자)는 미리 넣는다.
 ALWAYS = (
@@ -59,6 +62,8 @@ def main() -> int:
     Path(text_path).unlink(missing_ok=True)
     if rc:
         return rc
+    CACHE.parent.mkdir(parents=True, exist_ok=True)
+    CACHE.write_bytes(OUT.read_bytes())
     print(f"pretendard.woff2 · 글자 {len(text):,}자 · {OUT.stat().st_size:,}B")
 
     # 세리프(Noto Serif KR)는 2026-11-29 지시로 전면 제거 — 남은 산출물이 있으면 지운다.
