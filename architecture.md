@@ -1248,5 +1248,6 @@ render → fonts → factsheet 순서로 돌지만, 수동 빌드에서 fonts �
 - **기계 검증**: `tools/audit_design.py`(360×800 라이트/다크 14화면: 넘침·잘림·11px 미만·대비·터치 0건),
   `tools/test_design.py`(18항목), `tools/qa_summary.py`(12화면), `verify.py` 1059건 실패 0, PDF 1장.
 - **라이브**: `https://hoon4056.github.io/Personal-Equity-Portfolio/` 200 · `assets/design-basics.css` 200 ·
-  body 15px · 카드 10px · 페이드 적용 확인. main `d275a48` / gh-pages `5b1c511`.
+  body 15px · 카드 10px · 페이드 적용 확인. main `d275a48`→`2600d37` / gh-pages `5b1c511`→`578108c`
+  (1차 배포에서 413이 났다 — 검수용 스크린샷 200여 장 106MB가 함께 실렸기 때문이다. 검수본 9장으로 줄여 재배포했다.)
 - 검수본: `shots/design-2026-12-14/`(전후 360·1280, 다크, 보유·원칙·일지), `downloads/실전포트폴리오-디자인-*.png`.
