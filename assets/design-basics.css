@@ -1,0 +1,210 @@
+/* ============================================================================
+   디자인 기본기 — Apple HIG · Fluid Interfaces 이식 (2026-12-14)
+   근거: work/design-references/apple-design-skills-summary.md
+   지켜야 할 선: 딥 포레스트 잉크 · 웜페이퍼 · 헤어라인 · 그림자 없음 · 정보만.
+   바꾸는 것: ① 타입 스케일·자간·행간 ② 명도 대비 ③ 터치 히트 영역
+             ④ 여백·동심 모서리 ⑤ 스크롤 엣지 페이드 ⑥ 즉각 반응·중단 가능 모션
+   바꾸지 않는 것: 레이아웃 구조, 데이터, 계산, 모든 링크·탭·정렬·필터 동작.
+   ========================================================================== */
+
+:root {
+  /* ① 타입 — HIG 360px 세트(본문 17/22 · 서브헤드 15/20 · 풋노트 13/18 · 캡션 12/16 · 최소 11).
+     종이 원장의 밀도를 지키려고 본문은 15/23으로 한 단 낮춰 적용하고, 최소 11px은 그대로 지킨다. */
+  --fs-caption: 12px;
+  --fs-foot: 13px;
+  --fs-subhead: 15px;
+  --fs-body: 15px;
+  --fs-headline: 17px;
+  /* ② 터치 — HIG 기본 44×44, 최소 28×28. 보이는 크기는 그대로 두고 히트 영역을 넓힌다. */
+  --tap: 44px;
+  /* ③ 여백 스케일 4·8·12·16·20·24·32 (컨테이너 마진은 360px에서 20px) */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-8: 32px;
+  /* ④ 동심 모서리 — 바깥 10 · 안쪽 6(=10−4) · 칩 2. 중첩 한 단계마다 4px씩 줄인다.
+     (Muse 판정: 12/8은 소비자 핀테크 쪽으로 읽혀 원장 톤이 약해진다 → 10/6) */
+  --r-outer: 10px; --r-inner: 6px; --r-chip: 2px;
+}
+
+/* ── 타이포: 크기·행간·자간을 한 세트로 ─────────────────────────────────── */
+body {
+  font-size: var(--fs-body);
+  line-height: 1.55;            /* 15/23 */
+  letter-spacing: 0;            /* 본문 자간 0 — 작은 라벨만 양수 */
+}
+.prose, .about-prose p, .pm-card p, .about-list li { font-size: 15px; line-height: 1.72; }
+.callout { font-size: 13.5px; line-height: 1.72; }
+.lede { font-size: 15px; line-height: 1.65; }
+.tbl { font-size: 13px; }
+.tbl thead th { font-size: 11px; letter-spacing: 0.08em; }
+.notes { font-size: 12px; }
+
+/* 숫자는 고정폭 + 크기별 광학 자간(큰 숫자 −0.02~−0.04em, 작은 라벨 +0.01~0.08em) */
+.kpi-value, .kpi-num, .sum-kpi-value, .hero h1, .hero .hq-v, .doc-head h1,
+.stat .v, .sum-h-ret, .sum-h-con b, .sum-h-w b, .sum-bar-pct, .sum-g-top b,
+.chart-now b, .chart-end b, .sum-preinc-v { font-variant-numeric: tabular-nums lining-nums; }
+.kpi-value, .sum-kpi-value { letter-spacing: -0.035em; }
+.sum-h-ret, .sum-h-con b, .sum-h-w b, .sum-bar-pct, .sum-g-top b,
+.chart-now b, .chart-end b, .ps b, .chip-v { letter-spacing: -0.01em; }
+.sum-kpi-value .unit { font-size: 12px; letter-spacing: 0; }
+
+/* 단어·숫자는 중간에서 끊지 않는다(360px에서 `0 00660`, `19,745,32 3`처럼 갈라지던 것).
+   띄어쓰기에서만 접히고, 넘치면 말줄임·줄바꿈으로 처리한다. */
+:where(.sum-kpi-foot, .sum-kpi-sub, .sum-kpi-value, .sum-meta, .sum-h-name,
+       .sum-h-w, .sum-h-ret, .sum-h-con, .sum-exec-row, .sum-g-top, .sum-g-note,
+       .sum-mini-h, .sum-mini-foot, .sum-foot, .sum-bar-name, .sum-seal, .sum-seal-meta,
+       .sum-preinc, .tbl td, .tbl th, .chip, .badge, .seg, .doc-meta, .hero .doc-meta,
+       .kpi-day, .kpi-sub, .chart-y span, .chart-x span, .chart-tip, .foot p) {
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+
+/* 작은 라벨 하한을 11px에서 한 번 더 보정(단위·티커) */
+.sum-kpi-value .unit { font-size: 12px; }
+.tbl td.name .tk, .tag-k { font-size: 11.5px; }
+
+/* ── 대비: 작은 보조 텍스트 4.5:1 이상 ─────────────────────────────────── */
+/* 탭바 번호는 장식처럼 보여도 글자다 — line-2(1.8:1) 대신 text-3(5.3:1)을 쓴다 */
+.tabbar a .tick { color: var(--text-3); font-size: 11px; letter-spacing: 0.06em; }
+.tabbar a[aria-current="page"] .tick { color: var(--brass); }
+.hero .hq-m, .hero .doc-meta { color: rgba(255, 255, 255, 0.72); }
+.seal-line { color: rgba(255, 255, 255, 0.78); }
+
+/* ── 터치 영역: 보이는 크기는 그대로, 히트 영역만 44×44로 ──────────────── */
+/* 세그먼트 버튼(테마·색) — 360px에서 42px이던 것을 44px로 */
+.topbar-tools .seg, .navbar-in .seg { min-height: 44px; padding: 0 12px; }
+.skip:focus { min-height: 44px; display: inline-flex; align-items: center; }
+.brand { min-height: 44px; display: inline-flex; align-items: center; }
+.tbl-wrap .chip, .chips .chip { min-height: 34px; }
+/* 정렬·필터 칩은 보이는 높이를 34px로 두고 히트 영역만 44px로 넓힌다 */
+.chip { position: relative; }
+.chip::after { content: ""; position: absolute; inset: -6px -2px; }
+
+/* 글자만 있는 링크·작은 칩은 레이아웃을 건드리지 않고 ::after로 히트 영역을 넓힌다.
+   (HIG: 칩이 26~32px로 보여도 히트 영역은 44px로 분리) */
+.sum-link, a.badge, .chip-line, .sum-chips .chip { position: relative; }
+.sum-link::after, a.badge::after {
+  content: ""; position: absolute; inset: -14px -8px;      /* 보이는 크기는 그대로, 히트만 44px로 */
+}
+.sum-link::after { inset: -14px; }   /* 11px 글자 → 히트 44×44 이상 */
+.chip-line::after { content: ""; position: absolute; inset: -8px -2px; }
+.sum-chips .chip::after { content: ""; position: absolute; inset: -10px -2px; }
+/* 히트 영역이 겹치지 않게 간격을 확보 */
+.sum-chips.chips { gap: 6px; }
+.chips.sum-chips { padding: 4px 0; }
+
+/* 스크롤 리스트 안에서 눌러도 스크롤이 계속되도록 — 확대·두번탭 지연 없이 팬 허용 */
+.sum-link, .seg, .chip, .chip-line, .sum-chips .chip, .brand, .tabbar a,
+.navtabs a, .hold-card, .tbl a.rowlink { touch-action: manipulation; }
+
+/* 푸터 문서 링크·스킵 링크도 손가락으로 정확히 눌리게 */
+.skip { display: inline-flex; align-items: center; min-height: var(--tap); }
+@media (pointer: coarse) {
+  .foot .row { gap: 0; }
+  .foot .row a { min-height: var(--tap); display: flex; align-items: center; }
+}
+
+/* ── 여백·모서리: 4·8·12·16·20·24·32 · 동심 반경 ───────────────────────── */
+.sum-card, .sum-kpis { border-radius: var(--r-outer); }
+.sum-card { padding: 16px 20px 18px; }
+.sum-kpi { padding: 16px 18px 14px; }
+/* 동심 모서리 — 카드 10 − 셀 간격 4 = 6. 작은 태그는 2(헤어라인) */
+.sum-risk-cell { border-radius: var(--r-inner); padding: 10px 11px; }
+.sum-risk-grid { gap: 8px; }
+.sum-row, .sum-strips { gap: 16px; }
+.chart-tip { border-radius: var(--r-inner); }
+.sum-exec-row .tag, .sum-h-dv, .sum-mini .sum-stack { border-radius: var(--r-chip); }
+.sum-card-head { margin-bottom: 14px; }
+.sum-hold { margin-top: 4px; }
+.sum-h-row { padding: 10px 0; }
+/* 390px 이하: 종목 부가 줄은 말줄임으로 정보를 자르지 않고 두 줄로 접는다 */
+@media (max-width: 430px) {
+  .sum-h-name div span {
+    white-space: normal; overflow: visible; text-overflow: clip;
+    line-height: 1.35;
+  }
+}
+/* KPI 카드 내부 리듬도 4·8·12 스케일로 */
+.sum-kpi-head { margin-bottom: 8px; }
+.sum-kpi-sub { margin-top: 8px; }
+.sum-kpi-foot { margin-top: 8px; }
+.sum-kpi .sum-split { margin-top: 12px; }
+.sum-kpi .sum-spark { padding-top: 12px; }
+.sum-meta { gap: 4px 16px; }
+
+/* 스크롤 여백: 360px에서 좌우 20px(콘텐츠 320px) */
+@media (max-width: 700px) {
+  :root { --pad: 20px; }
+  .sum-kpi { padding: 14px 14px 13px; }
+  .sum-card { padding: 14px 16px 15px; }
+  /* KPI 아래 두 값은 한 줄에 밀어 넣지 않고 세로로 쌓아 숫자를 자르지 않는다 */
+  .sum-kpi-foot { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .sum-kpi-sub { gap: 2px 6px; }
+  .layout { padding-left: max(var(--pad), env(safe-area-inset-left));
+            padding-right: max(var(--pad), env(safe-area-inset-right)); }
+}
+
+/* 텍스트 200% 확대에서도 잘리지 않게 고정 height 대신 min-height */
+.utilbar-in { height: auto; min-height: 34px; padding-top: 6px; padding-bottom: 6px; }
+.navbar-in { height: auto; min-height: 66px; }
+.navtabs { height: auto; min-height: 66px; }
+.navtabs a { min-height: 44px; }
+@media (max-width: 1023px) { .navbar-in { min-height: 58px; } }
+@media (max-width: 700px) { .navbar-in { min-height: 54px; } }
+
+/* ── 스크롤 엣지 페이드: 고정 헤더 아래 1px 선 대신 종이색 그라데이션 ──── */
+.topbar { --fade-h: 10px; }
+.topbar::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: var(--fade-h);
+  background:
+    linear-gradient(to bottom, color-mix(in srgb, var(--bg) 88%, transparent) 0,
+                    color-mix(in srgb, var(--bg) 55%, transparent) 60%, transparent 100%);
+  border-top: 1px solid var(--line);      /* 구조는 헤어라인이 잡고, 페이드는 콘텐츠 쪽으로만 */
+  opacity: 0; transition: opacity 180ms ease-out; pointer-events: none; z-index: -1;
+}
+html.is-scrolled .topbar::after { opacity: 1; }
+@media (max-width: 700px) { .topbar { --fade-h: 10px; } }
+/* 하단 탭바 위로 지나가는 내용도 같은 방식으로 사라진다. 페이드 띠가 터치를 가로채지 않게
+   pointer-events:none을 반드시 둔다(14px 띠가 마지막 행 링크를 덮는 사고 방지). */
+.tabbar::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 8px;
+  background: linear-gradient(to top, color-mix(in srgb, var(--bg) 88%, transparent) 0,
+                    color-mix(in srgb, var(--bg) 55%, transparent) 60%, transparent 100%);
+  pointer-events: none;
+}
+/* 가로로 넘치는 표는 오른쪽(또는 왼쪽) 가장자리를 종이색으로 지운다 */
+.tbl-wrap { touch-action: pan-x pan-y; }
+.tbl-wrap.can-scroll-right {
+  mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 24px), transparent calc(100% - 12px));
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 24px), transparent calc(100% - 12px));
+}
+.tbl-wrap.can-scroll-left {
+  mask-image: linear-gradient(to right, transparent 12px, #000 24px);
+  -webkit-mask-image: linear-gradient(to right, transparent 12px, #000 24px);
+}
+.tbl-wrap.can-scroll-left.can-scroll-right {
+  mask-image: linear-gradient(to right, transparent 12px, #000 24px, #000 calc(100% - 24px), transparent calc(100% - 12px));
+  -webkit-mask-image: linear-gradient(to right, transparent 12px, #000 24px, #000 calc(100% - 24px), transparent calc(100% - 12px));
+}
+
+/* ── 즉각 반응: pointerdown에서 바로 칠한다(click 대기·전환 없음) ──────── */
+.is-press { transition: none !important; }
+/* 뗄 때는 색만 140ms에 걸쳐 돌아온다. scale은 rAF가 마저 줄이고,
+   복귀가 끝나면 .is-release를 제거해 기존 전환과 충돌하지 않게 한다. */
+.is-release { transition: opacity 140ms ease-out, background-color 140ms ease-out, color 140ms ease-out; }
+a.sum-link.is-press, a.badge.is-press, .brand.is-press, .tbl a.rowlink.is-press,
+.tabbar a.is-press, .navtabs a.is-press { opacity: 0.62; }
+/* focus-visible: 키보드 사용자에게만 보이는 이중 테두리 */
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--brass); outline-offset: 3px; border-radius: var(--r-chip);
+}
+.sum-link:focus-visible, .sum-chips .chip:focus-visible, .chip-line:focus-visible {
+  outline: 2px solid var(--brass); outline-offset: 6px;
+}
+/* 눌림 스케일은 JS(rAF 상태 객체)가 transform으로만 만진다. 레이아웃은 건드리지 않는다. */
+.pressing { will-change: transform; }
+
+/* reduce-motion: 움직임 대신 즉시 색 변화만(크로스페이드 대체) */
+@media (prefers-reduced-motion: reduce) {
+  .is-press { transform: none !important; }
+  html { scroll-behavior: auto; }
+  .topbar::after { transition: none; }
+}
