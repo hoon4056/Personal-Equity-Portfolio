@@ -135,6 +135,7 @@ def shell(d: dict, base: str, title: str, desc: str, active: str, body: str,
 <meta name="description" content="{esc(desc)}">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="{base}assets/site.css">
+<link rel="stylesheet" href="{base}assets/design-basics.css">
 {page_css}
 <script>(function(){{var r=document.documentElement;try{{var t=localStorage.getItem('dl.theme'),c=localStorage.getItem('dl.colors');if(t)r.dataset.theme=t;if(c)r.dataset.colors=c;}}catch(e){{}}}})();</script>
 </head>
@@ -1604,7 +1605,7 @@ def render_ips(d: dict, base: str) -> str:
 
     comp_rows = "".join(f"""<tr>
   <td>{esc(c['id'])} <span class="muted small">{esc(c['label'])}</span>
-    <span class="tk" style="display:block;font:10.5px var(--mono);color:var(--text-3);font-weight:400;margin-top:2px">{esc(c['note'])}</span></td>
+    <span class="tk" style="display:block;font:11.5px var(--mono);color:var(--text-3);font-weight:400;margin-top:2px">{esc(c['note'])}</span></td>
   <td class="muted small h-sm">{esc(c['metric'])}</td>
   <td class="num">{actual_cell(c)}</td>
   <td class="num">{esc(c['target'])}</td>
@@ -1637,7 +1638,7 @@ def render_ips(d: dict, base: str) -> str:
         current = item.get("digest") == d.get("ips_hash")
         ips_rows.append(f"""<tr><td class="mono">{esc(item.get('file'))}
           {'<span class="badge ok">현재</span>' if current else '<span class="badge">보관</span>'}
-          <span style="display:block;font-size:10.5px;color:var(--text-3);margin-top:2px">{esc(item.get('ots') or '—')}</span></td>
+          <span style="display:block;font-size:11.5px;color:var(--text-3);margin-top:2px">{esc(item.get('ots') or '—')}</span></td>
           <td class="mono h-sm">{esc(C.short_hash(item.get('digest'), 12))}</td>
           <td class="small nowrap">{esc(kst(item.get('submitted_at')))}</td>
           <td>{badge}</td></tr>""")

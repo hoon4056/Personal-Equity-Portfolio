@@ -173,4 +173,124 @@
 
     wrap._chartRefresh = function () { if (last >= 0 && !tip.hidden) render(last); };
   });
+
+  /* ── 스크롤 엣지 페이드 ────────────────────────────────────────────────
+     헤더 아래·탭바 위·가로 표 가장자리를 종이색으로 지운다. 스크롤 값은
+     rAF 안에서 한 번만 읽고, 상태 객체(scrollState)에 마지막 값만 둔다. */
+  var scrollState = { y: -1, raf: 0 };
+  function scrollFrame() {
+    scrollState.raf = 0;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    if ((y > 6) !== (scrollState.y > 6)) {
+      root.classList.toggle("is-scrolled", y > 6);
+    }
+    scrollState.y = y;
+  }
+  window.addEventListener("scroll", function () {
+    if (!scrollState.raf) scrollState.raf = requestAnimationFrame(scrollFrame);
+  }, { passive: true });
+  scrollFrame();
+
+  document.querySelectorAll(".tbl-wrap").forEach(function (w) {
+    var st = { raf: 0, left: -1, right: -1 };
+    function frame() {
+      st.raf = 0;
+      var max = w.scrollWidth - w.clientWidth;
+      var x = w.scrollLeft;
+      var l = max > 4 && x > 4 ? 1 : 0;
+      var r = max > 4 && x < max - 4 ? 1 : 0;
+      if (l !== st.left) { st.left = l; w.classList.toggle("can-scroll-left", !!l); }
+      if (r !== st.right) { st.right = r; w.classList.toggle("can-scroll-right", !!r); }
+    }
+    w.addEventListener("scroll", function () {
+      if (!st.raf) st.raf = requestAnimationFrame(frame);
+    }, { passive: true });
+    frame();
+  });
+
+  /* ── 즉각 반응 · 중단 가능 모션 (Fluid Interfaces) ───────────────────────
+     · pointerdown에서 눌림을 바로 칠한다(click을 기다리지 않음, 100ms 지연 제거).
+     · scale은 rAF 안의 상태 객체(pressState)로만 만들고, 프레임마다
+       getComputedStyle·getBoundingClientRect를 읽지 않는다(강제 스타일 재계산 방지).
+     · 스크롤 리스트에서는 pointerup 대신 pointercancel이 온다 → up·cancel·leave·scroll
+       모두에서 원복한다(찌그러진 채 멈추는 WebView 함정 차단).
+     · 새 입력은 목표값이 아니라 현재값에서 다시 시작한다(중단 가능).
+     · reduce-motion이면 scale을 만들지 않고 즉시 색 변화만 남긴다. */
+  var reduceMotion = false;
+  try { reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { /* 무시 */ }
+
+  var PRESS_SEL = ".seg, .chip, .chip-line, .sum-link, .tabbar a, .navtabs a, .brand, " +
+                  "a.badge, a.hold-card, .tbl a.rowlink, .skip, [data-press]";
+  var pressState = { el: null, current: 1, target: 1, raf: 0, last: 0 };
+
+  function pressFrame(ts) {
+    var s = pressState, el = s.el;
+    if (!el) { s.raf = 0; return; }
+    var dt = s.last ? Math.min(64, ts - s.last) : 16;
+    s.last = ts;
+    var tau = s.target < s.current ? 45 : 90;   // 누를 때 45ms · 뗄 때 90ms(오버슈트 없음)
+    var k = 1 - Math.exp(-dt / tau);
+    s.current += (s.target - s.current) * k;
+    if (Math.abs(s.target - s.current) < 0.0015) s.current = s.target;
+    el.style.transform = s.current === 1 ? "" : "scale(" + s.current.toFixed(4) + ")";
+    if (s.current === s.target) {
+      el.classList.remove("pressing", "is-release");
+      if (s.current === 1) { el.style.transform = ""; s.el = null; }
+      s.raf = 0; s.last = 0;
+      return;
+    }
+    s.raf = requestAnimationFrame(pressFrame);
+  }
+
+  /* 즉시 끝내기 — 다른 요소를 새로 누를 때 이전 요소가 찌그러진 채 남지 않게 */
+  function pressClear(el) {
+    if (!el) return;
+    el.classList.remove("is-press", "is-release", "pressing");
+    el.style.transform = "";
+  }
+
+  function pressStart(el) {
+    var s = pressState;
+    if (s.el && s.el !== el) {
+      pressClear(s.el);
+      s.el = null; s.raf = 0; s.last = 0;
+    }
+    /* 같은 요소를 복귀 중에 다시 누르면 현재 화면값에서 이어간다(중단 가능) */
+    var same = s.el === el;
+    s.el = el;
+    if (!same) s.current = 1;
+    s.target = 0.97;
+    el.classList.remove("is-release");
+    el.classList.add("is-press", "pressing");
+    if (reduceMotion) return;
+    if (!s.raf) { s.last = 0; s.raf = requestAnimationFrame(pressFrame); }
+  }
+
+  function pressEnd() {
+    var s = pressState;
+    if (!s.el) return;
+    var el = s.el;
+    el.classList.remove("is-press");
+    if (reduceMotion) { pressClear(el); s.el = null; return; }
+    /* 복귀 중에는 .is-release로 색만 140ms에 걸쳐 되돌리고, scale은 rAF가 마저 줄인다 */
+    el.classList.add("is-release");
+    s.target = 1;
+    if (!s.raf) { s.last = 0; s.raf = requestAnimationFrame(pressFrame); }
+  }
+
+  document.addEventListener("pointerdown", function (e) {
+    if (e.button !== undefined && e.button > 0) return;
+    var t = e.target;
+    if (!t || !t.closest || t.closest(".chart-wrap")) return;   // 차트는 자체 제스처
+    var el = t.closest(PRESS_SEL);
+    if (!el || el.disabled) return;
+    pressStart(el);
+  }, { passive: true });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(function (type) {
+    document.addEventListener(type, pressEnd, { passive: true });
+  });
+  /* scroll은 버블링하지 않는다 → 캡처 단계로 받아 .tbl-wrap 안쪽 스크롤에서도 원복 */
+  document.addEventListener("scroll", pressEnd, { passive: true, capture: true });
+  window.addEventListener("scroll", pressEnd, { passive: true });
+  window.addEventListener("blur", pressEnd);
 })();
