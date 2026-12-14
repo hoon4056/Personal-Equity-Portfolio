@@ -125,9 +125,10 @@ body {
 /* KPI 카드 내부 리듬도 4·8·12 스케일로 */
 .sum-kpi-head { margin-bottom: 8px; }
 .sum-kpi-sub { margin-top: 8px; }
-.sum-kpi-foot { margin-top: 8px; }
+.sum-kpi-foot { margin-top: 8px; font-size: 12px; line-height: 1.5; }   /* 데이터 캐프션은 12/16(Muse) */
 .sum-kpi .sum-split { margin-top: 12px; }
 .sum-kpi .sum-spark { padding-top: 12px; }
+.sum-mini-foot, .sum-g-note { font-size: 12px; line-height: 1.5; }
 .sum-meta { gap: 4px 16px; }
 
 /* 스크롤 여백: 360px에서 좌우 20px(콘텐츠 320px) */
