@@ -1,6 +1,16 @@
 {
   "date": "2026-12-14",
-  "at": "2026-12-14T15:43:08+09:00",
-  "result": "fail",
-  "stage": "post_seal"
+  "at": "2026-12-14T15:46:00+09:00",
+  "result": "settled",
+  "price_date": "2026-12-14",
+  "nav_krw": 19815609.0,
+  "nav_index": 910.1430917761187,
+  "twr_cum_pct": -8.985690822388126,
+  "twr_daily_pct": 1.5968493280688723,
+  "cash_flow_krw": 0,
+  "snapshot_hash": "51332e0bed8f68029dc0f74495f0dbfc0fe0512f5c50803fedb102753a0ef66b",
+  "prev_hash": "af9d0f4e36171930cb12b28ff98aa65adcd8c02c50d7e9e503c940171613d00f",
+  "ots": "submitted",
+  "published": true,
+  "note": "봉인 후 팩트시트 PDF가 폴백 서체로 조판돼(1장 초과) post_seal 단계가 2로 멈췄다. 원인은 build/render.py 가 site/ 를 지우며 웹폰트 서브셋을 함께 지운 것 — render 가 서브셋을 복원하고 settle post_seal 에 build/fonts.py 를 넣어 고친 뒤 같은 봉인으로 이어서 배포했다(스냅샷 해시·OTS 접수는 그대로)."
 }
