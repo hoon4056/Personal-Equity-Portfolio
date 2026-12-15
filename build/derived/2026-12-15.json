@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-15",
-  "generated_at": "2026-12-15T15:42:01+09:00",
+  "generated_at": "2026-12-15T23:05:15+09:00",
   "inception": {
     "date": "2026-12-02",
     "nav_index_base": 1000.0
@@ -3630,7 +3630,7 @@
     "snapshot_path": "snapshots/2026-12-15.json",
     "snapshot_hash": "e822a56a536bc40f7d18ce8b878d9e7b313d667de61be13f7e7448008d2b77cb",
     "ots_file": "audit/ots/2026-12-15.json.ots",
-    "ots_status": "pending",
+    "ots_status": "bitcoin",
     "attestations": [
       {
         "kind": "pending",
@@ -3638,18 +3638,36 @@
         "commitment": "6b20e138a8d2cbd8888d3b5b387be2d7b91da3a0845a7befad016da8dd5c033fffa69d2a5d81a46eee5b1515"
       },
       {
+        "kind": "block",
+        "chain": "bitcoin",
+        "block_height": 980245,
+        "commitment": "e8cdca4833b3aacc1acf803aaab9a4e61ec19615ddc7d3b310dcf55877d10ab8"
+      },
+      {
         "kind": "pending",
         "calendar": "https://btc.calendar.catallaxy.com",
         "commitment": "6b20e13959701bebc4cc2e3457c07c738f02cada5ef82e89618b4ae1bc0c4a61a9faef113c85454d2fa7540d"
       },
       {
+        "kind": "block",
+        "chain": "bitcoin",
+        "block_height": 980252,
+        "commitment": "8ad5c49e6fad52daf4b7056cfcffc79a621f32377c47d21187a72462e14f145b"
+      },
+      {
         "kind": "pending",
         "calendar": "https://alice.btc.calendar.opentimestamps.org",
         "commitment": "6b20e137f62f471ab2759de72604e0334160773168c1db7e0acee5738eb36d0bb0ee9c2b1b0ea41307930ee0"
+      },
+      {
+        "kind": "block",
+        "chain": "bitcoin",
+        "block_height": 980245,
+        "commitment": "e8cdca4833b3aacc1acf803aaab9a4e61ec19615ddc7d3b310dcf55877d10ab8"
       }
     ],
     "submitted_at": "2026-12-15T15:42:01+09:00",
-    "bitcoin_block": null,
+    "bitcoin_block": 980245,
     "digest": "e822a56a536bc40f7d18ce8b878d9e7b313d667de61be13f7e7448008d2b77cb",
     "ledger_change_note": "2026-12-07 장 마감 뒤 접수된 체결 2건(NET 6주 전량 매도 · RBRK 18주 추가 매수, 19주 합계)을 원장에 넣고 12-07 스냅샷을 v3로 재계산·재봉인. 원장 행: tx_20261207_002(매도, 입금 2,986,785원) · tx_20261207_003(매수 18주, 2,968,667원).",
     "superseded": [
@@ -4319,8 +4337,8 @@
         "file": "snapshots/2026-12-15.json",
         "ots": "audit/ots/2026-12-15.json.ots",
         "digest": "e822a56a536bc40f7d18ce8b878d9e7b313d667de61be13f7e7448008d2b77cb",
-        "status": "pending",
-        "bitcoin_block": null,
+        "status": "bitcoin",
+        "bitcoin_block": 980245,
         "calendars": [
           "https://alice.btc.calendar.opentimestamps.org",
           "https://bob.btc.calendar.opentimestamps.org",
@@ -4333,14 +4351,32 @@
             "commitment": "6b20e138a8d2cbd8888d3b5b387be2d7b91da3a0845a7befad016da8dd5c033fffa69d2a5d81a46eee5b1515"
           },
           {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 980245,
+            "commitment": "e8cdca4833b3aacc1acf803aaab9a4e61ec19615ddc7d3b310dcf55877d10ab8"
+          },
+          {
             "kind": "pending",
             "calendar": "https://btc.calendar.catallaxy.com",
             "commitment": "6b20e13959701bebc4cc2e3457c07c738f02cada5ef82e89618b4ae1bc0c4a61a9faef113c85454d2fa7540d"
           },
           {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 980252,
+            "commitment": "8ad5c49e6fad52daf4b7056cfcffc79a621f32377c47d21187a72462e14f145b"
+          },
+          {
             "kind": "pending",
             "calendar": "https://alice.btc.calendar.opentimestamps.org",
             "commitment": "6b20e137f62f471ab2759de72604e0334160773168c1db7e0acee5738eb36d0bb0ee9c2b1b0ea41307930ee0"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 980245,
+            "commitment": "e8cdca4833b3aacc1acf803aaab9a4e61ec19615ddc7d3b310dcf55877d10ab8"
           }
         ],
         "submitted_at": "2026-12-15T15:42:01+09:00"
