@@ -16,7 +16,7 @@
 <header class="topbar">
   <div class="utilbar">
     <div class="utilbar-in">
-      <span class="seal-state">Independent Audit<i class="dot"></i><b>비트코인 봉인</b></span>
+      <span class="seal-state">Independent Audit<i class="dot"></i><b>OTS 접수</b></span>
       <div class="utilbar-right">
         <span><span class="k">기준일</span><span class="v">2026-12-16</span></span>
         <span><span class="k">통화</span><span class="v">KRW</span></span>
@@ -50,7 +50,7 @@
     <p class="eyebrow">Journal · 결정과 결과</p>
     <h1>매매일지 · 회고</h1>
     <div class="sub">결정과 결과를 같은 자리에. 회고는 규칙 개정으로 이어질 때만 기록.</div>
-    <div class="doc-meta"><span>기록 <b>6건</b></span><span>회고 <b>1편</b></span>
+    <div class="doc-meta"><span>기록 <b>7건</b></span><span>회고 <b>1편</b></span>
     <span>기산 <b>2026-12-02</b></span></div>
   </div>
 </div>
@@ -84,12 +84,12 @@
 
 <div class="subhead" id="ledger"><b>원장 변경</b><span>이번 봉인에서 무엇이 바뀌었나</span></div>
 <div class="callout">
-  <b>v3 기준 — 원장은 지우지 않고 행을 더합니다.</b>
-  2026-12-07 장 마감 뒤 접수된 체결 2건(NET 6주 전량 매도 · RBRK 18주 추가 매수, 19주 합계)을 원장에 넣고 12-07 스냅샷을 v3로 재계산·재봉인. 원장 행: tx_20261207_002(매도, 입금 2,986,785원) · tx_20261207_003(매수 18주, 2,968,667원).
-  <div class="tiny" style="margin-top:8px">이전 버전 스냅샷·증명은 superseded 에 보존. prev_hash 로 이전 해시를 잇는다.</div>
+  <b>v2 기준 — 원장은 지우지 않고 행을 더합니다.</b>
+  2026-12-11 미장 루브릭(RBRK) 19주 전량 손절 체결을 원장에 소급 반영하고 12-11·12-14·12-15·12-16 스냅샷을 v2로 재계산·재봉인했습니다. 원장 행: tx_20261211_001(매도 19주, 평균 103.3400달러, 입금 2,584,460원, 실현손익 -545,971원, 증빙 B-9). 이전 버전 스냅샷과 증명은 snapshots/superseded/·audit/ots/superseded/ 에 보존했고, 해시 체인은 새로 이어 붙였습니다. RBRK 보유 0주 — 사이트·팩트시트에서 종목이 빠지고 그 대금이 예수금으로 옮겨졌습니다.
+  <div class="tiny" style="margin-top:8px">2026-12-11 루브릭(RBRK) 19주 전량 매도 소급 반영에 따른 이월 잔고·예수금 재계산 및 해시 체인 재연결(직전 날짜 스냅샷 해시가 바뀌어 재봉인).</div>
 </div>
 <ul class="notes">
-  <li><span class="n">1</span><span>2026-12-04 ACCT_MAIN GOOGL 매도 8주 · 현금 +3,030,531원</span></li><li><span class="n">2</span><span>2026-12-04 ACCT_MAIN NET 매수 6주 · 현금 -2,877,138원</span></li><li><span class="n">3</span><span>2026-12-04 ACCT_MAIN 094170 매수 4주 · 현금 -78,242원</span></li><li><span class="n">4</span><span>2026-12-07 ACCT_MAIN RBRK 매수 1주 · 현금 -161,764원</span></li><li><span class="n">5</span><span>2026-12-07 ACCT_MAIN NET 매도 6주 · 현금 +2,986,785원</span></li><li><span class="n">6</span><span>2026-12-07 ACCT_MAIN RBRK 매수 18주 · 현금 -2,968,667원</span></li><li><span class="n">7</span><span>2026-12-04 ACCT_MAIN fee -7,079원</span></li>
+  <li><span class="n">1</span><span>2026-12-04 ACCT_MAIN GOOGL 매도 8주 · 현금 +3,030,531원</span></li><li><span class="n">2</span><span>2026-12-04 ACCT_MAIN NET 매수 6주 · 현금 -2,877,138원</span></li><li><span class="n">3</span><span>2026-12-04 ACCT_MAIN 094170 매수 4주 · 현금 -78,242원</span></li><li><span class="n">4</span><span>2026-12-07 ACCT_MAIN RBRK 매수 1주 · 현금 -161,764원</span></li><li><span class="n">5</span><span>2026-12-07 ACCT_MAIN NET 매도 6주 · 현금 +2,986,785원</span></li><li><span class="n">6</span><span>2026-12-07 ACCT_MAIN RBRK 매수 18주 · 현금 -2,968,667원</span></li><li><span class="n">7</span><span>2026-12-11 ACCT_MAIN RBRK 매도 19주 · 현금 +2,584,460원</span></li><li><span class="n">8</span><span>2026-12-04 ACCT_MAIN fee -7,079원</span></li>
 </ul>
 
 <div class="subhead" id="exec"><b>체결</b><span>개시 이후</span></div>
@@ -110,11 +110,13 @@
         <td>sell</td><td class="num">6</td><td class="num">378.85</td>
         <td class="num">2,986,785</td><td>2026-12-07 해외주식매매일지 상세(증빙 B-7) — 클라우드플레이</td></tr><tr><td>2026-12-07</td><td>ACCT_MAIN</td><td>RBRK</td>
         <td>buy</td><td class="num">18</td><td class="num">125.18</td>
-        <td class="num">2,968,667</td><td>2026-12-07 해외주식매매일지 상세(증빙 B-8) — 루브릭(RBR</td></tr></tbody>
+        <td class="num">2,968,667</td><td>2026-12-07 해외주식매매일지 상세(증빙 B-8) — 루브릭(RBR</td></tr><tr><td>2026-12-11</td><td>ACCT_MAIN</td><td>RBRK</td>
+        <td>sell</td><td class="num">19</td><td class="num">103.34</td>
+        <td class="num">2,584,460</td><td>2026-12-11 미장(한국시각 12-12 00:30~01:00 사이)</td></tr></tbody>
 </table>
 </div>
 <div class="callout" id="filter-empty" hidden style="margin-top:10px">
-  <b>개시 이후 체결 6건.</b> 원장(ledger/transactions.jsonl)에 기록된 그대로입니다. 체결일과 원장 기록일이 다르면 아래 ‘봉인 지연’ 표에 그대로 적습니다.
+  <b>개시 이후 체결 7건.</b> 원장(ledger/transactions.jsonl)에 기록된 그대로입니다. 체결일과 원장 기록일이 다르면 아래 ‘봉인 지연’ 표에 그대로 적습니다.
 </div>
 
 <section class="section" id="timeline">
@@ -212,6 +214,18 @@
   <div class="when">2026-12-08</div>
   <h3>IPS-8 점검 기준 정정 — 체결 시각이 없을 때는 날짜 단위로 센다</h3>
   <p>12-07 NET 매도·루브릭 18주를 12-08 13:10에 원장에 적으면서, IPS-8 점검이 &#x27;체결일 자정&#x27;을 24시간의 기점으로 삼아 다음 날 오후에 적은 기록을 위반으로 표시하는 것을 확인했다. 실제 경과는 운용자 발화(12-07 21:04 KST)에서 기록까지 16시간 남짓이고, IPS-5 가 이미 쓰던 기준(&#x27;체결일 또는 다음 날에 쓴 기록까지가 24시간 안&#x27;)과도 어긋난다. 체결 시각(ts_kst)이 원장에 있는 행은 그 시각부터 24시간을 그대로 세고, 시각이 없는 행만 날짜 단위로 바꿨다. 점검을 느슨하게 한 것이 아니라, 시각이 없을 때의 근사치를 IPS-5 와 같게 맞춘 것이다.</p>
+</li><li class="" data-kind="체결">
+  <div class="when">2026-12-11</div>
+  <h3>루브릭(RBRK) 19주 전량 손절 — 미리 정한 Kill Switch 발동</h3>
+  <p>12-10에 걸어둔 M-STOCK 서버자동주문(손절 103.50달러, 시장가)이 12-11 미장에서 체결됐다. 저가 101.87달러까지 밀린 날이고, 체결 평균은 103.34달러 — 손절선보다 0.16달러 낮은 시장가 슬리피지다. 19주 전량, 입금 2,584,460원, 원화 실현손익 -545,971원(-17.44%). 매도 사유는 운용자 판단이 아니라 체결 문서에 미리 적어둔 &#x27;종가 103.50달러 이탈 시 가설 폐기&#x27; 규칙이다.</p>
+</li><li class="" data-kind="기타">
+  <div class="when">2026-12-17</div>
+  <h3>12-11~12-16 스냅샷 재봉인 — 루브릭 매도 소급 반영</h3>
+  <p>12-11 손절 체결이 원장에 없어 12-11~12-16 스냅샷이 루브릭 19주를 계속 보유로 평가하고 있었다. 체결내역 캡처를 받아 tx_20261211_001로 넣고 네 날짜를 v2로 다시 계산·재봉인했다. 이전 버전 스냅샷과 증명은 superseded로 보존했고 해시 체인은 새로 이었다. NAV는 12-11 19,433,969원(-70,188), 12-14 19,781,319원(-34,290), 12-15 19,671,269원(+45,188), 12-16 19,696,319원(+30,814)이 됐다.</p>
+</li><li class="" data-kind="공시">
+  <div class="when">2026-12-17</div>
+  <h3>동운아나텍 4주 매수 사유 사후 기록 — IPS-5 위반 공시</h3>
+  <p>2026-12-04 시간외 4주 매수의 사유를 기한(12-05) 안에 받지 못해 위반으로 표시돼 있던 건에, 운용자가 12-17 14:29에 사유(디썰라이프 타액 혈당측정기 · 로봇 모터·구동기 수혜)를 밝혔다. 13일 뒤 기록이므로 위반 표시는 그대로 두고 사유만 채웠다. 매수 당시의 밸류에이션 기준은 밝히지 않았으므로 사후에 지어 넣지 않았다.</p>
 </li></ol>
   </div>
 </section>
