@@ -833,7 +833,7 @@ def render_index(d: dict, base: str) -> str:
     krw_w = 100 - usd_w
     fx_lots = " · ".join(
         f"{esc(c['name'])} {c['qty']}주 환율효과 {C.signed(c['fx_effect_krw'])}원, 합계 {C.signed(c['total_effect_krw'])}원"
-        for c in d["currency_decomposition"])
+        for c in d["currency_decomposition"]) or "해외 보유 없음"
     acct_stack = "".join(
         f'<i style="width:{a["weight_pct"]:.2f}%;background:var(--cls-{ "cash" if a["id"] == "ACCT_ISA" else "mem"})"></i>'
         for a in d["accounts"] if a["total_krw"])
@@ -1175,6 +1175,11 @@ def render_holdings(d: dict, base: str) -> str:
   <li><span class="n">2</span><span>주가효과는 기준환율로 환산한 매입가 대비, 환율효과는 매입환율과 기준환율의 차이입니다. 이번 기간 환율효과 {esc(fx_txt)}.</span></li>
   <li><span class="n">3</span><span>환율 {C.num(d["fx"]["rate"], 2)}원은 {esc(d["fx"].get("source") or "기준환율")} 값입니다. 해외 종목은 이 환율로 원화 환산하며, 환율 기준일과 주가 기준일이 다를 수 있습니다.</span></li>
 </ul>"""
+    if not cur_lots:
+        # 해외 보유가 0주가 된 날 — 빈 표를 그리지 않고 없다고 적는다.
+        cur_tbl = ('<div class="callout"><b>해외 종목 0주.</b> 통화 분해할 행이 없습니다. '
+                   '루브릭(RBRK) 19주를 2026-12-11에 전량 매도한 뒤 계좌는 원화 자산만 보유합니다. '
+                   '환율은 NAV에 직접 영향이 없고, 다음 해외 매수가 생기면 이 표에 lot 단위로 다시 적습니다.</div>')
 
     # 계좌 — 손익이 어느 계좌에서 났는가(계좌는 성과 단위가 아니라 태그다)
     acct_attr_rows = "".join(
