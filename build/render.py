@@ -1334,6 +1334,9 @@ def render_security(d: dict, sec: dict, base: str) -> str:
     elif th.get("status") in ("authored_after_execution", "recorded_within_24h"):
         # 체결 뒤에 정리한 논리 — IPS-5 v1.2는 체결 후 24시간 내 기록을 인정한다. 사실은 배지로 남긴다.
         badges.append('<span class="badge">체결 후 작성 · 24시간 내</span>')
+    elif th.get("status") == "recorded_late":
+        # 기한(체결일+1일)을 넘겨 쓴 기록 — 위반으로 표시하고 지우지 않는다.
+        badges.append('<span class="badge warn">체결 후 작성 · 24시간 초과 (IPS-5 위반)</span>')
     lot_badges = "\n    ".join(badges)
 
     # 체결 이력: 원장(transactions)의 이 종목 행 + 기산 전 보유 잔량

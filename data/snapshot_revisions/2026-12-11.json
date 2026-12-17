@@ -1,0 +1,73 @@
+{
+  "as_of": "2026-12-11",
+  "title": "2026-12-11 스냅샷 재봉인",
+  "recorded_at": "2026-12-17T14:37:07+09:00",
+  "reason": "2026-12-11 미장 루브릭(RBRK) 19주 전량 손절 체결(tx_20261211_001 · 입금 2,584,460원 · 실현 -545,971원)을 원장에 소급 반영. 12-17 접수한 M-STOCK 해외주식매매일지 캡처(B-9)로 단가·비용·환율을 확인했다.",
+  "versions": [
+    {
+      "version": "v1",
+      "snapshot_file": "snapshots/superseded/2026-12-11-v1.json",
+      "snapshot_object_hash": "af9d0f4e36171930cb12b28ff98aa65adcd8c02c50d7e9e503c940171613d00f",
+      "snapshot_file_sha256": "614947b49160ce5feab656eee25687f23abcb871e6b81f68890c556cd908f81a",
+      "ots": "audit/ots/superseded/2026-12-11-v1.ots",
+      "bitcoin_block": 979660,
+      "submitted_at": "2026-12-11T15:41:02+09:00",
+      "nav_krw": 19504157.0,
+      "equity_krw": 19358948.0,
+      "cash_krw": 145209,
+      "numbers_changed": null,
+      "reason": "2026-12-11 미장 루브릭(RBRK) 19주 전량 손절 체결(tx_20261211_001 · 입금 2,584,460원 · 실현 -545,971원)을 원장에 소급 반영. 12-17 접수한 M-STOCK 해외주식매매일지 캡처(B-9)로 단가·비용·환율을 확인했다."
+    },
+    {
+      "version": "v2",
+      "snapshot_file": "snapshots/2026-12-11.json",
+      "snapshot_object_hash": "aea4df19fe782e21340cef88374d2c5f76ec2bf87c5575ed1e5db7f48b00d377",
+      "snapshot_file_sha256": "42a256afce58e8df3390775eb5c510faab173912050b5c690fc9ac4c38cca400",
+      "ots": "audit/ots/2026-12-11.json.ots",
+      "bitcoin_block": null,
+      "submitted_at": "2026-12-17T14:37:16+09:00",
+      "nav_krw": 19433969.0,
+      "equity_krw": 16704300.0,
+      "cash_krw": 2729669,
+      "numbers_changed": true,
+      "change": {
+        "nav_krw": -70188.0,
+        "nav_pct": -0.35986174639590934,
+        "equity_krw": -2654648.0,
+        "cash_krw": 2584460
+      },
+      "reason": "2026-12-11 미장 루브릭(RBRK) 19주 전량 손절 체결(tx_20261211_001 · 입금 2,584,460원 · 실현 -545,971원)을 원장에 소급 반영. 12-17 접수한 M-STOCK 해외주식매매일지 캡처(B-9)로 단가·비용·환율을 확인했다."
+    }
+  ],
+  "current": {
+    "version": "v2",
+    "snapshot_file": "snapshots/2026-12-11.json",
+    "supersedes": "snapshots/superseded/2026-12-11-v1.json",
+    "supersedes_hash": "af9d0f4e36171930cb12b28ff98aa65adcd8c02c50d7e9e503c940171613d00f",
+    "prev_hash": "af9d0f4e36171930cb12b28ff98aa65adcd8c02c50d7e9e503c940171613d00f",
+    "reason": "2026-12-11 미장 루브릭(RBRK) 19주 전량 손절 체결(tx_20261211_001 · 입금 2,584,460원 · 실현 -545,971원)을 원장에 소급 반영. 12-17 접수한 M-STOCK 해외주식매매일지 캡처(B-9)로 단가·비용·환율을 확인했다.",
+    "numbers_changed": true,
+    "snapshot_fields": {
+      "version": "v2",
+      "resupersede": true,
+      "supersedes": "snapshots/superseded/2026-12-11-v1.json",
+      "supersedes_hash": "af9d0f4e36171930cb12b28ff98aa65adcd8c02c50d7e9e503c940171613d00f",
+      "reason": "2026-12-11 미장 루브릭(RBRK) 19주 전량 손절 체결(tx_20261211_001 · 입금 2,584,460원 · 실현 -545,971원)을 원장에 소급 반영. 12-17 접수한 M-STOCK 해외주식매매일지 캡처(B-9)로 단가·비용·환율을 확인했다."
+    },
+    "snapshot_object_hash": "aea4df19fe782e21340cef88374d2c5f76ec2bf87c5575ed1e5db7f48b00d377",
+    "snapshot_file_sha256": "42a256afce58e8df3390775eb5c510faab173912050b5c690fc9ac4c38cca400",
+    "nav_krw": 19433969.0,
+    "equity_krw": 16704300.0,
+    "cash_krw": 2729669,
+    "change": {
+      "nav_krw": -70188.0,
+      "nav_pct": -0.35986174639590934,
+      "equity_krw": -2654648.0,
+      "cash_krw": 2584460
+    },
+    "ots": "audit/ots/2026-12-11.json.ots",
+    "digest": "42a256afce58e8df3390775eb5c510faab173912050b5c690fc9ac4c38cca400",
+    "bitcoin_block": null,
+    "submitted_at": "2026-12-17T14:37:16+09:00"
+  }
+}

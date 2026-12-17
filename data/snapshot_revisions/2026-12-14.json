@@ -1,0 +1,73 @@
+{
+  "as_of": "2026-12-14",
+  "title": "2026-12-14 스냅샷 재봉인",
+  "recorded_at": "2026-12-17T14:37:41+09:00",
+  "reason": "2026-12-11 루브릭(RBRK) 19주 전량 매도 소급 반영에 따른 이월 잔고·예수금 재계산 및 해시 체인 재연결(직전 날짜 스냅샷 해시가 바뀌어 재봉인).",
+  "versions": [
+    {
+      "version": "v1",
+      "snapshot_file": "snapshots/superseded/2026-12-14-v1.json",
+      "snapshot_object_hash": "51332e0bed8f68029dc0f74495f0dbfc0fe0512f5c50803fedb102753a0ef66b",
+      "snapshot_file_sha256": "ea4792a385ca6815a75846f9257c36c139ed6dc1c0bdd61cc57f79e200d7c43d",
+      "ots": "audit/ots/superseded/2026-12-14-v1.ots",
+      "bitcoin_block": 980098,
+      "submitted_at": "2026-12-14T15:43:05+09:00",
+      "nav_krw": 19815609.0,
+      "equity_krw": 19670400.0,
+      "cash_krw": 145209,
+      "numbers_changed": null,
+      "reason": "2026-12-11 루브릭(RBRK) 19주 전량 매도 소급 반영에 따른 이월 잔고·예수금 재계산 및 해시 체인 재연결(직전 날짜 스냅샷 해시가 바뀌어 재봉인)."
+    },
+    {
+      "version": "v2",
+      "snapshot_file": "snapshots/2026-12-14.json",
+      "snapshot_object_hash": "1d96cd2b90c884d2f4df066b957f118159e4b7a66f8ab53dee983fc815b15385",
+      "snapshot_file_sha256": "bae53a0409f59f92e2c2918ec71771c22fb7c8d64aacff5caf92c713deaf57bd",
+      "ots": "audit/ots/2026-12-14.json.ots",
+      "bitcoin_block": null,
+      "submitted_at": "2026-12-17T14:37:52+09:00",
+      "nav_krw": 19781319.0,
+      "equity_krw": 17051650.0,
+      "cash_krw": 2729669,
+      "numbers_changed": true,
+      "change": {
+        "nav_krw": -34290.0,
+        "nav_pct": -0.17304540072424723,
+        "equity_krw": -2618750.0,
+        "cash_krw": 2584460
+      },
+      "reason": "2026-12-11 루브릭(RBRK) 19주 전량 매도 소급 반영에 따른 이월 잔고·예수금 재계산 및 해시 체인 재연결(직전 날짜 스냅샷 해시가 바뀌어 재봉인)."
+    }
+  ],
+  "current": {
+    "version": "v2",
+    "snapshot_file": "snapshots/2026-12-14.json",
+    "supersedes": "snapshots/superseded/2026-12-14-v1.json",
+    "supersedes_hash": "51332e0bed8f68029dc0f74495f0dbfc0fe0512f5c50803fedb102753a0ef66b",
+    "prev_hash": "51332e0bed8f68029dc0f74495f0dbfc0fe0512f5c50803fedb102753a0ef66b",
+    "reason": "2026-12-11 루브릭(RBRK) 19주 전량 매도 소급 반영에 따른 이월 잔고·예수금 재계산 및 해시 체인 재연결(직전 날짜 스냅샷 해시가 바뀌어 재봉인).",
+    "numbers_changed": true,
+    "snapshot_fields": {
+      "version": "v2",
+      "resupersede": true,
+      "supersedes": "snapshots/superseded/2026-12-14-v1.json",
+      "supersedes_hash": "51332e0bed8f68029dc0f74495f0dbfc0fe0512f5c50803fedb102753a0ef66b",
+      "reason": "2026-12-11 루브릭(RBRK) 19주 전량 매도 소급 반영에 따른 이월 잔고·예수금 재계산 및 해시 체인 재연결(직전 날짜 스냅샷 해시가 바뀌어 재봉인)."
+    },
+    "snapshot_object_hash": "1d96cd2b90c884d2f4df066b957f118159e4b7a66f8ab53dee983fc815b15385",
+    "snapshot_file_sha256": "bae53a0409f59f92e2c2918ec71771c22fb7c8d64aacff5caf92c713deaf57bd",
+    "nav_krw": 19781319.0,
+    "equity_krw": 17051650.0,
+    "cash_krw": 2729669,
+    "change": {
+      "nav_krw": -34290.0,
+      "nav_pct": -0.17304540072424723,
+      "equity_krw": -2618750.0,
+      "cash_krw": 2584460
+    },
+    "ots": "audit/ots/2026-12-14.json.ots",
+    "digest": "bae53a0409f59f92e2c2918ec71771c22fb7c8d64aacff5caf92c713deaf57bd",
+    "bitcoin_block": null,
+    "submitted_at": "2026-12-17T14:37:52+09:00"
+  }
+}

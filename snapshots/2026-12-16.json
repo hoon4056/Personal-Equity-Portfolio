@@ -1,7 +1,7 @@
 {
   "snapshot_id": "snap_2026-12-16",
   "as_of": "2026-12-16",
-  "version": "v1",
+  "version": "v2",
   "valuation": {
     "price_date": "2026-12-16",
     "basis": "KRX 정규장 확정 종가 · 정규장 종가(해외) · 매매기준율(환율)",
@@ -17,18 +17,18 @@
     "nav_index_base": 1000.0
   },
   "nav": {
-    "equity_krw": 19520296.0,
-    "cash_krw": 145209,
-    "nav_krw": 19665505.0,
-    "nav_index": 903.2487228648243,
-    "cost_krw": 19745323,
-    "pnl_krw": -225027.0,
-    "return_pct_preinception": -1.139647095162738
+    "equity_krw": 16966650.0,
+    "cash_krw": 2729669,
+    "nav_krw": 19696319.0,
+    "nav_index": 904.6640288102531,
+    "cost_krw": 16614892,
+    "pnl_krw": 351758.0,
+    "return_pct_preinception": 2.1171248058669296
   },
   "settlement": {
     "cash_flow_krw": 0,
-    "daily_return_pct": 0.20087555941503688,
-    "prev_nav_krw": 19626081.0,
+    "daily_return_pct": 0.12734308091664204,
+    "prev_nav_krw": 19671269.0,
     "trade_count": 0
   },
   "accounts": [
@@ -36,12 +36,12 @@
       "id": "ACCT_MAIN",
       "label": "종합",
       "display_no": "종합 *-0",
-      "equity_krw": 17168296.0,
-      "cash_krw": 48796,
-      "total_krw": 17217092.0,
-      "cost_krw": 16745323,
-      "pnl_krw": 422973.0,
-      "return_pct": 2.525917236711409
+      "equity_krw": 14614650.0,
+      "cash_krw": 2633256,
+      "total_krw": 17247906.0,
+      "cost_krw": 13614892,
+      "pnl_krw": 999758.0,
+      "return_pct": 7.343121047159243
     },
     {
       "id": "ACCT_CMA",
@@ -155,32 +155,6 @@
       "value_krw": 83400.0,
       "pnl_krw": 5158.0,
       "return_pct": 6.592367270775287
-    },
-    {
-      "lot_id": "T3",
-      "account": "ACCT_MAIN",
-      "ticker": "RBRK",
-      "qty": 1,
-      "avg_price_local": 123.14,
-      "currency": "USD",
-      "cost_krw": 161764,
-      "price_local": 99.55,
-      "value_krw": 134402,
-      "pnl_krw": -27362,
-      "return_pct": -16.91476471897332
-    },
-    {
-      "lot_id": "T4",
-      "account": "ACCT_MAIN",
-      "ticker": "RBRK",
-      "qty": 18,
-      "avg_price_local": 125.1811,
-      "currency": "USD",
-      "cost_krw": 2968667,
-      "price_local": 99.55,
-      "value_krw": 2419244,
-      "pnl_krw": -549423,
-      "return_pct": -18.50739742786914
     }
   ],
   "ledger_hashes": {
@@ -208,10 +182,17 @@
     "ledger/prices/2026-12-14.jsonl": "176743baa857e560ff8415c5ff4843b21329808903815c647aba56b1de84ada0",
     "ledger/prices/2026-12-15.jsonl": "d12c6971a495daac10f6cbbd01ccd787f7c7b5dc7f64b0816805e2d041d5aa14",
     "ledger/prices/2026-12-16.jsonl": "443d5ba2114ae3f245076dd938f3c9390907512603ceab4b86ee8fe128921d79",
-    "ledger/transactions.jsonl": "9485efed44db8fdf827902beca86b980f936a44344e2f08d9f1b560de3b89b94"
+    "ledger/transactions.jsonl": "4a7994f8dced7ecacfeff029c7f0e7c42bdd38f9d92bcaed7013c091f644fbf4"
   },
   "ledger_hash_method": "rows_at_or_before_date",
   "prev_snapshot": "2026-12-15",
-  "prev_hash": "fec3076884eaf4a300d1e6b02c668e267802b55583d10d33dd288cb860dcfdeb",
-  "hash": "29415d572e4930aaaf74090b52b6c1bad64fe97a3295afbecafaea915c663e0e"
+  "prev_hash": "06347589da8e8e88e47403b81d79e10abe7a22b4b09038dde36b6fc9b5751279",
+  "revision": {
+    "version": "v2",
+    "resupersede": true,
+    "supersedes": "snapshots/superseded/2026-12-16-v1.json",
+    "supersedes_hash": "29415d572e4930aaaf74090b52b6c1bad64fe97a3295afbecafaea915c663e0e",
+    "reason": "2026-12-11 루브릭(RBRK) 19주 전량 매도 소급 반영에 따른 이월 잔고·예수금 재계산 및 해시 체인 재연결(직전 날짜 스냅샷 해시가 바뀌어 재봉인)."
+  },
+  "hash": "43b7de1fbe7d6a4943960f6cf4a34d722e20531dfb915655ad9be5501d13fdbd"
 }

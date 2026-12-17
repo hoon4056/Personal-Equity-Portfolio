@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-14",
-  "generated_at": "2026-12-14T23:04:59+09:00",
+  "generated_at": "2026-12-17T14:37:44+09:00",
   "inception": {
     "date": "2026-12-02",
     "nav_index_base": 1000.0
@@ -10,21 +10,21 @@
   "price_date": "2026-12-14",
   "valuation_basis": "KRX 정규장 확정 종가 (국내) · 정규장 종가 (해외) · 매매기준율 (환율)",
   "totals": {
-    "equity_krw": 19670400.0,
-    "cash_krw": 145209,
-    "nav_krw": 19815609.0,
-    "cost_krw": 19745323,
-    "pnl_krw": -74923.0,
-    "return_pct": -0.37944681887452536,
-    "equity_weight_pct": 99.26719890365217,
-    "cash_weight_pct": 0.7328010963478336,
-    "day_pnl_krw": 324240,
-    "day_pnl_pct": 1.6759915145951445,
-    "prev_equity_krw": 19346160.0
+    "equity_krw": 17051650.0,
+    "cash_krw": 2729669,
+    "nav_krw": 19781319.0,
+    "cost_krw": 16614892,
+    "pnl_krw": 436758.0,
+    "return_pct": 2.628714047614634,
+    "equity_weight_pct": 86.20077356823374,
+    "cash_weight_pct": 13.799226431766254,
+    "day_pnl_krw": 347350,
+    "day_pnl_pct": 2.0794047041779664,
+    "prev_equity_krw": 16704300.0
   },
-  "nav_index": 910.1430917761187,
-  "twr_cum_pct": -8.985690822388126,
-  "twr_daily_pct": 1.5968493280688723,
+  "nav_index": 908.5681310157906,
+  "twr_cum_pct": -9.143186898420941,
+  "twr_daily_pct": 1.7873343319627644,
   "positions": [
     {
       "lot_id": "L1",
@@ -53,9 +53,9 @@
       "valued_at_cost": false,
       "pnl_krw": 791000.0,
       "return_pct": 28.43278217109993,
-      "weight_nav_pct": 18.031239917985868,
-      "weight_equity_pct": 18.164348462664716,
-      "contribution_pct": 4.006011955337474
+      "weight_nav_pct": 18.06249623697995,
+      "weight_equity_pct": 20.95398392530928,
+      "contribution_pct": 4.76078929673452
     },
     {
       "lot_id": "L2",
@@ -84,9 +84,9 @@
       "valued_at_cost": false,
       "pnl_krw": 177100.0,
       "return_pct": 6.731536736478011,
-      "weight_nav_pct": 14.170646988442293,
-      "weight_equity_pct": 14.275256222547583,
-      "contribution_pct": 0.8969212607967973
+      "weight_nav_pct": 14.195211148457796,
+      "weight_equity_pct": 16.46761457102392,
+      "contribution_pct": 1.0659112319237465
     },
     {
       "lot_id": "L3",
@@ -115,9 +115,9 @@
       "valued_at_cost": false,
       "pnl_krw": -598700.0,
       "return_pct": -12.49726028826986,
-      "weight_nav_pct": 21.15478762222246,
-      "weight_equity_pct": 21.310954530665366,
-      "contribution_pct": -3.0321104395202854
+      "weight_nav_pct": 21.191458466445035,
+      "weight_equity_pct": 24.583837927707876,
+      "contribution_pct": -3.60339387099236
     },
     {
       "lot_id": "L4",
@@ -146,9 +146,9 @@
       "valued_at_cost": false,
       "pnl_krw": 681000.0,
       "return_pct": 20.431430200114008,
-      "weight_nav_pct": 20.257262847687397,
-      "weight_equity_pct": 20.40680413209696,
-      "contribution_pct": 3.44891800453201
+      "weight_nav_pct": 20.292377874296452,
+      "weight_equity_pct": 23.540830359525327,
+      "contribution_pct": 4.098732630943373
     },
     {
       "lot_id": "L6",
@@ -177,9 +177,9 @@
       "valued_at_cost": false,
       "pnl_krw": -618000.0,
       "return_pct": -20.599999999999998,
-      "weight_nav_pct": 12.020826611990577,
-      "weight_equity_pct": 12.109565641776477,
-      "contribution_pct": -3.129855105434335
+      "weight_nav_pct": 12.041664157986634,
+      "weight_equity_pct": 13.969322616872853,
+      "contribution_pct": -3.719554722353898
     },
     {
       "lot_id": "T2",
@@ -208,71 +208,9 @@
       "valued_at_cost": false,
       "pnl_krw": 4358.0,
       "return_pct": 5.5698985199764826,
-      "weight_nav_pct": 0.4168431058566002,
-      "weight_equity_pct": 0.4199202863185294,
-      "contribution_pct": 0.022071049432820115
-    },
-    {
-      "lot_id": "T3",
-      "account": "ACCT_MAIN",
-      "ticker": "RBRK",
-      "name": "루브릭",
-      "market": "NYSE",
-      "currency": "USD",
-      "bucket": "us_platform",
-      "qty": 1,
-      "cost_krw": 161764,
-      "avg_price_local": 123.14,
-      "evidence_ref": "B-6",
-      "trade_date": "2026-12-07",
-      "opened_before_inception": false,
-      "price_local": 104.25,
-      "prev_close": 105.17,
-      "prev_close_date": "2026-12-10",
-      "day_change_pct": -0.87477417514501,
-      "day_pnl_krw": -1216,
-      "price_date": "2026-12-11",
-      "price_source": "yahoo",
-      "price_crosscheck": "single_source",
-      "value_usd": 104.25,
-      "value_krw": 137829,
-      "valued_at_cost": false,
-      "pnl_krw": -23935,
-      "return_pct": -14.796246383620584,
-      "weight_nav_pct": 0.6955577292628251,
-      "weight_equity_pct": 0.7006924109321621,
-      "contribution_pct": -0.12121857920480714
-    },
-    {
-      "lot_id": "T4",
-      "account": "ACCT_MAIN",
-      "ticker": "RBRK",
-      "name": "루브릭",
-      "market": "NYSE",
-      "currency": "USD",
-      "bucket": "us_platform",
-      "qty": 18,
-      "cost_krw": 2968667,
-      "avg_price_local": 125.1811,
-      "evidence_ref": "B-8",
-      "trade_date": "2026-12-07",
-      "opened_before_inception": false,
-      "price_local": 104.25,
-      "prev_close": 105.17,
-      "prev_close_date": "2026-12-10",
-      "day_change_pct": -0.87477417514501,
-      "day_pnl_krw": -21894,
-      "price_date": "2026-12-11",
-      "price_source": "yahoo",
-      "price_crosscheck": "single_source",
-      "value_usd": 1876.5,
-      "value_krw": 2480921,
-      "valued_at_cost": false,
-      "pnl_krw": -487746,
-      "return_pct": -16.42979828993956,
-      "weight_nav_pct": 12.520034080204145,
-      "weight_equity_pct": 12.612458312998209,
-      "contribution_pct": -2.4701849648141994
+      "weight_nav_pct": 0.4175656840678824,
+      "weight_equity_pct": 0.48441059956074634,
+      "contribution_pct": 0.02622948135925289
     }
   ],
   "securities": [
@@ -296,10 +234,10 @@
       "prev_close_date": "2026-12-11",
       "day_change_pct": 2.2317596566523656,
       "day_pnl_krw": 130000,
-      "day_contribution_pct": 0.6583837600428213,
-      "weight_nav_pct": 30.052066529976447,
-      "weight_equity_pct": 30.27391410444119,
-      "contribution_pct": 0.8761568499031391,
+      "day_contribution_pct": 0.7824306050259009,
+      "weight_nav_pct": 30.104160394966584,
+      "weight_equity_pct": 34.92330654218214,
+      "contribution_pct": 1.041234574380622,
       "accounts": [
         "ACCT_ISA",
         "ACCT_MAIN"
@@ -331,10 +269,10 @@
       "prev_close_date": "2026-12-11",
       "day_change_pct": 3.7688442211055273,
       "day_pnl_krw": 155250,
-      "day_contribution_pct": 0.7862621442049846,
-      "weight_nav_pct": 21.57163072807906,
-      "weight_equity_pct": 21.730874816983896,
-      "contribution_pct": -3.0100393900874653,
+      "day_contribution_pct": 0.9344027033097777,
+      "weight_nav_pct": 21.609024150512916,
+      "weight_equity_pct": 25.068248527268622,
+      "contribution_pct": -3.577164389633108,
       "accounts": [
         "ACCT_MAIN"
       ],
@@ -365,10 +303,10 @@
       "prev_close_date": "2026-12-11",
       "day_change_pct": 1.736111111111116,
       "day_pnl_krw": 68500,
-      "day_contribution_pct": 0.34691759663794813,
-      "weight_nav_pct": 20.257262847687397,
-      "weight_equity_pct": 20.40680413209696,
-      "contribution_pct": 3.44891800453201,
+      "day_contribution_pct": 0.41228074187903235,
+      "weight_nav_pct": 20.292377874296452,
+      "weight_equity_pct": 23.540830359525327,
+      "contribution_pct": 4.098732630943373,
       "accounts": [
         "ACCT_MAIN"
       ],
@@ -398,10 +336,10 @@
       "prev_close_date": "2026-12-11",
       "day_change_pct": -0.22740193291642674,
       "day_pnl_krw": -6400,
-      "day_contribution_pct": -0.03241273895595428,
-      "weight_nav_pct": 14.170646988442293,
-      "weight_equity_pct": 14.275256222547583,
-      "contribution_pct": 0.8969212607967973,
+      "day_contribution_pct": -0.03851966055512127,
+      "weight_nav_pct": 14.195211148457796,
+      "weight_equity_pct": 16.46761457102392,
+      "contribution_pct": 1.0659112319237465,
       "accounts": [
         "ACCT_MAIN"
       ],
@@ -410,40 +348,6 @@
       ],
       "opened_before_inception": true,
       "price_crosscheck": "confirmed_majority"
-    },
-    {
-      "ticker": "RBRK",
-      "name": "루브릭",
-      "market": "NYSE",
-      "currency": "USD",
-      "bucket": "us_platform",
-      "bucket_label": "미국 플랫폼",
-      "qty": 19,
-      "cost_krw": 3130431,
-      "value_krw": 2618750,
-      "pnl_krw": -511681,
-      "return_pct": -16.345385028451354,
-      "avg_price_krw": 164759.52631578947,
-      "avg_price_local": 125.0736736842105,
-      "price_local": 104.25,
-      "price_date": "2026-12-11",
-      "prev_close": 105.17,
-      "prev_close_date": "2026-12-10",
-      "day_change_pct": -0.87477417514501,
-      "day_pnl_krw": -23110,
-      "day_contribution_pct": -0.11704037457376615,
-      "weight_nav_pct": 13.21559180946697,
-      "weight_equity_pct": 13.313150723930372,
-      "contribution_pct": -2.5914035440190064,
-      "accounts": [
-        "ACCT_MAIN"
-      ],
-      "lots": [
-        "T3",
-        "T4"
-      ],
-      "opened_before_inception": false,
-      "price_crosscheck": "single_source"
     }
   ],
   "accounts": [
@@ -453,14 +357,14 @@
       "kind": "brokerage",
       "display_no": "종합 *-0",
       "cash_kind": "주문가능금액",
-      "equity_krw": 17288400.0,
-      "cash_krw": 48796,
-      "total_krw": 17337196.0,
-      "cost_krw": 16745323,
-      "pnl_krw": 543077.0,
-      "return_pct": 3.2431563129597443,
-      "weight_pct": 87.4926226087727,
-      "positions": 7,
+      "equity_krw": 14669650.0,
+      "cash_krw": 2633256,
+      "total_krw": 17302906.0,
+      "cost_krw": 13614892,
+      "pnl_krw": 1054758.0,
+      "return_pct": 7.747090465352204,
+      "weight_pct": 87.47094164954319,
+      "positions": 5,
       "evidence_ref": "증빙 A-2",
       "note": "국내주식 + 해외주식"
     },
@@ -493,7 +397,7 @@
       "cost_krw": 3000000,
       "pnl_krw": -618000.0,
       "return_pct": -20.599999999999998,
-      "weight_pct": 12.507377391227289,
+      "weight_pct": 12.529058350456811,
       "positions": 1,
       "evidence_ref": "증빙 A-1",
       "note": "세제 계좌"
@@ -526,9 +430,9 @@
       "cost_krw": 8412900,
       "pnl_krw": 350100.0,
       "return_pct": 4.161466319580644,
-      "weight_nav_pct": 44.222713518418736,
-      "weight_equity_pct": 44.54917032698877,
-      "contribution_pct": 1.7730781106999365,
+      "weight_nav_pct": 44.299371543424385,
+      "weight_equity_pct": 51.390921113206055,
+      "contribution_pct": 2.107145806304368,
       "tickers": [
         "000660",
         "005930",
@@ -544,9 +448,9 @@
       "cost_krw": 8201992,
       "pnl_krw": 86658.0,
       "return_pct": 1.0565482141411502,
-      "weight_nav_pct": 41.82889357576646,
-      "weight_equity_pct": 42.13767894908085,
-      "contribution_pct": 0.4388786144445446,
+      "weight_nav_pct": 41.901402024809364,
+      "weight_equity_pct": 48.60907888679395,
+      "contribution_pct": 0.5215682413102656,
       "tickers": [
         "094170",
         "178320",
@@ -558,17 +462,14 @@
       "label": "미국 플랫폼",
       "desc": "미국 상장 플랫폼·광고",
       "order": 3,
-      "value_krw": 2618750,
-      "cost_krw": 3130431,
-      "pnl_krw": -511681,
-      "return_pct": -16.345385028451354,
-      "weight_nav_pct": 13.21559180946697,
-      "weight_equity_pct": 13.313150723930372,
-      "contribution_pct": -2.5914035440190064,
-      "tickers": [
-        "RBRK",
-        "RBRK"
-      ]
+      "value_krw": 0,
+      "cost_krw": 0,
+      "pnl_krw": 0,
+      "return_pct": null,
+      "weight_nav_pct": 0.0,
+      "weight_equity_pct": 0.0,
+      "contribution_pct": 0.0,
+      "tickers": []
     }
   ],
   "cash_bucket": {
@@ -576,27 +477,27 @@
     "label": "현금성 자산",
     "desc": "종합·ISA 예수금",
     "order": 4,
-    "value_krw": 145209,
-    "cost_krw": 145209,
+    "value_krw": 2729669,
+    "cost_krw": 2729669,
     "pnl_krw": 0,
     "return_pct": null,
-    "weight_nav_pct": 0.7328010963478336,
+    "weight_nav_pct": 13.799226431766254,
     "weight_equity_pct": null,
     "contribution_pct": 0.0,
     "tickers": []
   },
   "concentration": {
-    "positions": 8,
-    "securities": 5,
-    "top1_nav_pct": 30.052066529976447,
-    "top3_nav_pct": 71.8809601057429,
-    "top1_equity_pct": 30.27391410444119,
-    "top3_equity_pct": 72.41159305352204,
+    "positions": 6,
+    "securities": 4,
+    "top1_nav_pct": 30.104160394966584,
+    "top3_nav_pct": 72.00556241977596,
+    "top1_equity_pct": 34.92330654218214,
+    "top3_equity_pct": 83.53238542897608,
     "top1_ticker": "000660",
-    "semis_chain_nav_pct": 86.05160709418519,
-    "semis_chain_equity_pct": 86.68684927606964,
-    "cash_weight_pct": 0.7328010963478336,
-    "equity_weight_pct": 99.26719890365217
+    "semis_chain_nav_pct": 86.20077356823374,
+    "semis_chain_equity_pct": 100.0,
+    "cash_weight_pct": 13.799226431766254,
+    "equity_weight_pct": 86.20077356823374
   },
   "fx": {
     "date": "2026-12-14",
@@ -619,56 +520,7 @@
     "note": "확정 소스는 yahoo 1개 — 교차검증 미완료.",
     "verified_at": "2026-12-14T15:42:16+09:00"
   },
-  "currency_decomposition": [
-    {
-      "ticker": "RBRK",
-      "name": "루브릭",
-      "lot_id": "T3",
-      "qty": 1,
-      "avg_price_usd": 123.14,
-      "last_price_usd": 104.25,
-      "fx_buy": 1313.7,
-      "fx_base": 1322.1,
-      "cost_usd": 123.14,
-      "value_usd": 104.25,
-      "cost_krw_broker": 162803,
-      "cost_krw_actual": 161764,
-      "value_krw": 137829,
-      "price_effect_krw": -24974,
-      "fx_effect_krw": 1039,
-      "total_effect_krw": -23935,
-      "return_local_pct": -15.340263115153485,
-      "return_fx_pct": 0.6394153916419176,
-      "return_krw_pct": -14.796246383620584,
-      "contribution_pct": -0.12121857920480714,
-      "trade_date": "2026-12-07",
-      "note": "개시 이후 매수분 — 매입환율이 실제 지출이므로 환율효과는 매입환율↔기준환율 차이"
-    },
-    {
-      "ticker": "RBRK",
-      "name": "루브릭",
-      "lot_id": "T4",
-      "qty": 18,
-      "avg_price_usd": 125.1811,
-      "last_price_usd": 104.25,
-      "fx_buy": 1317.3,
-      "fx_base": 1322.1,
-      "cost_usd": 2253.26,
-      "value_usd": 1876.5,
-      "cost_krw_broker": 2979035,
-      "cost_krw_actual": 2968667,
-      "value_krw": 2480921,
-      "price_effect_krw": -498114,
-      "fx_effect_krw": 10368,
-      "total_effect_krw": -487746,
-      "return_local_pct": -16.720655114869576,
-      "return_fx_pct": 0.36438168982009245,
-      "return_krw_pct": -16.42979828993956,
-      "contribution_pct": -2.4701849648141994,
-      "trade_date": "2026-12-07",
-      "note": "개시 이후 매수분 — 매입환율이 실제 지출이므로 환율효과는 매입환율↔기준환율 차이"
-    }
-  ],
+  "currency_decomposition": [],
   "performance": {
     "series": [
       {
@@ -750,10 +602,10 @@
       },
       {
         "date": "2026-12-11",
-        "nav_krw": 19504157.0,
-        "nav_index": 895.8379101276589,
-        "twr_cum_pct": -10.41620898723411,
-        "twr_daily_pct": -5.067192505041196,
+        "nav_krw": 19433969.0,
+        "nav_index": 892.6141321793968,
+        "twr_cum_pct": -10.738586782060311,
+        "twr_daily_pct": -5.408819363995221,
         "cash_flow_krw": 0,
         "price_date": "2026-12-11",
         "bench_index": 940.7696769087664,
@@ -761,10 +613,10 @@
       },
       {
         "date": "2026-12-14",
-        "nav_krw": 19815609.0,
-        "nav_index": 910.1430917761187,
-        "twr_cum_pct": -8.985690822388126,
-        "twr_daily_pct": 1.5968493280688723,
+        "nav_krw": 19781319.0,
+        "nav_index": 908.5681310157906,
+        "twr_cum_pct": -9.143186898420941,
+        "twr_daily_pct": 1.7873343319627644,
         "cash_flow_krw": 0,
         "price_date": "2026-12-14",
         "bench_index": 950.0740061724136,
@@ -790,9 +642,9 @@
       },
       {
         "label": "YTD",
-        "port_pct": -8.985690822388126,
+        "port_pct": -9.143186898420941,
         "bench_pct": -4.992599382758634,
-        "diff_pp": -3.9930914396294916,
+        "diff_pp": -4.150587515662307,
         "available": true,
         "note": "2026-12-02 기준"
       },
@@ -806,9 +658,9 @@
       },
       {
         "label": "개시 이후",
-        "port_pct": -8.985690822388126,
+        "port_pct": -9.143186898420941,
         "bench_pct": -4.992599382758634,
-        "diff_pp": -3.9930914396294916,
+        "diff_pp": -4.150587515662307,
         "available": true,
         "note": "기록 9일 · 기산 2026-12-02"
       }
@@ -820,14 +672,14 @@
         "inflow": 0,
         "outflow": 0,
         "dividend": 0,
-        "end_nav": 19815609.0,
-        "twr_pct": -8.985690822388126,
+        "end_nav": 19781319.0,
+        "twr_pct": -9.143186898420907,
         "bench_pct": -4.992599382758634,
-        "excess_pp": -3.9930914396294916,
-        "trades": 6,
+        "excess_pp": -4.150587515662274,
+        "trades": 7,
         "partial": true,
         "days": 9,
-        "ret_product": 0.9101430917761187
+        "ret_product": 0.9085681310157909
       }
     ],
     "drawdown": [
@@ -861,39 +713,39 @@
       },
       {
         "date": "2026-12-11",
-        "dd_pct": -11.867176264047885
+        "dd_pct": -12.184332582692114
       },
       {
         "date": "2026-12-14",
-        "dd_pct": -10.459827860412208
+        "dd_pct": -10.61477301010033
       }
     ],
     "risk": [
       {
         "key": "mdd",
         "label": "최대 낙폭 (MDD)",
-        "value": -11.867176264047885,
+        "value": -12.184332582692114,
         "unit": "%",
         "note": "일별 NAV 고점 대비"
       },
       {
         "key": "vol",
         "label": "일간 변동성",
-        "value": 3.257388034950954,
+        "value": 3.341417234730681,
         "unit": "%",
         "note": "일수익률 표준편차 (연율화 안 함)"
       },
       {
         "key": "vol_ann",
         "label": "연변동성",
-        "value": 51.70943198470558,
+        "value": 53.04335417761511,
         "unit": "%",
         "note": "252거래일 미만 — 참고값"
       },
       {
         "key": "downside",
         "label": "하방편차",
-        "value": 2.9222618109863605,
+        "value": 2.984651780560271,
         "unit": "%",
         "note": "기준 0% · 음의 일수익률만"
       },
@@ -1067,8 +919,8 @@
   "day": {
     "price_date": "2026-12-14",
     "prev_price_date": "2026-12-11",
-    "pnl_krw": 324240,
-    "pct": 1.6759915145951445
+    "pnl_krw": 347350,
+    "pct": 2.0794047041779664
   },
   "comparison": {
     "base_date": "2026-12-02",
@@ -1402,6 +1254,7 @@
     "2026-12-07 ACCT_MAIN RBRK 매수 1주 · 현금 -161,764원",
     "2026-12-07 ACCT_MAIN NET 매도 6주 · 현금 +2,986,785원",
     "2026-12-07 ACCT_MAIN RBRK 매수 18주 · 현금 -2,968,667원",
+    "2026-12-11 ACCT_MAIN RBRK 매도 19주 · 현금 +2,584,460원",
     "2026-12-04 ACCT_MAIN fee -7,079원"
   ],
   "signals": {
@@ -1421,10 +1274,12 @@
       ],
       "pending": []
     },
-    "late_records": [],
+    "late_records": [
+      "tx_20261211_001"
+    ],
     "minus25": [],
     "minus25_without_memo": [],
-    "transactions": 6,
+    "transactions": 7,
     "cash_flows": 1
   },
   "compliance": [
@@ -1476,12 +1331,12 @@
       "id": "IPS-8",
       "label": "체결 24시간 내 원장 기록",
       "metric": "미기록 체결",
-      "actual": 0,
+      "actual": 1,
       "unit": "건",
       "target": "0건",
-      "status": "ok",
+      "status": "warn",
       "basis": "confirmed",
-      "note": "체결 6건 전부 24시간 안에 기록"
+      "note": "24시간 초과 기록 1건"
     },
     {
       "id": "IPS-9",
@@ -1498,40 +1353,40 @@
       "id": "IPS-1",
       "label": "벤치마크 초과 (개시 이후)",
       "metric": "초과수익",
-      "actual": -3.9930914396294916,
+      "actual": -4.150587515662307,
       "unit": "%p",
       "target": "기준선 0%p",
       "status": "pending",
       "basis": "confirmed",
-      "note": "3년 목표 — 표본 부족, 참고값 (포트 -8.99% vs 벤치 -4.99%)"
+      "note": "3년 목표 — 표본 부족, 참고값 (포트 -9.14% vs 벤치 -4.99%)"
     }
   ],
   "monitoring": [
     {
       "key": "top1",
       "label": "Top1",
-      "value": 30.052066529976447,
+      "value": 30.104160394966584,
       "unit": "%",
       "note": "SK하이닉스 · 상한 없음"
     },
     {
       "key": "top3",
       "label": "Top3 합계",
-      "value": 71.8809601057429,
+      "value": 72.00556241977596,
       "unit": "%",
       "note": "상한 없음"
     },
     {
       "key": "semis",
       "label": "반도체·AI 하드웨어",
-      "value": 86.05160709418519,
+      "value": 86.20077356823374,
       "unit": "%",
       "note": "메모리 + 장비·부품 · 상한 없음"
     },
     {
       "key": "cash",
       "label": "현금성 자산",
-      "value": 0.7328010963478336,
+      "value": 13.799226431766254,
       "unit": "%",
       "note": "목표·범위 없음"
     }
@@ -1809,6 +1664,31 @@
       "source": "broker_screen",
       "evidence": "B-8",
       "note": "2026-12-07 해외주식매매일지 상세(증빙 B-8) — 루브릭(RBRK) 12-07 일별 누적 매수 19주. 브로커 표기 — 수량 19, 평균단가 125.0737달러(매매비용 포함), 매수금액 2,376.40달러, 원화매수금액 3,130,431원(매매일환율 1,317.30원), 매도 0. 같은 날 18:33 KST 1주(tx_20261207_001·161,764원)가 이미 원장에 있어 이 행은 잔여 18주다 — 원화 3,130,431 − 161,764 = 2,968,667원. 달러는 일별 총계에서 1주 행의 기록값(123.14달러)을 뺀 2,253.26달러를 18주로 나눈 125.1811달러로 두어, 두 행의 합이 브로커 총계 2,376.40달러·3,130,431원과 1센트·1원까지 같게 맞췄다. 행 단위 곱 18×125.1811×1,317.30 = 2,968,220원과 원화금액의 447원 차이는 1주 행의 체결단가·환율이 12-07 15:40 고시환율 1,313.70원으로 역산된 값이기 때문이며, 원장 append-only 규칙에 따라 그 행은 고치지 않는다(매입금액이 권위 값). 대금은 같은 날 NET 매도대금에서 나갔다(외부 입출금 아님, CF 0). 매수 사유(운용자): NET 전량을 RBRK로 옮기는 비중 이동('전액 루브릭으로 갈아탔다', 2026-12-07 21:04 KST). thesis 는 meta/theses/RBRK.json(12-07 18:45 기록, 24시간 내)을 그대로 적용한다."
+    },
+    {
+      "trade_id": "tx_20261211_001",
+      "trade_date": "2026-12-11",
+      "ts_kst": null,
+      "session": "regular",
+      "account": "ACCT_MAIN",
+      "ticker": "RBRK",
+      "name": "루브릭",
+      "market": "NASDAQ",
+      "currency": "USD",
+      "bucket": "us_platform",
+      "side": "sell",
+      "qty": 19,
+      "price_local": 103.34,
+      "fx_rate": 1319.6,
+      "gross_krw": 2590981,
+      "fee_krw": 6521,
+      "tax_krw": 0,
+      "net_krw": 2584460,
+      "thesis_ref": "RBRK",
+      "recorded_at": "2026-12-17T14:52:00+09:00",
+      "source": "broker_screen",
+      "evidence": "B-9",
+      "note": "2026-12-11 미장(한국시각 12-12 00:30~01:00 사이) 자동감시주문 손절 체결로 루브릭 19주 전량 청산 — 원장 lot T3 1주 + T4 18주가 모두 소진됐다. 브로커 해외주식매매일지 상세(B-9) 표기 — 수량 19, 평균단가 103.3400달러(매매비용 포함), 매도금액 1,963.46달러, 원화매도금액 2,590,981원, 수수료 4.90달러·세금 0.05달러, 매매비용(원) 6,521원, 매입평균환율 1,317.30원, 환차손익(원) +4,515원. 화면값 다섯 가지가 원장과 1원 단위까지 맞는다: ① 19주×103.34달러=1,963.46달러 ② 2,590,981÷1,963.46=1,319.60원이 매매일환율 ③ (4.90+0.05)달러×1,317.30원=6,520.6원이 매매비용 6,521원 ④ 순입금 2,590,981−6,521=2,584,460원을 원장 원가 3,130,431원(T3 161,764 + T4 2,968,667)에서 빼면 −545,971원으로 화면의 원화 총평가손익과 일치 ⑤ 달러 손익 −417.89달러(=(1,963.46−2,376.40)−4.95)와 환차손익 1,963.46×(1,319.60−1,317.30)=+4,515원도 일치. 따라서 입금액은 2,584,460원으로 확정한다. 손절 경위: 12-10 설정한 M-STOCK 해외주식 서버자동주문(9주 익절 113.50/115달러 · 10주 손절 103.50달러, 시장가)이 12-11 미장 저가 101.87달러까지 밀리며 발동했다(종가 104.25달러). 체결 평균 103.34달러는 손절선 103.50달러보다 0.16달러 낮다 — 시장가 체결의 슬리피지다. thesis(RBRK.json)의 Kill Switch '종가 103.50달러 이탈 시 진입 가설 폐기'가 발동한 자리이며, 매도 사유는 운용자 판단이 아니라 미리 정한 규칙이다. 예수금 정합성: 원장 [종합_주식] 현금은 12-08 1원 대조값 48,796원에서 이 입금 2,584,460원을 더해 2,633,256원이 된다. 2026-12-13 08:19 MY자산 '계좌 평가 금액 상세(B-10)'는 출금가능금액 40,533원·주문가능금액 2,495,760원·순자산총액 17,301,883원(총평가 17,261,350 + 출금가능 40,533)이었다. 매도대금은 T+2(12-15) 결제 전이라 출금가능금액에는 안 잡히고 주문가능금액에만 반영된 상태로 보이나, 주문가능금액 2,495,760원과 원장 현금 2,633,256원의 차이 137,496원, 그리고 출금가능금액 40,533원과 12-08 대조값 48,796원의 차이 8,263원은 원인을 확정하지 못했다 — 결제 후 주식예수금 화면을 받아 1원 대조로 정리해야 한다(임의 조정 행을 넣지 않는다)."
     }
   ],
   "cash_flows": [
@@ -2751,7 +2631,7 @@
       "label": "종합",
       "kind": "brokerage",
       "display_no": "종합 *-0",
-      "cash_krw": 48796,
+      "cash_krw": 2633256,
       "cash_kind": "주문가능금액",
       "note": "국내주식 + 해외주식",
       "evidence_ref": "증빙 A-2"
@@ -3566,54 +3446,20 @@
   },
   "change": {
     "prev_date": "2026-12-11",
-    "nav_krw": 311452.0,
-    "nav_pct": 1.596849328068883,
-    "twr_pct": 1.5968493280688723,
+    "nav_krw": 347350.0,
+    "nav_pct": 1.7873343319627606,
+    "twr_pct": 1.7873343319627644,
     "cash_flow_krw": 0
   },
   "seal": {
     "snapshot_path": "snapshots/2026-12-14.json",
-    "snapshot_hash": "ea4792a385ca6815a75846f9257c36c139ed6dc1c0bdd61cc57f79e200d7c43d",
-    "ots_file": "audit/ots/2026-12-14.json.ots",
-    "ots_status": "bitcoin",
-    "attestations": [
-      {
-        "kind": "pending",
-        "calendar": "https://alice.btc.calendar.opentimestamps.org",
-        "commitment": "6b1f8ff6e631c4795e6a6762a130e3d972e12b2b080f59d52c2f20113a4e52540544e55305026011aeca59c0"
-      },
-      {
-        "kind": "block",
-        "chain": "bitcoin",
-        "block_height": 980098,
-        "commitment": "4ed11c9e13bae98977947614f26f7e44be64a7c68fb0d20093ee4d34671874c0"
-      },
-      {
-        "kind": "pending",
-        "calendar": "https://bob.btc.calendar.opentimestamps.org",
-        "commitment": "6b1f8ff84bb29283db2d476a844182d42701c39fe3061450a36ba6e7ab3a32040dbab8a91c4e5a5386da952e"
-      },
-      {
-        "kind": "block",
-        "chain": "bitcoin",
-        "block_height": 980100,
-        "commitment": "8c3497de7624b007be0e39b900170752277f60fa8640dd71b9dccb9a343e8b37"
-      },
-      {
-        "kind": "pending",
-        "calendar": "https://btc.calendar.catallaxy.com",
-        "commitment": "6b1f8ff96460a6008de2f1c31da560d877d5ce5f4c1e7c2d7ae26e58f324626d40a631025368eff8da47ba1d"
-      },
-      {
-        "kind": "block",
-        "chain": "bitcoin",
-        "block_height": 980137,
-        "commitment": "d23ae9d8956ec56dfb7a713649e8512abca73b105d5ac4ca82bb7e730f95cd9b"
-      }
-    ],
-    "submitted_at": "2026-12-14T15:43:05+09:00",
-    "bitcoin_block": 980098,
-    "digest": "ea4792a385ca6815a75846f9257c36c139ed6dc1c0bdd61cc57f79e200d7c43d",
+    "snapshot_hash": "bae53a0409f59f92e2c2918ec71771c22fb7c8d64aacff5caf92c713deaf57bd",
+    "ots_file": null,
+    "ots_status": "not_submitted",
+    "attestations": [],
+    "submitted_at": null,
+    "bitcoin_block": null,
+    "digest": null,
     "ledger_change_note": "2026-12-07 장 마감 뒤 접수된 체결 2건(NET 6주 전량 매도 · RBRK 18주 추가 매수, 19주 합계)을 원장에 넣고 12-07 스냅샷을 v3로 재계산·재봉인. 원장 행: tx_20261207_002(매도, 입금 2,986,785원) · tx_20261207_003(매수 18주, 2,968,667원).",
     "superseded": [
       {
@@ -4062,6 +3908,206 @@
           "equity_krw": -58177.0,
           "cash_krw": 18118
         }
+      },
+      {
+        "name": "snapshot 2026-12-11 v1",
+        "digest": "614947b49160ce5feab656eee25687f23abcb871e6b81f68890c556cd908f81a",
+        "snapshot_object_hash": "af9d0f4e36171930cb12b28ff98aa65adcd8c02c50d7e9e503c940171613d00f",
+        "bitcoin_block": 979660,
+        "submitted_at": "2026-12-11T15:41:02+09:00",
+        "attestations": [
+          {
+            "kind": "pending",
+            "calendar": "https://alice.btc.calendar.opentimestamps.org",
+            "commitment": "6b1b9afc589b6df4712260cb4b6aaa25759db0800a2e90d039788b997969c943674c9b42d4251a484bc4f782"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 979660,
+            "commitment": "806712d5f8bc1a4362db80b6e8cc4dbb1ec288a7d25d2ccb83250155492ac9ad"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://btc.calendar.catallaxy.com",
+            "commitment": "6b1b9afe32fa6ee13dd41b6c7e5509e6edb6422bcd0e2080ef1665e5ef2bd91145d54d4edd752d362a1b235a"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 979697,
+            "commitment": "b63cf44dc7041bf46886072ab7f75d0ae43307ad8a4e44b8b8925c94f95cb0b7"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://bob.btc.calendar.opentimestamps.org",
+            "commitment": "6b1b9afe8d43b411e98475703276d45a5e672a04af23bbd93b3c012454af2af1c879d63e306b7b131536a6bd"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 979661,
+            "commitment": "a1ace4b1bf285a7515d2a5632cb8a45c4679ca04d2e5efca7aecd5067bdcc451"
+          }
+        ],
+        "files": [
+          "snapshots/superseded/2026-12-11-v1.json",
+          "audit/ots/superseded/2026-12-11-v1.ots"
+        ],
+        "superseded_at": "2026-12-17T14:37:07+09:00",
+        "reason": "2026-12-11 미장 루브릭(RBRK) 19주 전량 손절 체결(tx_20261211_001 · 입금 2,584,460원 · 실현 -545,971원)을 원장에 소급 반영. 12-17 접수한 M-STOCK 해외주식매매일지 캡처(B-9)로 단가·비용·환율을 확인했다.",
+        "numbers_changed": null,
+        "record": "data/snapshot_revisions/2026-12-11.json"
+      },
+      {
+        "name": "snapshot 2026-12-14 v1",
+        "digest": "ea4792a385ca6815a75846f9257c36c139ed6dc1c0bdd61cc57f79e200d7c43d",
+        "snapshot_object_hash": "51332e0bed8f68029dc0f74495f0dbfc0fe0512f5c50803fedb102753a0ef66b",
+        "bitcoin_block": 980098,
+        "submitted_at": "2026-12-14T15:43:05+09:00",
+        "attestations": [
+          {
+            "kind": "pending",
+            "calendar": "https://alice.btc.calendar.opentimestamps.org",
+            "commitment": "6b1f8ff6e631c4795e6a6762a130e3d972e12b2b080f59d52c2f20113a4e52540544e55305026011aeca59c0"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 980098,
+            "commitment": "4ed11c9e13bae98977947614f26f7e44be64a7c68fb0d20093ee4d34671874c0"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://bob.btc.calendar.opentimestamps.org",
+            "commitment": "6b1f8ff84bb29283db2d476a844182d42701c39fe3061450a36ba6e7ab3a32040dbab8a91c4e5a5386da952e"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 980100,
+            "commitment": "8c3497de7624b007be0e39b900170752277f60fa8640dd71b9dccb9a343e8b37"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://btc.calendar.catallaxy.com",
+            "commitment": "6b1f8ff96460a6008de2f1c31da560d877d5ce5f4c1e7c2d7ae26e58f324626d40a631025368eff8da47ba1d"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 980137,
+            "commitment": "d23ae9d8956ec56dfb7a713649e8512abca73b105d5ac4ca82bb7e730f95cd9b"
+          }
+        ],
+        "files": [
+          "snapshots/superseded/2026-12-14-v1.json",
+          "audit/ots/superseded/2026-12-14-v1.ots"
+        ],
+        "superseded_at": "2026-12-17T14:37:41+09:00",
+        "reason": "2026-12-11 루브릭(RBRK) 19주 전량 매도 소급 반영에 따른 이월 잔고·예수금 재계산 및 해시 체인 재연결(직전 날짜 스냅샷 해시가 바뀌어 재봉인).",
+        "numbers_changed": null,
+        "record": "data/snapshot_revisions/2026-12-14.json"
+      },
+      {
+        "name": "snapshot 2026-12-15 v1",
+        "digest": "e822a56a536bc40f7d18ce8b878d9e7b313d667de61be13f7e7448008d2b77cb",
+        "snapshot_object_hash": "fec3076884eaf4a300d1e6b02c668e267802b55583d10d33dd288cb860dcfdeb",
+        "bitcoin_block": 980245,
+        "submitted_at": "2026-12-15T15:42:01+09:00",
+        "attestations": [
+          {
+            "kind": "pending",
+            "calendar": "https://bob.btc.calendar.opentimestamps.org",
+            "commitment": "6b20e138a8d2cbd8888d3b5b387be2d7b91da3a0845a7befad016da8dd5c033fffa69d2a5d81a46eee5b1515"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 980245,
+            "commitment": "e8cdca4833b3aacc1acf803aaab9a4e61ec19615ddc7d3b310dcf55877d10ab8"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://btc.calendar.catallaxy.com",
+            "commitment": "6b20e13959701bebc4cc2e3457c07c738f02cada5ef82e89618b4ae1bc0c4a61a9faef113c85454d2fa7540d"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 980252,
+            "commitment": "8ad5c49e6fad52daf4b7056cfcffc79a621f32377c47d21187a72462e14f145b"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://alice.btc.calendar.opentimestamps.org",
+            "commitment": "6b20e137f62f471ab2759de72604e0334160773168c1db7e0acee5738eb36d0bb0ee9c2b1b0ea41307930ee0"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 980245,
+            "commitment": "e8cdca4833b3aacc1acf803aaab9a4e61ec19615ddc7d3b310dcf55877d10ab8"
+          }
+        ],
+        "files": [
+          "snapshots/superseded/2026-12-15-v1.json",
+          "audit/ots/superseded/2026-12-15-v1.ots"
+        ],
+        "superseded_at": "2026-12-17T14:37:41+09:00",
+        "reason": "2026-12-11 루브릭(RBRK) 19주 전량 매도 소급 반영에 따른 이월 잔고·예수금 재계산 및 해시 체인 재연결(직전 날짜 스냅샷 해시가 바뀌어 재봉인).",
+        "numbers_changed": null,
+        "record": "data/snapshot_revisions/2026-12-15.json"
+      },
+      {
+        "name": "snapshot 2026-12-16 v1",
+        "digest": "e7ab5ab11f3ac12f49d09defaf20b506c33d4b1c12f31597bee47a3ea70914bd",
+        "snapshot_object_hash": "29415d572e4930aaaf74090b52b6c1bad64fe97a3295afbecafaea915c663e0e",
+        "bitcoin_block": 980385,
+        "submitted_at": "2026-12-16T15:41:44+09:00",
+        "attestations": [
+          {
+            "kind": "pending",
+            "calendar": "https://bob.btc.calendar.opentimestamps.org",
+            "commitment": "6b2232a60f32d18946063c056c7dc731f8e4c72da1b7a6da99d7da87c8b67f2cddca0b6a9664614bb66af24a"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 980385,
+            "commitment": "245b2721a45e734d6795cca4382f32baa5b363ee9d235e02147851d231dfeda1"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://alice.btc.calendar.opentimestamps.org",
+            "commitment": "6b2232a411ba2d33b98d56f66e28c1291437f5f94826bd052809a131ee37759fd1e83b77eae3833be839afb3"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 980384,
+            "commitment": "46cb09f910e9588ac76731306b1df81942d63710f28cf47e1094a671c8202a6e"
+          },
+          {
+            "kind": "pending",
+            "calendar": "https://btc.calendar.catallaxy.com",
+            "commitment": "6b2232a796ba82974dc396f96eaca3fde77907c2f9309b7bbe8fcdb2717bb74866cb56e9598e55e9c3f687b4"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 980379,
+            "commitment": "f73eb119ec30ac9382e1bd9bb7ef749f56171adfa7e6a5b5430febf872739de8"
+          }
+        ],
+        "files": [
+          "snapshots/superseded/2026-12-16-v1.json",
+          "audit/ots/superseded/2026-12-16-v1.ots"
+        ],
+        "superseded_at": "2026-12-17T14:37:41+09:00",
+        "reason": "2026-12-11 루브릭(RBRK) 19주 전량 매도 소급 반영에 따른 이월 잔고·예수금 재계산 및 해시 체인 재연결(직전 날짜 스냅샷 해시가 바뀌어 재봉인).",
+        "numbers_changed": null,
+        "record": "data/snapshot_revisions/2026-12-16.json"
       }
     ],
     "revision": {
@@ -4073,7 +4119,12 @@
         "v3"
       ],
       "record": "data/snapshot_revisions/2026-12-07.json",
-      "note": "이전 버전 스냅샷·증명은 superseded 에 보존. prev_hash 로 이전 해시를 잇는다."
+      "note": "2026-12-11 루브릭(RBRK) 19주 전량 매도 소급 반영에 따른 이월 잔고·예수금 재계산 및 해시 체인 재연결(직전 날짜 스냅샷 해시가 바뀌어 재봉인).",
+      "version": "v2",
+      "resupersede": true,
+      "supersedes": "snapshots/superseded/2026-12-14-v1.json",
+      "supersedes_hash": "51332e0bed8f68029dc0f74495f0dbfc0fe0512f5c50803fedb102753a0ef66b",
+      "reason": "2026-12-11 루브릭(RBRK) 19주 전량 매도 소급 반영에 따른 이월 잔고·예수금 재계산 및 해시 체인 재연결(직전 날짜 스냅샷 해시가 바뀌어 재봉인)."
     },
     "ips_items": [
       {
@@ -4278,61 +4329,12 @@
     ],
     "snapshot_items": [
       {
-        "name": "snapshot:2026-12-14",
-        "file": "snapshots/2026-12-14.json",
-        "ots": "audit/ots/2026-12-14.json.ots",
-        "digest": "ea4792a385ca6815a75846f9257c36c139ed6dc1c0bdd61cc57f79e200d7c43d",
-        "status": "bitcoin",
-        "bitcoin_block": 980098,
-        "calendars": [
-          "https://alice.btc.calendar.opentimestamps.org",
-          "https://bob.btc.calendar.opentimestamps.org",
-          "https://btc.calendar.catallaxy.com"
-        ],
-        "attestations": [
-          {
-            "kind": "pending",
-            "calendar": "https://alice.btc.calendar.opentimestamps.org",
-            "commitment": "6b1f8ff6e631c4795e6a6762a130e3d972e12b2b080f59d52c2f20113a4e52540544e55305026011aeca59c0"
-          },
-          {
-            "kind": "block",
-            "chain": "bitcoin",
-            "block_height": 980098,
-            "commitment": "4ed11c9e13bae98977947614f26f7e44be64a7c68fb0d20093ee4d34671874c0"
-          },
-          {
-            "kind": "pending",
-            "calendar": "https://bob.btc.calendar.opentimestamps.org",
-            "commitment": "6b1f8ff84bb29283db2d476a844182d42701c39fe3061450a36ba6e7ab3a32040dbab8a91c4e5a5386da952e"
-          },
-          {
-            "kind": "block",
-            "chain": "bitcoin",
-            "block_height": 980100,
-            "commitment": "8c3497de7624b007be0e39b900170752277f60fa8640dd71b9dccb9a343e8b37"
-          },
-          {
-            "kind": "pending",
-            "calendar": "https://btc.calendar.catallaxy.com",
-            "commitment": "6b1f8ff96460a6008de2f1c31da560d877d5ce5f4c1e7c2d7ae26e58f324626d40a631025368eff8da47ba1d"
-          },
-          {
-            "kind": "block",
-            "chain": "bitcoin",
-            "block_height": 980137,
-            "commitment": "d23ae9d8956ec56dfb7a713649e8512abca73b105d5ac4ca82bb7e730f95cd9b"
-          }
-        ],
-        "submitted_at": "2026-12-14T15:43:05+09:00"
-      },
-      {
         "name": "snapshot:2026-12-11",
         "file": "snapshots/2026-12-11.json",
         "ots": "audit/ots/2026-12-11.json.ots",
-        "digest": "614947b49160ce5feab656eee25687f23abcb871e6b81f68890c556cd908f81a",
-        "status": "bitcoin",
-        "bitcoin_block": 979660,
+        "digest": "42a256afce58e8df3390775eb5c510faab173912050b5c690fc9ac4c38cca400",
+        "status": "pending",
+        "bitcoin_block": null,
         "calendars": [
           "https://alice.btc.calendar.opentimestamps.org",
           "https://bob.btc.calendar.opentimestamps.org",
@@ -4341,39 +4343,21 @@
         "attestations": [
           {
             "kind": "pending",
-            "calendar": "https://alice.btc.calendar.opentimestamps.org",
-            "commitment": "6b1b9afc589b6df4712260cb4b6aaa25759db0800a2e90d039788b997969c943674c9b42d4251a484bc4f782"
-          },
-          {
-            "kind": "block",
-            "chain": "bitcoin",
-            "block_height": 979660,
-            "commitment": "806712d5f8bc1a4362db80b6e8cc4dbb1ec288a7d25d2ccb83250155492ac9ad"
+            "calendar": "https://btc.calendar.catallaxy.com",
+            "commitment": "6b23750bff780854364bea27d7c59be7bd5892abaa5e0971080734fee56259568d2ca6c162b26268948a46e8"
           },
           {
             "kind": "pending",
-            "calendar": "https://btc.calendar.catallaxy.com",
-            "commitment": "6b1b9afe32fa6ee13dd41b6c7e5509e6edb6422bcd0e2080ef1665e5ef2bd91145d54d4edd752d362a1b235a"
-          },
-          {
-            "kind": "block",
-            "chain": "bitcoin",
-            "block_height": 979697,
-            "commitment": "b63cf44dc7041bf46886072ab7f75d0ae43307ad8a4e44b8b8925c94f95cb0b7"
+            "calendar": "https://alice.btc.calendar.opentimestamps.org",
+            "commitment": "6b2375099d8722f7887c717313d823807110d98037052bec09af019cf766ae87db2b975b82b5e657ddd00911"
           },
           {
             "kind": "pending",
             "calendar": "https://bob.btc.calendar.opentimestamps.org",
-            "commitment": "6b1b9afe8d43b411e98475703276d45a5e672a04af23bbd93b3c012454af2af1c879d63e306b7b131536a6bd"
-          },
-          {
-            "kind": "block",
-            "chain": "bitcoin",
-            "block_height": 979661,
-            "commitment": "a1ace4b1bf285a7515d2a5632cb8a45c4679ca04d2e5efca7aecd5067bdcc451"
+            "commitment": "6b23750ba5f9e2cf63b53261727ef39a7d706843f4a8bb5510c0194df275d9c4b62bef95516c7a38e2a0d5ca"
           }
         ],
-        "submitted_at": "2026-12-11T15:41:02+09:00"
+        "submitted_at": "2026-12-17T14:37:16+09:00"
       },
       {
         "name": "snapshot:2026-12-10",
@@ -4858,8 +4842,8 @@
       "archive": "snapshots/pilot-20261129/",
       "reason": "운용자 지시로 공식 기산일을 2026-12-02 로 새로 잡았다. 11-29~12-02 파일럿 사흘 기록은 지우지 않고 보존 폴더로 옮겼고, 출범 전 계좌 통산 손익은 별도 공시한다."
     },
-    "snapshot_object_hash": "51332e0bed8f68029dc0f74495f0dbfc0fe0512f5c50803fedb102753a0ef66b",
-    "prev_hash": "af9d0f4e36171930cb12b28ff98aa65adcd8c02c50d7e9e503c940171613d00f",
+    "snapshot_object_hash": "1d96cd2b90c884d2f4df066b957f118159e4b7a66f8ab53dee983fc815b15385",
+    "prev_hash": "aea4df19fe782e21340cef88374d2c5f76ec2bf87c5575ed1e5db7f48b00d377",
     "prev_snapshot": "2026-12-11",
     "ledger_hashes": {
       "ledger/benchmarks/2026-12-02.jsonl": "1f60a54845f4d79754a7e0c194a8b052543839fc537edfd0b4374a237442ee48",
@@ -4882,11 +4866,11 @@
       "ledger/prices/2026-12-10.jsonl": "1772f6f7126f866ed785563348d51d2d8c43481da87e20d229e0723d2ddfbdbf",
       "ledger/prices/2026-12-11.jsonl": "af21cdc09bebe9f3610f877caa3669c1d8a99ed477629d70460b939636db18f0",
       "ledger/prices/2026-12-14.jsonl": "176743baa857e560ff8415c5ff4843b21329808903815c647aba56b1de84ada0",
-      "ledger/transactions.jsonl": "9485efed44db8fdf827902beca86b980f936a44344e2f08d9f1b560de3b89b94"
+      "ledger/transactions.jsonl": "4a7994f8dced7ecacfeff029c7f0e7c42bdd38f9d92bcaed7013c091f644fbf4"
     },
-    "snapshot_version": "v1",
+    "snapshot_version": "v2",
     "valuation_captured_at": "2026-12-02T18:51:00+09:00",
-    "seal_lag_minutes": 17092
+    "seal_lag_minutes": null
   },
   "valuation_captured_at": "2026-12-02T18:51:00+09:00"
 }

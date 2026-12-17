@@ -900,11 +900,16 @@ def check_html(v: V, R: dict, d: dict) -> None:
             has(fs, C.pct(a["return_pct"], 2) + "%", f"팩트시트 계좌 수익률 {a['id']}")
     for b in d["buckets"] + [d["cash_bucket"]]:
         has(fs, C.pct(b["weight_nav_pct"], 2, signed=False), f"팩트시트 섹터 {b['key']}")
-    cur = d["currency_decomposition"][0]
-    for key, label in (("price_effect_krw", "주가효과"), ("fx_effect_krw", "환율효과"),
-                       ("total_effect_krw", "원화손익")):
-        has(fs, C.signed(cur[key]), f"팩트시트 통화 분해 {label}")
-    has(fs, C.pct(cur["return_krw_pct"], 2) + "%", "팩트시트 원화 수익률")
+    if d["currency_decomposition"]:
+        # 해외(USD) 보유가 있을 때만 통화 분해 줄을 대조한다.
+        cur = d["currency_decomposition"][0]
+        for key, label in (("price_effect_krw", "주가효과"), ("fx_effect_krw", "환율효과"),
+                           ("total_effect_krw", "원화손익")):
+            has(fs, C.signed(cur[key]), f"팩트시트 통화 분해 {label}")
+        has(fs, C.pct(cur["return_krw_pct"], 2) + "%", "팩트시트 원화 수익률")
+    else:
+        # 해외 보유가 0주가 된 날(2026-12-11 루브릭 전량 매도)은 분해할 행이 없다 — 없다고 적혔는지 본다.
+        has(fs, "해외 보유 없음", "팩트시트 해외 보유 없음 표기")
     fs_contrib_sum = sum(x["contribution_pct"] for x in d["securities"])
     v.eq(round(fs_contrib_sum + d["cash_bucket"]["contribution_pct"], 6),
          round(t["return_pct"], 6), "팩트시트 기여도 합계 = 보유분 수익률", 1e-6)
