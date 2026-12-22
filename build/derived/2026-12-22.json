@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-22",
-  "generated_at": "2026-12-22T15:41:15+09:00",
+  "generated_at": "2026-12-22T23:09:04+09:00",
   "inception": {
     "date": "2026-12-02",
     "nav_index_base": 1000.0
@@ -3858,7 +3858,7 @@
     "snapshot_path": "snapshots/2026-12-22.json",
     "snapshot_hash": "4b321ce3423770275794914b7653c67ed36fa13e83a529c85a31206f59c77bad",
     "ots_file": "audit/ots/2026-12-22.json.ots",
-    "ots_status": "pending",
+    "ots_status": "bitcoin",
     "attestations": [
       {
         "kind": "pending",
@@ -3866,18 +3866,36 @@
         "commitment": "6b2a1b8b5852a6fb694513a5e13e3e835bc3db977d79b2d0736fd2079f45297ad94eedf46e21c6d76679411b"
       },
       {
+        "kind": "block",
+        "chain": "bitcoin",
+        "block_height": 981167,
+        "commitment": "e1f8f43b3553248535d2d0ed93222d211afc71a09b0fb7aa26e949e4c0ebec4b"
+      },
+      {
         "kind": "pending",
         "calendar": "https://alice.btc.calendar.opentimestamps.org",
         "commitment": "6b2a1b896b6380964fa9f79de4b5c676b1af955e05f5a6ad3cf5a1bf3a8d1eba0c8ea6c263dfb59214058653"
       },
       {
+        "kind": "block",
+        "chain": "bitcoin",
+        "block_height": 981148,
+        "commitment": "c26e594c52ea03dd6de56fb55b3fd8bc183035885c0ecf6451515c5e7d90d5ff"
+      },
+      {
         "kind": "pending",
         "calendar": "https://bob.btc.calendar.opentimestamps.org",
         "commitment": "6b2a1b8bbeb51015194890fd3b3f4379991f518389dc7144417f7c04d60706eec8d3f65143e862d0fc628eee"
+      },
+      {
+        "kind": "block",
+        "chain": "bitcoin",
+        "block_height": 981150,
+        "commitment": "64f0a4218d9621f17505eb711c6ad5df56c92446f9dd7de5d690c355513bfb34"
       }
     ],
     "submitted_at": "2026-12-22T15:41:15+09:00",
-    "bitcoin_block": null,
+    "bitcoin_block": 981167,
     "digest": "4b321ce3423770275794914b7653c67ed36fa13e83a529c85a31206f59c77bad",
     "ledger_change_note": "2026-12-11 미장 루브릭(RBRK) 19주 전량 손절 체결을 원장에 소급 반영하고 12-11·12-14·12-15·12-16 스냅샷을 v2로 재계산·재봉인했습니다. 원장 행: tx_20261211_001(매도 19주, 평균 103.3400달러, 입금 2,584,460원, 실현손익 -545,971원, 증빙 B-9). 이전 버전 스냅샷과 증명은 snapshots/superseded/·audit/ots/superseded/ 에 보존했고, 해시 체인은 새로 이어 붙였습니다. RBRK 보유 0주 — 사이트·팩트시트에서 종목이 빠지고 그 대금이 예수금으로 옮겨졌습니다.",
     "superseded": [
@@ -4770,8 +4788,8 @@
         "file": "snapshots/2026-12-22.json",
         "ots": "audit/ots/2026-12-22.json.ots",
         "digest": "4b321ce3423770275794914b7653c67ed36fa13e83a529c85a31206f59c77bad",
-        "status": "pending",
-        "bitcoin_block": null,
+        "status": "bitcoin",
+        "bitcoin_block": 981167,
         "calendars": [
           "https://alice.btc.calendar.opentimestamps.org",
           "https://bob.btc.calendar.opentimestamps.org",
@@ -4784,14 +4802,32 @@
             "commitment": "6b2a1b8b5852a6fb694513a5e13e3e835bc3db977d79b2d0736fd2079f45297ad94eedf46e21c6d76679411b"
           },
           {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 981167,
+            "commitment": "e1f8f43b3553248535d2d0ed93222d211afc71a09b0fb7aa26e949e4c0ebec4b"
+          },
+          {
             "kind": "pending",
             "calendar": "https://alice.btc.calendar.opentimestamps.org",
             "commitment": "6b2a1b896b6380964fa9f79de4b5c676b1af955e05f5a6ad3cf5a1bf3a8d1eba0c8ea6c263dfb59214058653"
           },
           {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 981148,
+            "commitment": "c26e594c52ea03dd6de56fb55b3fd8bc183035885c0ecf6451515c5e7d90d5ff"
+          },
+          {
             "kind": "pending",
             "calendar": "https://bob.btc.calendar.opentimestamps.org",
             "commitment": "6b2a1b8bbeb51015194890fd3b3f4379991f518389dc7144417f7c04d60706eec8d3f65143e862d0fc628eee"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 981150,
+            "commitment": "64f0a4218d9621f17505eb711c6ad5df56c92446f9dd7de5d690c355513bfb34"
           }
         ],
         "submitted_at": "2026-12-22T15:41:15+09:00"
@@ -4835,6 +4871,12 @@
             "kind": "pending",
             "calendar": "https://btc.calendar.catallaxy.com",
             "commitment": "6b28ca1c9150566408d7646c493ea397f2aae8620772d679f182c479db633da7e6d2fe2f7e98d93616426e96"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 981069,
+            "commitment": "da51b907b83dd9d8c53182203137b1d3dd121b4fa129d1c6ac2f6cb18ad91a67"
           }
         ],
         "submitted_at": "2026-12-21T15:41:32+09:00"
