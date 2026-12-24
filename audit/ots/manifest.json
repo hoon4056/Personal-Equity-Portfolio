@@ -1,7 +1,7 @@
 {
-  "as_of": "2026-12-23",
+  "as_of": "2026-12-24",
   "network": "OpenTimestamps (public calendars)",
-  "updated_at": "2026-12-23T15:42:14+09:00",
+  "updated_at": "2026-12-24T15:41:29+09:00",
   "relaunch": {
     "date": "2026-12-02",
     "prior_inception": "2026-11-29",
@@ -12,10 +12,10 @@
   "ledger_change_note": "2026-12-11 미장 루브릭(RBRK) 19주 전량 손절 체결을 원장에 소급 반영하고 12-11·12-14·12-15·12-16 스냅샷을 v2로 재계산·재봉인했습니다. 원장 행: tx_20261211_001(매도 19주, 평균 103.3400달러, 입금 2,584,460원, 실현손익 -545,971원, 증빙 B-9). 이전 버전 스냅샷과 증명은 snapshots/superseded/·audit/ots/superseded/ 에 보존했고, 해시 체인은 새로 이어 붙였습니다. RBRK 보유 0주 — 사이트·팩트시트에서 종목이 빠지고 그 대금이 예수금으로 옮겨졌습니다.",
   "items": [
     {
-      "name": "snapshot:2026-12-23",
-      "file": "snapshots/2026-12-23.json",
-      "ots": "audit/ots/2026-12-23.json.ots",
-      "digest": "a861cec98b1a7ea53cfa2429413b5f1b39676d893d3bcd35799e0e0d2f863722",
+      "name": "snapshot:2026-12-24",
+      "file": "snapshots/2026-12-24.json",
+      "ots": "audit/ots/2026-12-24.json.ots",
+      "digest": "75e0a3b54b0b3660f4cf200c4395f39a86d88b8bfe820c7a5ba5e3acdd3bd1f9",
       "status": "pending",
       "bitcoin_block": null,
       "calendars": [
@@ -26,21 +26,21 @@
       "attestations": [
         {
           "kind": "pending",
+          "calendar": "https://btc.calendar.catallaxy.com",
+          "commitment": "6b2cbe9924f56e0e6870443d2fd1c76b456ed0be6e3abbb4191559ac47e348c44b41133195cd09ab521acdea"
+        },
+        {
+          "kind": "pending",
           "calendar": "https://bob.btc.calendar.opentimestamps.org",
-          "commitment": "6b2b6d458640afe3bb4f117d13d45b472af8d012976c1a639b3b1e308f690ac201068301429ecbbf54cbf2fd"
+          "commitment": "6b2cbe9901e1c03134998f1caa48b95816d8ece639ff82ab0b7ec509248673671ca9812cc9b2dbfb8a476e32"
         },
         {
           "kind": "pending",
           "calendar": "https://alice.btc.calendar.opentimestamps.org",
-          "commitment": "6b2b6d44dc69a6c6001a192bfaaf9ed62c66825d9b76363894373e27fcbabb5597fcf8581d17f35e8aad40fa"
-        },
-        {
-          "kind": "pending",
-          "calendar": "https://btc.calendar.catallaxy.com",
-          "commitment": "6b2b6d46b45859cb8a0b70d16d6a08bad1e2b6ba24dbac8a89a7a44beba1a003aae808d368eb148737fcaeed"
+          "commitment": "6b2cbe98f21726f8ea229a801dad745f337d27bdbb7f7703c5660010f7c4818cd4a87c2cdcb795221c6525f8"
         }
       ],
-      "submitted_at": "2026-12-23T15:42:14+09:00"
+      "submitted_at": "2026-12-24T15:41:29+09:00"
     },
     {
       "name": "ips-v1.2",
@@ -90,6 +90,37 @@
         }
       ],
       "submitted_at": "2026-12-05T12:13:30+09:00"
+    },
+    {
+      "name": "snapshot:2026-12-23",
+      "file": "snapshots/2026-12-23.json",
+      "ots": "audit/ots/2026-12-23.json.ots",
+      "digest": "a861cec98b1a7ea53cfa2429413b5f1b39676d893d3bcd35799e0e0d2f863722",
+      "status": "pending",
+      "bitcoin_block": null,
+      "calendars": [
+        "https://alice.btc.calendar.opentimestamps.org",
+        "https://bob.btc.calendar.opentimestamps.org",
+        "https://btc.calendar.catallaxy.com"
+      ],
+      "attestations": [
+        {
+          "kind": "pending",
+          "calendar": "https://bob.btc.calendar.opentimestamps.org",
+          "commitment": "6b2b6d458640afe3bb4f117d13d45b472af8d012976c1a639b3b1e308f690ac201068301429ecbbf54cbf2fd"
+        },
+        {
+          "kind": "pending",
+          "calendar": "https://alice.btc.calendar.opentimestamps.org",
+          "commitment": "6b2b6d44dc69a6c6001a192bfaaf9ed62c66825d9b76363894373e27fcbabb5597fcf8581d17f35e8aad40fa"
+        },
+        {
+          "kind": "pending",
+          "calendar": "https://btc.calendar.catallaxy.com",
+          "commitment": "6b2b6d46b45859cb8a0b70d16d6a08bad1e2b6ba24dbac8a89a7a44beba1a003aae808d368eb148737fcaeed"
+        }
+      ],
+      "submitted_at": "2026-12-23T15:42:14+09:00"
     },
     {
       "name": "snapshot:2026-12-22",
@@ -1782,12 +1813,12 @@
       }
     }
   ],
-  "snapshot": "snapshots/2026-12-23.json",
-  "ots": "audit/ots/2026-12-23.json.ots",
+  "snapshot": "snapshots/2026-12-24.json",
+  "ots": "audit/ots/2026-12-24.json.ots",
   "status": "pending",
-  "digest": "a861cec98b1a7ea53cfa2429413b5f1b39676d893d3bcd35799e0e0d2f863722",
+  "digest": "75e0a3b54b0b3660f4cf200c4395f39a86d88b8bfe820c7a5ba5e3acdd3bd1f9",
   "bitcoin_block": null,
-  "submitted_at": "2026-12-23T15:42:14+09:00",
+  "submitted_at": "2026-12-24T15:41:29+09:00",
   "calendars": [
     "https://alice.btc.calendar.opentimestamps.org",
     "https://bob.btc.calendar.opentimestamps.org",
@@ -1796,18 +1827,18 @@
   "attestations": [
     {
       "kind": "pending",
+      "calendar": "https://btc.calendar.catallaxy.com",
+      "commitment": "6b2cbe9924f56e0e6870443d2fd1c76b456ed0be6e3abbb4191559ac47e348c44b41133195cd09ab521acdea"
+    },
+    {
+      "kind": "pending",
       "calendar": "https://bob.btc.calendar.opentimestamps.org",
-      "commitment": "6b2b6d458640afe3bb4f117d13d45b472af8d012976c1a639b3b1e308f690ac201068301429ecbbf54cbf2fd"
+      "commitment": "6b2cbe9901e1c03134998f1caa48b95816d8ece639ff82ab0b7ec509248673671ca9812cc9b2dbfb8a476e32"
     },
     {
       "kind": "pending",
       "calendar": "https://alice.btc.calendar.opentimestamps.org",
-      "commitment": "6b2b6d44dc69a6c6001a192bfaaf9ed62c66825d9b76363894373e27fcbabb5597fcf8581d17f35e8aad40fa"
-    },
-    {
-      "kind": "pending",
-      "calendar": "https://btc.calendar.catallaxy.com",
-      "commitment": "6b2b6d46b45859cb8a0b70d16d6a08bad1e2b6ba24dbac8a89a7a44beba1a003aae808d368eb148737fcaeed"
+      "commitment": "6b2cbe98f21726f8ea229a801dad745f337d27bdbb7f7703c5660010f7c4818cd4a87c2cdcb795221c6525f8"
     }
   ],
   "snapshots": [
@@ -1826,7 +1857,8 @@
     "2026-12-18",
     "2026-12-21",
     "2026-12-22",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-24"
   ],
   "revision": {
     "snapshot": "v2",
