@@ -1109,13 +1109,15 @@ def render_performance(d: dict) -> str:
 
     def dyp(v: float) -> float:
         return (d_hi - v) / (d_hi - d_lo) * 100
-    dpts = " ".join(f"{i / (len(dd) - 1) * 100:.2f},{dyp(v):.2f}" for i, v in enumerate(dvals))
+    dn = len(dd)
+    dpx = (lambda i: i / (dn - 1) * 100) if dn > 1 else (lambda i: 50.0)  # 기산일 1점이면 가운데
+    dpts = " ".join(f"{dpx(i):.2f},{dyp(v):.2f}" for i, v in enumerate(dvals))
     darea = f"0,0 {dpts} 100,0"
     dd_ticks = [0.0, round(d_lo, 1)]
     dd_labels = "".join(f'<span style="top:{dyp(v):.2f}%">{v:.1f}%</span>' for v in dd_ticks)
-    dd_x = [0, round((len(dd) - 1) / 2), len(dd) - 1]
+    dd_x = [0, round((dn - 1) / 2), dn - 1]
     dd_xlab = "".join(
-        f'<span class="{"x-first" if i == 0 else ("x-last" if i == len(dd) - 1 else "")}" style="left:{i / (len(dd) - 1) * 100:.2f}%">{dshort(dd[i]["date"])}</span>'
+        f'<span class="{"x-first" if i == 0 else ("x-last" if i == dn - 1 else "")}" style="left:{dpx(i):.2f}%">{dshort(dd[i]["date"])}</span>'
         for i in dd_x)
     min_dd = min(dvals)
     min_i = dvals.index(min_dd)
