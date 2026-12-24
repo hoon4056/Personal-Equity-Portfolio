@@ -144,7 +144,7 @@ def shell(d: dict, base: str, title: str, desc: str, active: str, body: str,
 <header class="topbar">
   <div class="utilbar">
     <div class="utilbar-in">
-      <span class="seal-state">Independent Audit<i class="dot"></i><b>{label}</b></span>
+      <span class="seal-state">Tamper-evident<i class="dot"></i><b>{label}</b></span>
       <div class="utilbar-right">
         <span><span class="k">기준일</span><span class="v">{d['as_of']}</span></span>
         <span><span class="k">통화</span><span class="v">KRW</span></span>
@@ -1868,7 +1868,7 @@ def render_ips(d: dict, base: str) -> str:
     <div class="card-head"><h3>캘린더</h3><div class="aside">3곳 동시 제출</div></div>
     <table class="tbl"><tbody>{ots_atts}</tbody></table>
     <p class="tiny" style="margin:10px 0 0">제출 직후에는 '캘린더 접수' 상태입니다. 캘린더가 비트코인 블록에 커밋하면
-    블록 높이로 승격되고, 그때부터 사후 수정이 불가능한 시점 증명이 됩니다.</p>
+    블록 높이로 승격되어, 캘린더에 의존하지 않고 해당 시점에 이 해시가 존재했다는 점을 독립 검증할 수 있습니다.</p>
   </div>
 </div>
 {relaunch_block}

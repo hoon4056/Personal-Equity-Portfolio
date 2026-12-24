@@ -465,8 +465,15 @@ def render_summary(d: dict, prices: dict[str, list[float]]) -> str:
     else:
         day_line = ""
 
+    _st = seal.get("ots_status") or "pending"
+    if _st == "bitcoin" and seal.get("bitcoin_block"):
+        _st_pill = f"OTS 블록 #{seal.get('bitcoin_block'):,}"
+    elif _st == "pending":
+        _st_pill = "OTS 접수"
+    else:
+        _st_pill = "OTS 미제출"
     chips = [
-        '<span class="pill pill--ok"><i class="dot-live"></i> Independent Audit · OTS 접수</span>',
+        f'<span class="pill pill--ok"><i class="dot-live"></i> Tamper-evident · {_st_pill}</span>',
         '<span class="pill">무레버리지 · 현물 100%</span>',
     ]
 
@@ -477,7 +484,7 @@ def render_summary(d: dict, prices: dict[str, list[float]]) -> str:
   <div class="hero__inner wrap">
     <div class="hero__head">
       <div>
-        <span class="eyebrow">Independent Audit</span>
+        <span class="eyebrow">Tamper-evident Record</span>
         <h1 class="hero__title">이동훈 · 개인 계좌 운용 기록 <span>DONGHOON LEE — PERSONAL EQUITY RECORD</span></h1>
       </div>
       <div class="hero__stamp"><i class="dot-live"></i> 기준일 {ddot(d["as_of"])} · KRW · 순보수·세전</div>
@@ -664,9 +671,20 @@ def render_summary(d: dict, prices: dict[str, list[float]]) -> str:
     pre = d.get("preinception") or {}
     life = pre.get("broker_lifetime") or {}
     snap_hash = seal.get("snapshot_hash") or ""
+    if _st == "bitcoin" and seal.get("bitcoin_block"):
+        _ots_badge = f'<span class="badge ok"><i class="dot"></i>비트코인 블록 #{seal.get("bitcoin_block"):,}</span>'
+        _ots_line = (f"캘린더 3곳 동시 제출 · 비트코인 블록 #{seal.get('bitcoin_block'):,} 승격 · "
+                     f"제출 {kst_short(seal.get('submitted_at'))} KST")
+    elif _st == "pending":
+        _ots_badge = '<span class="badge warn"><i class="dot"></i>OTS 접수</span>'
+        _ots_line = (f"캘린더 3곳 동시 제출 · 비트코인 블록 대기 · "
+                     f"제출 {kst_short(seal.get('submitted_at'))} KST")
+    else:
+        _ots_badge = '<span class="badge">OTS 미제출</span>'
+        _ots_line = f"제출 {kst_short(seal.get('submitted_at'))} KST"
     ots = f"""<div class="card">
-  <div class="panel-head"><h3>이번 봉인 · OpenTimestamps</h3><span class="badge warn"><i class="dot"></i>OTS 접수</span></div>
-  <div class="tiny" style="margin-bottom:10px">캘린더 3곳 동시 제출 · 비트코인 블록 대기 · 제출 {kst_short(seal.get('submitted_at'))} KST</div>
+  <div class="panel-head"><h3>이번 봉인 · OpenTimestamps</h3>{_ots_badge}</div>
+  <div class="tiny" style="margin-bottom:10px">{_ots_line}</div>
   <div class="hash-box">
     <div class="hk"><span>SNAPSHOT SHA-256 · {esc(seal.get('snapshot_path') or '—')}</span>
       <button class="copy-btn" type="button" data-copy="{esc(snap_hash)}">복사</button></div>
@@ -684,7 +702,7 @@ def render_summary(d: dict, prices: dict[str, list[float]]) -> str:
   <div style="margin-top:8px"><a class="aside-link" href="#about@preinception">출범 전 기록 상세 <span class="arr">→</span></a></div>
 </div>"""
     integ_sec = f"""<section class="sec"><div class="wrap">
-  {sec_head("06", "검증 · 출범 전", "Independent Audit · OTS · 기산 이전 기록")}
+  {sec_head("06", "검증 · 출범 전", "Tamper-evident · OTS · 기산 이전 기록")}
   <div class="grid2">{ots}{pre_card}</div>
 </div></section>"""
 
@@ -1388,11 +1406,25 @@ def render_verify(d: dict) -> str:
     seal = d["seal"]
     ips = d["ips"]
     txs = d["transactions"]
+    st_code = seal.get("ots_status") or "pending"
+    if st_code == "bitcoin" and seal.get("bitcoin_block"):
+        st_label = f"비트코인 블록 #{seal.get('bitcoin_block'):,}"
+        st_badge = f'<span class="badge ok"><i class="dot"></i>블록 #{seal.get("bitcoin_block"):,} · 캘린더 3곳</span>'
+        st_fact = (f"비트코인 블록 #{seal.get('bitcoin_block'):,} 승격 완료"
+                   f"<em>캘린더 커밋 확인 — 캘린더에 의존하지 않고 독립 검증</em>")
+    elif st_code == "pending":
+        st_label = "캘린더 접수 · 비트코인 블록 대기"
+        st_badge = '<span class="badge warn"><i class="dot"></i>OTS 접수 · 캘린더 3곳</span>'
+        st_fact = "캘린더 3곳 · 비트코인 블록 대기<em>제출 직후에는 ‘캘린더 접수’ — 블록 커밋 후 블록 높이로 승격</em>"
+    else:
+        st_label = "OTS 미제출"
+        st_badge = '<span class="badge">OTS 미제출</span>'
+        st_fact = "OTS 미제출"
     head = page_head(
         "Verification · OpenTimestamps",
         "검증 · OpenTimestamps",
         "원장과 일별 스냅샷만 해시합니다. 화면(HTML)은 언제든 다시 그릴 수 있고, 증거는 원장과 스냅샷뿐입니다.",
-        [("기준일", ddot(d["as_of"])), ("상태", "캘린더 접수 · 비트코인 블록 대기"),
+        [("기준일", ddot(d["as_of"])), ("상태", st_label),
          ("제출", f"{kst_short(seal.get('submitted_at'))} KST"), ("대상", seal.get("snapshot_path") or "—")],
     )
 
@@ -1400,11 +1432,11 @@ def render_verify(d: dict) -> str:
     prev = seal.get("prev_hash") or "없음 (첫 봉인)"
     rev = seal.get("revision") or {}
     seal_card = f"""<div class="card" id="ots">
-  <div class="panel-head"><h3>이번 봉인</h3><span class="badge warn"><i class="dot"></i>OTS 접수 · 캘린더 3곳</span></div>
+  <div class="panel-head"><h3>이번 봉인</h3>{st_badge}</div>
   <div class="factlist">
     <div class="fact"><span>대상</span><b class="mono wrap-any">{esc(seal.get('snapshot_path') or '—')}</b></div>
     <div class="fact"><span>제출 (KST)</span><b class="mono">{esc(kst_short(seal.get('submitted_at')))}</b></div>
-    <div class="fact"><span>상태</span><b>캘린더 3곳 · 비트코인 블록 대기<em>제출 직후에는 ‘캘린더 접수’ — 블록 커밋 후 블록 높이로 승격</em></b></div>
+    <div class="fact"><span>상태</span><b>{st_fact}</b></div>
     <div class="fact fact--stack"><span>이전 봉인</span><b class="mono">{esc(prev)}</b></div>
     <div class="fact"><span>정정 이력</span><b>{(fx((rev.get('note') or '없음')))}<em class="mono">{esc(rev.get('record') or '')}</em></b></div>
   </div>
@@ -1422,10 +1454,36 @@ def render_verify(d: dict) -> str:
         f'<div class="fact"><span class="mono wrap-any">{esc(a.get("calendar", a.get("kind")))}</span>'
         f'<b class="small">{"캘린더 접수" if a.get("kind") == "pending" else "비트코인 블록"}</b></div>'
         for a in seal.get("attestations", []))
+    snap_items_ = seal.get("snapshot_items") or []
+    promoted = sorted([it for it in snap_items_ if it.get("status") == "bitcoin" and it.get("file")],
+                      key=lambda x: x.get("file") or "")
+    waiting = sorted([it for it in snap_items_ if it.get("status") == "pending" and it.get("file")],
+                     key=lambda x: x.get("file") or "")
+
+    def _snap_day(it: dict) -> str:
+        nm = it.get("name") or ""
+        if ":" in nm:
+            return ddot(nm.split(":", 1)[1])
+        return ddot((it.get("file") or "").replace("snapshots/", "").replace(".json", ""))
+
+    prog_bits = []
+    if promoted:
+        last_p = promoted[-1]
+        blk = last_p.get("bitcoin_block")
+        prog_bits.append(f"{_snap_day(last_p)} 제출분까지 비트코인 블록 승격 완료"
+                         + (f"(최신 블록 #{blk:,})" if blk else ""))
+    if waiting:
+        prog_bits.append(", ".join(_snap_day(it) for it in waiting) + " 접수분은 블록 대기")
+    cal_note = ("제출 직후에는 ‘캘린더 접수’ 상태입니다. 캘린더가 비트코인 블록에 커밋하면 블록 높이로 승격되고, "
+                "그때부터 캘린더에 의존하지 않고 ‘해당 시점에 이 해시가 존재했다’는 점을 독립 검증할 수 있습니다. "
+                "이는 사후 소급 수정을 차단(Tamper-evident)하는 장치이며, 실제 계좌 원본과의 일치 여부는 원본 증빙과 "
+                "<span class=\"mono\">meta/evidence.json</span> 해시 대조로 확인합니다.")
+    if prog_bits:
+        cal_note += " 현재 " + " · ".join(prog_bits) + "."
     cal_card = f"""<div class="card">
   <div class="panel-head"><h3>캘린더</h3><span class="aside">3곳 동시 제출</span></div>
   <div class="factlist">{atts}</div>
-  <p class="tiny" style="margin:10px 0 0">제출 직후에는 ‘캘린더 접수’ 상태입니다. 캘린더가 비트코인 블록에 커밋하면 블록 높이로 승격되고, 그때부터 사후 수정이 불가능한 시점 증명이 됩니다.</p>
+  <p class="tiny" style="margin:10px 0 0">{cal_note}</p>
 </div>"""
 
     # delay
@@ -1461,8 +1519,9 @@ python3 tools/verify_baseline.py   # 브로커 화면 캡처와 1원 대조"""
   <pre class="codeblock">{code}</pre>
   <ul class="notes">
     <li><span class="n">1</span><span>HTML은 해시하지 않습니다. 화면은 언제든 다시 그릴 수 있고, 증거는 원장과 스냅샷뿐입니다.</span></li>
-    <li><span class="n">2</span><span>증빙 스크린샷은 계좌 헤더에 개인정보가 있어 원본을 공개하지 않고 sha256만 공개합니다(meta/evidence.json).</span></li>
+    <li><span class="n">2</span><span>증빙 스크린샷은 계좌 헤더에 개인정보가 있어 원본을 공개하지 않고 sha256만 공개합니다(meta/evidence.json). 실제 계좌 내역과의 일치 여부는 검증 요청 시 원본 증빙과 이 해시를 대조해 확인합니다.</span></li>
     <li><span class="n">3</span><span>봉인 지연: 체결 → 원장 기록 → 제출까지의 시간을 표로 남깁니다.</span></li>
+    <li><span class="n">4</span><span>OpenTimestamps 봉인은 제출 시점에 해당 해시가 존재했음을 보이는 장치로 사후 소급 수정을 차단(Tamper-evident)합니다. 원장에 적힌 숫자 자체가 실제 계좌와 같은지는 원본 증빙 대조가 필요하며, 공개하지 않은 다른 계좌의 유무는 이 기록만으로 판정되지 않습니다.</span></li>
   </ul>
 </div>"""
 
@@ -1719,7 +1778,7 @@ def render_about(d: dict) -> str:
   <div class="prose">
     <p>성균관대학교 글로벌경영학과. 현재 공군에서 복무 중이며(2026·05~2028·02), 복무 기간을 운용 기록으로 남긴다. 국내 반도체 밸류체인과 미국 플랫폼 기업에 집중하는 장기 보유 전략을 쓴다.</p>
     <p>종목을 고른 이유와 반증 조건을 체결 후 24시간 안에 문서로 남기고, 그 문서를 지우지 않는 것을 원칙으로 삼는다.</p>
-    <p>기록의 목적은 성과 자랑이 아니라 검증이다. 매일의 평가액·현금흐름·가격 출처·원장 해시를 남기면, 제3자가 숫자를 처음부터 다시 계산해 같은 결론에 도달할 수 있다.</p>
+    <p>기록의 목적은 성과 자랑이 아니라 검증이다. 매일의 평가액·현금흐름·가격 출처·원장 해시를 남기면, 제3자가 숫자를 처음부터 다시 계산해 같은 결론에 도달할 수 있다. 해시 체인과 OpenTimestamps는 사후 소급 수정을 차단(Tamper-evident)하며, 원장과 실제 계좌 내역의 일치 여부는 원본 증빙과 <span class="mono">meta/evidence.json</span> 해시 대조로 확인한다.</p>
   </div>
 </div>"""
 
