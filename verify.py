@@ -704,17 +704,19 @@ def check_day_change(v: V, d: dict, R: dict, as_of: str) -> None:
             v.eq(pt["index"], C.NAV_INDEX_BASE * val / base, f"{item['label']} {bd} 지수", tol=1e-6)
             v.eq(pt["cum_pct"], (val / base - 1) * 100, f"{item['label']} {bd} 누적", tol=1e-9)
 
-    # 화면 — 차트 계열·범례·당일 표기가 실제로 있는지
+    # 화면 — 차트 계열·범례·당일 표기가 실제로 있는지 (v2 단일 문서 · 음수 표시는 U+2212)
     idx = (C.SITE / "index.html").read_text(encoding="utf-8")
-    holdings = (C.SITE / "holdings/index.html").read_text(encoding="utf-8")
+    holdings = view_html(idx, "holdings")
+    idx_n = ascii_sign(idx)
+    holdings_n = ascii_sign(holdings)
     v.ok('data-series="kospi"' in idx or 'data-series-toggle="kospi"' in idx, "차트에 지수 비교 계열")
     v.ok("data-series-toggle=" in idx, "지수 토글 버튼")
     v.ok("lg-port" in idx and "lg-bm" in idx, "차트 범례(포트·벤치)")
     v.ok("1,000.00" in idx, "차트 기산 기준선 표기")
-    v.ok(C.signed(day.get("pnl_krw")) in idx, "요약에 당일 변동 금액")
-    v.ok(C.pct(day.get("pct")) in idx, "요약에 당일 변동률")
+    v.ok(C.signed(day.get("pnl_krw")) in idx_n, "요약에 당일 변동 금액")
+    v.ok(C.pct(day.get("pct")) in idx_n, "요약에 당일 변동률")
     for sec in d["securities"]:
-        v.ok(C.pct(sec["day_change_pct"]) in holdings,
+        v.ok(C.pct(sec["day_change_pct"]) in holdings_n,
              f"종목 표에 {sec['ticker']} 당일 등락률")
 
 
@@ -797,16 +799,30 @@ def check_revision(v: V, as_of: str) -> None:
         v.ok(bool(item.get("reason")), "manifest 에 정정 사유")
     v.ok((man.get("revision") or {}).get("snapshot") == (versions[-1]["version"] if versions else ""),
          "manifest revision 표시 = 현재 버전")
-    # 화면 공시
-    ips_html = (C.SITE / "ips/index.html").read_text(encoding="utf-8")
-    v.ok("기산 스냅샷 정정" in ips_html, "IPS 페이지에 정정 기록 블록")
-    v.ok("교체·정정된 봉인" in ips_html, "IPS 페이지에 교체된 봉인 표")
-    v.ok(C.num(rec["delta"]["nav_krw"]) in ips_html, "IPS 페이지에 정정 폭 수치")
+    # 화면 공시 (v2: 전 탭이 index.html 한 문서 — 정정 기록은 원장·검증 뷰에 있다)
+    ips_html = ascii_sign((C.SITE / "index.html").read_text(encoding="utf-8"))
+    v.ok("기산 스냅샷 정정" in ips_html, "화면에 정정 기록 블록")
+    v.ok("교체·정정된 봉인" in ips_html, "화면에 교체된 봉인 표")
+    v.ok(C.num(rec["delta"]["nav_krw"]) in ips_html, "화면에 정정 폭 수치")
 
 
 # --------------------------------------------------------------------------- #
 # 4. 화면 문자열
 # --------------------------------------------------------------------------- #
+def view_html(html_text: str, name: str) -> str:
+    """v2 단일 문서에서 탭 하나(.view[data-view])의 본문만 꺼낸다."""
+    marker = '<section class="view" data-view="'
+    for part in html_text.split(marker)[1:]:
+        if part.startswith(name + '"'):
+            return part
+    return ""
+
+
+def ascii_sign(text: str) -> str:
+    """화면 표시용 마이너스(U+2212)를 C.signed/pct 의 ASCII '-' 로 맞춘다(숫자 대조용)."""
+    return text.replace("\u2212", "-")
+
+
 def check_html(v: V, R: dict, d: dict) -> None:
     site = C.SITE
     pages = ["index.html", "holdings/index.html", "journal/index.html", "ips/index.html",
@@ -814,12 +830,15 @@ def check_html(v: V, R: dict, d: dict) -> None:
     for p in pages:
         v.ok((site / p).exists(), f"페이지 없음 {p}")
     v.ok((site / "factsheet.pdf").exists(), "팩트시트 PDF 없음 (build/factsheet_pdf.py)")
-    idx = (site / "index.html").read_text(encoding="utf-8")
-    holdings = (site / "holdings/index.html").read_text(encoding="utf-8")
+    # v2: 7개 탭이 index.html 한 문서 안의 .view 섹션이다(나머지 경로는 구 주소 리다이렉트).
+    # 구 v1 의 페이지 단위 대조를 같은 문서의 뷰 단위 대조로 옮긴다 — 숫자·문구 기준은 그대로다.
+    raw = (site / "index.html").read_text(encoding="utf-8")
+    idx = raw
+    holdings = view_html(raw, "holdings")
     fs = (site / "factsheet.html").read_text(encoding="utf-8")
 
     def has(html_text: str, needle: str, label: str) -> None:
-        v.ok(needle in html_text, f"{label}: '{needle}' 문자열이 화면에 없음")
+        v.ok(ascii_sign(needle) in ascii_sign(html_text), f"{label}: '{needle}' 문자열이 화면에 없음")
 
     t = d["totals"]
     has(idx, C.num(t["nav_krw"]), "요약 NAV")
@@ -837,13 +856,14 @@ def check_html(v: V, R: dict, d: dict) -> None:
     if life:
         v.ok(pre.get("source", {}).get("sha256") == C.sha256_file(C.ROOT / pre["source"]["file"]),
              "출범 전 원문 해시 = 현재 파일")
-        pre_html = (site / "preinception/index.html").read_text(encoding="utf-8")
+        # v2: 출범 전 기록은 소개(about) 뷰의 #preinception 섹션이다(구 /preinception/ 은 리다이렉트).
+        pre_html = raw
         for html_text, name in ((idx, "요약"), (pre_html, "출범 전 페이지"), (fs, "팩트시트")):
             has(html_text, C.signed(life["amount_krw"]), f"{name} 계좌 통산 금액")
             has(html_text, C.pct(life["return_pct"]), f"{name} 계좌 통산 수익률")
         im = pre.get("items_meta") or {}
         has(pre_html, C.num(im.get("rows")), "출범 전 페이지 행 수")
-        has(pre_html, C.short_hash(pre["source"]["sha256"], 12), "출범 전 페이지 원문 해시")
+        has(pre_html, pre["source"]["sha256"], "출범 전 페이지 원문 해시")
         v.eq(len(pre["items"]), im.get("rows"), "출범 전 행 수")
         # 내역은 원문 '3. 투자수익 내역' 줄과 1:1이어야 한다(합계를 만들지 않으므로 행 대조로 검증한다)
         src_rows = [m.groups() for m in re.finditer(r"^- (.+) / (.+) / ([+-][\d,]+)원$",
@@ -856,7 +876,8 @@ def check_html(v: V, R: dict, d: dict) -> None:
         v.ok(im.get("total_disclosed") is False, "출범 전 내역 합계 미공시")
         msum = C.signed(sum(i["amount_krw"] for i in pre["items"]))
         for html_text, name in ((idx, "요약"), (pre_html, "출범 전 페이지"), (fs, "팩트시트")):
-            v.ok(msum not in html_text, f"{name}에 출범 전 내역 단순 합계({msum})가 없음")
+            v.ok(ascii_sign(msum) not in ascii_sign(html_text),
+                 f"{name}에 출범 전 내역 단순 합계({msum})가 없음")
         v.ok(pre["disclosure"]["included_in_nav"] is False, "출범 전 손익은 NAV 미반영")
     for s in d["securities"]:
         has(holdings, s["name"], f"종목 표 이름 {s['ticker']}")
@@ -865,7 +886,8 @@ def check_html(v: V, R: dict, d: dict) -> None:
         page = site / "holdings" / s["ticker"] / "index.html"
         v.ok(page.exists(), f"종목 페이지 없음 {s['ticker']}")
         if page.exists():
-            body = page.read_text(encoding="utf-8")
+            # v2: 이 경로는 리다이렉트 — 종목 상세는 index.html 보유(holdings) 뷰의 sec-{ticker} 에 있다.
+            body = holdings
             has(body, C.pct(s["return_pct"]) + "%", f"종목 페이지 수익률 {s['ticker']}")
             has(body, C.pct(s["weight_nav_pct"], signed=False) + "%", f"종목 페이지 비중 {s['ticker']}")
     for cur in d["currency_decomposition"]:
@@ -935,13 +957,14 @@ def check_html(v: V, R: dict, d: dict) -> None:
     for word in ("기관급", "매수 추천", "수익 인증"):
         v.ok(word not in idx, f"금지어 '{word}' 없음")
 
-    # IPS v1.0 — 상한·초과 경고가 화면에 남아 있지 않은지
-    ips_html = (site / "ips/index.html").read_text(encoding="utf-8")
-    v.ok(f"v{d['ips']['version']} 확정" in ips_html, "IPS 페이지에 현재 버전 확정 표시")
-    v.ok("상한 없음" in ips_html, "IPS 페이지에 '상한 없음' 공시")
-    v.ok("모니터링" in ips_html, "IPS 페이지에 집중도 모니터링 블록")
-    v.ok("한도 미확정" not in ips_html, "IPS 페이지에 '한도 미확정' 없음")
-    v.ok("모니터링 지표 · 상한 없음" in holdings, "종목 페이지 Top3·반도체에 '상한 없음'")
+    # IPS v1.0 — 상한·초과 경고가 화면에 남아 있지 않은지 (v2: 원칙 = mandate 뷰, 보유 = holdings 뷰)
+    ips_html = view_html(raw, "mandate")
+    v.ok(f"IPS <span>v{d['ips']['version']}</span>" in ips_html and "상태 <b>확정</b>" in ips_html,
+         "원칙 탭에 현재 버전 확정 표시")
+    v.ok("상한 없음" in ips_html, "원칙 탭에 '상한 없음' 공시")
+    v.ok("모니터링" in ips_html, "원칙 탭에 집중도 모니터링 블록")
+    v.ok("한도 미확정" not in ips_html, "원칙 탭에 '한도 미확정' 없음")
+    v.ok("모니터링 지표 · 상한 없음" in holdings, "보유 탭 Top3·반도체에 '상한 없음'")
     has(fs, f"IPS v{d['ips']['version']} 확정", "팩트시트 IPS 버전 표기")
     for page in site.rglob("*.html"):
         text = page.read_text(encoding="utf-8")
@@ -949,10 +972,11 @@ def check_html(v: V, R: dict, d: dict) -> None:
         v.ok("제안 상한" not in text, f"{page.relative_to(site)} 에 '제안 상한'")
         v.ok("Top3 상한" not in text and "단일 종목 상한" not in text,
              f"{page.relative_to(site)} 에 상한 표기")
-    for text, name in ((idx, "요약"), (holdings, "종목")):
-        v.ok("0–10%" not in text and "0~10%" not in text, f"{name} 페이지에 현금 범위")
-    # 화면의 기준일이 파생 데이터와 같은지 (하루 밀린 화면 방지)
-    v.ok(f'<span class="v">{d["as_of"]}</span>' in idx, "요약 페이지 기준표시 = 파생 기준일")
+    # 현금 범위는 요약·보유 뷰에서만 본다(원장 타임라인의 폐지 이력 서술은 제외 — v1 의 페이지 구분과 같다)
+    for text, name in ((view_html(raw, "summary"), "요약"), (holdings, "보유")):
+        v.ok("0–10%" not in text and "0~10%" not in text, f"{name} 탭에 현금 범위")
+    # 화면의 기준일이 파생 데이터와 같은지 (하루 밀린 화면 방지) — v2 히어로 스탬프 '기준일 2026·12·23'
+    v.ok(f'기준일 {d["as_of"].replace("-", "·")}' in idx, "요약 기준표시 = 파생 기준일")
     v.ok(f"As of {d['as_of']}" in fs, "팩트시트 기준일 = 파생 기준일")
 
 
@@ -988,7 +1012,8 @@ def check_privacy(v: V) -> None:
         "이메일": re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+"),
     }
     files = sorted(C.SITE.rglob("*.html")) + sorted(C.SITE.glob("*.pdf")) + \
-        [C.SITE / "assets/site.js", C.SITE / "assets/site.css"]
+        [C.SITE / "assets/site.js", C.SITE / "assets/site.css",
+         C.SITE / "assets/site_v2.js", C.SITE / "assets/site_v2.css"]
     for f in files:
         if not f.exists():
             continue

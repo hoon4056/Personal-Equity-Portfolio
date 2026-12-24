@@ -1,0 +1,149 @@
+{
+ "desktop-summary": {
+  "vw": 1280,
+  "scrollWidth": 1280,
+  "overflowX": false,
+  "outside": [],
+  "clipped": []
+ },
+ "desktop-holdings": {
+  "vw": 1280,
+  "scrollWidth": 1280,
+  "overflowX": false,
+  "outside": [],
+  "clipped": []
+ },
+ "desktop-performance": {
+  "vw": 1280,
+  "scrollWidth": 1280,
+  "overflowX": false,
+  "outside": [],
+  "clipped": []
+ },
+ "desktop-journal": {
+  "vw": 1280,
+  "scrollWidth": 1280,
+  "overflowX": false,
+  "outside": [],
+  "clipped": []
+ },
+ "desktop-verify": {
+  "vw": 1280,
+  "scrollWidth": 1280,
+  "overflowX": false,
+  "outside": [],
+  "clipped": []
+ },
+ "desktop-mandate": {
+  "vw": 1280,
+  "scrollWidth": 1280,
+  "overflowX": false,
+  "outside": [],
+  "clipped": []
+ },
+ "desktop-about": {
+  "vw": 1280,
+  "scrollWidth": 1280,
+  "overflowX": false,
+  "outside": [],
+  "clipped": []
+ },
+ "mobile390-summary": {
+  "vw": 390,
+  "scrollWidth": 390,
+  "overflowX": false,
+  "outside": [],
+  "clipped": []
+ },
+ "mobile390-holdings": {
+  "vw": 390,
+  "scrollWidth": 390,
+  "overflowX": false,
+  "outside": [],
+  "clipped": []
+ },
+ "mobile390-performance": {
+  "vw": 390,
+  "scrollWidth": 390,
+  "overflowX": false,
+  "outside": [],
+  "clipped": []
+ },
+ "mobile390-journal": {
+  "vw": 390,
+  "scrollWidth": 390,
+  "overflowX": false,
+  "outside": [],
+  "clipped": []
+ },
+ "mobile390-verify": {
+  "vw": 390,
+  "scrollWidth": 390,
+  "overflowX": false,
+  "outside": [],
+  "clipped": []
+ },
+ "mobile390-mandate": {
+  "vw": 390,
+  "scrollWidth": 390,
+  "overflowX": false,
+  "outside": [],
+  "clipped": []
+ },
+ "mobile390-about": {
+  "vw": 390,
+  "scrollWidth": 390,
+  "overflowX": false,
+  "outside": [],
+  "clipped": []
+ },
+ "mobile360-summary": {
+  "vw": 360,
+  "scrollWidth": 360,
+  "overflowX": false,
+  "outside": [],
+  "clipped": []
+ },
+ "mobile360-holdings": {
+  "vw": 360,
+  "scrollWidth": 360,
+  "overflowX": false,
+  "outside": [],
+  "clipped": []
+ },
+ "mobile360-performance": {
+  "vw": 360,
+  "scrollWidth": 360,
+  "overflowX": false,
+  "outside": [],
+  "clipped": []
+ },
+ "mobile360-journal": {
+  "vw": 360,
+  "scrollWidth": 360,
+  "overflowX": false,
+  "outside": [],
+  "clipped": []
+ },
+ "mobile360-verify": {
+  "vw": 360,
+  "scrollWidth": 360,
+  "overflowX": false,
+  "outside": [],
+  "clipped": []
+ },
+ "mobile360-mandate": {
+  "vw": 360,
+  "scrollWidth": 360,
+  "overflowX": false,
+  "outside": [],
+  "clipped": []
+ },
+ "mobile360-about": {
+  "vw": 360,
+  "scrollWidth": 360,
+  "overflowX": false,
+  "outside": [],
+  "clipped": []
+ }
+}
