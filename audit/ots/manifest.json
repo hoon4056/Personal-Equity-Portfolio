@@ -1,7 +1,7 @@
 {
-  "as_of": "2026-12-24",
+  "as_of": "2026-12-28",
   "network": "OpenTimestamps (public calendars)",
-  "updated_at": "2026-12-25T15:41:19+09:00",
+  "updated_at": "2026-12-28T15:42:32+09:00",
   "relaunch": {
     "date": "2026-12-02",
     "prior_inception": "2026-11-29",
@@ -12,12 +12,12 @@
   "ledger_change_note": "2026-12-11 미장 루브릭(RBRK) 19주 전량 손절 체결을 원장에 소급 반영하고 12-11·12-14·12-15·12-16 스냅샷을 v2로 재계산·재봉인했습니다. 원장 행: tx_20261211_001(매도 19주, 평균 103.3400달러, 입금 2,584,460원, 실현손익 -545,971원, 증빙 B-9). 이전 버전 스냅샷과 증명은 snapshots/superseded/·audit/ots/superseded/ 에 보존했고, 해시 체인은 새로 이어 붙였습니다. RBRK 보유 0주 — 사이트·팩트시트에서 종목이 빠지고 그 대금이 예수금으로 옮겨졌습니다.",
   "items": [
     {
-      "name": "snapshot:2026-12-24",
-      "file": "snapshots/2026-12-24.json",
-      "ots": "audit/ots/2026-12-24.json.ots",
-      "digest": "75e0a3b54b0b3660f4cf200c4395f39a86d88b8bfe820c7a5ba5e3acdd3bd1f9",
-      "status": "bitcoin",
-      "bitcoin_block": 981434,
+      "name": "snapshot:2026-12-28",
+      "file": "snapshots/2026-12-28.json",
+      "ots": "audit/ots/2026-12-28.json.ots",
+      "digest": "d6e76b85b67ba4421861ae684c0e0dec2f81ab5cdd533256ee265df8fce5fad2",
+      "status": "pending",
+      "bitcoin_block": null,
       "calendars": [
         "https://alice.btc.calendar.opentimestamps.org",
         "https://bob.btc.calendar.opentimestamps.org",
@@ -27,38 +27,20 @@
         {
           "kind": "pending",
           "calendar": "https://btc.calendar.catallaxy.com",
-          "commitment": "6b2cbe9924f56e0e6870443d2fd1c76b456ed0be6e3abbb4191559ac47e348c44b41133195cd09ab521acdea"
-        },
-        {
-          "kind": "block",
-          "chain": "bitcoin",
-          "block_height": 981434,
-          "commitment": "7c754f02bb4f2bbf0ac7519d2131f07a2f09885ea5951d9c4298b8363b59d668"
-        },
-        {
-          "kind": "pending",
-          "calendar": "https://bob.btc.calendar.opentimestamps.org",
-          "commitment": "6b2cbe9901e1c03134998f1caa48b95816d8ece639ff82ab0b7ec509248673671ca9812cc9b2dbfb8a476e32"
-        },
-        {
-          "kind": "block",
-          "chain": "bitcoin",
-          "block_height": 981405,
-          "commitment": "6f55abda0d98f6f395b40da3445071cf179c7ea104c8de8d7cf8009625282dc1"
+          "commitment": "6b3204d88770cf28498d201c35de253153d632d589a1f4ec3f3f18c53c2e5f1e733529658a1a5e64088d9f4a"
         },
         {
           "kind": "pending",
           "calendar": "https://alice.btc.calendar.opentimestamps.org",
-          "commitment": "6b2cbe98f21726f8ea229a801dad745f337d27bdbb7f7703c5660010f7c4818cd4a87c2cdcb795221c6525f8"
+          "commitment": "6b3204d6403afdcca8a669989161ab4a0676d8e33d0bbb69883d2b67e1d603e5ccd264104f6f7251f9e0e864"
         },
         {
-          "kind": "block",
-          "chain": "bitcoin",
-          "block_height": 981406,
-          "commitment": "222b9478f8609a88c999d25f2230498db9653d3bb9aa86f7fdbf6058087c0346"
+          "kind": "pending",
+          "calendar": "https://bob.btc.calendar.opentimestamps.org",
+          "commitment": "6b3204d7e813ec4aa1f523e57140f8a0b3eeef491ea3c6d3f2f57b4f5e7b0fd9aa14d63da1efe9512bbe8662"
         }
       ],
-      "submitted_at": "2026-12-24T15:41:29+09:00"
+      "submitted_at": "2026-12-28T15:42:32+09:00"
     },
     {
       "name": "ips-v1.2",
@@ -108,6 +90,55 @@
         }
       ],
       "submitted_at": "2026-12-05T12:13:30+09:00"
+    },
+    {
+      "name": "snapshot:2026-12-24",
+      "file": "snapshots/2026-12-24.json",
+      "ots": "audit/ots/2026-12-24.json.ots",
+      "digest": "75e0a3b54b0b3660f4cf200c4395f39a86d88b8bfe820c7a5ba5e3acdd3bd1f9",
+      "status": "bitcoin",
+      "bitcoin_block": 981434,
+      "calendars": [
+        "https://alice.btc.calendar.opentimestamps.org",
+        "https://bob.btc.calendar.opentimestamps.org",
+        "https://btc.calendar.catallaxy.com"
+      ],
+      "attestations": [
+        {
+          "kind": "pending",
+          "calendar": "https://btc.calendar.catallaxy.com",
+          "commitment": "6b2cbe9924f56e0e6870443d2fd1c76b456ed0be6e3abbb4191559ac47e348c44b41133195cd09ab521acdea"
+        },
+        {
+          "kind": "block",
+          "chain": "bitcoin",
+          "block_height": 981434,
+          "commitment": "7c754f02bb4f2bbf0ac7519d2131f07a2f09885ea5951d9c4298b8363b59d668"
+        },
+        {
+          "kind": "pending",
+          "calendar": "https://bob.btc.calendar.opentimestamps.org",
+          "commitment": "6b2cbe9901e1c03134998f1caa48b95816d8ece639ff82ab0b7ec509248673671ca9812cc9b2dbfb8a476e32"
+        },
+        {
+          "kind": "block",
+          "chain": "bitcoin",
+          "block_height": 981405,
+          "commitment": "6f55abda0d98f6f395b40da3445071cf179c7ea104c8de8d7cf8009625282dc1"
+        },
+        {
+          "kind": "pending",
+          "calendar": "https://alice.btc.calendar.opentimestamps.org",
+          "commitment": "6b2cbe98f21726f8ea229a801dad745f337d27bdbb7f7703c5660010f7c4818cd4a87c2cdcb795221c6525f8"
+        },
+        {
+          "kind": "block",
+          "chain": "bitcoin",
+          "block_height": 981406,
+          "commitment": "222b9478f8609a88c999d25f2230498db9653d3bb9aa86f7fdbf6058087c0346"
+        }
+      ],
+      "submitted_at": "2026-12-24T15:41:29+09:00"
     },
     {
       "name": "snapshot:2026-12-23",
@@ -1849,12 +1880,12 @@
       }
     }
   ],
-  "snapshot": "snapshots/2026-12-24.json",
-  "ots": "audit/ots/2026-12-24.json.ots",
-  "status": "bitcoin",
-  "digest": "75e0a3b54b0b3660f4cf200c4395f39a86d88b8bfe820c7a5ba5e3acdd3bd1f9",
-  "bitcoin_block": 981434,
-  "submitted_at": "2026-12-24T15:41:29+09:00",
+  "snapshot": "snapshots/2026-12-28.json",
+  "ots": "audit/ots/2026-12-28.json.ots",
+  "status": "pending",
+  "digest": "d6e76b85b67ba4421861ae684c0e0dec2f81ab5cdd533256ee265df8fce5fad2",
+  "bitcoin_block": null,
+  "submitted_at": "2026-12-28T15:42:32+09:00",
   "calendars": [
     "https://alice.btc.calendar.opentimestamps.org",
     "https://bob.btc.calendar.opentimestamps.org",
@@ -1864,35 +1895,17 @@
     {
       "kind": "pending",
       "calendar": "https://btc.calendar.catallaxy.com",
-      "commitment": "6b2cbe9924f56e0e6870443d2fd1c76b456ed0be6e3abbb4191559ac47e348c44b41133195cd09ab521acdea"
-    },
-    {
-      "kind": "block",
-      "chain": "bitcoin",
-      "block_height": 981434,
-      "commitment": "7c754f02bb4f2bbf0ac7519d2131f07a2f09885ea5951d9c4298b8363b59d668"
-    },
-    {
-      "kind": "pending",
-      "calendar": "https://bob.btc.calendar.opentimestamps.org",
-      "commitment": "6b2cbe9901e1c03134998f1caa48b95816d8ece639ff82ab0b7ec509248673671ca9812cc9b2dbfb8a476e32"
-    },
-    {
-      "kind": "block",
-      "chain": "bitcoin",
-      "block_height": 981405,
-      "commitment": "6f55abda0d98f6f395b40da3445071cf179c7ea104c8de8d7cf8009625282dc1"
+      "commitment": "6b3204d88770cf28498d201c35de253153d632d589a1f4ec3f3f18c53c2e5f1e733529658a1a5e64088d9f4a"
     },
     {
       "kind": "pending",
       "calendar": "https://alice.btc.calendar.opentimestamps.org",
-      "commitment": "6b2cbe98f21726f8ea229a801dad745f337d27bdbb7f7703c5660010f7c4818cd4a87c2cdcb795221c6525f8"
+      "commitment": "6b3204d6403afdcca8a669989161ab4a0676d8e33d0bbb69883d2b67e1d603e5ccd264104f6f7251f9e0e864"
     },
     {
-      "kind": "block",
-      "chain": "bitcoin",
-      "block_height": 981406,
-      "commitment": "222b9478f8609a88c999d25f2230498db9653d3bb9aa86f7fdbf6058087c0346"
+      "kind": "pending",
+      "calendar": "https://bob.btc.calendar.opentimestamps.org",
+      "commitment": "6b3204d7e813ec4aa1f523e57140f8a0b3eeef491ea3c6d3f2f57b4f5e7b0fd9aa14d63da1efe9512bbe8662"
     }
   ],
   "snapshots": [
@@ -1912,7 +1925,8 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-28"
   ],
   "revision": {
     "snapshot": "v2",
