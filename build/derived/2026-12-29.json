@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-29",
-  "generated_at": "2026-12-29T15:41:42+09:00",
+  "generated_at": "2026-12-30T12:11:17+09:00",
   "inception": {
     "date": "2026-12-02",
     "nav_index_base": 1000.0
@@ -4078,7 +4078,7 @@
     "snapshot_path": "snapshots/2026-12-29.json",
     "snapshot_hash": "3ad5b133c13d19206b704ce048708bd2cdd2a699cdc53968b82cccc4d21f3392",
     "ots_file": "audit/ots/2026-12-29.json.ots",
-    "ots_status": "pending",
+    "ots_status": "bitcoin",
     "attestations": [
       {
         "kind": "pending",
@@ -4086,18 +4086,36 @@
         "commitment": "6b33562644dd0ec1a0b134988d9244e52b200c5a51fc17816afdd2573f9bcfc411e5909e2558c5384509ae3f"
       },
       {
+        "kind": "block",
+        "chain": "bitcoin",
+        "block_height": 982168,
+        "commitment": "d322f4388493cec4110a97ad4ea84b38096ea0df3c86db0a0151968042579857"
+      },
+      {
         "kind": "pending",
         "calendar": "https://alice.btc.calendar.opentimestamps.org",
         "commitment": "6b3356234dd03aec7bdbf07d4b6fb6f4e5e9b274a3fc1825d8f36d9f57dea291dd9062aaaf0f1af9f9f5ca16"
       },
       {
+        "kind": "block",
+        "chain": "bitcoin",
+        "block_height": 982120,
+        "commitment": "9d683a9356addb1f1596d6bc805cf5be60a3690e529ab696bdd9076d5ddc84ea"
+      },
+      {
         "kind": "pending",
         "calendar": "https://bob.btc.calendar.opentimestamps.org",
         "commitment": "6b335624b732d6dfde03400e01ac93597eda4ffb9d603c509bc202429b46b826b1f3e03f9e036b0039adfacc"
+      },
+      {
+        "kind": "block",
+        "chain": "bitcoin",
+        "block_height": 982123,
+        "commitment": "9e7b0843de5fd4d21bce0d8fe3f497c4758cb7f6cda1af75459a7ff470a3f23d"
       }
     ],
     "submitted_at": "2026-12-29T15:41:42+09:00",
-    "bitcoin_block": null,
+    "bitcoin_block": 982168,
     "digest": "3ad5b133c13d19206b704ce048708bd2cdd2a699cdc53968b82cccc4d21f3392",
     "ledger_change_note": "2026-12-11 미장 루브릭(RBRK) 19주 전량 손절 체결을 원장에 소급 반영하고 12-11·12-14·12-15·12-16 스냅샷을 v2로 재계산·재봉인했습니다. 원장 행: tx_20261211_001(매도 19주, 평균 103.3400달러, 입금 2,584,460원, 실현손익 -545,971원, 증빙 B-9). 이전 버전 스냅샷과 증명은 snapshots/superseded/·audit/ots/superseded/ 에 보존했고, 해시 체인은 새로 이어 붙였습니다. RBRK 보유 0주 — 사이트·팩트시트에서 종목이 빠지고 그 대금이 예수금으로 옮겨졌습니다.",
     "superseded": [
@@ -4990,8 +5008,8 @@
         "file": "snapshots/2026-12-29.json",
         "ots": "audit/ots/2026-12-29.json.ots",
         "digest": "3ad5b133c13d19206b704ce048708bd2cdd2a699cdc53968b82cccc4d21f3392",
-        "status": "pending",
-        "bitcoin_block": null,
+        "status": "bitcoin",
+        "bitcoin_block": 982168,
         "calendars": [
           "https://alice.btc.calendar.opentimestamps.org",
           "https://bob.btc.calendar.opentimestamps.org",
@@ -5004,14 +5022,32 @@
             "commitment": "6b33562644dd0ec1a0b134988d9244e52b200c5a51fc17816afdd2573f9bcfc411e5909e2558c5384509ae3f"
           },
           {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 982168,
+            "commitment": "d322f4388493cec4110a97ad4ea84b38096ea0df3c86db0a0151968042579857"
+          },
+          {
             "kind": "pending",
             "calendar": "https://alice.btc.calendar.opentimestamps.org",
             "commitment": "6b3356234dd03aec7bdbf07d4b6fb6f4e5e9b274a3fc1825d8f36d9f57dea291dd9062aaaf0f1af9f9f5ca16"
           },
           {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 982120,
+            "commitment": "9d683a9356addb1f1596d6bc805cf5be60a3690e529ab696bdd9076d5ddc84ea"
+          },
+          {
             "kind": "pending",
             "calendar": "https://bob.btc.calendar.opentimestamps.org",
             "commitment": "6b335624b732d6dfde03400e01ac93597eda4ffb9d603c509bc202429b46b826b1f3e03f9e036b0039adfacc"
+          },
+          {
+            "kind": "block",
+            "chain": "bitcoin",
+            "block_height": 982123,
+            "commitment": "9e7b0843de5fd4d21bce0d8fe3f497c4758cb7f6cda1af75459a7ff470a3f23d"
           }
         ],
         "submitted_at": "2026-12-29T15:41:42+09:00"
